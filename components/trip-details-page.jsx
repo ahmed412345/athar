@@ -10,12 +10,13 @@ import {
 } from "react";
 import Image from "next/image";
 import { Amiri, IBM_Plex_Sans_Arabic } from "next/font/google";
+
+import { getLocalizedTrip } from "@/lib/getLocalizedTrip";
+import { C } from "@/lib/colors";
 import {
     ArrowLeft,
-    CalendarDays,
     ChevronLeft,
     ChevronRight,
-    Clock,
     Compass,
     ExternalLink,
     Info,
@@ -44,32 +45,62 @@ const bodyFont = IBM_Plex_Sans_Arabic({
     variable: "--mm-body",
 });
 
-const C = {
-    black: "#050707",
-    charcoal: "#101412",
-    gold: "#C5A06A",
-    champagne: "#E0BD86",
-    turquoise: "#16A6A0",
-    ivory: "#E8E2D8",
-    gray: "#AAA9A3",
-    bronze: "#705337",
-};
+
 
 /* ------------------------------------------------------------------ */
 /* Sample itinerary data — replace with the finalized trip when ready. */
 /* Coordinates are the real locations of each site in Luxor.           */
 /* ------------------------------------------------------------------ */
 
-const CATEGORY = {
-    temple: { label: "معبد", color: C.gold },
-    necropolis: { label: "جبانة ملكية", color: C.turquoise },
-    monument: { label: "أثر تذكاري", color: C.champagne },
+// تعريف الألوان كمتغيرات منفصلة (يمكنك تعديلها حسب رغبتك)
+const categoryColors = {
+    museum: "#D4AF37", // ذهبي
+    landmark: "#CD7F32", // برونزي / أثري
+    restaurant: "#FF6B6B", // أحمر دافئ للمطاعم
+    cafe: "#A0522D", // بني / قهوة
+    park: "#2E8B57", // أخضر طبيعي للحدائق
+    beach: "#00CED1", // تركواز / بحر
+    sweets: "#FF69B4", // زهري / حلويات
+    rest_stop: "#4682B4", // أزرق هادئ للاستراحات
+    supermarket: "#3CB371", // أخضر فاتح للمتاجر
+    mall: "#9370DB", // بنفسجي للمولات
+    hotel: "#FF8C00", // برتقالي دافئ للفنادق
+    other: "#808080", // رمادي للخيارات الأخرى
 };
 
+// كائن التصنيفات المحدث
+const baseCategory = {
+    museum: { label: "متحف", color: categoryColors.museum },
+    landmark: { label: "معلم سياحي / أثري", color: categoryColors.landmark },
+    restaurant: { label: "مطعم", color: categoryColors.restaurant },
+    cafe: { label: "مقهى / كافيه", color: categoryColors.cafe },
+    park: { label: "حديقة عامة", color: categoryColors.park },
+    beach: { label: "شاطئ / كورنيش", color: categoryColors.beach },
+    sweets: { label: "متجر حلوى", color: categoryColors.sweets },
+    rest_stop: { label: "استراحة", color: categoryColors.rest_stop },
+    supermarket: { label: "سوبر ماركت", color: categoryColors.supermarket },
+    mall: { label: "مركز تسوق / مول", color: categoryColors.mall },
+    hotel: { label: "فندق / مكان إقامة", color: categoryColors.hotel },
+    other: { label: "أخرى", color: categoryColors.other },
+};
+
+// استخدام Proxy لجعل أي مفتاح غير موجود يرجع عنصراً افتراضياً
+const CATEGORY = new Proxy(baseCategory, {
+    get(target, prop) {
+        // إذا كان المفتاح موجوداً، أرجعه
+        if (prop in target) {
+            return target[prop];
+        }
+        // وإلا، أنشئ عنصراً افتراضياً بناءً على المفتاح الذي طلبه المستخدم
+        return {
+            label: `عنصر (${prop})`,
+            color: C.champagne, // لون افتراضي
+        };
+    },
+});
 /* ------------------------------ Utilities ----------------------------- */
 
 const pad = n => String(n).padStart(2, "0");
-const smoothstep = t => t * t * (3 - 2 * t);
 
 function haversineKm(a, b) {
     const R = 6371;
@@ -386,55 +417,6 @@ function Logo() {
     );
 }
 
-function SiteHeader() {
-    const links = [
-        { label: "الرئيسية", href: "#" },
-        { label: "المتاحف", href: "#" },
-        { label: "الرحلات", href: "#", active: true },
-        { label: "عن الموقع", href: "#" },
-    ];
-    return (
-        <header className="absolute inset-x-0 top-0 z-30 border-b border-[#E8E2D8]/10 bg-[#050707]/40 backdrop-blur-md">
-            <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-10">
-                <a
-                    href="#"
-                    className="flex items-center gap-3"
-                    aria-label="MuseMap Egypt — الرئيسية"
-                >
-                    <Logo />
-                    <span className="text-sm tracking-wide text-[#E8E2D8]">
-                        MuseMap <span className="text-[#C5A06A]">Egypt</span>
-                    </span>
-                </a>
-                <nav aria-label="التنقل الرئيسي">
-                    <ul className="flex items-center gap-5 text-sm md:gap-8">
-                        {links.map(l => (
-                            <li
-                                key={l.label}
-                                className={l.active ? "" : "hidden sm:block"}
-                            >
-                                <a
-                                    href={l.href}
-                                    aria-current={l.active ? "page" : undefined}
-                                    className={`relative py-5 transition-colors ${
-                                        l.active
-                                            ? "text-[#E0BD86]"
-                                            : "text-[#AAA9A3] hover:text-[#E8E2D8]"
-                                    }`}
-                                >
-                                    {l.label}
-                                    {l.active && (
-                                        <span className="absolute inset-x-0 -bottom-px h-px bg-[#C5A06A]" />
-                                    )}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
-            </div>
-        </header>
-    );
-}
 
 /* -------------------------------- Hero -------------------------------- */
 
@@ -490,15 +472,15 @@ function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
                 <div className="absolute inset-0 bg-linear-to-t from-[#050707] via-transparent to-[#050707]/50" />
             </div>
 
-            <div className="mx-auto flex min-h-[48vh] max-w-7xl flex-col justify-center px-5 py-14 lg:min-h-[52vh] lg:px-10">
+            <div className="mx-auto flex min-h-[48vh] max-w-8xl flex-col justify-center px-5 py-14 lg:min-h-[52vh] lg:px-10">
                 <nav
                     aria-label="مسار التنقل"
                     className="mm-rise mb-6 text-xs text-[#AAA9A3]"
                     style={{ animationDelay: "0ms" }}
                 >
-                    <a href="#" className="hover:text-[#E0BD86]">
+                    <Link href="/trips" className="hover:text-[#E0BD86]">
                         الرحلات
-                    </a>
+                    </Link>
                     <span className="mx-2 text-[#705337]">/</span>
                     <span className="text-[#E8E2D8]">{TRIP.subtitle}</span>
                 </nav>
@@ -516,7 +498,7 @@ function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
 
                 <h1
                     id="trip-title"
-                    className="mm-rise mt-4 max-w-2xl text-balance text-5xl leading-tight text-[#E0BD86] md:text-6xl lg:text-7xl"
+                    className="mm-rise mt-4 max-w-5xl text-balance text-5xl leading-tight text-[#E0BD86] md:text-6xl lg:text-7xl"
                     style={{
                         fontFamily: "var(--mm-display)",
                         animationDelay: "160ms",
@@ -530,7 +512,7 @@ function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
                 />
 
                 <p
-                    className="mm-rise mt-6 max-w-xl text-pretty text-base leading-relaxed text-[#E8E2D8]/85 md:text-lg"
+                    className="mm-rise mt-6 max-w-3xl text-pretty text-base leading-relaxed text-[#E8E2D8]/85 md:text-lg"
                     style={{ animationDelay: "320ms" }}
                 >
                     {TRIP.description}
@@ -972,8 +954,8 @@ function InteractiveJourneyMap({
                         icon: L.divIcon({
                             className: "mm-icon",
                             html: pinHtml(s, i, i === 0, false),
-                            iconSize: [36, 36],
-                            iconAnchor: [18, 18],
+                            iconSize: [26, 26],
+                            iconAnchor: [12, 12],
                         }),
                         title: s.name,
                         alt: `${i + 1}. ${s.name}`,
@@ -1188,7 +1170,6 @@ function DestinationDetailsPanel({
     stop,
     index,
     total,
-    onShowOnMap,
     onShowDetails,
 }) {
     const [imageIndex, setImageIndex] = useState(0);
@@ -1404,7 +1385,7 @@ function TripTimeline({ stops, selected, onSelect, onShowOnMap }) {
                 />
             </div>
 
-            <ol className="flex flex-col gap-6 ps-10 lg:flex-row lg:items-end lg:gap-4 lg:ps-0">
+            <ol className="flex flex-col gap-6 ps-10 xl:flex-row xl:items-end xl:gap-4 xl:ps-0">
                 {stops.map((stop, i) => (
                     <Reveal
                         as="li"
@@ -1717,7 +1698,13 @@ function TripInformation({ distanceKm, onSelect, TRIP }) {
 
 /* -------------------------------- Page -------------------------------- */
 
-export default function TripDetailsPage({ TRIP, routeLatlngs, legs }) {
+export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
+    const lang = "ar";
+    const TRIP = useMemo(() => getLocalizedTrip(arEnTrip, lang), [lang]);
+    // const TRIP = arEnTrip;
+
+    console.log(TRIP);
+
     const reducedMotion = useReducedMotion();
     const stops = TRIP.stops;
     const player = useJourneyPlayer(stops.length, reducedMotion);
@@ -1794,7 +1781,7 @@ export default function TripDetailsPage({ TRIP, routeLatlngs, legs }) {
                     aria-labelledby="map-title"
                     className="scroll-mt-4 border-t border-[#705337]/30 py-16 lg:py-20"
                 >
-                    <div className="mx-auto max-w-7xl px-5 lg:px-10">
+                    <div className="mx-auto max-w-8xl px-5 lg:px-10">
                         <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6">
                             <div>
                                 <SectionLabel>الخريطة التفاعلية</SectionLabel>
@@ -1850,7 +1837,7 @@ export default function TripDetailsPage({ TRIP, routeLatlngs, legs }) {
                     aria-labelledby="timeline-title"
                     className="scroll-mt-4 border-t border-[#705337]/30 py-16 lg:py-20"
                 >
-                    <div className="mx-auto max-w-7xl px-5 lg:px-10">
+                    <div className="mx-auto max-w-8xl px-5 lg:px-10">
                         <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
                             <div>
                                 <SectionLabel>رحلة الاستكشاف</SectionLabel>
@@ -1882,7 +1869,7 @@ export default function TripDetailsPage({ TRIP, routeLatlngs, legs }) {
                     aria-label="نظرة أعمق على المحطة المختارة"
                     className="scroll-mt-4 border-t border-[#705337]/30 bg-gradient-to-b from-[#101412] to-[#050707] py-16 lg:py-24"
                 >
-                    <div className="mx-auto max-w-7xl px-5 lg:px-10">
+                    <div className="mx-auto max-w-8xl px-5 lg:px-10">
                         <Reveal>
                             <DestinationImmersion
                                 stop={stop}

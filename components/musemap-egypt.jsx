@@ -6,6 +6,7 @@ import { Hero } from "@/components/home/Hero";
 import { MapSection } from "@/components/home/Section2";
 import { GallerySection } from "@/components/home/Section3";
 import { AIGuide } from "@/components/home/Section4";
+import { C } from "@/lib/colors";
 import {
     AnimatePresence,
     motion,
@@ -74,16 +75,7 @@ const arabic = Noto_Kufi_Arabic({
     display: "swap",
 });
 
-const C = {
-    black: "#050707",
-    charcoal: "#101412",
-    gold: "#C5A06A",
-    champagne: "#E0BD86",
-    turquoise: "#16A6A0",
-    ivory: "#E8E2D8",
-    gray: "#AAA9A3",
-    bronze: "#705337",
-};
+
 
 const EASE = [0.22, 1, 0.36, 1];
 // BrandMark

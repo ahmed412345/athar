@@ -35,6 +35,13 @@
     background: #16a6a0; /* يتحول للون التورواز عند التمرير عليه */
 }
 
+
+.mm-pin .mm-pin-body {
+  /* غالباً هتلاقي هنا الـ width والـ height والـ font-size بتوع النقطة نفسها */
+  width: 25px;
+  height: 25px;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

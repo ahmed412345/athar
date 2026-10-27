@@ -386,7 +386,10 @@ function LeafletMapContent({ museums, selectedIndex, setSelectedIndex }) {
                 attributionControl={false}
                 className="w-full h-96 md:h-175 rounded-2xl overflow-hidden z-10"
             >
-                <TileLayer url="https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png" />
+                <TileLayer
+                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                />
                 {museums.map((museum, index) => (
                     <Marker
                         key={museum._id ?? index}

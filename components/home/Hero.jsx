@@ -9,10 +9,13 @@ import {
     useSpring,
     useTransform,
 } from "framer-motion";
+import { C } from "@/lib/colors";
+
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 import { ArrowRight, ArrowUpRight, MapPin, Search } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
 const EASE = [0.22, 1, 0.36, 1];
 const EGYPT_OUTLINE = [
@@ -48,10 +51,57 @@ const DELTA = [
     [31.8, 31.45],
 ];
 
-function HeroSearch({ placeholder, C }) {
+const PINS = [
+    { id: "alex", lng: 29.92, lat: 31.2, category: "Museum" },
+    { id: "luxor", lng: 32.64, lat: 25.72, category: "Museum" },
+    { id: "aswan", lng: 32.9, lat: 24.09, category: "Museum" },
+    { id: "abusimbel", lng: 31.62, lat: 22.34, category: "Site" },
+];
+
+const SUGGESTIONS = [
+    { label: "Grand Egyptian Museum", type: "Museum" },
+    { label: "Egyptian Museum, Tahrir", type: "Museum" },
+    { label: "Luxor Museum", type: "Museum" },
+    { label: "Nubian Museum", type: "Museum" },
+    { label: "Abu Simbel", type: "Site" },
+    { label: "Tutankhamun Mask", type: "Artifact" },
+];
+
+function HeroSearch({ placeholder, onPick, items = SUGGESTIONS }) {
     const [q, setQ] = useState("");
     const [open, setOpen] = useState(false);
     const [idx, setIdx] = useState(0);
+
+    const results = useMemo(() => {
+        const term = q.trim().toLowerCase();
+        if (!term) return items.slice(0, 5);
+        return items
+            .filter((r) => r.label.toLowerCase().includes(term))
+            .slice(0, 6);
+    }, [q, items]);
+
+    const pick = (r) => {
+        if (!r) return;
+        setQ(r.label);
+        setOpen(false);
+        onPick?.(r);
+    };
+
+    const onKeyDown = (e) => {
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            setOpen(true);
+            setIdx((i) => Math.min(i + 1, results.length - 1));
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            setIdx((i) => Math.max(i - 1, 0));
+        } else if (e.key === "Enter") {
+            e.preventDefault();
+            pick(results[idx] || results[0]);
+        } else if (e.key === "Escape") {
+            setOpen(false);
+        }
+    };
 
     return (
         <div className="relative w-full max-w-xl">
@@ -69,11 +119,12 @@ function HeroSearch({ placeholder, C }) {
                     aria-hidden="true"
                 />
                 <label htmlFor="hero-search" className="sr-only">
-                    Search museums, artifacts
+                    {placeholder}
                 </label>
                 <input
                     id="hero-search"
                     role="combobox"
+                    aria-expanded={open}
                     aria-controls="hero-search-list"
                     aria-autocomplete="list"
                     aria-activedescendant={
@@ -81,19 +132,21 @@ function HeroSearch({ placeholder, C }) {
                     }
                     autoComplete="off"
                     value={q}
-                    onChange={e => {
+                    onChange={(e) => {
                         setQ(e.target.value);
                         setIdx(0);
+                        setOpen(true);
                     }}
+                    onFocus={() => setOpen(true)}
+                    onBlur={() => setOpen(false)}
+                    onKeyDown={onKeyDown}
                     placeholder={placeholder}
                     className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-[#AAA9A3]/70"
                     style={{ color: C.ivory }}
                 />
                 <button
                     type="button"
-                    onClick={() =>
-                        results[0] && pick(results[idx] || results[0])
-                    }
+                    onClick={() => pick(results[idx] || results[0])}
                     className="grid h-10 w-10 shrink-0 place-items-center rounded-full transition-transform hover:scale-105"
                     style={{
                         background: `linear-gradient(135deg, ${C.champagne}, ${C.gold})`,
@@ -136,7 +189,7 @@ function HeroSearch({ placeholder, C }) {
                                 id={`sr-${i}`}
                                 role="option"
                                 aria-selected={i === idx}
-                                onMouseDown={e => {
+                                onMouseDown={(e) => {
                                     e.preventDefault();
                                     pick(r);
                                 }}
@@ -182,19 +235,23 @@ const toPath = (pts, close, w, h) =>
         .map(
             (p, i) =>
                 `${i ? "L" : "M"}${project(p, w, h)
-                    .map(n => n.toFixed(1))
+                    .map((n) => n.toFixed(1))
                     .join(" ")}`,
         )
         .join(" ") + (close ? " Z" : "");
 
-function HeroMap({ C }) {
+function HeroMap() {
     const reduce = useReducedMotion();
     const W = 300;
     const H = 290;
-    const pins = Array(4).map(d => ({
-        ...d,
-        p: project([d.lng, d.lat], W, H),
-    }));
+    const pins = useMemo(
+        () =>
+            PINS.map((d) => ({
+                ...d,
+                p: project([d.lng, d.lat], W, H),
+            })),
+        [],
+    );
     const hub = project([31.2, 30.04], W, H);
     return (
         <svg
@@ -283,7 +340,11 @@ function HeroMap({ C }) {
                         delay: 2.4 + i * 0.14,
                         ease: EASE,
                     }}
-                    style={{ transformOrigin: `${d.p[0]}px ${d.p[1]}px` }}
+                    // FIX: fill-box عشان الـ scale يبقى من مركز كل دبوس مش من أصل الـ viewBox
+                    style={{
+                        transformBox: "fill-box",
+                        transformOrigin: "center",
+                    }}
                 >
                     <circle
                         cx={d.p[0]}
@@ -307,7 +368,7 @@ function HeroMap({ C }) {
     );
 }
 
-function FloatingPanel({ img, title, meta, sub, className, x, y, delay, C }) {
+function FloatingPanel({ img, title, meta, sub, className, x, y, delay }) {
     const reduce = useReducedMotion();
     return (
         <motion.div className={`absolute ${className}`} style={{ x, y }}>
@@ -365,7 +426,7 @@ function FloatingPanel({ img, title, meta, sub, className, x, y, delay, C }) {
     );
 }
 
-function GlyphRing({ C }) {
+function GlyphRing() {
     const glyphs = "𓂀 𓋹 𓆣 𓇳 𓊽 𓃭 𓅓 𓏏 𓂋 𓈖 𓊪 𓆑 𓋴 𓇋 𓄿 𓅱 ".repeat(2);
     return (
         <svg
@@ -409,7 +470,8 @@ function GlyphRing({ C }) {
         </svg>
     );
 }
-function DustField({ count = 700 , C}) {
+
+function DustField({ count = 700 }) {
     const ref = useRef();
     const positions = useMemo(() => {
         const arr = new Float32Array(count * 3);
@@ -447,23 +509,61 @@ function DustField({ count = 700 , C}) {
     );
 }
 
-export function Hero({ t, lang, onSearchPick, C, LazyCanvas, GoldButton }) {
+// FIX: دالة words كانت مش معرّفة. بتعرض كل كلمة بأنيميشن وبتلوّن كلمات goldWords بالذهبي
+function Words({ list, start = 0, gold = [], reduce }) {
+    return list.map((w, i) => (
+        <span
+            key={`${w}-${i}`}
+            className="me-[0.28em] inline-block overflow-hidden pb-[0.12em] align-bottom"
+        >
+            <motion.span
+                className="inline-block"
+                style={gold.includes(w) ? { color: C.gold } : undefined}
+                initial={reduce ? false : { y: "110%", opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{
+                    duration: 1,
+                    delay: 0.3 + (start + i) * 0.08,
+                    ease: EASE,
+                }}
+            >
+                {w}
+            </motion.span>
+        </span>
+    ));
+}
+
+export function Hero({ onSearchPick, LazyCanvas, GoldButton }) {
+    // FIX: next-intl بيرجّع t كدالة. الـ keys النصية بتتنادى t("key")،
+    // والمصفوفات لازم t.raw("key"). والـ eyebrow بتاع الهيرو موجود تحت Header مش Hero.
+    const t = useTranslations("Hero");
+    const th = useTranslations("Header");
+    const locale = useLocale();
+    const isAr = locale === "ar";
+
+    const eyebrow = th.raw("eyebrow");
+    const h1a = t.raw("h1a");
+    const h1b = t.raw("h1b");
+    const goldWords = t.raw("goldWords");
+
     const reduce = useReducedMotion();
     const ref = useRef(null);
+
     const mx = useMotionValue(0);
     const my = useMotionValue(0);
     const sx = useSpring(mx, { stiffness: 60, damping: 20 });
     const sy = useSpring(my, { stiffness: 60, damping: 20 });
-    const backX = useTransform(sx, v => v * -14);
-    const backY = useTransform(sy, v => v * -14);
-    const midX = useTransform(sx, v => v * 10);
-    const midY = useTransform(sy, v => v * 10);
-    const frontX = useTransform(sx, v => v * 26);
-    const frontY = useTransform(sy, v => v * 26);
-    const panelX = useTransform(sx, v => v * 38);
-    const panelY = useTransform(sy, v => v * 38);
-    const panel2X = useTransform(sx, v => v * 30);
-    const panel2Y = useTransform(sy, v => v * 30);
+
+    const backX = useTransform(sx, (v) => v * -14);
+    const backY = useTransform(sy, (v) => v * -14);
+    const midX = useTransform(sx, (v) => v * 10);
+    const midY = useTransform(sy, (v) => v * 10);
+    const frontX = useTransform(sx, (v) => v * 26);
+    const frontY = useTransform(sy, (v) => v * 26);
+    const panelX = useTransform(sx, (v) => v * 38);
+    const panelY = useTransform(sy, (v) => v * 38);
+    const panel2X = useTransform(sx, (v) => v * 30);
+    const panel2Y = useTransform(sy, (v) => v * 30);
 
     const { scrollYProgress } = useScroll({
         target: ref,
@@ -472,37 +572,12 @@ export function Hero({ t, lang, onSearchPick, C, LazyCanvas, GoldButton }) {
     const heroFade = useTransform(scrollYProgress, [0, 1], [1, 0.2]);
     const heroLift = useTransform(scrollYProgress, [0, 1], [0, -120]);
 
-    const onMove = e => {
+    const onMove = (e) => {
         if (reduce) return;
         const r = e.currentTarget.getBoundingClientRect();
         mx.set(((e.clientX - r.left) / r.width - 0.5) * 2);
         my.set(((e.clientY - r.top) / r.height - 0.5) * 2);
     };
-
-    const words = (list, offset) =>
-        list.map((w, i) => (
-            <span
-                key={`${w}-${i}`}
-                className="inline-block overflow-hidden pb-2 align-bottom"
-            >
-                <motion.span
-                    className="inline-block"
-                    initial={reduce ? false : { y: "110%" }}
-                    animate={{ y: 0 }}
-                    transition={{
-                        duration: 1.1,
-                        delay: 0.25 + (offset + i) * 0.08,
-                        ease: EASE,
-                    }}
-                    style={{
-                        color: t.goldWords.includes(w) ? C.champagne : C.ivory,
-                    }}
-                >
-                    {w}
-                </motion.span>
-                {"\u00A0"}
-            </span>
-        ));
 
     return (
         <section
@@ -535,11 +610,12 @@ export function Hero({ t, lang, onSearchPick, C, LazyCanvas, GoldButton }) {
                     }}
                 />
             </div>
+
             <LazyCanvas
                 className="pointer-events-none absolute inset-0 z-[-5]"
                 camera={{ position: [0, 0, 6], fov: 55 }}
             >
-                <DustField C={C}/>
+                <DustField />
             </LazyCanvas>
 
             <motion.div
@@ -553,10 +629,12 @@ export function Hero({ t, lang, onSearchPick, C, LazyCanvas, GoldButton }) {
                         transition={{ duration: 1, delay: 0.1 }}
                     >
                         <p
-                            className="flex flex-wrap items-center gap-3 text-[11px] font-medium uppercase tracking-[0.42em]"
+                            className={`flex flex-wrap items-center gap-3 text-[11px] font-medium uppercase ${
+                                isAr ? "tracking-normal" : "tracking-[0.42em]"
+                            }`}
                             style={{ color: C.gold }}
                         >
-                            {t.eyebrow.map((e, i) => (
+                            {eyebrow.map((e, i) => (
                                 <span
                                     key={e}
                                     className="flex items-center gap-3"
@@ -577,11 +655,21 @@ export function Hero({ t, lang, onSearchPick, C, LazyCanvas, GoldButton }) {
                         id="hero-title"
                         className="mm-serif mt-7 text-[2.9rem] font-normal leading-[0.98] sm:text-6xl xl:text-[5.4rem]"
                     >
-                        <span className="block">{words(t.h1a, 0)}</span>
-                        <span
-                            className={`block ${lang === "en" ? "italic" : ""}`}
-                        >
-                            {words(t.h1b, t.h1a.length)}
+                        <span className="block">
+                            <Words
+                                list={h1a}
+                                start={0}
+                                gold={goldWords}
+                                reduce={reduce}
+                            />
+                        </span>
+                        <span className={`block ${isAr ? "" : "italic"}`}>
+                            <Words
+                                list={h1b}
+                                start={h1a.length}
+                                gold={goldWords}
+                                reduce={reduce}
+                            />
                         </span>
                     </h1>
                     <motion.p
@@ -591,7 +679,7 @@ export function Hero({ t, lang, onSearchPick, C, LazyCanvas, GoldButton }) {
                         className="mt-7 max-w-md text-pretty text-[15px] leading-relaxed"
                         style={{ color: C.gray }}
                     >
-                        {t.sub}
+                        {t("sub")}
                     </motion.p>
                     <motion.div
                         initial={reduce ? false : { opacity: 0, y: 16 }}
@@ -600,9 +688,8 @@ export function Hero({ t, lang, onSearchPick, C, LazyCanvas, GoldButton }) {
                         className="relative z-20 mt-9"
                     >
                         <HeroSearch
-                            placeholder={t.search}
+                            placeholder={t("search")}
                             onPick={onSearchPick}
-                            C={C}
                         />
                     </motion.div>
                     <motion.div
@@ -611,7 +698,7 @@ export function Hero({ t, lang, onSearchPick, C, LazyCanvas, GoldButton }) {
                         transition={{ duration: 1, delay: 1.5, ease: EASE }}
                         className="mt-7 flex flex-wrap gap-3"
                     >
-                        <GoldButton href="#museums">{t.cta1}</GoldButton>
+                        <GoldButton href="#museums">{t("cta1")}</GoldButton>
                         <a
                             href="#map"
                             className="group inline-flex items-center gap-3 rounded-full border px-6 py-3.5 text-sm tracking-wide transition-colors hover:border-[#16A6A0]"
@@ -622,18 +709,19 @@ export function Hero({ t, lang, onSearchPick, C, LazyCanvas, GoldButton }) {
                                 style={{ color: C.turquoise }}
                                 aria-hidden="true"
                             />
-                            {t.cta2}
+                            {t("cta2")}
                         </a>
                     </motion.div>
                 </div>
 
+                {/* الصور والرسومات الجانبية */}
                 <div className="relative order-1 h-[62svh] min-h-110 lg:order-2 lg:col-span-6 lg:h-[86svh] xl:col-span-7">
                     <motion.div
                         style={{ x: backX, y: backY }}
                         className="absolute inset-0 flex items-center justify-center opacity-80"
                     >
                         <div className="aspect-square w-[118%] max-w-215">
-                            <GlyphRing C={C} />
+                            <GlyphRing />
                         </div>
                     </motion.div>
 
@@ -734,54 +822,32 @@ export function Hero({ t, lang, onSearchPick, C, LazyCanvas, GoldButton }) {
                                     sites
                                 </span>
                             </div>
-                            <HeroMap C={C} />
+                            <HeroMap />
                         </div>
                     </motion.div>
 
                     <FloatingPanel
                         x={panelX}
                         y={panelY}
-                        C={C}
                         delay={1.8}
                         img="/musemap/mask.png"
-                        title={t.heroPanels.panelsA.title}
-                        meta={t.heroPanels.panelsA.meta}
-                        sub={t.heroPanels.panelsA.sub}
+                        title={t("heroPanels.panelsA.title")}
+                        meta={t("heroPanels.panelsA.meta")}
+                        sub={t("heroPanels.panelsA.sub")}
                         className="inset-e-0 top-[8%] hidden sm:block md:inset-e-[2%]"
                     />
                     <FloatingPanel
                         x={panel2X}
                         y={panel2Y}
-                        C={C}
                         delay={2.1}
                         img="/musemap/canopic.png"
-                        title={t.heroPanels.panelsB.title}
-                        meta={t.heroPanels.panelsB.meta}
-                        sub={t.heroPanels.panelsB.sub}
+                        title={t("heroPanels.panelsB.title")}
+                        meta={t("heroPanels.panelsB.meta")}
+                        sub={t("heroPanels.panelsB.sub")}
                         className="inset-s-0 top-[50%] hidden md:block"
                     />
                 </div>
             </motion.div>
-
-            <motion.a
-                href="#map"
-                initial={reduce ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 2.6 }}
-                className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[10px] uppercase tracking-[0.32em] lg:flex"
-                style={{ color: C.gray }}
-            >
-                {t.scroll}
-                <span
-                    className="relative h-12 w-px overflow-hidden"
-                    style={{ background: `${C.bronze}88` }}
-                >
-                    <span
-                        className="mm-scroll absolute inset-x-0 top-0 h-4"
-                        style={{ background: C.champagne }}
-                    />
-                </span>
-            </motion.a>
         </section>
     );
 }

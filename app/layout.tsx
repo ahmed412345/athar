@@ -1,7 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Header } from "@/components/home/Header";
 
 export const metadata: Metadata = {
     title: "MuseMap Egypt — Egyptian Museums Digital Hub",
@@ -38,9 +37,8 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en">
+        <html suppressHydrationWarning>
             <body className="antialiased">
-                <Header />
                 {children}
                 {process.env.NODE_ENV === "production" && <Analytics />}
             </body>

@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Header } from "@/components/home/Header";
+import { BrandMark } from "@/components/home/BrandMark";
+import { Closing } from "@/components/home/Closing";
 import { Hero } from "@/components/home/Hero";
 import { MapSection } from "@/components/home/Section2";
 import { GallerySection } from "@/components/home/Section3";
@@ -57,6 +59,7 @@ import {
     X,
 } from "lucide-react";
 import "leaflet/dist/leaflet.css";
+import { useLocale, useTranslations } from "next-intl";
 
 const serif = Cormorant_Garamond({
     subsets: ["latin"],
@@ -74,8 +77,6 @@ const arabic = Noto_Kufi_Arabic({
     weight: ["300", "400", "500", "600"],
     display: "swap",
 });
-
-
 
 const EASE = [0.22, 1, 0.36, 1];
 // BrandMark
@@ -188,286 +189,7 @@ const DESTINATIONS = [
     },
 ];
 
-const I18N = {
-    en: {
-        nav: [
-            ["map", "Map"],
-            ["museums", "Museums"],
-            ["ai", "AI Guide"],
-            ["journeys", "Journeys"],
-            ["education", "Education"],
-            ["culture", "Culture"],
-            ["knowledge", "Insights"],
-        ],
-        eyebrow: ["Explore", "Discover", "Preserve"],
-        h1a: ["Egypt’s", "Ancient", "Wonders."],
-        h1b: ["Reimagined", "for", "the", "Digital", "Age."],
-        goldWords: ["Ancient", "Wonders.", "Digital", "Age."],
-        sub: "A unified digital gateway to Egypt’s museums, artifacts, cultural journeys and intelligent learning — mapped, connected and brought to life.",
-        search: "Search a museum, artifact …",
-        cta1: "Begin Your Discovery",
-        cta2: "Explore the Map",
-        scroll: "Scroll to enter",
-        begin: "Begin",
-        heroPanels: {
-            panelsA: {
-                title: "Tutankhamun",
-                meta: "New Kingdom",
-                sub: "18th Dynasty",
-            },
-            panelsB: {
-                title: "Canopic Jar",
-                meta: "Funerary objects",
-                sub: "Egyptian Museum, Cairo",
-            },
-        },
-        section2: {
-            eyebrow: "01 — The Living Map",
-            title: "Every Destination",
-            gold: "Has a Story.",
-            lead: "Trace the Nile from the Mediterranean to Nubia. Filter museums and archaeological sites, then step into each place’s story.",
-        },
-        section3: {
-            eyebrow: "02 — The Collection",
-            title: "Halls of",
-            gold: "Living Memory.",
-            lead: " From the Giza plateau to the galleries of Tahrir and Fustat — wander through Egypt’s great museums and the artifacts that carry five thousand years of story.",
-            category: "Featured museum · Giza",
-            titlePart1: "The Grand",
-            titleEmphasized: "Egyptian",
-            titlePart2: "Museum",
-            buttonText: "Discover on the map",
-            tags: "Royal & Pharaonic · Multi-period",
-            description1:
-                "A monumental museum beside the Giza plateau dedicated to ancient Egyptian heritage, including collections associated with King Tutankhamun.",
-            discoverButton: "Discover",
-            card1: {
-                category: "Museum · Cairo",
-                name: "The Egyptian Museum, Tahrir",
-                desc: "One of the oldest archaeological museums in the region, located in central Cairo and home to a vast collection of pharaonic antiquities.",
-            },
-            card2: {
-                category: "Museum · Cairo",
-                name: "National Museum of Egyptian Civilization",
-                desc: "Tells the story of Egyptian civilization across its eras and hosts the Royal Mummies Hall in Fustat.",
-            },
-            highlights: "Artifact highlights",
-            artifacts: [
-                {
-                    id: "a1",
-                    name: "Golden Funerary Mask",
-                    period: "New Kingdom",
-                    category: "Royal regalia",
-                    museum: "Grand Egyptian Museum",
-                    img: "/musemap/mask.png",
-                },
-                {
-                    id: "a2",
-                    name: "Alabaster Canopic Jar",
-                    period: "New Kingdom",
-                    category: "Funerary objects",
-                    museum: "The Egyptian Museum, Tahrir",
-                    img: "/musemap/canopic.png",
-                },
-                {
-                    id: "a3",
-                    name: "Winged Scarab Pectoral",
-                    period: "Middle Kingdom",
-                    category: "Jewellery",
-                    museum: "The Egyptian Museum, Tahrir",
-                    img: "/musemap/scarab.png",
-                },
-                {
-                    id: "a4",
-                    name: "Hypostyle Column Reliefs",
-                    period: "New Kingdom",
-                    category: "Architecture",
-                    museum: "Karnak Temple Complex",
-                    img: "/musemap/karnak.png",
-                },
-                {
-                    id: "a5",
-                    name: "Royal Mummies Hall",
-                    period: "New Kingdom",
-                    category: "Funerary objects",
-                    museum: "National Museum of Egyptian Civilization",
-                    img: "/musemap/nmec.png",
-                },
-                {
-                    id: "a6",
-                    name: "Colossal Seated Statues",
-                    period: "New Kingdom",
-                    category: "Statuary",
-                    museum: "Abu Simbel Temples",
-                    img: "/musemap/closing.png",
-                },
-                {
-                    id: "a7",
-                    name: "Hall of Statues",
-                    period: "Greco-Roman",
-                    category: "Statuary",
-                    museum: "Alexandria National Museum",
-                    img: "/musemap/corridor.png",
-                },
-            ],
-        },
-        closingA: "Preserving the Past.",
-        closingB: "Empowering the Future.",
-    },
-    ar: {
-        nav: [
-            ["map", "الخريطة"],
-            ["museums", "المتاحف"],
-            ["ai", "المرشد الذكي"],
-            ["journeys", "المسارات"],
-            ["education", "التعليم"],
-            ["culture", "الثقافة"],
-            ["knowledge", "التحليلات"],
-        ],
-        eyebrow: ["استكشف", "اكتشف", "احفظ"],
-        h1a: ["عجائب", "مصر", "القديمة."],
-        h1b: ["برؤية", "جديدة", "للعصر", "الرقمي."],
-        goldWords: ["مصر", "القديمة.", "الرقمي."],
-        sub: "بوابة رقمية موحدة للقطع الأثرية والمتاحف والمناطق الثقافية في مصر — مصممة ومربوطة بذكاء لتعود إلى الحياة.",
-        search: "ابحث عن متحف أو قطعة أثرية …",
-        cta1: "ابدأ رحلة الاكتشاف",
-        cta2: "استكشف الخريطة",
-        scroll: "مرّر للدخول",
-        begin: "ابدأ",
-        heroPanels: {
-            panelsA: {
-                title: "توت عنخ آمون",
-                meta: "الدولة الحديثة",
-                sub: "الأسرة الثامنة عشرة",
-            },
-            panelsB: {
-                title: "أواني كانوبية",
-                meta: "مقتنيات جنائزية",
-                sub: "المتحف المصري بالقاهرة",
-            },
-        },
-        section2: {
-            eyebrow: "01 — الخريطة الحية",
-            title: "كل وجهة",
-            gold: "لها حكاية.",
-            lead: "تتبع مسار النيل من البحر المتوسط إلى النوبة. قم بتصفية المتاحف والمواقع الأثرية، ثم انطلق في قصة كل مكان.",
-        },
-        section3: {
-            eyebrow: "02 — المجموعات",
-            title: " قاعات ",
-            gold: "الذاكرة الحية",
-            lead: "من هضبة الجيزة إلى قاعات التحرير والفسطاط — تجول بين أعظم متاحف مصر والقطع الأثرية التي تحمل خمسة آلاف عام من التاريخ.",
-            category: "متحف مميز · الجيزة",
-            titlePart1: "المتحف",
-            titleEmphasized: "المصري",
-            titlePart2: "الكبير",
-            buttonText: "اكتشف على الخريطة",
-            tags: "ملكي وفرعوني · متعدد العصور",
-            description1:
-                "متحف صرخي بجوار هضبة الجيزة مخصص للتراث المصري القديم، بما في ذلك المجموعات المرتبطة بالملك توت عنخ آمون.",
-            discoverButton: "اكتشف",
-            card1: {
-                category: "متحف · القاهرة",
-                name: "المتحف المصري بالتحرير",
-                desc: "واحد من أقدم المتاحف الأثرية في المنطقة، يقع في وسط القاهرة ويضم مجموعة ضخمة من الآثار الفرعونية.",
-            },
-            card2: {
-                category: "متحف · القاهرة",
-                name: "المتحف القومي للحضارة المصرية",
-                desc: "يحكي قصة الحضارة المصرية عبر مختلف العصور ويستضيف قاعة المومياوات الملكية في الفسطاط.",
-            },
-            highlights: "أبرز القطع الأثرية",
-            artifacts: [
-                {
-                    id: "a1",
-                    name: "القناع الجنائزي الذهبي",
-                    period: "الدولة الحديثة",
-                    category: "شارات ملكية",
-                    museum: "المتحف المصري الكبير",
-                    img: "/musemap/mask.png",
-                },
-                {
-                    id: "a2",
-                    name: "أواني كانوبية من الألباستر",
-                    period: "الدولة الحديثة",
-                    category: "أدوات جنائزية",
-                    museum: "المتحف المصري بالتحرير",
-                    img: "/musemap/canopic.png",
-                },
-                {
-                    id: "a3",
-                    name: "صدرية الجعران المجنح",
-                    period: "الدولة الوسطى",
-                    category: "مجوهرات",
-                    museum: "المتحف المصري بالتحرير",
-                    img: "/musemap/scarab.png",
-                },
-                {
-                    id: "a4",
-                    name: "نقوش أعمدة صالة الأعمدة",
-                    period: "الدولة الحديثة",
-                    category: "عمارة",
-                    museum: "مجمع معابد الكرنك",
-                    img: "/musemap/karnak.png",
-                },
-                {
-                    id: "a5",
-                    name: "قاعة المومياوات الملكية",
-                    period: "الدولة الحديثة",
-                    category: "أدوات جنائزية",
-                    museum: "المتحف القومي للحضارة المصرية",
-                    img: "/musemap/nmec.png",
-                },
-                {
-                    id: "a6",
-                    name: "التماثيل الضخمة الجالسة",
-                    period: "الدولة الحديثة",
-                    category: "تماثيل",
-                    museum: "معابد أبو سمبل",
-                    img: "/musemap/closing.png",
-                },
-                {
-                    id: "a7",
-                    name: "قاعة التماثيل",
-                    period: "اليوناني الروماني",
-                    category: "تماثيل",
-                    museum: "متحف الإسكندرية القومي",
-                    img: "/musemap/corridor.png",
-                },
-            ],
-        },
-        closingA: "نحفظ الماضي.",
-        closingB: "ونمكّن المستقبل.",
-    },
-};
-
 /* ---------------- primitives ---------------- */
-
-function BrandMark({ className = "h-9 w-9" }) {
-    return (
-        <svg
-            viewBox="0 0 48 48"
-            className={className}
-            fill="none"
-            stroke={C.gold}
-            strokeWidth="1.6"
-            aria-hidden="true"
-        >
-            <path d="M5 17 24 6l19 11Z" strokeLinejoin="round" />
-            <path d="M8 20h32M9 41h30M6 44h36" strokeLinecap="round" />
-            {[13, 20, 28, 35].map(x => (
-                <path key={x} d={`M${x} 23v15`} strokeLinecap="round" />
-            ))}
-            <circle
-                cx="24"
-                cy="13.5"
-                r="1.6"
-                fill={C.champagne}
-                stroke="none"
-            />
-        </svg>
-    );
-}
 
 function Eyebrow({ children, tone = "gold" }) {
     const col = tone === "gold" ? C.gold : C.turquoise;
@@ -617,7 +339,6 @@ function GoldButton({
 
 /* ---------------- 3D (procedural, no external assets) ---------------- */
 
-
 function Obelisk() {
     return (
         <group position={[0, -1.6, 0]}>
@@ -649,7 +370,7 @@ function Obelisk() {
                     flatShading
                 />
             </mesh>
-            {[0.8, 1.3, 1.8, 2.3].map(y => {
+            {[0.8, 1.3, 1.8, 2.3].map((y) => {
                 const r = 0.36 - ((y - 0.25) / 2.8) * 0.12 + 0.008;
                 return (
                     <mesh
@@ -890,7 +611,7 @@ function JourneyCard({ j, i }) {
 function JourneyBuilder() {
     const [interest, setInterest] = useState("history");
     const [days, setDays] = useState(3);
-    const match = JOURNEYS.find(j => j.interest === interest) || JOURNEYS[0];
+    const match = JOURNEYS.find((j) => j.interest === interest) || JOURNEYS[0];
     const stopCount = Math.max(
         1,
         Math.min(match.stops.length, Math.ceil(days / 1.5)),
@@ -956,7 +677,7 @@ function JourneyBuilder() {
                     min={1}
                     max={7}
                     value={days}
-                    onChange={e => setDays(Number(e.target.value))}
+                    onChange={(e) => setDays(Number(e.target.value))}
                     className="mt-3 w-full accent-[#C5A06A]"
                 />
             </label>
@@ -1164,14 +885,14 @@ function Quiz() {
     const [score, setScore] = useState(0);
     const done = step >= QUIZ.length;
     const cur = QUIZ[step];
-    const choose = i => {
+    const choose = (i) => {
         if (picked !== null) return;
         setPicked(i);
-        if (i === cur.answer) setScore(s => s + 1);
+        if (i === cur.answer) setScore((s) => s + 1);
     };
     const next = () => {
         setPicked(null);
-        setStep(s => s + 1);
+        setStep((s) => s + 1);
     };
     const restart = () => {
         setStep(0);
@@ -1811,7 +1532,7 @@ function VideoGallery() {
                 </AnimatePresence>
             </div>
             <div className="grid grid-cols-4 gap-3">
-                {VIDEOS.map(v => (
+                {VIDEOS.map((v) => (
                     <button
                         key={v.id}
                         type="button"
@@ -1896,7 +1617,7 @@ function PodcastPlayer() {
 
     useEffect(() => {
         if (!playing) return;
-        const iv = setInterval(() => setElapsed(e => (e + 1) % 60), 1000);
+        const iv = setInterval(() => setElapsed((e) => (e + 1) % 60), 1000);
         return () => clearInterval(iv);
     }, [playing]);
     useEffect(() => () => stop(), [stop]);
@@ -2253,7 +1974,7 @@ function KnowledgeGraph() {
 
 function countBy(key) {
     const m = {};
-    DESTINATIONS.forEach(d => {
+    DESTINATIONS.forEach((d) => {
         m[d[key]] = (m[d[key]] || 0) + 1;
     });
     return Object.entries(m).sort((a, b) => b[1] - a[1]);
@@ -2266,7 +1987,7 @@ function AnalyticsPreview() {
     const byCat = countBy("category");
     const byPeriod = countBy("period");
     const total = DESTINATIONS.length;
-    const max = Math.max(...byGov.map(g => g[1]));
+    const max = Math.max(...byGov.map((g) => g[1]));
     const palette = [
         C.champagne,
         C.turquoise,
@@ -2496,77 +2217,6 @@ function KnowledgeSection() {
 
 /* ---------------- Closing + footer ---------------- */
 
-function Closing({ t, lang }) {
-    const ref = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: ref,
-        offset: ["start end", "end end"],
-    });
-    const scale = useTransform(scrollYProgress, [0, 1], [1.25, 1]);
-    const op = useTransform(scrollYProgress, [0, 0.6], [0.25, 1]);
-    return (
-        <section
-            ref={ref}
-            className="relative isolate flex min-h-svh items-end overflow-hidden"
-            aria-labelledby="closing-title"
-        >
-            <motion.img
-                style={{ scale, opacity: op }}
-                src="/musemap/closing.png"
-                alt="The colossal facade of Abu Simbel illuminated in gold at night"
-                className="absolute inset-0 -z-10 h-full w-full object-cover object-top"
-            />
-            <div
-                className="absolute inset-0 -z-10"
-                style={{
-                    background: `linear-gradient(to bottom, ${C.black} 0%, transparent 25%, rgba(5,7,7,0.4) 55%, ${C.black} 92%)`,
-                }}
-            />
-            <div className="mx-auto w-full max-w-360 px-5 pb-24 md:px-10 md:pb-32">
-                <Reveal>
-                    <Eyebrow>MuseMap Egypt</Eyebrow>
-                </Reveal>
-                <h2
-                    id="closing-title"
-                    className="mm-serif mt-6 text-5xl leading-[0.95] md:text-8xl"
-                >
-                    <Reveal delay={0.1}>
-                        <span className="block mb-8" style={{ color: C.ivory }}>
-                            {t.closingA}
-                        </span>
-                    </Reveal>
-                    <Reveal delay={0.2}>
-                        <span
-                            className={`block ${lang === "en" ? "italic" : ""}`}
-                            style={{ color: C.champagne }}
-                        >
-                            {t.closingB}
-                        </span>
-                    </Reveal>
-                </h2>
-                <Reveal delay={0.3}>
-                    <p
-                        className="mt-8 max-w-lg text-pretty leading-relaxed"
-                        style={{ color: C.ivory }}
-                    >
-                        MuseMap Egypt connects people with the museums and
-                        monuments that hold humanity’s oldest stories — so every
-                        visitor, student and researcher can find their way in.
-                    </p>
-                </Reveal>
-                <Reveal delay={0.4} className="mt-10 flex flex-wrap gap-3">
-                    <GoldButton href="#museums">
-                        Explore Egypt’s Museums
-                    </GoldButton>
-                    <GoldButton href="#knowledge" variant="ghost">
-                        Discover MuseMap
-                    </GoldButton>
-                </Reveal>
-            </div>
-        </section>
-    );
-}
-
 function Footer({ t }) {
     return (
         <footer
@@ -2641,57 +2291,48 @@ function Footer({ t }) {
 /* ---------------- Root ---------------- */
 
 export default function MuseMapEgypt() {
-    const [lang, setLang] = useState(() => {
-        // 1. التثبت من البيئة (إذا كنت تستخدم Next.js أو SSR)
-        if (typeof window === "undefined") return "ar"; // اللغة الافتراضية للـ SSR
-
-        // 2. محاولة قراءة اللغة المحفوظة سابقاً
-        const savedLang = localStorage.getItem("app_lang");
-        if (savedLang && (savedLang === "ar" || savedLang === "en")) {
-            return savedLang;
-        }
-
-        // 3.  الاعتماد على لغة متصفح المستخدم إذا لم تكن هناك لغة محفوظة
-        const browserLang = navigator.language || navigator.userLanguage;
-        return browserLang?.startsWith("ar") ? "ar" : "en";
-    });
+    // 1. جلب اللغة الحالية من الرابط مباشرة عبر next-intl (بدل الطريقة القديمة والـ localStorage)
+    const locale = useLocale();
+    const lang = locale; // للحفاظ على توافق المتغيرات القديمة مثل lang === "ar"
 
     const [selectedId, setSelectedId] = useState("gem");
     const [active, setActive] = useState("");
-    const t = I18N[lang];
+
+    // (تم حذف كود الـ useState للـ lang والـ useEffect الخاص بالـ localStorage تماماً،
+    // لأن Next.js والـ Middleware و next-intl بيتولوا حفظ وحفظ لغة المستخدم وتوجيهه تلقائياً).
 
     useEffect(() => {
+        // الـ html lang و dir بيتم تحديثهم تلقائياً في الـ layout الأساسي،
+        // لكن لو حابب تسيبهم تأكيداً فلا مشكلة:
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-
-        // حفظ اختيار المستخدم
-        localStorage.setItem("app_lang", lang);
     }, [lang]);
 
     useEffect(() => {
-        const ids = I18N.en.nav.map(([id]) => id);
+        // ملاحظة: لو مصفوفة الروابط أصبحت ديناميكية، يمكنك جلبها بالطريقة المناسبة
+        const ids = ["gem", "map"]; // أو استبدالها بالمعرفات الخاصة بك
         const obs = new IntersectionObserver(
-            entries =>
+            (entries) =>
                 entries.forEach(
-                    e => e.isIntersecting && setActive(e.target.id),
+                    (e) => e.isIntersecting && setActive(e.target.id),
                 ),
             { rootMargin: "-45% 0px -50% 0px" },
         );
-        ids.forEach(id => {
+        ids.forEach((id) => {
             const el = document.getElementById(id);
             if (el) obs.observe(el);
         });
         return () => obs.disconnect();
     }, []);
 
-    const goToDestination = useCallback(id => {
+    const goToDestination = useCallback((id) => {
         setSelectedId(id);
         document.getElementById("map")?.scrollIntoView({ behavior: "smooth" });
     }, []);
 
     const onSearchPick = useCallback(
-        r => {
-            if (DESTINATIONS.some(d => d.id === r.target))
+        (r) => {
+            if (DESTINATIONS.some((d) => d.id === r.target))
                 goToDestination(r.target);
             else
                 document
@@ -2701,6 +2342,7 @@ export default function MuseMapEgypt() {
         [goToDestination],
     );
 
+    // خطوط اللغة العربية أو الإنجليزية
     const headingFont =
         lang === "ar" ? arabic.style.fontFamily : serif.style.fontFamily;
 
@@ -2716,47 +2358,48 @@ export default function MuseMapEgypt() {
             }}
         >
             <style>{`
-        html { scroll-behavior: smooth; background: ${C.black}; }
-        .mm-serif { font-family: var(--mm-serif); font-weight: 400; letter-spacing: -0.01em; }
-        .mm-float { animation: mmFloat 7s ease-in-out infinite; }
-        @keyframes mmFloat { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
-        .mm-spin-slow { animation: mmSpin 90s linear infinite; }
-        .mm-spin-origin { transform-origin: 400px 260px; animation: mmSpin 40s linear infinite; }
-        @keyframes mmSpin { to { transform: rotate(360deg) } }
-        .mm-pulse { transform-box: fill-box; transform-origin: center; animation: mmPulse 2.6s ease-out infinite; }
-        @keyframes mmPulse { 0% { transform: scale(.6); opacity: .5 } 100% { transform: scale(2.4); opacity: 0 } }
-        .mm-dash { stroke-dasharray: 6 10; animation: mmDash 6s linear infinite; }
-        .mm-dash-fast { animation: mmDash 1.6s linear infinite; }
-        @keyframes mmDash { to { stroke-dashoffset: -64 } }
-        .mm-scroll { animation: mmScroll 2.2s cubic-bezier(.22,1,.36,1) infinite; }
-        @keyframes mmScroll { 0% { transform: translateY(-100%) } 100% { transform: translateY(320%) } }
-        .mm-beam { background: linear-gradient(180deg, rgba(224,189,134,0.22), rgba(224,189,134,0) 80%); filter: blur(18px); animation: mmBeam 8s ease-in-out infinite; }
-        @keyframes mmBeam { 0%,100% { opacity: .5 } 50% { opacity: 1 } }
-        .mm-bounce { animation: mmBounce 1s ease-in-out infinite; }
-        @keyframes mmBounce { 0%,100% { transform: translateY(0); opacity: .4 } 50% { transform: translateY(-4px); opacity: 1 } }
-        .mm-wave { transform-origin: center; animation: mmWave 1.1s ease-in-out infinite; }
-        .mm-wave-paused { animation-play-state: paused; }
-        @keyframes mmWave { 0%,100% { transform: scaleY(.55) } 50% { transform: scaleY(1) } }
-        .mm-scrollbar::-webkit-scrollbar { height: 4px; width: 4px }
-        .mm-scrollbar::-webkit-scrollbar-thumb { background: ${C.bronze}; border-radius: 4px }
-        .mm-leaflet { background: ${C.black}; }
-        .mm-leaflet .leaflet-tile-pane { filter: sepia(.45) saturate(.7) hue-rotate(-8deg) brightness(.95) contrast(1.05); }
-        .mm-leaflet .leaflet-control-zoom a { background: ${C.charcoal}; color: ${C.champagne}; border-color: ${C.bronze}; }
-        .mm-leaflet .leaflet-control-attribution { background: rgba(5,7,7,.75); color: ${C.gray}; font-size: 10px; }
-        .mm-leaflet .leaflet-control-attribution a { color: ${C.gold}; }
-        .mm-marker { position: relative; display: grid; place-items: center; width: 30px; height: 30px; }
-        .mm-marker i { width: 10px; height: 10px; border-radius: 9999px; background: ${C.champagne}; box-shadow: 0 0 0 4px rgba(224,189,134,.18), 0 0 18px ${C.champagne}; transition: transform .3s; }
-        .mm-marker.is-site i { background: ${C.turquoise}; box-shadow: 0 0 0 4px rgba(22,166,160,.2), 0 0 18px ${C.turquoise}; }
-        .mm-marker::after { content: ''; position: absolute; inset: 4px; border-radius: 9999px; border: 1px solid ${C.gold}; opacity: 0; transform: scale(.6); transition: all .35s; }
-        .mm-marker:hover i, .mm-marker.is-active i { transform: scale(1.35); }
-        .mm-marker.is-active::after { opacity: 1; transform: scale(1.3); }
-        .mm-tip { background: ${C.charcoal}; color: ${C.ivory}; border: 1px solid ${C.bronze}; border-radius: 9999px; padding: 4px 12px; font-size: 11px; box-shadow: none; }
-        .mm-tip::before { display: none; }
-        @media (prefers-reduced-motion: reduce) {
-          html { scroll-behavior: auto; }
-          .mm-float, .mm-spin-slow, .mm-spin-origin, .mm-pulse, .mm-dash, .mm-dash-fast, .mm-scroll, .mm-beam, .mm-bounce, .mm-wave { animation: none !important; }
-        }
-      `}</style>
+                html { scroll-behavior: smooth; background: ${C.black}; }
+                .mm-serif { font-family: var(--mm-serif); font-weight: 400; letter-spacing: -0.01em; }
+                .mm-float { animation: mmFloat 7s ease-in-out infinite; }
+                @keyframes mmFloat { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+                .mm-spin-slow { animation: mmSpin 90s linear infinite; }
+                .mm-spin-origin { transform-origin: 400px 260px; animation: mmSpin 40s linear infinite; }
+                @keyframes mmSpin { to { transform: rotate(360deg) } }
+                .mm-pulse { transform-box: fill-box; transform-origin: center; animation: mmPulse 2.6s ease-out infinite; }
+                @keyframes mmPulse { 0% { transform: scale(.6); opacity: .5 } 100% { transform: scale(2.4); opacity: 0 } }
+                .mm-dash { stroke-dasharray: 6 10; animation: mmDash 6s linear infinite; }
+                .mm-dash-fast { animation: mmDash 1.6s linear infinite; }
+                @keyframes mmDash { to { stroke-dashoffset: -64 } }
+                .mm-scroll { animation: mmScroll 2.2s cubic-bezier(.22,1,.36,1) infinite; }
+                @keyframes mmScroll { 0% { transform: translateY(-100%) } 100% { transform: translateY(320%) } }
+                .mm-beam { background: linear-gradient(180deg, rgba(224,189,134,0.22), rgba(224,189,134,0) 80%); filter: blur(18px); animation: mmBeam 8s ease-in-out infinite; }
+                @keyframes mmBeam { 0%,100% { opacity: .5 } 50% { opacity: 1 } }
+                .mm-bounce { animation: mmBounce 1s ease-in-out infinite; }
+                @keyframes mmBounce { 0%,100% { transform: translateY(0); opacity: .4 } 50% { transform: translateY(-4px); opacity: 1 } }
+                .mm-wave { transform-origin: center; animation: mmWave 1.1s ease-in-out infinite; }
+                .mm-wave-paused { animation-play-state: paused; }
+                @keyframes mmWave { 0%,100% { transform: scaleY(.55) } 50% { transform: scaleY(1) } }
+                .mm-scrollbar::-webkit-scrollbar { height: 4px; width: 4px }
+                .mm-scrollbar::-webkit-scrollbar-thumb { background: ${C.bronze}; border-radius: 4px }
+                .mm-leaflet { background: ${C.black}; }
+                .mm-leaflet .leaflet-tile-pane { filter: sepia(.45) saturate(.7) hue-rotate(-8deg) brightness(.95) contrast(1.05); }
+                .mm-leaflet .leaflet-control-zoom a { background: ${C.charcoal}; color: ${C.champagne}; border-color: ${C.bronze}; }
+                .mm-leaflet .leaflet-control-attribution { background: rgba(5,7,7,.75); color: ${C.gray}; font-size: 10px; }
+                .mm-leaflet .leaflet-control-attribution a { color: ${C.gold}; }
+                .mm-marker { position: relative; display: grid; place-items: center; width: 30px; height: 30px; }
+                .mm-marker i { width: 10px; height: 10px; border-radius: 9999px; background: ${C.champagne}; box-shadow: 0 0 0 4px rgba(224,189,134,.18), 0 0 18px ${C.champagne}; transition: transform .3s; }
+                .mm-marker.is-site i { background: ${C.turquoise}; box-shadow: 0 0 0 4px rgba(22,166,160,.2), 0 0 18px ${C.turquoise}; }
+                .mm-marker::after { content: ''; position: absolute; inset: 4px; border-radius: 9999px; border: 1px solid ${C.gold}; opacity: 0; transform: scale(.6); transition: all .35s; }
+                .mm-marker:hover i, .mm-marker.is-active i { transform: scale(1.35); }
+                .mm-marker.is-active::after { opacity: 1; transform: scale(1.3); }
+                .mm-tip { background: ${C.charcoal}; color: ${C.ivory}; border: 1px solid ${C.bronze}; border-radius: 9999px; padding: 4px 12px; font-size: 11px; box-shadow: none; }
+                .mm-tip::before { display: none; }
+                @media (prefers-reduced-motion: reduce) {
+                  html { scroll-behavior: auto; }
+                  .mm-float, .mm-spin-slow, .mm-spin-origin, .mm-pulse, .mm-dash, .mm-dash-fast, .mm-scroll, .mm-beam, .mm-bounce, .mm-wave { animation: none !important; }
+                }
+            `}</style>
+
             <a
                 href="#map"
                 className="sr-only focus:not-sr-only focus:fixed focus:inset-s-4 focus:top-4 focus:z-60 focus:rounded-full focus:px-4 focus:py-2"
@@ -2764,24 +2407,16 @@ export default function MuseMapEgypt() {
             >
                 Skip to content
             </a>
-            {/* <Header
-                t={t}
-                lang={lang}
-                setLang={setLang}
-                active={active}
-                BrandMark={BrandMark}
-                C={C}
-            /> */}
+
             <main>
                 <Hero
-                    t={t}
                     lang={lang}
                     onSearchPick={onSearchPick}
                     C={C}
                     LazyCanvas={LazyCanvas}
                     GoldButton={GoldButton}
                 />
-                <MapSection SectionTitle={SectionTitle} C={C} t={t} />
+                {/* <MapSection SectionTitle={SectionTitle} C={C} />
                 <GallerySection
                     onDiscover={goToDestination}
                     DESTINATIONS={DESTINATIONS}
@@ -2791,8 +2426,7 @@ export default function MuseMapEgypt() {
                     PrototypeTag={PrototypeTag}
                     GoldButton={GoldButton}
                     GoldRule={GoldRule}
-                    t={t}
-                />
+                /> */}
                 <AIGuide
                     SectionTitle={SectionTitle}
                     C={C}
@@ -2804,9 +2438,14 @@ export default function MuseMapEgypt() {
                 <EducationSection />
                 <CultureSection />
                 <KnowledgeSection />
-                <Closing t={t} lang={lang} />
+                <Closing
+                    lang={lang}
+                    Eyebrow={Eyebrow}
+                    Reveal={Reveal}
+                    GoldButton={GoldButton}
+                />
             </main>
-            <Footer t={t} />
+            {/* <Footer /> */}
         </div>
     );
 }

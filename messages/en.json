@@ -1,0 +1,126 @@
+{
+    "Nav": [
+        { "href": "/home", "title": "Home" },
+        { "href": "/trips", "title": "Journeys" },
+        { "href": "/museum-education", "title": "Museum Education" },
+        { "href": "/museums", "title": "Museums" },
+        { "href": "/monuments", "title": "Monuments" }
+    ],
+    "Header": {
+        "eyebrow": ["Explore", "Discover", "Preserve"],
+        "begin": "Begin"
+    },
+    "Hero": {
+        "h1a": ["Egypt’s", "Ancient", "Wonders."],
+        "h1b": ["Reimagined", "for", "the", "Digital", "Age."],
+        "goldWords": ["Ancient", "Wonders.", "Digital", "Age."],
+        "sub": "A unified digital gateway to Egypt’s museums, artifacts, cultural journeys and intelligent learning — mapped, connected and brought to life.",
+        "search": "Search a museum, artifact …",
+        "cta1": "Begin Your Discovery",
+        "cta2": "Explore the Map",
+        "scroll": "Scroll to enter",
+        "heroPanels": {
+            "panelsA": {
+                "title": "Tutankhamun",
+                "meta": "New Kingdom",
+                "sub": "18th Dynasty"
+            },
+            "panelsB": {
+                "title": "Canopic Jar",
+                "meta": "Funerary objects",
+                "sub": "Egyptian Museum, Cairo"
+            }
+        },
+        "eyebrow": "01 — The Living Map",
+        "title": "Every Destination",
+        "gold": "Has a Story.",
+        "lead": "Trace the Nile from the Mediterranean to Nubia. Filter museums and archaeological sites, then step into each place’s story."
+    },
+    "section3": {
+        "eyebrow": "02 — The Collection",
+        "title": "Halls of",
+        "gold": "Living Memory.",
+        "lead": " From the Giza plateau to the galleries of Tahrir and Fustat — wander through Egypt’s great museums and the artifacts that carry five thousand years of story.",
+        "category": "Featured museum · Giza",
+        "titlePart1": "The Grand",
+        "titleEmphasized": "Egyptian",
+        "titlePart2": "Museum",
+        "buttonText": "Discover on the map",
+        "tags": "Royal & Pharaonic · Multi-period",
+        "description1": "A monumental museum beside the Giza plateau dedicated to ancient Egyptian heritage, including collections associated with King Tutankhamun.",
+        "discoverButton": "Discover",
+        "card1": {
+            "category": "Museum · Cairo",
+            "name": "The Egyptian Museum, Tahrir",
+            "desc": "One of the oldest archaeological museums in the region, located in central Cairo and home to a vast collection of pharaonic antiquities."
+        },
+        "card2": {
+            "category": "Museum · Cairo",
+            "name": "National Museum of Egyptian Civilization",
+            "desc": "Tells the story of Egyptian civilization across its eras and hosts the Royal Mummies Hall in Fustat."
+        },
+        "highlights": "Artifact highlights",
+        "artifacts": [
+            {
+                "id": "a1",
+                "name": "Golden Funerary Mask",
+                "period": "New Kingdom",
+                "category": "Royal regalia",
+                "museum": "Grand Egyptian Museum",
+                "img": "/musemap/mask.png"
+            },
+            {
+                "id": "a2",
+                "name": "Alabaster Canopic Jar",
+                "period": "New Kingdom",
+                "category": "Funerary objects",
+                "museum": "The Egyptian Museum, Tahrir",
+                "img": "/musemap/canopic.png"
+            },
+            {
+                "id": "a3",
+                "name": "Winged Scarab Pectoral",
+                "period": "Middle Kingdom",
+                "category": "Jewellery",
+                "museum": "The Egyptian Museum, Tahrir",
+                "img": "/musemap/scarab.png"
+            },
+            {
+                "id": "a4",
+                "name": "Hypostyle Column Reliefs",
+                "period": "New Kingdom",
+                "category": "Architecture",
+                "museum": "Karnak Temple Complex",
+                "img": "/musemap/karnak.png"
+            },
+            {
+                "id": "a5",
+                "name": "Royal Mummies Hall",
+                "period": "New Kingdom",
+                "category": "Funerary objects",
+                "museum": "National Museum of Egyptian Civilization",
+                "img": "/musemap/nmec.png"
+            },
+            {
+                "id": "a6",
+                "name": "Colossal Seated Statues",
+                "period": "New Kingdom",
+                "category": "Statuary",
+                "museum": "Abu Simbel Temples",
+                "img": "/musemap/closing.png"
+            },
+            {
+                "id": "a7",
+                "name": "Hall of Statues",
+                "period": "Greco-Roman",
+                "category": "Statuary",
+                "museum": "Alexandria National Museum",
+                "img": "/musemap/corridor.png"
+            }
+        ]
+    },
+    "Closing": {
+        "closingA": "Preserving the Past.",
+        "closingB": "Empowering the Future."
+    }
+}

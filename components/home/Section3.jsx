@@ -35,7 +35,6 @@ function TiltCard({ children, className = "" }) {
 
 export function GallerySection({
     onDiscover,
-    ARTIFACTS,
     DESTINATIONS,
     SectionTitle,
     Reveal,

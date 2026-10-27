@@ -5,7 +5,7 @@ import { Header } from "@/components/home/Header";
 import { BrandMark } from "@/components/home/BrandMark";
 import { Closing } from "@/components/home/Closing";
 import { Hero } from "@/components/home/Hero";
-import { MapSection } from "@/components/home/Section2";
+import { MapSection } from "@/components/home/MapSection";
 import { GallerySection } from "@/components/home/Section3";
 import { AIGuide } from "@/components/home/Section4";
 import { C } from "@/lib/colors";
@@ -208,35 +208,17 @@ function Eyebrow({ children, tone = "gold" }) {
     );
 }
 
-function Reveal({ children, delay = 0, y = 28, className = "" }) {
-    const reduce = useReducedMotion();
+export function Reveal({ children, delay = 0, y = 28, className = "" }) {
     return (
         <motion.div
             className={className}
-            initial={reduce ? false : { opacity: 0, y }}
+            initial={{ opacity: 0, y }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.9, delay, ease: EASE }}
+            transition={{ duration: 0.9, delay }}
         >
             {children}
         </motion.div>
-    );
-}
-
-function GoldRule({ className = "" }) {
-    const reduce = useReducedMotion();
-    return (
-        <motion.span
-            aria-hidden="true"
-            className={`block h-px origin-left ${className}`}
-            style={{
-                background: `linear-gradient(90deg, ${C.gold}, transparent)`,
-            }}
-            initial={reduce ? false : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.4, ease: EASE }}
-        />
     );
 }
 
@@ -1562,16 +1544,24 @@ function VideoGallery() {
 }
 
 function PodcastPlayer() {
+    const [isMounted, setIsMounted] = useState(false);
     const [playing, setPlaying] = useState(false);
     const [elapsed, setElapsed] = useState(0);
     const audio = useRef(null);
+
+    useEffect(() => {
+        setIsMounted(true);
+    }, []);
+
     const bars = useMemo(
         () =>
             Array.from(
                 { length: 48 },
                 (_, i) =>
-                    0.25 +
-                    Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.23)) * 0.75,
+                    (
+                        0.25 +
+                        Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.23)) * 0.75
+                    ).toFixed(2), // تقريب القيم لضمان التطابق التام بين السيرفر والعميل
             ),
         [],
     );
@@ -1620,7 +1610,23 @@ function PodcastPlayer() {
         const iv = setInterval(() => setElapsed((e) => (e + 1) % 60), 1000);
         return () => clearInterval(iv);
     }, [playing]);
+
     useEffect(() => () => stop(), [stop]);
+
+    // منع الاختلاف بين السيرفر والعميل برندر هيكل فارغ ثابت أثناء الـ SSR
+    if (!isMounted) {
+        return (
+            <div
+                className="flex h-full flex-col justify-between gap-6 rounded-[28px] border p-6"
+                style={{
+                    borderColor: `${C.gold}44`,
+                    background: `radial-gradient(80% 80% at 100% 0%, rgba(22,166,160,0.1), transparent), ${C.black}`,
+                }}
+            >
+                <div className="h-24" />
+            </div>
+        );
+    }
 
     const progress = elapsed / 60;
     return (
@@ -1788,16 +1794,30 @@ const NODES = [
 ];
 
 function KnowledgeGraph() {
+    const [isMounted, setIsMounted] = useState(false);
     const [active, setActive] = useState(0);
     const ref = useRef(null);
     const inView = useInView(ref, { once: true, margin: "-100px" });
-    const reduce = useReducedMotion();
+
+    useEffect(() => {
+        setIsMounted(true);
+    }, []);
+
     const cx = 400;
     const cy = 260;
     const pos = NODES.map((_, i) => {
         const a = (i / NODES.length) * Math.PI * 2 - Math.PI / 2;
         return [cx + Math.cos(a) * 300, cy + Math.sin(a) * 190];
     });
+
+    if (!isMounted) {
+        return (
+            <div ref={ref} className="relative">
+                <div className="h-[540px] w-full" />
+            </div>
+        );
+    }
+
     return (
         <div ref={ref} className="relative">
             <svg
@@ -1840,7 +1860,7 @@ function KnowledgeGraph() {
                             stroke={active === i ? C.turquoise : C.gold}
                             strokeOpacity={active === i ? 0.9 : 0.35}
                             strokeWidth={active === i ? 1.4 : 0.8}
-                            initial={reduce ? false : { pathLength: 0 }}
+                            initial={{ pathLength: 0 }}
                             animate={inView ? { pathLength: 1 } : {}}
                             transition={{
                                 duration: 1.2,
@@ -1915,7 +1935,7 @@ function KnowledgeGraph() {
                             onFocus={() => setActive(i)}
                             onClick={() => setActive(i)}
                             className="cursor-pointer outline-none"
-                            initial={reduce ? false : { opacity: 0 }}
+                            initial={{ opacity: 0 }}
                             animate={inView ? { opacity: 1 } : {}}
                             transition={{
                                 duration: 0.6,
@@ -2290,7 +2310,7 @@ function Footer({ t }) {
 
 /* ---------------- Root ---------------- */
 
-export default function MuseMapEgypt() {
+export default function MuseMapEgypt({ museums }) {
     // 1. جلب اللغة الحالية من الرابط مباشرة عبر next-intl (بدل الطريقة القديمة والـ localStorage)
     const locale = useLocale();
     const lang = locale; // للحفاظ على توافق المتغيرات القديمة مثل lang === "ar"
@@ -2416,8 +2436,8 @@ export default function MuseMapEgypt() {
                     LazyCanvas={LazyCanvas}
                     GoldButton={GoldButton}
                 />
-                {/* <MapSection SectionTitle={SectionTitle} C={C} />
-                <GallerySection
+                <MapSection SectionTitle={SectionTitle} museums={museums} />
+                {/* <GallerySection
                     onDiscover={goToDestination}
                     DESTINATIONS={DESTINATIONS}
                     SectionTitle={SectionTitle}
@@ -2426,7 +2446,7 @@ export default function MuseMapEgypt() {
                     PrototypeTag={PrototypeTag}
                     GoldButton={GoldButton}
                     GoldRule={GoldRule}
-                /> */}
+                />  */}
                 <AIGuide
                     SectionTitle={SectionTitle}
                     C={C}

@@ -21,14 +21,12 @@ export default async function LocaleLayout({
     const dir = locale === "ar" ? "rtl" : "ltr";
 
     return (
-        // أضفنا suppressHydrationWarning هنا عشان نتجاهل أي تعديلات من إضافات المتصفح على الـ html/body
-        <html lang={locale} dir={dir} suppressHydrationWarning>
-            <body className="antialiased" suppressHydrationWarning>
-                <NextIntlClientProvider messages={messages}>
-                    <Header />
-                    {children}
-                </NextIntlClientProvider>
-            </body>
-        </html>
+        // تم استبدال html و body بـ div يحمل الاتجاه واللغة لتطبيق الـ RTL/LTR بشكل صحيح
+        <div lang={locale} dir={dir} className="min-h-screen flex flex-col">
+            <NextIntlClientProvider messages={messages}>
+                <Header />
+                {children}
+            </NextIntlClientProvider>
+        </div>
     );
 }

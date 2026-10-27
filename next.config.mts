@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     images: {
         unoptimized: true,
     },
+    allowedDevOrigins: ["192.168.1.7"],
 };
 
 // 2. تغليف الـ config بالبلجن قبل تصديره

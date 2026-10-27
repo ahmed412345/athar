@@ -241,7 +241,6 @@ const toPath = (pts, close, w, h) =>
         .join(" ") + (close ? " Z" : "");
 
 function HeroMap() {
-    const reduce = useReducedMotion();
     const W = 300;
     const H = 290;
     const pins = useMemo(
@@ -253,6 +252,7 @@ function HeroMap() {
         [],
     );
     const hub = project([31.2, 30.04], W, H);
+
     return (
         <svg
             viewBox={`-10 -10 ${W + 20} ${H + 20}`}
@@ -287,28 +287,28 @@ function HeroMap() {
                     />
                 </pattern>
             </defs>
+
+            {/* خريطة مصر: تم إلغاء رسم المسار المتباطئ واستبداله بظهور خفيف */}
             <motion.path
                 d={toPath(EGYPT_OUTLINE, true, W, H)}
                 fill="url(#mapGrid)"
                 stroke={C.gold}
                 strokeWidth="1"
                 strokeOpacity="0.85"
-                initial={reduce ? false : { pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 2.6, delay: 0.8, ease: EASE }}
             />
-            <motion.path
+
+            {/* خط النيل: ظهور مباشر بدون PathLength طويل */}
+            <path
                 d={`${toPath(NILE, false, W, H)} ${toPath(DELTA, false, W, H)}`}
                 fill="none"
                 stroke={C.turquoise}
                 strokeWidth="1.4"
                 strokeLinecap="round"
-                initial={reduce ? false : { pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 2.4, delay: 1.6, ease: EASE }}
             />
-            {pins.map((d, i) => (
-                <motion.line
+
+            {/* خطوط الـ Hub: تثبيت العناصر دفعة واحدة بدون تأخيرات متتالية كبيرة */}
+            {pins.map((d) => (
+                <line
                     key={`l-${d.id}`}
                     x1={hub[0]}
                     y1={hub[1]}
@@ -318,11 +318,9 @@ function HeroMap() {
                     strokeOpacity="0.45"
                     strokeWidth="0.6"
                     strokeDasharray="2 3"
-                    initial={reduce ? false : { pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 1.4, delay: 2.2 + i * 0.12 }}
                 />
             ))}
+
             <circle
                 cx={hub[0]}
                 cy={hub[1]}
@@ -330,17 +328,11 @@ function HeroMap() {
                 fill="url(#hubGlow)"
                 opacity="0.6"
             />
-            {pins.map((d, i) => (
-                <motion.g
+
+            {/* الدبابيس (Pins): ظهور سريع وبسيط بدون Stagger معقد */}
+            {pins.map((d) => (
+                <g
                     key={d.id}
-                    initial={reduce ? false : { opacity: 0, scale: 0 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{
-                        duration: 0.6,
-                        delay: 2.4 + i * 0.14,
-                        ease: EASE,
-                    }}
-                    // FIX: fill-box عشان الـ scale يبقى من مركز كل دبوس مش من أصل الـ viewBox
                     style={{
                         transformBox: "fill-box",
                         transformOrigin: "center",
@@ -362,22 +354,19 @@ function HeroMap() {
                             d.category === "Museum" ? C.champagne : C.turquoise
                         }
                     />
-                </motion.g>
+                </g>
             ))}
         </svg>
     );
 }
 
 function FloatingPanel({ img, title, meta, sub, className, x, y, delay }) {
-    const reduce = useReducedMotion();
     return (
         <motion.div className={`absolute ${className}`} style={{ x, y }}>
             <motion.div
-                initial={
-                    reduce ? false : { opacity: 0, y: 30, filter: "blur(8px)" }
-                }
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{ duration: 1.2, delay, ease: EASE }}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay, ease: EASE }}
             >
                 <div
                     className="mm-float flex items-center gap-3 rounded-2xl border p-2 pe-4 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]"
@@ -425,14 +414,15 @@ function FloatingPanel({ img, title, meta, sub, className, x, y, delay }) {
         </motion.div>
     );
 }
-
 function GlyphRing() {
     const glyphs = "𓂀 𓋹 𓆣 𓇳 𓊽 𓃭 𓅓 𓏏 𓂋 𓈖 𓊪 𓆑 𓋴 𓇋 𓄿 𓅱 ".repeat(2);
     return (
         <svg
             viewBox="0 0 400 400"
-            className="mm-spin-slow h-full w-full"
+            className="spin-slow h-full w-full"
             aria-hidden="true"
+            dir="ltr" // هذا سيمنع انعكاس الـ SVG عند التحويل للعربية
+            style={{ direction: "ltr" }}
         >
             <defs>
                 <path
@@ -534,8 +524,6 @@ function Words({ list, start = 0, gold = [], reduce }) {
 }
 
 export function Hero({ onSearchPick, LazyCanvas, GoldButton }) {
-    // FIX: next-intl بيرجّع t كدالة. الـ keys النصية بتتنادى t("key")،
-    // والمصفوفات لازم t.raw("key"). والـ eyebrow بتاع الهيرو موجود تحت Header مش Hero.
     const t = useTranslations("Hero");
     const th = useTranslations("Header");
     const locale = useLocale();
@@ -546,7 +534,6 @@ export function Hero({ onSearchPick, LazyCanvas, GoldButton }) {
     const h1b = t.raw("h1b");
     const goldWords = t.raw("goldWords");
 
-    const reduce = useReducedMotion();
     const ref = useRef(null);
 
     const mx = useMotionValue(0);
@@ -573,7 +560,6 @@ export function Hero({ onSearchPick, LazyCanvas, GoldButton }) {
     const heroLift = useTransform(scrollYProgress, [0, 1], [0, -120]);
 
     const onMove = (e) => {
-        if (reduce) return;
         const r = e.currentTarget.getBoundingClientRect();
         mx.set(((e.clientX - r.left) / r.width - 0.5) * 2);
         my.set(((e.clientY - r.top) / r.height - 0.5) * 2);
@@ -624,9 +610,9 @@ export function Hero({ onSearchPick, LazyCanvas, GoldButton }) {
             >
                 <div className="relative z-10 order-2 pb-16 lg:order-1 lg:col-span-6 lg:pb-0 xl:col-span-5">
                     <motion.div
-                        initial={reduce ? false : { opacity: 0 }}
+                        initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        transition={{ duration: 1, delay: 0.1 }}
+                        transition={{ duration: 0.5, delay: 0.1 }}
                     >
                         <p
                             className={`flex flex-wrap items-center gap-3 text-[11px] font-medium uppercase ${
@@ -660,7 +646,7 @@ export function Hero({ onSearchPick, LazyCanvas, GoldButton }) {
                                 list={h1a}
                                 start={0}
                                 gold={goldWords}
-                                reduce={reduce}
+                                reduce={false}
                             />
                         </span>
                         <span className={`block ${isAr ? "" : "italic"}`}>
@@ -668,23 +654,23 @@ export function Hero({ onSearchPick, LazyCanvas, GoldButton }) {
                                 list={h1b}
                                 start={h1a.length}
                                 gold={goldWords}
-                                reduce={reduce}
+                                reduce={false}
                             />
                         </span>
                     </h1>
                     <motion.p
-                        initial={reduce ? false : { opacity: 0, y: 16 }}
+                        initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, delay: 1.1, ease: EASE }}
+                        transition={{ duration: 0.5, delay: 0.2, ease: EASE }}
                         className="mt-7 max-w-md text-pretty text-[15px] leading-relaxed"
                         style={{ color: C.gray }}
                     >
                         {t("sub")}
                     </motion.p>
                     <motion.div
-                        initial={reduce ? false : { opacity: 0, y: 16 }}
+                        initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, delay: 1.3, ease: EASE }}
+                        transition={{ duration: 0.5, delay: 0.3, ease: EASE }}
                         className="relative z-20 mt-9"
                     >
                         <HeroSearch
@@ -693,9 +679,9 @@ export function Hero({ onSearchPick, LazyCanvas, GoldButton }) {
                         />
                     </motion.div>
                     <motion.div
-                        initial={reduce ? false : { opacity: 0, y: 16 }}
+                        initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, delay: 1.5, ease: EASE }}
+                        transition={{ duration: 0.5, delay: 0.4, ease: EASE }}
                         className="mt-7 flex flex-wrap gap-3"
                     >
                         <GoldButton href="#museums">{t("cta1")}</GoldButton>
@@ -720,7 +706,7 @@ export function Hero({ onSearchPick, LazyCanvas, GoldButton }) {
                         style={{ x: backX, y: backY }}
                         className="absolute inset-0 flex items-center justify-center opacity-80"
                     >
-                        <div className="aspect-square w-[118%] max-w-215">
+                        <div className="aspect-square w-[118%] max-w-[860px]">
                             <GlyphRing />
                         </div>
                     </motion.div>
@@ -731,19 +717,9 @@ export function Hero({ onSearchPick, LazyCanvas, GoldButton }) {
                     >
                         <motion.div
                             className="absolute inset-0"
-                            initial={
-                                reduce
-                                    ? false
-                                    : {
-                                          clipPath: "inset(100% 0% 0% 0%)",
-                                          scale: 1.08,
-                                      }
-                            }
-                            animate={{
-                                clipPath: "inset(0% 0% 0% 0%)",
-                                scale: 1,
-                            }}
-                            transition={{ duration: 2.2, ease: EASE }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ duration: 0.6, ease: EASE }}
                         >
                             <img
                                 src="/musemap/hero-pharaoh.png"
@@ -770,30 +746,27 @@ export function Hero({ onSearchPick, LazyCanvas, GoldButton }) {
                         className="pointer-events-none absolute inset-0 h-full w-full"
                         aria-hidden="true"
                     >
-                        <motion.path
+                        <path
                             d="M-20 470 C 120 420, 200 520, 330 430 S 520 330, 640 380"
                             fill="none"
                             stroke={C.turquoise}
                             strokeWidth="1.2"
                             strokeOpacity="0.7"
                             className="mm-dash"
-                            initial={reduce ? false : { pathLength: 0 }}
-                            animate={{ pathLength: 1 }}
-                            transition={{ duration: 3, delay: 1.2 }}
                         />
-                        <motion.path
+                        <path
                             d="M-20 500 C 140 460, 220 560, 350 470 S 530 380, 640 420"
                             fill="none"
                             stroke={C.turquoise}
                             strokeWidth="0.6"
                             strokeOpacity="0.35"
-                            initial={reduce ? false : { pathLength: 0 }}
-                            animate={{ pathLength: 1 }}
-                            transition={{ duration: 3.4, delay: 1.4 }}
                         />
                     </motion.svg>
 
                     <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: 0.3, ease: EASE }}
                         style={{ x: frontX, y: frontY }}
                         className="absolute bottom-[4%] inset-e-[2%] w-[46%] max-w-75 md:inset-e-[4%]"
                     >
@@ -829,7 +802,7 @@ export function Hero({ onSearchPick, LazyCanvas, GoldButton }) {
                     <FloatingPanel
                         x={panelX}
                         y={panelY}
-                        delay={1.8}
+                        delay={0.4}
                         img="/musemap/mask.png"
                         title={t("heroPanels.panelsA.title")}
                         meta={t("heroPanels.panelsA.meta")}
@@ -839,7 +812,7 @@ export function Hero({ onSearchPick, LazyCanvas, GoldButton }) {
                     <FloatingPanel
                         x={panel2X}
                         y={panel2Y}
-                        delay={2.1}
+                        delay={0.5}
                         img="/musemap/canopic.png"
                         title={t("heroPanels.panelsB.title")}
                         meta={t("heroPanels.panelsB.meta")}

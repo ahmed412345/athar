@@ -1,6 +1,6 @@
 {
     "Nav": [
-        { "href": "/home", "title": "Home" },
+        { "href": "/", "title": "Home" },
         { "href": "/trips", "title": "Journeys" },
         { "href": "/museum-education", "title": "Museum Education" },
         { "href": "/museums", "title": "Museums" },
@@ -36,6 +36,25 @@
         "gold": "Has a Story.",
         "lead": "Trace the Nile from the Mediterranean to Nubia. Filter museums and archaeological sites, then step into each place’s story."
     },
+    "MapSection": {
+        "eyebrow": "Museums Map",
+        "title": "Discover Museums of",
+        "gold": "Egypt",
+        "lead": "Explore Egypt's top museums on the map, learn about their collections, opening hours, and ticket prices.",
+        "museumsList": "Museums List",
+        "opens": "Opens",
+        "closes": "Closes",
+        "currency": "EGP",
+        "openingDate": "Opening Date",
+        "capacity": "Capacity",
+        "tickets": "Ticket Prices",
+        "egyptians": "For Egyptians",
+        "foreigners": "For Foreigners / Others",
+        "collections": "Collections & Holdings",
+        "events": "Events & Exhibitions",
+        "noMuseums": "No museums available at the moment"
+    },
+
     "section3": {
         "eyebrow": "02 — The Collection",
         "title": "Halls of",

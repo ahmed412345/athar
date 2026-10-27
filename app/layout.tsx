@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { MotionConfig } from "framer-motion";
 
 export const metadata: Metadata = {
     title: "MuseMap Egypt — Egyptian Museums Digital Hub",
@@ -39,7 +40,9 @@ export default function RootLayout({
     return (
         <html suppressHydrationWarning>
             <body className="antialiased">
-                {children}
+                <MotionConfig reducedMotion="user">
+                    {children}
+                    </MotionConfig>
                 {process.env.NODE_ENV === "production" && <Analytics />}
             </body>
         </html>

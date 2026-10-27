@@ -1,24 +1,19 @@
 "use client";
 import { ArrowUpRight, MapPin } from "lucide-react";
-import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 
-import {
-    AnimatePresence,
-    motion,
-    useReducedMotion,
-    useSpring,
-} from "framer-motion";
+import { AnimatePresence, motion, useSpring } from "framer-motion";
+
+import { C } from "@/lib/colors";
 
 function TiltCard({ children, className = "" }) {
-    const reduce = useReducedMotion();
     const rx = useSpring(0, { stiffness: 120, damping: 14 });
     const ry = useSpring(0, { stiffness: 120, damping: 14 });
     return (
         <motion.div
             className={className}
             style={{ rotateX: rx, rotateY: ry, transformPerspective: 1200 }}
-            onMouseMove={e => {
-                if (reduce) return;
+            onMouseMove={(e) => {
                 const r = e.currentTarget.getBoundingClientRect();
                 ry.set(((e.clientX - r.left) / r.width - 0.5) * 6);
                 rx.set(-((e.clientY - r.top) / r.height - 0.5) * 6);
@@ -35,14 +30,19 @@ function TiltCard({ children, className = "" }) {
 
 export function GallerySection({
     onDiscover,
-    DESTINATIONS,
+    DESTINATIONS = [],
     SectionTitle,
     Reveal,
-    C,
     GoldButton,
     GoldRule,
-    t,
+    artifacts = [],
 }) {
+    const locale = useLocale();
+    const tr = useTranslations("GallerySection");
+
+    // اللغة اللي هتتقرا من القطعة الأثرية (ar أو en)
+    const lang = locale === "ar" ? "ar" : "en";
+
     return (
         <section
             id="museums"
@@ -54,9 +54,9 @@ export function GallerySection({
                     <div className="lg:col-span-7">
                         <SectionTitle
                             id="gallery-title"
-                            eyebrow={t.section3.eyebrow}
-                            title={t.section3.title}
-                            gold={t.section3.gold}
+                            eyebrow={tr("eyebrow")}
+                            title={tr("title")}
+                            gold={tr("gold")}
                         />
                     </div>
                     <Reveal delay={0.15} className="lg:col-span-5">
@@ -64,7 +64,7 @@ export function GallerySection({
                             className="text-pretty leading-relaxed"
                             style={{ color: C.gray }}
                         >
-                            {t.section3.lead}
+                            {tr("lead")}
                         </p>
                     </Reveal>
                 </div>
@@ -74,7 +74,7 @@ export function GallerySection({
                         <TiltCard className="group relative h-130 overflow-hidden rounded-[28px] lg:h-175">
                             <img
                                 src={"/musemap/gem.png"}
-                                alt="Illustrative interior of the Grand Egyptian Museum with a colossal statue in the atrium"
+                                alt={tr("gemAlt")}
                                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-[2s] group-hover:scale-105"
                             />
                             <div
@@ -93,35 +93,35 @@ export function GallerySection({
                                     className="text-[11px] uppercase tracking-[0.3em]"
                                     style={{ color: C.turquoise }}
                                 >
-                                    {t.section3.category}
+                                    {tr("category")}
                                 </p>
                                 <h3
                                     className="mm-serif mt-4 max-w-xl text-5xl leading-[0.95] md:text-7xl"
                                     style={{ color: C.ivory }}
                                 >
-                                    {t.section3.titlePart1}{" "}
+                                    {tr("titlePart1")}{" "}
                                     <em style={{ color: C.champagne }}>
-                                        {t.section3.titleEmphasized}
+                                        {tr("titleEmphasized")}
                                     </em>{" "}
-                                    {t.section3.titlePart2}
+                                    {tr("titlePart2")}
                                 </h3>
                                 <p
                                     className="mt-5 max-w-lg text-sm leading-relaxed opacity-80 transition-opacity duration-700 group-hover:opacity-100"
                                     style={{ color: C.gray }}
                                 >
-                                    {t.section3.description1}
+                                    {tr("description1")}
                                 </p>
                                 <div className="mt-6 flex flex-wrap items-center gap-5">
                                     <GoldButton
                                         onClick={() => onDiscover("gem")}
                                     >
-                                        {t.section3.buttonText}
+                                        {tr("buttonText")}
                                     </GoldButton>
                                     <span
                                         className="text-xs"
                                         style={{ color: C.gray }}
                                     >
-                                        {t.section3.tags}
+                                        {tr("tags")}
                                     </span>
                                 </div>
                             </div>
@@ -135,7 +135,7 @@ export function GallerySection({
                                 <TiltCard className="group relative h-85 overflow-hidden rounded-[28px]">
                                     <img
                                         src="/musemap/tahrir.png"
-                                        alt="Illustrative view of Tahrir Museum"
+                                        alt={tr("tahrirAlt")}
                                         className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.6s] group-hover:scale-110"
                                     />
                                     <div
@@ -160,32 +160,20 @@ export function GallerySection({
                                             className="text-[10px] uppercase tracking-[0.28em]"
                                             style={{ color: C.gold }}
                                         >
-                                            {t.section3.card1.category}
+                                            {tr("card1.category")}
                                         </p>
                                         <h3
                                             className="mm-serif mt-2 text-3xl leading-tight"
                                             style={{ color: C.ivory }}
                                         >
-                                            {t.section3.card1.name}
+                                            {tr("card1.name")}
                                         </h3>
                                         <p
                                             className="mt-2 max-h-0 overflow-hidden text-xs leading-relaxed opacity-0 transition-all duration-700 group-hover:max-h-24 group-hover:opacity-100"
                                             style={{ color: C.gray }}
                                         >
-                                            {t.section3.card1.desc}
+                                            {tr("card1.desc")}
                                         </p>
-                                        <button
-                                            type="button"
-                                            onClick={() => onDiscover("tahrir")}
-                                            className="mt-3 inline-flex items-center gap-2 text-xs"
-                                            style={{ color: C.champagne }}
-                                        >
-                                            {t.section3.discoverButton}{" "}
-                                            <ArrowUpRight
-                                                className="h-3.5 w-3.5"
-                                                aria-hidden="true"
-                                            />
-                                        </button>
                                     </div>
                                 </TiltCard>
                             </Reveal>
@@ -195,7 +183,7 @@ export function GallerySection({
                                 <TiltCard className="group relative h-85 overflow-hidden rounded-[28px]">
                                     <img
                                         src="/musemap/nmec.png"
-                                        alt="Illustrative view of NMEC"
+                                        alt={tr("nmecAlt")}
                                         className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.6s] group-hover:scale-110"
                                     />
                                     <div
@@ -220,32 +208,21 @@ export function GallerySection({
                                             className="text-[10px] uppercase tracking-[0.28em]"
                                             style={{ color: C.gold }}
                                         >
-                                            {t.section3.card2.category}
+                                            {tr("card2.category")}
                                         </p>
                                         <h3
                                             className="mm-serif mt-2 text-3xl leading-tight"
                                             style={{ color: C.ivory }}
                                         >
-                                            {t.section3.card2.name}
+                                            {tr("card2.name")}
                                         </h3>
                                         <p
                                             className="mt-2 max-h-0 overflow-hidden text-xs leading-relaxed opacity-0 transition-all duration-700 group-hover:max-h-24 group-hover:opacity-100"
                                             style={{ color: C.gray }}
                                         >
-                                            {t.section3.card2.desc}
+                                            {tr("card2.desc")}
                                         </p>
-                                        <button
-                                            type="button"
-                                            onClick={() => onDiscover("nmec")}
-                                            className="mt-3 inline-flex items-center gap-2 text-xs"
-                                            style={{ color: C.champagne }}
-                                        >
-                                            {t.section3.discoverButton}{" "}
-                                            <ArrowUpRight
-                                                className="h-3.5 w-3.5"
-                                                aria-hidden="true"
-                                            />
-                                        </button>
+                                    
                                     </div>
                                 </TiltCard>
                             </Reveal>
@@ -260,97 +237,125 @@ export function GallerySection({
                             className="mm-serif text-3xl md:text-4xl"
                             style={{ color: C.ivory }}
                         >
-                            {t.section3.highlights}
+                            {tr("highlights")}
                         </h3>
                     </div>
                     <div className="mm-scrollbar -mx-5 mt-8 flex snap-x gap-5 overflow-x-auto px-5 pb-6 md:-mx-10 md:px-10">
                         <AnimatePresence mode="popLayout">
-                            {t.section3.artifacts.map(a => (
-                                <motion.article
-                                    layout
-                                    key={a.id}
-                                    initial={{ opacity: 0, scale: 0.94 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    exit={{ opacity: 0, scale: 0.94 }}
-                                    transition={{ duration: 0.45 }}
-                                    className="group relative w-65 shrink-0 snap-start md:w-75"
-                                >
-                                    <div
-                                        className="relative h-90 overflow-hidden rounded-b-2xl rounded-t-[140px] border"
-                                        style={{ borderColor: `${C.bronze}66` }}
+                            {artifacts.map((a, i) => {
+                                const info = a[lang] ?? a.en ?? {};
+                                const img = a.pics?.[0] || "/placeholder.svg";
+                                const destination = a.museumId
+                                    ? DESTINATIONS.find(
+                                          (x) => x.id === a.museumId,
+                                      )
+                                    : null;
+
+                                return (
+                                    <motion.article
+                                        layout
+                                        key={a._id}
+                                        initial={{ opacity: 0, y: 24 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={{ opacity: 0, scale: 0.95 }}
+                                        transition={{
+                                            duration: 0.5,
+                                            delay: Math.min(i * 0.06, 0.4),
+                                        }}
+                                        className="group relative w-65 shrink-0 snap-start md:w-75"
                                     >
-                                        <img
-                                            src={a.img || "/placeholder.svg"}
-                                            alt={`Illustrative ${a.name}`}
-                                            className="h-full w-full object-cover transition-transform duration-[1.4s] group-hover:scale-110"
-                                        />
-                                        <div
-                                            className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                                            style={{
-                                                background:
-                                                    "linear-gradient(to top, rgba(5,7,7,0.92), rgba(5,7,7,0.2))",
-                                            }}
-                                        />
-                                        <div className="absolute inset-x-0 bottom-0 translate-y-4 p-5 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                                            <p
-                                                className="text-xs"
-                                                style={{ color: C.gray }}
-                                            >
-                                                {a.category}
-                                            </p>
-                                            <p
-                                                className="text-xs"
-                                                style={{ color: C.turquoise }}
-                                            >
-                                                {a.museum}
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-start justify-between gap-3 pt-4">
-                                        <div>
-                                            <p
-                                                className="text-[10px] uppercase tracking-[0.24em]"
-                                                style={{ color: C.gold }}
-                                            >
-                                                {a.period}
-                                            </p>
-                                            <h4
-                                                className="mm-serif mt-1 text-xl"
-                                                style={{ color: C.ivory }}
-                                            >
-                                                {a.name}
-                                            </h4>
-                                        </div>
-                                        <button
-                                            type="button"
-                                            onClick={() => {
-                                                const d = DESTINATIONS.find(
-                                                    x => x.name === a.museum,
-                                                );
-                                                if (d) onDiscover(d.id);
-                                            }}
-                                            className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-colors hover:bg-[#C5A06A]/15"
-                                            style={{
-                                                borderColor: `${C.gold}88`,
-                                            }}
-                                            aria-label={`Locate ${a.museum} on the map`}
-                                        >
-                                            <MapPin
-                                                className="h-4 w-4"
-                                                style={{ color: C.champagne }}
-                                                aria-hidden="true"
+                                        <div className="relative h-95 overflow-hidden rounded-2xl shadow-[0_10px_30px_-10px_rgba(0,0,0,0.7)] transition-all duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.85)]">
+                                            <img
+                                                src={img}
+                                                alt={info.name}
+                                                loading="lazy"
+                                                onError={(e) => {
+                                                    e.currentTarget.src =
+                                                        "/placeholder.svg";
+                                                }}
+                                                className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105"
                                             />
-                                        </button>
-                                    </div>
-                                </motion.article>
-                            ))}
+
+                                            {/* تدرج ناعم من تحت عشان النص يتقرا */}
+                                            <div
+                                                className="absolute inset-0"
+                                                style={{
+                                                    background:
+                                                        "linear-gradient(to top, rgba(5,7,7,0.92) 0%, rgba(5,7,7,0.45) 35%, transparent 65%)",
+                                                }}
+                                            />
+                                            {/* تعتيم أكتر عند الـ hover عشان الوصف يبان */}
+                                            <div className="absolute inset-0 bg-[#050707]/50 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+                                            {/* زر الخريطة: دايرة زجاجية صغيرة في الزاوية، بدون border */}
+                                            {destination && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        onDiscover(
+                                                            destination.id,
+                                                        )
+                                                    }
+                                                    className="absolute end-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-black/35 backdrop-blur-md transition-all hover:scale-110 hover:bg-[#C5A06A]/30 focus-visible:outline-2 focus-visible:outline-offset-2"
+                                                    aria-label={tr(
+                                                        "locateOnMap",
+                                                        {
+                                                            museum: destination.name,
+                                                        },
+                                                    )}
+                                                >
+                                                    <MapPin
+                                                        className="h-4 w-4"
+                                                        style={{
+                                                            color: C.champagne,
+                                                        }}
+                                                        aria-hidden="true"
+                                                    />
+                                                </button>
+                                            )}
+
+                                            {/* المحتوى */}
+                                            <div className="absolute inset-x-0 bottom-0 p-6">
+                                                {info.objectType && (
+                                                    <p
+                                                        className="mb-2 text-[10px] uppercase tracking-[0.28em]"
+                                                        style={{
+                                                            color: C.gold,
+                                                        }}
+                                                    >
+                                                        {info.objectType}
+                                                    </p>
+                                                )}
+                                                <h4
+                                                    className="mm-serif text-2xl leading-snug"
+                                                    style={{ color: C.ivory }}
+                                                >
+                                                    {info.name}
+                                                </h4>
+                                                <div
+                                                    className="mt-3 h-0.5 w-8 rounded-full transition-all duration-500 group-hover:w-14"
+                                                    style={{
+                                                        background: C.gold,
+                                                    }}
+                                                />
+                                                <p
+                                                    className="mt-3 line-clamp-3 max-h-0 text-xs leading-relaxed opacity-0 transition-all duration-500 group-hover:max-h-24 group-hover:opacity-100"
+                                                    style={{ color: C.gray }}
+                                                >
+                                                    {info.about}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </motion.article>
+                                );
+                            })}
                         </AnimatePresence>
-                        {t.section3.artifacts.length === 0 && (
+                        {artifacts.length === 0 && (
                             <p
                                 className="py-10 text-sm"
                                 style={{ color: C.gray }}
                             >
-                                No artifacts in this combination yet.
+                                {tr("empty")}
                             </p>
                         )}
                     </div>

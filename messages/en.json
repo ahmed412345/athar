@@ -30,17 +30,13 @@
                 "meta": "Funerary objects",
                 "sub": "Egyptian Museum, Cairo"
             }
-        },
+        }
+    },
+    "MapSection": {
         "eyebrow": "01 — The Living Map",
         "title": "Every Destination",
         "gold": "Has a Story.",
-        "lead": "Trace the Nile from the Mediterranean to Nubia. Filter museums and archaeological sites, then step into each place’s story."
-    },
-    "MapSection": {
-        "eyebrow": "Museums Map",
-        "title": "Discover Museums of",
-        "gold": "Egypt",
-        "lead": "Explore Egypt's top museums on the map, learn about their collections, opening hours, and ticket prices.",
+        "lead": "Trace the Nile from the Mediterranean to Nubia. Filter museums and archaeological sites, then step into each place’s story.",
         "museumsList": "Museums List",
         "opens": "Opens",
         "closes": "Closes",
@@ -55,88 +51,60 @@
         "noMuseums": "No museums available at the moment"
     },
 
-    "section3": {
-        "eyebrow": "02 — The Collection",
-        "title": "Halls of",
-        "gold": "Living Memory.",
-        "lead": " From the Giza plateau to the galleries of Tahrir and Fustat — wander through Egypt’s great museums and the artifacts that carry five thousand years of story.",
-        "category": "Featured museum · Giza",
-        "titlePart1": "The Grand",
+    "GallerySection": {
+        "eyebrow": "02 — Collections",
+        "title": "Halls of ",
+        "gold": "Living Memory",
+        "lead": "From the Giza plateau to the halls of Tahrir and Fustat — wander through Egypt's greatest museums and artifacts spanning five millennia of history.",
+        "category": "Featured Museum · Giza",
+        "titlePart1": "Grand",
         "titleEmphasized": "Egyptian",
         "titlePart2": "Museum",
-        "buttonText": "Discover on the map",
-        "tags": "Royal & Pharaonic · Multi-period",
-        "description1": "A monumental museum beside the Giza plateau dedicated to ancient Egyptian heritage, including collections associated with King Tutankhamun.",
+        "buttonText": "Discover on Map",
+        "tags": "Royal & Pharaonic · Multi-Era",
+        "description1": "A monumental museum adjacent to the Giza plateau dedicated to ancient Egyptian heritage, including collections associated with King Tutankhamun.",
         "discoverButton": "Discover",
         "card1": {
             "category": "Museum · Cairo",
-            "name": "The Egyptian Museum, Tahrir",
-            "desc": "One of the oldest archaeological museums in the region, located in central Cairo and home to a vast collection of pharaonic antiquities."
+            "name": "The Egyptian Museum in Tahrir",
+            "desc": "One of the oldest archaeological museums in the region, located in downtown Cairo, housing a massive collection of pharaonic antiquities."
         },
         "card2": {
             "category": "Museum · Cairo",
             "name": "National Museum of Egyptian Civilization",
-            "desc": "Tells the story of Egyptian civilization across its eras and hosts the Royal Mummies Hall in Fustat."
+            "desc": "Tells the story of Egyptian civilization across various eras and hosts the Royal Mummies Hall in Fustat."
         },
-        "highlights": "Artifact highlights",
-        "artifacts": [
-            {
-                "id": "a1",
-                "name": "Golden Funerary Mask",
-                "period": "New Kingdom",
-                "category": "Royal regalia",
-                "museum": "Grand Egyptian Museum",
-                "img": "/musemap/mask.png"
-            },
-            {
-                "id": "a2",
-                "name": "Alabaster Canopic Jar",
-                "period": "New Kingdom",
-                "category": "Funerary objects",
-                "museum": "The Egyptian Museum, Tahrir",
-                "img": "/musemap/canopic.png"
-            },
-            {
-                "id": "a3",
-                "name": "Winged Scarab Pectoral",
-                "period": "Middle Kingdom",
-                "category": "Jewellery",
-                "museum": "The Egyptian Museum, Tahrir",
-                "img": "/musemap/scarab.png"
-            },
-            {
-                "id": "a4",
-                "name": "Hypostyle Column Reliefs",
-                "period": "New Kingdom",
-                "category": "Architecture",
-                "museum": "Karnak Temple Complex",
-                "img": "/musemap/karnak.png"
-            },
-            {
-                "id": "a5",
-                "name": "Royal Mummies Hall",
-                "period": "New Kingdom",
-                "category": "Funerary objects",
-                "museum": "National Museum of Egyptian Civilization",
-                "img": "/musemap/nmec.png"
-            },
-            {
-                "id": "a6",
-                "name": "Colossal Seated Statues",
-                "period": "New Kingdom",
-                "category": "Statuary",
-                "museum": "Abu Simbel Temples",
-                "img": "/musemap/closing.png"
-            },
-            {
-                "id": "a7",
-                "name": "Hall of Statues",
-                "period": "Greco-Roman",
-                "category": "Statuary",
-                "museum": "Alexandria National Museum",
-                "img": "/musemap/corridor.png"
-            }
-        ]
+        "highlights": "Artifact Highlights",
+        "gemAlt": "Grand Egyptian Museum view",
+        "tahrirAlt": "Egyptian Museum in Tahrir view",
+        "nmecAlt": "National Museum of Egyptian Civilization view",
+        "empty": "No artifacts available in this section currently.",
+        "locateOnMap": "Locate {museum} on map"
+    },
+    "EducationSection": {
+        "eyebrow": "05 — Museum Education",
+        "titlePart1": "Every Visit, a",
+        "titleEmphasized": "Lesson in Wonder.",
+        "buttonText": "Enter the Learning Hub",
+        "imgAlt": "Students gathered with a guide beneath a towering ancient Egyptian statue",
+        "cardA": {
+            "title": "Young Explorers",
+            "desc": "Age-appropriate trails, hieroglyph puzzles and hands-on activities that turn galleries into adventures."
+        },
+        "cardB": {
+            "title": "University & Research",
+            "desc": "Structured museum records, historical context and curated reading resources."
+        },
+        "cardC": {
+            "title": "Inclusive Experiences",
+            "desc": "Audio description, easy-read content and accessible routes for visitors of every ability."
+        },
+        "quizPreview": "Quiz preview",
+        "complete": "Complete",
+        "completionMessage": "Well explored. The full Learning Hub will add guided lessons for every museum.",
+        "tryAgain": "Try again",
+        "finish": "Finish",
+        "next": "Next"
     },
     "Closing": {
         "closingA": "Preserving the Past.",

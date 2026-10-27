@@ -1,14 +1,15 @@
 "use client";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
-    AnimatePresence,
     motion,
     useMotionValue,
-    useReducedMotion,
     useScroll,
     useSpring,
     useTransform,
 } from "framer-motion";
+
+import { useRouter } from "next/navigation";
+
 import { C } from "@/lib/colors";
 
 import { useFrame } from "@react-three/fiber";
@@ -58,48 +59,41 @@ const PINS = [
     { id: "abusimbel", lng: 31.62, lat: 22.34, category: "Site" },
 ];
 
-const SUGGESTIONS = [
-    { label: "Grand Egyptian Museum", type: "Museum" },
-    { label: "Egyptian Museum, Tahrir", type: "Museum" },
-    { label: "Luxor Museum", type: "Museum" },
-    { label: "Nubian Museum", type: "Museum" },
-    { label: "Abu Simbel", type: "Site" },
-    { label: "Tutankhamun Mask", type: "Artifact" },
-];
 
-function HeroSearch({ placeholder, onPick, items = SUGGESTIONS }) {
+
+function HeroSearch({ placeholder }) {
     const [q, setQ] = useState("");
-    const [open, setOpen] = useState(false);
-    const [idx, setIdx] = useState(0);
+    const router = useRouter();
+    const timeoutRef = useRef(null);
 
-    const results = useMemo(() => {
-        const term = q.trim().toLowerCase();
-        if (!term) return items.slice(0, 5);
-        return items
-            .filter((r) => r.label.toLowerCase().includes(term))
-            .slice(0, 6);
-    }, [q, items]);
+    // تنظيف التايمر عند مغادرة المكون (Unmount)
+    useEffect(() => {
+        return () => {
+            if (timeoutRef.current) {
+                clearTimeout(timeoutRef.current);
+            }
+        };
+    }, []);
 
-    const pick = (r) => {
-        if (!r) return;
-        setQ(r.label);
-        setOpen(false);
-        onPick?.(r);
+    const handleSearch = () => {
+        const trimmedTerm = q.trim();
+        if (!trimmedTerm) return;
+
+        // إلغاء أي تايمر سابق لو وُجد
+        if (timeoutRef.current) {
+            clearTimeout(timeoutRef.current);
+        }
+
+        // الانتظار لمدة نصف ثانية ثم الانتقال باستخدام router.push
+        timeoutRef.current = setTimeout(() => {
+            router.push(`/search?text=${encodeURIComponent(trimmedTerm)}`);
+        }, 500);
     };
 
     const onKeyDown = (e) => {
-        if (e.key === "ArrowDown") {
+        if (e.key === "Enter") {
             e.preventDefault();
-            setOpen(true);
-            setIdx((i) => Math.min(i + 1, results.length - 1));
-        } else if (e.key === "ArrowUp") {
-            e.preventDefault();
-            setIdx((i) => Math.max(i - 1, 0));
-        } else if (e.key === "Enter") {
-            e.preventDefault();
-            pick(results[idx] || results[0]);
-        } else if (e.key === "Escape") {
-            setOpen(false);
+            handleSearch();
         }
     };
 
@@ -123,22 +117,9 @@ function HeroSearch({ placeholder, onPick, items = SUGGESTIONS }) {
                 </label>
                 <input
                     id="hero-search"
-                    role="combobox"
-                    aria-expanded={open}
-                    aria-controls="hero-search-list"
-                    aria-autocomplete="list"
-                    aria-activedescendant={
-                        open && results[idx] ? `sr-${idx}` : undefined
-                    }
                     autoComplete="off"
                     value={q}
-                    onChange={(e) => {
-                        setQ(e.target.value);
-                        setIdx(0);
-                        setOpen(true);
-                    }}
-                    onFocus={() => setOpen(true)}
-                    onBlur={() => setOpen(false)}
+                    onChange={(e) => setQ(e.target.value)}
                     onKeyDown={onKeyDown}
                     placeholder={placeholder}
                     className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-[#AAA9A3]/70"
@@ -146,7 +127,7 @@ function HeroSearch({ placeholder, onPick, items = SUGGESTIONS }) {
                 />
                 <button
                     type="button"
-                    onClick={() => pick(results[idx] || results[0])}
+                    onClick={handleSearch}
                     className="grid h-10 w-10 shrink-0 place-items-center rounded-full transition-transform hover:scale-105"
                     style={{
                         background: `linear-gradient(135deg, ${C.champagne}, ${C.gold})`,
@@ -159,68 +140,6 @@ function HeroSearch({ placeholder, onPick, items = SUGGESTIONS }) {
                     />
                 </button>
             </div>
-            <AnimatePresence>
-                {open && results.length > 0 && (
-                    <motion.ul
-                        id="hero-search-list"
-                        role="listbox"
-                        initial={{ opacity: 0, y: -6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
-                        className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-2xl border py-2"
-                        style={{
-                            background: "rgba(12,15,14,0.97)",
-                            borderColor: `${C.bronze}88`,
-                            backdropFilter: "blur(14px)",
-                        }}
-                    >
-                        {!q && (
-                            <li
-                                className="px-5 pb-1 pt-1 text-[10px] uppercase tracking-[0.24em]"
-                                style={{ color: C.bronze }}
-                                role="presentation"
-                            >
-                                Suggestions
-                            </li>
-                        )}
-                        {results.map((r, i) => (
-                            <li
-                                key={`${r.type}-${r.label}`}
-                                id={`sr-${i}`}
-                                role="option"
-                                aria-selected={i === idx}
-                                onMouseDown={(e) => {
-                                    e.preventDefault();
-                                    pick(r);
-                                }}
-                                onMouseEnter={() => setIdx(i)}
-                                className="flex cursor-pointer items-center justify-between gap-4 px-5 py-2.5 text-sm"
-                                style={{
-                                    background:
-                                        i === idx
-                                            ? "rgba(197,160,106,0.08)"
-                                            : "transparent",
-                                    color: C.ivory,
-                                }}
-                            >
-                                <span>{r.label}</span>
-                                <span
-                                    className="text-[10px] uppercase tracking-[0.2em]"
-                                    style={{
-                                        color:
-                                            r.type === "Museum" ||
-                                            r.type === "Site"
-                                                ? C.turquoise
-                                                : C.gold,
-                                    }}
-                                >
-                                    {r.type}
-                                </span>
-                            </li>
-                        ))}
-                    </motion.ul>
-                )}
-            </AnimatePresence>
         </div>
     );
 }

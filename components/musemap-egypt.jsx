@@ -6,8 +6,9 @@ import { BrandMark } from "@/components/home/BrandMark";
 import { Closing } from "@/components/home/Closing";
 import { Hero } from "@/components/home/Hero";
 import { MapSection } from "@/components/home/MapSection";
-import { GallerySection } from "@/components/home/Section3";
+import { GallerySection } from "@/components/home/GallerySection";
 import { AIGuide } from "@/components/home/Section4";
+import { QUIZ } from "@/lib/quiz";
 import { C } from "@/lib/colors";
 import {
     AnimatePresence,
@@ -60,6 +61,7 @@ import {
 } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 import { useLocale, useTranslations } from "next-intl";
+import Link from "next/link";
 
 const serif = Cormorant_Garamond({
     subsets: ["latin"],
@@ -80,6 +82,22 @@ const arabic = Noto_Kufi_Arabic({
 
 const EASE = [0.22, 1, 0.36, 1];
 // BrandMark
+
+function GoldRule({ className = "" }) {
+    return (
+        <motion.span
+            aria-hidden="true"
+            className={`block h-px origin-left ${className}`}
+            style={{
+                background: `linear-gradient(90deg, ${C.gold}, transparent)`,
+            }}
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.4, ease: EASE }}
+        />
+    );
+}
 
 /* Prototype dataset — illustrative content, approximate coordinates */
 const DESTINATIONS = [
@@ -295,7 +313,7 @@ function GoldButton({
             href={href}
             onClick={onClick}
             type={href ? undefined : "button"}
-            className={`group inline-flex items-center justify-center gap-3 rounded-full px-6 py-3.5 text-sm font-medium tracking-wide transition-all duration-500 hover:shadow-[0_10px_40px_-10px_rgba(224,189,134,0.6)] focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}
+            className={`group inline-flex cursor-pointer items-center justify-center gap-3 rounded-full px-6 py-3.5 text-sm font-medium tracking-wide transition-all duration-500 hover:shadow-[0_10px_40px_-10px_rgba(224,189,134,0.6)] focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}
             style={
                 solid
                     ? {
@@ -836,55 +854,51 @@ function JourneysSection() {
 
 /* ---------------- Section 6 — Education ---------------- */
 
-const QUIZ = [
-    {
-        q: "Which river shaped the rise of ancient Egyptian civilization?",
-        options: ["The Euphrates", "The Nile", "The Jordan"],
-        answer: 1,
-        note: "The Nile’s annual flood made farming — and Egypt’s great kingdoms — possible.",
-    },
-    {
-        q: "Which writing system appears on ancient Egyptian monuments?",
-        options: ["Hieroglyphs", "Cuneiform", "Linear B"],
-        answer: 0,
-        note: "Hieroglyphs combine sound signs and picture signs; they were deciphered in the 1820s.",
-    },
-    {
-        q: "Which Cairo museum hosts the Royal Mummies Hall?",
-        options: [
-            "Coptic Museum",
-            "National Museum of Egyptian Civilization",
-            "Alexandria National Museum",
-        ],
-        answer: 1,
-        note: "The Royal Mummies were moved to NMEC in Fustat in 2021.",
-    },
-];
-
 function Quiz() {
+    const locale = useLocale();
+    const t = useTranslations("EducationSection");
+
+    const isAr = locale === "ar";
+
     const [step, setStep] = useState(0);
     const [picked, setPicked] = useState(null);
     const [score, setScore] = useState(0);
+
     const done = step >= QUIZ.length;
-    const cur = QUIZ[step];
+    const rawCur = QUIZ[step];
+
+    // استخراج النصوص حسب اللغة الحالية
+    const cur = rawCur
+        ? {
+              q: isAr ? rawCur.q_ar : rawCur.q_en,
+              options: isAr ? rawCur.options_ar : rawCur.options_en,
+              note: isAr ? rawCur.note_ar : rawCur.note_en,
+              answer: rawCur.answer,
+          }
+        : null;
+
     const choose = (i) => {
         if (picked !== null) return;
         setPicked(i);
         if (i === cur.answer) setScore((s) => s + 1);
     };
+
     const next = () => {
         setPicked(null);
         setStep((s) => s + 1);
     };
+
     const restart = () => {
         setStep(0);
         setPicked(null);
         setScore(0);
     };
+
     return (
         <div
             id="learning-hub"
             className="scroll-mt-28 rounded-[26px] border p-6 md:p-8"
+            dir={isAr ? "rtl" : "ltr"}
             style={{
                 borderColor: `${C.turquoise}55`,
                 background:
@@ -896,11 +910,11 @@ function Quiz() {
                     className="flex items-center gap-2 text-[10px] uppercase tracking-[0.26em]"
                     style={{ color: C.turquoise }}
                 >
-                    <BookOpen className="h-3.5 w-3.5" aria-hidden="true" /> Quiz
-                    preview
+                    <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />{" "}
+                    {t("quizPreview")}
                 </p>
                 <p className="text-xs" style={{ color: C.gray }}>
-                    {done ? "Complete" : `${step + 1} / ${QUIZ.length}`}
+                    {done ? t("complete") : `${step + 1} / ${QUIZ.length}`}
                 </p>
             </div>
             <div
@@ -930,8 +944,7 @@ function Quiz() {
                             {score}/{QUIZ.length}
                         </p>
                         <p className="mt-2 text-sm" style={{ color: C.gray }}>
-                            Well explored. The full Learning Hub will add guided
-                            lessons for every museum.
+                            {t("completionMessage")}
                         </p>
                         <button
                             type="button"
@@ -943,7 +956,7 @@ function Quiz() {
                                 className="h-3.5 w-3.5"
                                 aria-hidden="true"
                             />{" "}
-                            Try again
+                            {t("tryAgain")}
                         </button>
                     </motion.div>
                 ) : (
@@ -988,17 +1001,17 @@ function Quiz() {
                                             color: C.ivory,
                                         }}
                                     >
-                                        {o}
+                                        <span>{o}</span>
                                         {isRight && (
                                             <Check
-                                                className="h-4 w-4"
+                                                className="h-4 w-4 shrink-0"
                                                 style={{ color: C.turquoise }}
                                                 aria-label="Correct"
                                             />
                                         )}
                                         {isWrong && (
                                             <X
-                                                className="h-4 w-4"
+                                                className="h-4 w-4 shrink-0"
                                                 style={{ color: "#d0806a" }}
                                                 aria-label="Incorrect"
                                             />
@@ -1011,7 +1024,7 @@ function Quiz() {
                             <motion.div
                                 initial={{ opacity: 0, y: 6 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="mt-4 flex items-end justify-between gap-4"
+                                className="mt-4 flex flex-col md:flex-row items-start md:items-end justify-between gap-4"
                                 aria-live="polite"
                             >
                                 <p
@@ -1030,8 +1043,8 @@ function Quiz() {
                                     }}
                                 >
                                     {step === QUIZ.length - 1
-                                        ? "Finish"
-                                        : "Next"}
+                                        ? t("finish")
+                                        : t("next")}
                                 </button>
                             </motion.div>
                         )}
@@ -1042,13 +1055,17 @@ function Quiz() {
     );
 }
 
-function EducationSection() {
+export function EducationSection() {
+    const tr = useTranslations("EducationSection");
     const ref = useRef(null);
+
     const { scrollYProgress } = useScroll({
         target: ref,
         offset: ["start end", "end start"],
     });
+
     const imgY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+
     return (
         <section
             id="education"
@@ -1067,7 +1084,7 @@ function EducationSection() {
                                 <motion.img
                                     style={{ y: imgY }}
                                     src="/musemap/education.png"
-                                    alt="Students gathered with a guide beneath a towering ancient Egyptian statue"
+                                    alt={tr("imgAlt")}
                                     className="absolute inset-x-0 top-[-8%] h-[116%] w-full object-cover"
                                 />
                                 <div
@@ -1079,22 +1096,24 @@ function EducationSection() {
                                 />
                                 <div className="absolute inset-x-0 bottom-0 p-7 md:p-12">
                                     <Eyebrow tone="turquoise">
-                                        05 — Museum Education
+                                        {tr("eyebrow")}
                                     </Eyebrow>
                                     <h2
                                         id="edu-title"
                                         className="mm-serif mt-5 max-w-xl text-balance text-4xl leading-none md:text-6xl"
                                         style={{ color: C.ivory }}
                                     >
-                                        Every Visit, a{" "}
+                                        {tr("titlePart1")}{" "}
                                         <em style={{ color: C.champagne }}>
-                                            Lesson in Wonder.
+                                            {tr("titleEmphasized")}
                                         </em>
                                     </h2>
                                     <div className="mt-8">
-                                        <GoldButton href="#learning-hub">
-                                            Enter the Learning Hub
-                                        </GoldButton>
+                                        <Link href="/museum-education">
+                                            <GoldButton>
+                                                {tr("buttonText")}
+                                            </GoldButton>
+                                        </Link>
                                     </div>
                                 </div>
                             </div>
@@ -1102,6 +1121,7 @@ function EducationSection() {
                     </div>
 
                     <div className="flex flex-col gap-6 lg:col-span-5">
+                        {/* Card A - Young Explorers */}
                         <Reveal delay={0.1}>
                             <div
                                 className="relative overflow-hidden rounded-[26px] border p-7"
@@ -1125,15 +1145,13 @@ function EducationSection() {
                                     className="mm-serif mt-4 text-3xl"
                                     style={{ color: C.ivory }}
                                 >
-                                    Young Explorers
+                                    {tr("cardA.title")}
                                 </h3>
                                 <p
                                     className="mt-2 text-sm leading-relaxed"
                                     style={{ color: C.gray }}
                                 >
-                                    Age-appropriate trails, hieroglyph puzzles
-                                    and hands-on activities that turn galleries
-                                    into adventures.
+                                    {tr("cardA.desc")}
                                 </p>
                                 <div
                                     className="mt-5 flex gap-2"
@@ -1158,7 +1176,9 @@ function EducationSection() {
                                 </div>
                             </div>
                         </Reveal>
+
                         <div className="grid gap-6 sm:grid-cols-2">
+                            {/* Card B - University & Research */}
                             <Reveal delay={0.2}>
                                 <div
                                     className="h-full rounded-[26px] border p-6"
@@ -1179,17 +1199,18 @@ function EducationSection() {
                                         className="mm-serif mt-4 text-2xl"
                                         style={{ color: C.ivory }}
                                     >
-                                        University & Research
+                                        {tr("cardB.title")}
                                     </h3>
                                     <p
                                         className="mt-2 text-sm leading-relaxed"
                                         style={{ color: C.gray }}
                                     >
-                                        Structured museum records, historical
-                                        context and curated reading resources.
+                                        {tr("cardB.desc")}
                                     </p>
                                 </div>
                             </Reveal>
+
+                            {/* Card C - Inclusive Experiences */}
                             <Reveal delay={0.3}>
                                 <div
                                     className="h-full rounded-[26px] p-6"
@@ -1212,19 +1233,18 @@ function EducationSection() {
                                         className="mm-serif mt-4 text-2xl"
                                         style={{ color: C.black }}
                                     >
-                                        Inclusive Experiences
+                                        {tr("cardC.title")}
                                     </h3>
                                     <p
                                         className="mt-2 text-sm leading-relaxed"
                                         style={{ color: "#2a2016" }}
                                     >
-                                        Audio description, easy-read content and
-                                        accessible routes for visitors of every
-                                        ability.
+                                        {tr("cardC.desc")}
                                     </p>
                                 </div>
                             </Reveal>
                         </div>
+
                         <Reveal delay={0.35}>
                             <Quiz />
                         </Reveal>
@@ -2310,7 +2330,7 @@ function Footer({ t }) {
 
 /* ---------------- Root ---------------- */
 
-export default function MuseMapEgypt({ museums }) {
+export default function MuseMapEgypt({ museums, artifacts }) {
     // 1. جلب اللغة الحالية من الرابط مباشرة عبر next-intl (بدل الطريقة القديمة والـ localStorage)
     const locale = useLocale();
     const lang = locale; // للحفاظ على توافق المتغيرات القديمة مثل lang === "ar"
@@ -2432,28 +2452,26 @@ export default function MuseMapEgypt({ museums }) {
                 <Hero
                     lang={lang}
                     onSearchPick={onSearchPick}
-                    C={C}
                     LazyCanvas={LazyCanvas}
                     GoldButton={GoldButton}
                 />
                 <MapSection SectionTitle={SectionTitle} museums={museums} />
-                {/* <GallerySection
+                <GallerySection
                     onDiscover={goToDestination}
                     DESTINATIONS={DESTINATIONS}
                     SectionTitle={SectionTitle}
-                    C={C}
                     Reveal={Reveal}
                     PrototypeTag={PrototypeTag}
                     GoldButton={GoldButton}
                     GoldRule={GoldRule}
-                />  */}
-                <AIGuide
+                    artifacts={artifacts}
+                />
+                {/* <AIGuide
                     SectionTitle={SectionTitle}
-                    C={C}
                     LazyCanvas={LazyCanvas}
                     SceneLights={SceneLights}
                     PrototypeTag={PrototypeTag}
-                />
+                /> */}
                 <JourneysSection />
                 <EducationSection />
                 <CultureSection />

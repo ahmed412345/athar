@@ -3,7 +3,6 @@
         { "href": "/", "title": "Home" },
         { "href": "/trips", "title": "Journeys" },
         { "href": "/museum-education", "title": "Museum Education" },
-        { "href": "/museums", "title": "Museums" },
         { "href": "/artifacts", "title": "Museums & Artifacts" }
     ],
     "Header": {

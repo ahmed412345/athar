@@ -3,8 +3,7 @@
         { "href": "/", "title": "الرئيسية" },
         { "href": "/trips", "title": "الرحلات" },
         { "href": "/museum-education", "title": "التربية المتحفية" },
-        { "href": "/museums", "title": "المتاحف" },
-        { "href": "/monuments", "title": "الآثار" }
+        { "href": "/artifacts", "title": "المتاحف و الآثار" }
     ],
     "Header": {
         "eyebrow": ["استكشف", "اكتشف", "احفظ"],
@@ -109,5 +108,239 @@
     "Closing": {
         "closingA": "نحفظ الماضي.",
         "closingB": "ونمكّن المستقبل."
+    },
+    "Trips": {
+        "tagline": "رحلتك إلى تاريخ مصر",
+        "heroTitle": "اكتشف مصر من خلال متاحفها ومعالمها",
+        "searchPlaceholder": "ابحث عن محافظة أو رحلة...",
+        "filterBy": "استكشف الرحلات حسب المحافظة",
+        "popular": "كل المحافظات",
+
+        "categories": {
+            "history": "رحلات عبر التاريخ",
+            "museums": "جولات المتاحف",
+            "heritage": "المعالم التراثية",
+            "culture": "الثقافة والحضارة"
+        },
+
+        "resultsFor": "نتائج البحث عن",
+        "allTrips": "كل الرحلات",
+        "tripType": "نوع الرحلة",
+        "history": "تاريخ",
+        "nature": "طبيعة",
+        "entertainment": "ترفيه",
+        "sortBy": "ترتيب حسب",
+        "recommended": "الأكثر ترشيحًا",
+        "days": "يوم",
+        "day": "يوم واحد",
+        "daysCount": "يومان",
+        "explore": "استكشف الرحلة",
+        "stops": "محطات",
+        "heroImageAlt": "موقع أثري مصري عند الغروب",
+        "heroEyebrow": "رحلات مختارة بعناية",
+        "heroTitleLine1": "اكتشف حكاية",
+        "heroTitleHighlight": "كل مكان",
+        "heroSubtitle": "رحلات تأخذك إلى قلب التاريخ، وتمنحك لحظات تستحق أن تُروى.",
+        "featuredBadge": "رحلة مميزة",
+        "listLabel": "قائمة الرحلات",
+        "noResults": "لا توجد رحلات مطابقة لبحثك",
+
+        "cities": [
+            {
+                "name": "القاهرة",
+                "image": "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "الجيزة",
+                "image": "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "الإسكندرية",
+                "image": "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "بورسعيد",
+                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "السويس",
+                "image": "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "دمياط",
+                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "الدقهلية",
+                "image": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "الشرقية",
+                "image": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "القليوبية",
+                "image": "https://images.unsplash.com/photo-1441974231531-c6227db76e6?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "كفر الشيخ",
+                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "الغربية",
+                "image": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "المنوفية",
+                "image": "https://images.unsplash.com/photo-1441974231531-c6227db76e6?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "البحيرة",
+                "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "الإسماعيلية",
+                "image": "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "بني سويف",
+                "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "الفيوم",
+                "image": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "المنيا",
+                "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "أسيوط",
+                "image": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "سوهاج",
+                "image": "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "قنا",
+                "image": "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "الأقصر",
+                "image": "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "أسوان",
+                "image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "البحر الأحمر",
+                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "الوادي الجديد",
+                "image": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "مطروح",
+                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "شمال سيناء",
+                "image": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "جنوب سيناء",
+                "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+            }
+        ]
+    },
+    "TripDetails": {
+        "stationOf": "المحطة {current} من {total}",
+        "showOnMap": "عرض على الخريطة",
+        "categories": {
+            "museum": "متحف",
+            "landmark": "معلم سياحي / أثري",
+            "restaurant": "مطعم",
+            "cafe": "مقهى / كافيه",
+            "park": "حديقة عامة",
+            "beach": "شاطئ / كورنيش",
+            "sweets": "متجر حلوى",
+            "rest_stop": "استراحة",
+            "supermarket": "سوبر ماركت",
+            "mall": "مركز تسوق / مول",
+            "hotel": "فندق / مكان إقامة",
+            "other": "أخرى",
+            "unknown": "عنصر ({key})"
+        },
+        "hero": {
+            "breadcrumbLabel": "مسار التنقل",
+            "trips": "الرحلات",
+            "badge": "رحلة استكشافية",
+            "eyebrow": "EXPLORE THE JOURNEY",
+            "stops": "المحطات",
+            "stopsCount": "{count} محطات",
+            "distance": "المسافة",
+            "distanceValue": "≈ {km} كم",
+            "start": "ابدأ الرحلة",
+            "explore": "استكشف المحطات"
+        },
+        "progress": {
+            "label": "تقدّم الرحلة"
+        },
+        "controls": {
+            "groupLabel": "التحكم في تشغيل الرحلة",
+            "prev": "المحطة السابقة",
+            "next": "المحطة التالية",
+            "pause": "إيقاف مؤقت",
+            "play": "تشغيل الرحلة"
+        },
+        "legend": {
+            "title": "دليل الخريطة",
+            "route": "المسار المقطوع"
+        },
+        "map": {
+            "fallbackLabel": "خريطة توضيحية لمسار الرحلة",
+            "regionLabel": "خريطة تفاعلية لمسار الرحلة في الأقصر",
+            "loading": "جارٍ تحميل الخريطة…",
+            "errorFallback": "تعذّر تحميل الخريطة الجغرافية — تُعرض خريطة توضيحية للمسار.",
+            "tilesFailed": "تعذّر تحميل صور الخريطة — المواقع والمسار ما زالا دقيقين.",
+            "zoomIn": "تكبير",
+            "zoomOut": "تصغير",
+            "reset": "إعادة ضبط الخريطة",
+            "playingAnnounce": "جارٍ تشغيل الرحلة"
+        },
+        "details": {
+            "galleryLabel": "معرض صور المحطة",
+            "period": "الفترة التاريخية",
+            "showDetails": "عرض التفاصيل",
+            "openInGoogleMaps": "عرض في خرائط جوجل"
+        },
+        "immersion": {
+            "viewImage": "عرض الصورة {number}: {alt}",
+            "sectionLabel": "المحطة {number} — نظرة أعمق",
+            "location": "الموقع",
+            "type": "نوع الموقع",
+            "period": "الفترة"
+        },
+        "info": {
+            "label": "معلومات عملية",
+            "title": "قبل أن تنطلق",
+            "stopsCount": "عدد المحطات",
+            "approxDistance": "المسافة التقريبية",
+            "linkMonuments": "وزارة السياحة والآثار — المواقع الأثرية",
+            "linkUnesco": "اليونسكو — طيبة القديمة وجبانتها",
+            "visitOrder": "ترتيب الزيارة"
+        },
+        "page": {
+            "mapLabel": "الخريطة التفاعلية",
+            "mapTitle": "اكتشف المحطات",
+            "mapNote": "المواقع على الخريطة حقيقية، ويصل بينها مسار توضيحي",
+            "timelineLabel": "رحلة الاستكشاف",
+            "timelineTitle": "محطات الرحلة",
+            "immersionAria": "نظرة أعمق على المحطة المختارة",
+            "infoAria": "معلومات عملية عن الرحلة"
+        }
     }
 }

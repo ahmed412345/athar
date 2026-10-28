@@ -1,5 +1,6 @@
 import MuseMapEgypt from "@/components/musemap-egypt";
 
+
 export default async function Page() {
     let museums = [];
     let artifacts = [];

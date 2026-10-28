@@ -53,19 +53,30 @@ export function Header() {
 
     const toggleLanguage = () => {
         const nextLocale = locale === "en" ? "ar" : "en";
-
-        // تمرير الـ pathname الحالي مباشرة للـ router
         router.replace(pathname, { locale: nextLocale });
+    };
+
+    // دالة ذكية للتحقق مما إذا كانت التبويبة نشطة (تتدعم المطابقة التامة أو لو المسار يبدأ بها)
+    const checkIsActive = (href) => {
+        if (!pathname) return false;
+
+        // لو الـ href هي الرئيسية فقط
+        if (href === "/") {
+            return pathname === "/" || pathname === `/${locale}`;
+        }
+
+        // لو المسار يبدأ برابط التبويبة (مثلا /trips/123 تطابق /trips)
+        return pathname === href || pathname.startsWith(`${href}/`);
     };
 
     return (
         <>
             <div
-                className={`fixed inset-0 bg-black/50 z-40 xl:hidden ${open ? "block" : "hidden"}`}
+                className={`fixed inset-0 bg-black/50 z-1001 xl:hidden ${open ? "block" : "hidden"}`}
                 onClick={() => setOpen(false)}
             />
             <header
-                className="fixed inset-x-0 top-0 z-50 transition-all duration-500"
+                className="fixed inset-x-0 top-0 z-1002 transition-all duration-500"
                 style={{
                     background:
                         scrolled || open ? "rgba(5,7,7,0.92)" : "transparent",
@@ -109,7 +120,7 @@ export function Header() {
                     >
                         <ul className="flex items-center gap-5 2xl:gap-8">
                             {navItems.map((link) => {
-                                const isActive = pathname === link.href;
+                                const isActive = checkIsActive(link.href);
                                 return (
                                     <li key={link.href}>
                                         <Link
@@ -162,7 +173,6 @@ export function Header() {
                                 style={{ color: C.gold }}
                                 aria-hidden="true"
                             />
-                            {/* موبايل: اللغة التانية بس — من sm: الاتنين */}
                             <span
                                 className={`${locale === "ar" ? "opacity-50" : ""} ${locale === "en" ? "hidden sm:inline" : ""}`}
                             >
@@ -226,7 +236,7 @@ export function Header() {
                         >
                             <ul className="grid gap-1 pt-4">
                                 {navItems.map((link) => {
-                                    const isActive = pathname === link.href;
+                                    const isActive = checkIsActive(link.href);
                                     return (
                                         <li key={link.href}>
                                             <Link
@@ -251,7 +261,6 @@ export function Header() {
                                 })}
                             </ul>
 
-                            {/* زر البداية بيظهر هنا على الموبايل لأنه مخفي في الهيدر تحت md */}
                             <Link
                                 href="/trips"
                                 onClick={() => setOpen(false)}

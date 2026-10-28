@@ -1,228 +1,145 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-    ArrowRight,
-    Compass,
-    MapPin,
-    Search,
-    UserRound,
-    X,
-    Landmark,
-} from "lucide-react";
-import { trips, type Trip } from "@/lib/trips";
+import { ArrowLeft, Search } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
-const navItems = [
-    "Home",
-    "Museums & Artifacts",
-    "Digital Map",
-    "AI Assistant",
-    "Museum Education",
-    "Trips",
-];
+const heroImage = "/egypt-hero.png";
 
-function Brand() {
-    return (
-        <a
-            href="#top"
-            className="brand"
-            aria-label="Egypt Museums and Heritage home"
-        >
-            <span className="brand-mark">
-                ◢<i>△</i>◣
-            </span>
-            <span>
-                <b>EGYPT</b>
-                <small>MUSEUMS &amp; HERITAGE</small>
-            </span>
-        </a>
-    );
-}
+type City = { name: string; image: string };
 
-function TripCard({ trip }: { trip: Trip }) {
-    return (
-        <article className="trip-card">
-            <a
-                href={`/trips/${trip.id}`}
-                className="trip-image"
-                style={{ backgroundImage: `url(${trip.image})` }}
-                aria-label={`View ${trip.title}`}
-            >
-                <span className="duration">
-                    <Landmark size={13} /> {trip.duration}
-                </span>
-            </a>
-            <div className="trip-content">
-                <a href={`/trips/${trip.id}`}>
-                    <h3>{trip.title}</h3>
-                </a>
-                <p className="location">
-                    <MapPin size={14} /> {trip.location}
-                </p>
-                <p className="description">{trip.description}</p>
-                <div className="trip-meta">
-                    <span>
-                        <Landmark size={15} /> {trip.category}
-                    </span>
-                    <a
-                        className="round-arrow"
-                        href={`/trips/${trip.id}`}
-                        aria-label={`View ${trip.title}`}
-                    >
-                        <ArrowRight size={17} />
-                    </a>
-                </div>
-            </div>
-        </article>
-    );
-}
+export default function TripsPage() {
+    const tr = useTranslations("Trips");
+    const locale = useLocale();
+    const cities = tr.raw("cities") as City[];
 
-export function TripsPage() {
+    const router = useRouter();
+
     const [query, setQuery] = useState("");
-    const [submitted, setSubmitted] = useState("");
-    const filteredTrips = useMemo(() => {
-        const normalized = submitted.trim().toLowerCase();
-        if (!normalized) return trips;
-        return trips.filter((trip) =>
-            [
-                trip.title,
-                trip.location,
-                trip.category,
-                trip.description,
-                ...trip.keywords,
-            ]
-                .join(" ")
-                .toLowerCase()
-                .includes(normalized),
-        );
-    }, [submitted]);
 
-    const clearSearch = () => {
-        setQuery("");
-        setSubmitted("");
+    const filteredCities = useMemo(() => {
+        const q = query.trim().toLowerCase();
+        return cities.filter(
+            ({ name }) => !q || name.toLowerCase().includes(q),
+        );
+    }, [cities, query]);
+
+    const handleSearchSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+
+        router.push(
+            `/${locale}/trips/search?text=${encodeURIComponent(query)}`,
+        );
     };
 
     return (
-        <main id="top" className="museum-page">
-            <section className="hero" aria-labelledby="hero-title">
-                <div className="hero-art" />
-                <div className="hero-lines" />
-                <div className="content-wrap hero-content">
-                    <h1 id="hero-title" className="">
-                        Explore Egypt
-                        <br />
-                        <em>One Journey at a Time</em>
-                    </h1>
-                    <p className="hero-copy">
-                        Discover curated trips that take you through
-                        Egypt&apos;s most iconic museums and heritage sites.
-                        Whether you have a day or a weekend, find the perfect
-                        journey for you.
-                    </p>
-                </div>
-            </section>
-
-            <div className="content-wrap search-wrap">
-                <form
-                    className="search-bar"
-                    onSubmit={(event) => {
-                        event.preventDefault();
-                        setSubmitted(query);
-                    }}
-                >
-                    <Search size={21} aria-hidden="true" />
-                    <label className="sr-only" htmlFor="trip-search">
-                        Search trips
-                    </label>
-                    <input
-                        id="trip-search"
-                        value={query}
-                        onChange={(event) => setQuery(event.target.value)}
-                        placeholder="Search for a trip, museum, or destination..."
+        <main
+            dir={locale === "ar" ? "rtl" : "ltr"}
+            className="min-h-screen bg-[#050707] text-[#E8E2D8]"
+        >
+            <div className="mx-auto max-w-500">
+                <section className="relative min-h-120 overflow-hidden bg-[#101412] lg:min-h-135">
+                    <div
+                        className="absolute inset-0 bg-cover bg-center"
+                        style={{ backgroundImage: `url(${heroImage})` }}
+                        aria-hidden="true"
                     />
-                    <button type="submit" aria-label="Submit search">
-                        <ArrowRight size={21} />
-                    </button>
-                </form>
+                    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,7,.22)_0%,rgba(5,7,7,.32)_30%,rgba(5,7,7,1)_100%)]" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,transparent_0%,rgba(5,7,7,.2)_55%,rgba(5,7,7,.65)_100%)]" />
+
+                    <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-5 pb-12 pt-14 text-center sm:pt-20 lg:pt-24">
+                        <p className="mb-4 text-xs font-medium tracking-[.28em] text-[#E0BD86]">
+                            {tr("tagline")}
+                        </p>
+                        <h1 className="max-w-2xl text-4xl font-semibold leading-[1.25] drop-shadow-lg sm:text-5xl lg:text-6xl">
+                            {tr("heroTitle")}
+                        </h1>
+                        <p className="mt-5 text-sm text-[#E8E2D8]/70 sm:text-base">
+                            {tr("heroSubtitle")}
+                        </p>
+
+                        <form
+                            onSubmit={handleSearchSubmit}
+                            className="mt-9 flex w-full max-w-2xl flex-col items-stretch gap-2 rounded-[28px] border border-white/30 bg-[#f7f2eb]/95 p-2 text-[#101412] shadow-2xl backdrop-blur-xl sm:flex-row sm:items-center sm:gap-0 sm:p-1.5"
+                        >
+                            <div className="flex min-h-12 flex-1 items-center gap-3 px-4">
+                                <Search className="size-4 shrink-0 text-[#705337]" />
+                                <input
+                                    type="text"
+                                    value={query}
+                                    onChange={(e) => setQuery(e.target.value)}
+                                    placeholder={tr("searchPlaceholder")}
+                                    aria-label={tr("searchPlaceholder")}
+                                    className="w-full bg-transparent text-sm outline-none placeholder:text-[#101412]/45"
+                                />
+                            </div>
+
+                            <button
+                                type="submit"
+                                aria-label={tr("explore")}
+                                className="flex size-12 shrink-0 items-center justify-center self-end rounded-full bg-[#C5A06A] text-[#050707] transition hover:bg-[#E0BD86] sm:self-auto cursor-pointer"
+                            >
+                                <Search className="size-5" />
+                            </button>
+                        </form>
+
+                        <div className="mt-7 flex items-center gap-3 text-sm text-[#E8E2D8]/60">
+                            <span className="h-px w-8 bg-[#E8E2D8]/30" />
+                            {tr("filterBy")}
+                            <span className="h-px w-8 bg-[#E8E2D8]/30" />
+                        </div>
+                    </div>
+                </section>
+
+                <section
+                    id="governorates"
+                    className="px-5 pb-12 pt-6 sm:px-10 lg:px-14"
+                >
+                    <div className="mb-5 flex items-center justify-between">
+                        <h2 className="text-xl font-semibold">
+                            {tr("popular")}
+                        </h2>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
+                        {filteredCities.map(({ name, image }) => {
+                            return (
+                                <button
+                                    key={name}
+                                    type="button"
+                                    onClick={() =>
+                                        router.push(
+                                            `/${locale}/trips/search?text=${encodeURIComponent(
+                                                name,
+                                            )}`,
+                                        )
+                                    }
+                                    className="group relative min-h-40 overflow-hidden rounded-xl border border-white/10 bg-[#101412]/80 text-start transition hover:-translate-y-1 hover:border-[#C5A06A]/70 sm:min-h-44 cursor-pointer"
+                                >
+                                    <div
+                                        className="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105"
+                                        style={{
+                                            backgroundImage: `url(${image})`,
+                                        }}
+                                        aria-hidden="true"
+                                    />
+                                    <div className="absolute inset-0 bg-linear-to-t from-[#050707] via-[#050707]/30 to-transparent" />
+                                    <div className="relative flex h-full min-h-40 flex-col justify-end p-3 sm:min-h-44">
+                                        <span className="text-sm font-semibold">
+                                            {name}
+                                        </span>
+                                        <span className="mt-2 flex size-7 items-center justify-center rounded-full border border-white/20 bg-white/10 transition group-hover:bg-[#C5A06A] group-hover:text-[#050707] ltr:rotate-180">
+                                            <ArrowLeft className="size-4" />
+                                        </span>
+                                    </div>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </section>
             </div>
-
-            <section
-                className="content-wrap trips-section"
-                aria-labelledby="featured-title"
-            >
-                <div className="section-heading">
-                    <h2 id="featured-title">Featured Trips</h2>
-                    <span />
-                    <button onClick={clearSearch}>
-                        View All Trips <ArrowRight size={16} />
-                    </button>
-                </div>
-                {submitted && (
-                    <div className="search-status">
-                        <span>Showing results for “{submitted}”</span>
-                        <button onClick={clearSearch}>
-                            <X size={14} /> Clear search
-                        </button>
-                    </div>
-                )}
-                {filteredTrips.length ? (
-                    <div className="trip-grid">
-                        {filteredTrips.map((trip) => (
-                            <TripCard key={trip.id} trip={trip} />
-                        ))}
-                    </div>
-                ) : (
-                    <div className="empty-state">
-                        <Search size={28} />
-                        <p>No trips found. Try another destination.</p>
-                        <button onClick={clearSearch}>View all trips</button>
-                    </div>
-                )}
-            </section>
-
-            <section className="content-wrap ai-banner">
-                <div className="compass">
-                    <Compass size={34} />
-                </div>
-                <div>
-                    <h2>Not sure where to go?</h2>
-                    <p>
-                        Let our AI assistant suggest the perfect trip for you
-                        <br className="desktop-only" /> based on your interests
-                        and time.
-                    </p>
-                    <a href="#ai-assistant" className="outline-button">
-                        Get a Personalized Trip <ArrowRight size={15} />
-                    </a>
-                </div>
-                <div className="banner-art" />
-            </section>
-
-            <footer className="site-footer">
-                <div className="content-wrap footer-inner">
-                    <Brand />
-                    <div className="footer-links">
-                        <a href="#about">About Us</a>
-                        <a href="#contact">Contact</a>
-                        <a href="#faq">FAQ</a>
-                        <a href="#privacy">Privacy Policy</a>
-                    </div>
-                    <div className="socials">
-                        <a href="#facebook" aria-label="Facebook">
-                            f
-                        </a>
-                        <a href="#instagram" aria-label="Instagram">
-                            ◎
-                        </a>
-                        <a href="#youtube" aria-label="Youtube">
-                            ▶
-                        </a>
-                        <a href="#x" aria-label="X">
-                            <X size={16} />
-                        </a>
-                    </div>
-                </div>
-            </footer>
         </main>
     );
 }

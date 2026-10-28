@@ -4,7 +4,7 @@
         { "href": "/trips", "title": "Journeys" },
         { "href": "/museum-education", "title": "Museum Education" },
         { "href": "/museums", "title": "Museums" },
-        { "href": "/monuments", "title": "Monuments" }
+        { "href": "/artifacts", "title": "Museums & Artifacts" }
     ],
     "Header": {
         "eyebrow": ["Explore", "Discover", "Preserve"],
@@ -109,5 +109,239 @@
     "Closing": {
         "closingA": "Preserving the Past.",
         "closingB": "Empowering the Future."
+    },
+    "Trips": {
+        "tagline": "Your Journey into Egypt's History",
+        "heroTitle": "Discover Egypt Through Its Museums and Landmarks",
+        "searchPlaceholder": "Search for a governorate or trip...",
+        "allGovernorates": "All Governorates",
+        "date": "Any Date",
+        "filterBy": "Explore Trips by Governorate",
+        "popular": "Destinations Worth Discovering",
+        "categories": {
+            "history": "Journeys Through History",
+            "museums": "Museum Tours",
+            "heritage": "Heritage Landmarks",
+            "culture": "Culture and Civilization"
+        },
+        "resultsFor": "Search results for",
+        "allTrips": "All trips",
+        "tripType": "Trip type",
+        "history": "History",
+        "nature": "Nature",
+        "entertainment": "Entertainment",
+        "sortBy": "Sort by",
+        "recommended": "Recommended",
+        "days": "days",
+        "day": "One day",
+        "daysCount": "Two days",
+        "explore": "Explore trip",
+        "stops": "stops",
+        "heroImageAlt": "An Egyptian archaeological site at sunset",
+        "heroEyebrow": "HAND-PICKED TRIPS",
+        "heroTitleLine1": "Discover the story of",
+        "heroTitleHighlight": "every place",
+        "heroSubtitle": "Trips that take you to the heart of history and give you moments worth telling.",
+        "featuredBadge": "Featured trip",
+        "listLabel": "Trips list",
+        "noResults": "No trips match your search",
+
+        "cities": [
+            {
+                "name": "Cairo",
+                "image": "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Giza",
+                "image": "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Alexandria",
+                "image": "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Port Said",
+                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Suez",
+                "image": "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Damietta",
+                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Dakahlia",
+                "image": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Sharqia",
+                "image": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Qalyubia",
+                "image": "https://images.unsplash.com/photo-1441974231531-c6227db76e6?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Kafr El Sheikh",
+                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Gharbia",
+                "image": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Monufia",
+                "image": "https://images.unsplash.com/photo-1441974231531-c6227db76e6?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Beheira",
+                "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Ismailia",
+                "image": "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Beni Suef",
+                "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Faiyum",
+                "image": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Minya",
+                "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Asyut",
+                "image": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Sohag",
+                "image": "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Qena",
+                "image": "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Luxor",
+                "image": "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Aswan",
+                "image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Red Sea",
+                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "New Valley",
+                "image": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "Matrouh",
+                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "North Sinai",
+                "image": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                "name": "South Sinai",
+                "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+            }
+        ]
+    },
+    "TripDetails": {
+        "stationOf": "Stop {current} of {total}",
+        "showOnMap": "Show on map",
+        "categories": {
+            "museum": "Museum",
+            "landmark": "Landmark / Archaeological site",
+            "restaurant": "Restaurant",
+            "cafe": "Café",
+            "park": "Public park",
+            "beach": "Beach / Corniche",
+            "sweets": "Sweets shop",
+            "rest_stop": "Rest stop",
+            "supermarket": "Supermarket",
+            "mall": "Shopping mall",
+            "hotel": "Hotel / Accommodation",
+            "other": "Other",
+            "unknown": "Item ({key})"
+        },
+        "hero": {
+            "breadcrumbLabel": "Breadcrumb",
+            "trips": "Trips",
+            "badge": "Discovery trip",
+            "eyebrow": "EXPLORE THE JOURNEY",
+            "stops": "Stops",
+            "stopsCount": "{count} stops",
+            "distance": "Distance",
+            "distanceValue": "≈ {km} km",
+            "start": "Start the journey",
+            "explore": "Explore the stops"
+        },
+        "progress": {
+            "label": "Journey progress"
+        },
+        "controls": {
+            "groupLabel": "Journey playback controls",
+            "prev": "Previous stop",
+            "next": "Next stop",
+            "pause": "Pause",
+            "play": "Play journey"
+        },
+        "legend": {
+            "title": "Map legend",
+            "route": "Route travelled"
+        },
+        "map": {
+            "fallbackLabel": "Illustrative map of the journey route",
+            "regionLabel": "Interactive map of the journey route in Luxor",
+            "loading": "Loading map…",
+            "errorFallback": "The geographic map couldn't be loaded — showing an illustrative route map instead.",
+            "tilesFailed": "Map imagery couldn't be loaded — locations and route are still accurate.",
+            "zoomIn": "Zoom in",
+            "zoomOut": "Zoom out",
+            "reset": "Reset map",
+            "playingAnnounce": "Journey is playing"
+        },
+        "details": {
+            "galleryLabel": "Stop photo gallery",
+            "period": "Historical period",
+            "showDetails": "View details",
+            "openInGoogleMaps": "Open in Google Maps"
+        },
+        "immersion": {
+            "viewImage": "View image {number}: {alt}",
+            "sectionLabel": "Stop {number} — A closer look",
+            "location": "Location",
+            "type": "Type",
+            "period": "Period"
+        },
+        "info": {
+            "label": "Practical information",
+            "title": "Before you set off",
+            "stopsCount": "Number of stops",
+            "approxDistance": "Approximate distance",
+            "linkMonuments": "Ministry of Tourism & Antiquities — Archaeological sites",
+            "linkUnesco": "UNESCO — Ancient Thebes with its Necropolis",
+            "visitOrder": "Visit order"
+        },
+        "page": {
+            "mapLabel": "Interactive map",
+            "mapTitle": "Discover the stops",
+            "mapNote": "The locations on the map are real, connected by an illustrative route.",
+            "timelineLabel": "The discovery journey",
+            "timelineTitle": "Journey stops",
+            "immersionAria": "A closer look at the selected stop",
+            "infoAria": "Practical information about the trip"
+        }
     }
 }

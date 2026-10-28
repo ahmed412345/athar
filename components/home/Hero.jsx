@@ -59,12 +59,11 @@ const PINS = [
     { id: "abusimbel", lng: 31.62, lat: 22.34, category: "Site" },
 ];
 
-
-
 function HeroSearch({ placeholder }) {
     const [q, setQ] = useState("");
     const router = useRouter();
     const timeoutRef = useRef(null);
+    const local = useLocale();
 
     // تنظيف التايمر عند مغادرة المكون (Unmount)
     useEffect(() => {
@@ -77,7 +76,6 @@ function HeroSearch({ placeholder }) {
 
     const handleSearch = () => {
         const trimmedTerm = q.trim();
-        if (!trimmedTerm) return;
 
         // إلغاء أي تايمر سابق لو وُجد
         if (timeoutRef.current) {
@@ -86,7 +84,9 @@ function HeroSearch({ placeholder }) {
 
         // الانتظار لمدة نصف ثانية ثم الانتقال باستخدام router.push
         timeoutRef.current = setTimeout(() => {
-            router.push(`/search?text=${encodeURIComponent(trimmedTerm)}`);
+            router.push(
+                `${local}/artifacts?text=${encodeURIComponent(trimmedTerm)}`,
+            );
         }, 500);
     };
 

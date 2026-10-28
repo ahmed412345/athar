@@ -15,6 +15,7 @@ import { getLocalizedTrip } from "@/lib/getLocalizedTrip";
 import { C } from "@/lib/colors";
 import {
     ArrowLeft,
+    ArrowRight,
     ChevronLeft,
     ChevronRight,
     Compass,
@@ -33,78 +34,62 @@ import {
 } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 
 const displayFont = Amiri({
-    subsets: ["arabic"],
+    subsets: ["arabic", "latin"],
     weight: ["400", "700"],
     variable: "--mm-display",
 });
 const bodyFont = IBM_Plex_Sans_Arabic({
-    subsets: ["arabic"],
+    subsets: ["arabic", "latin"],
     weight: ["300", "400", "500", "600"],
     variable: "--mm-body",
 });
-
-
 
 /* ------------------------------------------------------------------ */
 /* Sample itinerary data — replace with the finalized trip when ready. */
 /* Coordinates are the real locations of each site in Luxor.           */
 /* ------------------------------------------------------------------ */
 
-// تعريف الألوان كمتغيرات منفصلة (يمكنك تعديلها حسب رغبتك)
 const categoryColors = {
-    museum: "#D4AF37", // ذهبي
-    landmark: "#CD7F32", // برونزي / أثري
-    restaurant: "#FF6B6B", // أحمر دافئ للمطاعم
-    cafe: "#A0522D", // بني / قهوة
-    park: "#2E8B57", // أخضر طبيعي للحدائق
-    beach: "#00CED1", // تركواز / بحر
-    sweets: "#FF69B4", // زهري / حلويات
-    rest_stop: "#4682B4", // أزرق هادئ للاستراحات
-    supermarket: "#3CB371", // أخضر فاتح للمتاجر
-    mall: "#9370DB", // بنفسجي للمولات
-    hotel: "#FF8C00", // برتقالي دافئ للفنادق
-    other: "#808080", // رمادي للخيارات الأخرى
+    museum: "#D4AF37",
+    landmark: "#CD7F32",
+    restaurant: "#FF6B6B",
+    cafe: "#A0522D",
+    park: "#2E8B57",
+    beach: "#00CED1",
+    sweets: "#FF69B4",
+    rest_stop: "#4682B4",
+    supermarket: "#3CB371",
+    mall: "#9370DB",
+    hotel: "#FF8C00",
+    other: "#808080",
 };
 
-// كائن التصنيفات المحدث
-const baseCategory = {
-    museum: { label: "متحف", color: categoryColors.museum },
-    landmark: { label: "معلم سياحي / أثري", color: categoryColors.landmark },
-    restaurant: { label: "مطعم", color: categoryColors.restaurant },
-    cafe: { label: "مقهى / كافيه", color: categoryColors.cafe },
-    park: { label: "حديقة عامة", color: categoryColors.park },
-    beach: { label: "شاطئ / كورنيش", color: categoryColors.beach },
-    sweets: { label: "متجر حلوى", color: categoryColors.sweets },
-    rest_stop: { label: "استراحة", color: categoryColors.rest_stop },
-    supermarket: { label: "سوبر ماركت", color: categoryColors.supermarket },
-    mall: { label: "مركز تسوق / مول", color: categoryColors.mall },
-    hotel: { label: "فندق / مكان إقامة", color: categoryColors.hotel },
-    other: { label: "أخرى", color: categoryColors.other },
-};
+const CATEGORY_KEYS = Object.keys(categoryColors);
 
-// استخدام Proxy لجعل أي مفتاح غير موجود يرجع عنصراً افتراضياً
-const CATEGORY = new Proxy(baseCategory, {
-    get(target, prop) {
-        // إذا كان المفتاح موجوداً، أرجعه
-        if (prop in target) {
-            return target[prop];
-        }
-        // وإلا، أنشئ عنصراً افتراضياً بناءً على المفتاح الذي طلبه المستخدم
-        return {
-            label: `عنصر (${prop})`,
-            color: C.champagne, // لون افتراضي
-        };
-    },
-});
+// اللون فقط (بدون ترجمة) — يستخدم في الأماكن غير المرتبطة بـ React
+const getCategoryColor = (key) => categoryColors[key] ?? C.champagne;
+
+// Hook يرجّع دالة: (key) => { label, color } مترجمة حسب اللغة
+function useCategory() {
+    const t = useTranslations("TripDetails");
+    return (key) => ({
+        label: CATEGORY_KEYS.includes(key)
+            ? t(`categories.${key}`)
+            : t("categories.unknown", { key }),
+        color: getCategoryColor(key),
+    });
+}
+
 /* ------------------------------ Utilities ----------------------------- */
 
-const pad = n => String(n).padStart(2, "0");
+const pad = (n) => String(n).padStart(2, "0");
 
 function haversineKm(a, b) {
     const R = 6371;
-    const toRad = d => (d * Math.PI) / 180;
+    const toRad = (d) => (d * Math.PI) / 180;
     const dLat = toRad(b[0] - a[0]);
     const dLng = toRad(b[1] - a[1]);
     const h =
@@ -129,16 +114,13 @@ function routePoint(legs, stops, p) {
             seg: 0,
         };
 
-    // تحديد رقم المرحلة الحالية (seg) والتقدم داخلها (t من 0 إلى 1)
     const normalizedP = Math.max(0, Math.min(totalStops - 1, p));
     const seg = Math.min(Math.floor(normalizedP), totalStops - 2);
-    const t = normalizedP - seg; // القيمة من 0 إلى 1 للمرحلة الحالية فقط
+    const t = normalizedP - seg;
 
-    // جلب نقاط الشارع الخاصة بهذه المرحلة فقط
     const legPoints = legs[seg] || [stops[seg].coords, stops[seg + 1].coords];
     const totalPoints = legPoints.length;
 
-    // إسقاط التقدم (t) على نقاط هذه المرحلة بدقة تامة
     const pointIndexFloat = t * (totalPoints - 1);
     const pIndex = Math.floor(pointIndexFloat);
     const subT = pointIndexFloat - pIndex;
@@ -159,7 +141,7 @@ function routePoint(legs, stops, p) {
     };
 }
 
-const subscribeReducedMotion = cb => {
+const subscribeReducedMotion = (cb) => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     mq.addEventListener("change", cb);
     return () => mq.removeEventListener("change", cb);
@@ -181,9 +163,6 @@ function scrollIntoViewIfNeeded(el) {
 }
 
 /* --------------------------- Journey player --------------------------- */
-/* Position `p` runs from 0 to n-1 along the ordered route. It lives in a  */
-/* ref and is broadcast to subscribers so the page does not re-render on   */
-/* every animation frame.                                                  */
 
 function useJourneyPlayer(count, reducedMotion) {
     const [selected, setSelected] = useState(0);
@@ -199,11 +178,11 @@ function useJourneyPlayer(count, reducedMotion) {
     reducedRef.current = reducedMotion;
 
     const emit = useCallback(() => {
-        listenersRef.current.forEach(fn => fn(pRef.current));
+        listenersRef.current.forEach((fn) => fn(pRef.current));
     }, []);
 
     const tick = useCallback(
-        now => {
+        (now) => {
             const last = lastRef.current ?? now;
             const dt = Math.min(0.05, (now - last) / 1000);
             lastRef.current = now;
@@ -219,8 +198,6 @@ function useJourneyPlayer(count, reducedMotion) {
             if (p !== target) {
                 const reduced = reducedRef.current;
 
-                // تعديل السرعة لتكون سلسة وثابتة على طول المسافة
-                // إذا كانت الرحلة تعمل (playing)، نجعل السرعة تعتمد على الزمن (مثلاً قطع المسافة في ثوانٍ معدودة لكل محطة)
                 const travelSpeed = playingRef.current
                     ? reduced
                         ? 0.25
@@ -246,7 +223,7 @@ function useJourneyPlayer(count, reducedMotion) {
                         rafRef.current = null;
                         return;
                     }
-                    dwellUntilRef.current = now + 1300; // وقت التوقف عند المحطة
+                    dwellUntilRef.current = now + 1300;
                     targetRef.current = target + 1;
                 } else {
                     rafRef.current = null;
@@ -273,7 +250,7 @@ function useJourneyPlayer(count, reducedMotion) {
     );
 
     const goTo = useCallback(
-        index => {
+        (index) => {
             const i = Math.max(0, Math.min(count - 1, index));
             playingRef.current = false;
             setPlaying(false);
@@ -308,7 +285,7 @@ function useJourneyPlayer(count, reducedMotion) {
         targetRef.current = pRef.current;
     }, []);
 
-    const subscribe = useCallback(fn => {
+    const subscribe = useCallback((fn) => {
         listenersRef.current.add(fn);
         fn(pRef.current);
         return () => listenersRef.current.delete(fn);
@@ -417,10 +394,12 @@ function Logo() {
     );
 }
 
-
 /* -------------------------------- Hero -------------------------------- */
 
 function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
+    const t = useTranslations("TripDetails");
+    const local = useLocale();
+    const isRtl = local === "ar";
     const imgRef = useRef(null);
     useEffect(() => {
         if (reducedMotion) return;
@@ -441,13 +420,19 @@ function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
     }, [reducedMotion]);
 
     const stats = [
-        { icon: MapPin, label: "المحطات", value: `${TRIP.stops.length} محطات` },
+        {
+            icon: MapPin,
+            label: t("hero.stops"),
+            value: t("hero.stopsCount", { count: TRIP.stops.length }),
+        },
         {
             icon: Route,
-            label: "المسافة",
-            value: `≈ ${distanceKm.toFixed(1)} كم`,
+            label: t("hero.distance"),
+            value: t("hero.distanceValue", { km: distanceKm.toFixed(1) }),
         },
     ];
+
+    const StartArrow = isRtl ? ArrowLeft : ArrowRight;
 
     return (
         <section
@@ -468,18 +453,25 @@ function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
                         className="object-cover object-center"
                     />
                 </div>
-                <div className="absolute inset-0 bg-linear-to-l from-[#050707] via-[#050707]/75 to-[#050707]/10" />
+                {isRtl ? (
+                    <div className="absolute inset-0 bg-linear-to-l from-[#050707] via-[#050707]/75 to-[#050707]/10" />
+                ) : (
+                    <div className="absolute inset-0 bg-linear-to-r from-[#050707] via-[#050707]/75 to-[#050707]/10" />
+                )}
                 <div className="absolute inset-0 bg-linear-to-t from-[#050707] via-transparent to-[#050707]/50" />
             </div>
 
             <div className="mx-auto flex min-h-[48vh] max-w-8xl flex-col justify-center px-5 py-14 lg:min-h-[52vh] lg:px-10">
                 <nav
-                    aria-label="مسار التنقل"
+                    aria-label={t("hero.breadcrumbLabel")}
                     className="mm-rise mb-6 text-xs text-[#AAA9A3]"
                     style={{ animationDelay: "0ms" }}
                 >
-                    <Link href="/trips" className="hover:text-[#E0BD86]">
-                        الرحلات
+                    <Link
+                        href={`/${local}/trips`}
+                        className="hover:text-[#E0BD86]"
+                    >
+                        {t("hero.trips")}
                     </Link>
                     <span className="mx-2 text-[#705337]">/</span>
                     <span className="text-[#E8E2D8]">{TRIP.subtitle}</span>
@@ -489,10 +481,10 @@ function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
                     className="mm-rise text-xs tracking-[0.3em] text-[#C5A06A]"
                     style={{ animationDelay: "80ms" }}
                 >
-                    رحلة استكشافية
+                    {t("hero.badge")}
                     <span className="mx-2 text-[#705337]">·</span>
                     <span dir="ltr" className="tracking-[0.35em]">
-                        EXPLORE THE JOURNEY
+                        {t("hero.eyebrow")}
                     </span>
                 </p>
 
@@ -547,9 +539,13 @@ function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
                     style={{ animationDelay: "720ms" }}
                 >
                     <GoldButton onClick={onStart}>
-                        ابدأ الرحلة
-                        <ArrowLeft
-                            className="size-4 transition-transform duration-300 group-hover:-translate-x-1"
+                        {t("hero.start")}
+                        <StartArrow
+                            className={`size-4 transition-transform duration-300 ${
+                                isRtl
+                                    ? "group-hover:-translate-x-1"
+                                    : "group-hover:translate-x-1"
+                            }`}
                             aria-hidden="true"
                         />
                     </GoldButton>
@@ -559,7 +555,7 @@ function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
                         className="group inline-flex items-center gap-2 text-sm text-[#E8E2D8] transition-colors hover:text-[#E0BD86] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E0BD86]"
                     >
                         <span className="border-b border-[#705337] pb-0.5 transition-colors group-hover:border-[#C5A06A]">
-                            استكشف المحطات
+                            {t("hero.explore")}
                         </span>
                     </button>
                 </div>
@@ -588,7 +584,7 @@ const VEHICLE_SVG = `
 </svg>`;
 
 function pinHtml(stop, index, active, flash) {
-    const color = CATEGORY[stop.category].color;
+    const color = getCategoryColor(stop.category);
     return `<div class="mm-pin${active ? " is-active" : ""}${flash ? " is-flash" : ""}" style="--pin:${color}">
     <span class="mm-pin-ring"></span>
     <span class="mm-pin-body">${index + 1}</span>
@@ -597,10 +593,11 @@ function pinHtml(stop, index, active, flash) {
 }
 
 function TripProgress({ subscribe, count, selected }) {
+    const t = useTranslations("TripDetails");
     const barRef = useRef(null);
     useEffect(
         () =>
-            subscribe(p => {
+            subscribe((p) => {
                 if (barRef.current)
                     barRef.current.style.transform = `scaleX(${p / (count - 1)})`;
             }),
@@ -609,9 +606,9 @@ function TripProgress({ subscribe, count, selected }) {
     return (
         <div className="pointer-events-auto rounded-sm border border-[#705337]/60 bg-[#050707]/85 px-4 py-3 backdrop-blur-md">
             <div className="flex items-center justify-between gap-6 text-xs">
-                <span className="text-[#AAA9A3]">تقدّم الرحلة</span>
+                <span className="text-[#AAA9A3]">{t("progress.label")}</span>
                 <span className="text-[#E0BD86]" aria-live="polite">
-                    المحطة {selected + 1} من {count}
+                    {t("stationOf", { current: selected + 1, total: count })}
                 </span>
             </div>
             <div className="mt-2 h-0.5 w-48 overflow-hidden bg-[#E8E2D8]/10">
@@ -626,22 +623,26 @@ function TripProgress({ subscribe, count, selected }) {
 }
 
 function TripPlaybackControls({ player, count }) {
+    const t = useTranslations("TripDetails");
+    const isRtl = useLocale() === "ar";
     const barRef = useRef(null);
     const { subscribe, playing, play, pause, goTo, selected } = player;
     useEffect(
         () =>
-            subscribe(p => {
+            subscribe((p) => {
                 if (barRef.current)
                     barRef.current.style.transform = `scaleX(${p / (count - 1)})`;
             }),
         [subscribe, count],
     );
+    const PrevIcon = isRtl ? ChevronRight : ChevronLeft;
+    const NextIcon = isRtl ? ChevronLeft : ChevronRight;
     const iconBtn =
         "grid size-10 place-items-center rounded-full border border-[#705337] text-[#E8E2D8] transition-colors hover:border-[#C5A06A] hover:text-[#E0BD86] disabled:opacity-30 disabled:hover:border-[#705337] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0BD86]";
     return (
         <div
             role="group"
-            aria-label="التحكم في تشغيل الرحلة"
+            aria-label={t("controls.groupLabel")}
             className="pointer-events-auto w-full max-w-md rounded-sm border border-[#705337]/60 bg-[#050707]/90 p-3 shadow-2xl backdrop-blur-md"
         >
             <div className="flex items-center justify-between gap-3">
@@ -650,10 +651,10 @@ function TripPlaybackControls({ player, count }) {
                     className={iconBtn}
                     onClick={() => goTo(selected - 1)}
                     disabled={selected === 0}
-                    aria-label="المحطة السابقة"
-                    title="المحطة السابقة"
+                    aria-label={t("controls.prev")}
+                    title={t("controls.prev")}
                 >
-                    <ChevronRight className="size-4" aria-hidden="true" />
+                    <PrevIcon className="size-4" aria-hidden="true" />
                 </button>
                 <button
                     type="button"
@@ -663,12 +664,12 @@ function TripPlaybackControls({ player, count }) {
                     {playing ? (
                         <>
                             <Pause className="size-4" aria-hidden="true" />{" "}
-                            إيقاف مؤقت
+                            {t("controls.pause")}
                         </>
                     ) : (
                         <>
-                            <Play className="size-4" aria-hidden="true" /> تشغيل
-                            الرحلة
+                            <Play className="size-4" aria-hidden="true" />{" "}
+                            {t("controls.play")}
                         </>
                     )}
                 </button>
@@ -677,10 +678,10 @@ function TripPlaybackControls({ player, count }) {
                     className={iconBtn}
                     onClick={() => goTo(selected + 1)}
                     disabled={selected === count - 1}
-                    aria-label="المحطة التالية"
-                    title="المحطة التالية"
+                    aria-label={t("controls.next")}
+                    title={t("controls.next")}
                 >
-                    <ChevronLeft className="size-4" aria-hidden="true" />
+                    <NextIcon className="size-4" aria-hidden="true" />
                 </button>
             </div>
             <div
@@ -698,21 +699,22 @@ function TripPlaybackControls({ player, count }) {
 }
 
 function MapLegend() {
+    const t = useTranslations("TripDetails");
     return (
         <div className="pointer-events-auto rounded-sm border border-[#705337]/60 bg-[#050707]/85 p-3 text-xs backdrop-blur-md">
-            <p className="mb-2 text-[#AAA9A3]">دليل الخريطة</p>
+            <p className="mb-2 text-[#AAA9A3]">{t("legend.title")}</p>
             <ul className="space-y-1.5">
-                {Object.entries(CATEGORY).map(([key, c]) => (
+                {CATEGORY_KEYS.map((key) => (
                     <li
                         key={key}
                         className="flex items-center gap-2 text-[#E8E2D8]"
                     >
                         <span
                             className="size-2.5 rounded-full"
-                            style={{ background: c.color }}
+                            style={{ background: categoryColors[key] }}
                             aria-hidden="true"
                         />
-                        {c.label}
+                        {t(`categories.${key}`)}
                     </li>
                 ))}
                 <li className="flex items-center gap-2 text-[#E8E2D8]">
@@ -720,7 +722,7 @@ function MapLegend() {
                         className="h-0.5 w-4 bg-[#16A6A0]"
                         aria-hidden="true"
                     />
-                    المسار المقطوع
+                    {t("legend.route")}
                 </li>
             </ul>
         </div>
@@ -729,13 +731,14 @@ function MapLegend() {
 
 /* Illustrative fallback used only if the map library fails to load. */
 function FallbackRouteMap({ stops, selected, onSelect, subscribe }) {
+    const t = useTranslations("TripDetails");
     const carRef = useRef(null);
     const trailRef = useRef(null);
     const W = 800;
     const H = 560;
     const { project } = useMemo(() => {
-        const lats = stops.map(s => s.coords[0]);
-        const lngs = stops.map(s => s.coords[1]);
+        const lats = stops.map((s) => s.coords[0]);
+        const lngs = stops.map((s) => s.coords[1]);
         const minLat = Math.min(...lats);
         const maxLat = Math.max(...lats);
         const minLng = Math.min(...lngs);
@@ -749,11 +752,11 @@ function FallbackRouteMap({ stops, selected, onSelect, subscribe }) {
             ],
         };
     }, [stops]);
-    const pts = stops.map(s => project(s.coords[0], s.coords[1]));
+    const pts = stops.map((s) => project(s.coords[0], s.coords[1]));
 
     useEffect(
         () =>
-            subscribe(p => {
+            subscribe((p) => {
                 const pos = routePoint(stops, p);
                 const [x, y] = project(pos.lat, pos.lng);
                 if (carRef.current)
@@ -765,7 +768,7 @@ function FallbackRouteMap({ stops, selected, onSelect, subscribe }) {
                     const done = pts.slice(0, pos.seg + 1).concat([[x, y]]);
                     trailRef.current.setAttribute(
                         "points",
-                        done.map(q => q.join(",")).join(" "),
+                        done.map((q) => q.join(",")).join(" "),
                     );
                 }
             }),
@@ -777,7 +780,7 @@ function FallbackRouteMap({ stops, selected, onSelect, subscribe }) {
             viewBox={`0 0 ${W} ${H}`}
             className="size-full"
             role="img"
-            aria-label="خريطة توضيحية لمسار الرحلة"
+            aria-label={t("map.fallbackLabel")}
         >
             <defs>
                 <pattern
@@ -797,7 +800,7 @@ function FallbackRouteMap({ stops, selected, onSelect, subscribe }) {
             <rect width={W} height={H} fill={C.charcoal} />
             <rect width={W} height={H} fill="url(#mm-grid)" />
             <polyline
-                points={pts.map(q => q.join(",")).join(" ")}
+                points={pts.map((q) => q.join(",")).join(" ")}
                 fill="none"
                 stroke={C.gold}
                 strokeOpacity="0.6"
@@ -821,6 +824,7 @@ function FallbackRouteMap({ stops, selected, onSelect, subscribe }) {
             {stops.map((s, i) => {
                 const [x, y] = pts[i];
                 const active = i === selected;
+                const color = getCategoryColor(s.category);
                 return (
                     <g
                         key={s.id}
@@ -830,15 +834,15 @@ function FallbackRouteMap({ stops, selected, onSelect, subscribe }) {
                         aria-label={`${i + 1}. ${s.name}`}
                         className="cursor-pointer focus:outline-none"
                         onClick={() => onSelect(i)}
-                        onKeyDown={e =>
+                        onKeyDown={(e) =>
                             (e.key === "Enter" || e.key === " ") &&
                             (e.preventDefault(), onSelect(i))
                         }
                     >
                         <circle
                             r={active ? 20 : 15}
-                            fill={active ? CATEGORY[s.category].color : C.black}
-                            stroke={CATEGORY[s.category].color}
+                            fill={active ? color : C.black}
+                            stroke={color}
                             strokeWidth="2"
                         />
                         <text
@@ -872,6 +876,7 @@ function InteractiveJourneyMap({
     routeLatlngs,
     legs,
 }) {
+    const t = useTranslations("TripDetails");
     const containerRef = useRef(null);
     const mapRef = useRef(null);
     const markersRef = useRef([]);
@@ -889,7 +894,7 @@ function InteractiveJourneyMap({
         let cancelled = false;
         let map;
         import("leaflet")
-            .then(mod => {
+            .then((mod) => {
                 const L = mod.default ?? mod;
                 if (cancelled || !containerRef.current) return;
                 map = L.map(containerRef.current, {
@@ -899,7 +904,6 @@ function InteractiveJourneyMap({
                 });
                 mapRef.current = map;
 
-                // const latlngs = stops.map(s => s.coords);
                 const latlngs = routeLatlngs;
 
                 boundsRef.current = L.latLngBounds(latlngs);
@@ -980,8 +984,7 @@ function InteractiveJourneyMap({
 
     useEffect(() => {
         if (status !== "ready") return;
-        return subscribe(p => {
-            // 1. حساب موقع السيارة بدقة باستخدام المراحل (legs) والمحطات (stops)
+        return subscribe((p) => {
             const pos = routePoint(legs, stops, p);
 
             carRef.current?.setLatLng([pos.lat, pos.lng]);
@@ -997,36 +1000,31 @@ function InteractiveJourneyMap({
                 el.style.transform = `rotate(${h}deg)`;
             }
 
-            // 2. تحديث خط الأثر (Trail) بناءً على المرحلة الحالية والتقدم (p) بدقة تامة
             const totalStops = stops.length;
             const normalizedP = Math.max(0, Math.min(totalStops - 1, p));
             const currentSeg = Math.min(
                 Math.floor(normalizedP),
                 totalStops - 2,
             );
-            const t = normalizedP - currentSeg; // التقدم داخل المرحلة الحالية (من 0 إلى 1)
+            const tt = normalizedP - currentSeg;
 
-            // جمع كل النقاط من بداية الرحلة وحتى بداية المرحلة الحالية
             let currentTrailCoords = [];
             for (let i = 0; i < currentSeg; i++) {
                 if (legs[i]) currentTrailCoords.push(...legs[i]);
             }
 
-            // إضافة جزء من نقاط المرحلة الحالية بناءً على تقدم السيارة (t)
             const activeLeg = legs[currentSeg] || [
                 stops[currentSeg].coords,
                 stops[currentSeg + 1].coords,
             ];
-            const subIndex = Math.floor(t * (activeLeg.length - 1));
+            const subIndex = Math.floor(tt * (activeLeg.length - 1));
 
             for (let j = 0; j <= subIndex; j++) {
                 currentTrailCoords.push(activeLeg[j]);
             }
 
-            // وضع موقع السيارة الحالي كآخر نقطة في الخط ليلتصق بها تماماً
             currentTrailCoords.push([pos.lat, pos.lng]);
 
-            // تحديث خط الأثر على الخريطة
             trailRef.current?.setLatLngs(currentTrailCoords);
         });
     }, [status, subscribe, legs, stops]);
@@ -1078,14 +1076,14 @@ function InteractiveJourneyMap({
                 <FallbackRouteMap
                     stops={stops}
                     selected={selected}
-                    onSelect={i => onSelect(i, { flash: false })}
+                    onSelect={(i) => onSelect(i, { flash: false })}
                     subscribe={subscribe}
                 />
             ) : (
                 <div
                     ref={containerRef}
                     className="absolute inset-0"
-                    aria-label="خريطة تفاعلية لمسار الرحلة في الأقصر"
+                    aria-label={t("map.regionLabel")}
                     role="region"
                 />
             )}
@@ -1097,7 +1095,7 @@ function InteractiveJourneyMap({
                             className="size-5 animate-spin text-[#C5A06A] [animation-duration:3s]"
                             aria-hidden="true"
                         />
-                        جارٍ تحميل الخريطة…
+                        {t("map.loading")}
                     </div>
                 </div>
             )}
@@ -1117,8 +1115,8 @@ function InteractiveJourneyMap({
                 <p className="absolute inset-x-3 top-20 z-[1000] mx-auto w-fit rounded-sm border border-[#705337] bg-[#050707]/90 px-3 py-2 text-xs text-[#E0BD86]">
                     <Info className="me-1 inline size-3.5" aria-hidden="true" />
                     {status === "error"
-                        ? "تعذّر تحميل الخريطة الجغرافية — تُعرض خريطة توضيحية للمسار."
-                        : "تعذّر تحميل صور الخريطة — المواقع والمسار ما زالا دقيقين."}
+                        ? t("map.errorFallback")
+                        : t("map.tilesFailed")}
                 </p>
             )}
 
@@ -1128,7 +1126,7 @@ function InteractiveJourneyMap({
                         type="button"
                         className={ctrlBtn}
                         onClick={() => mapRef.current?.zoomIn()}
-                        aria-label="تكبير"
+                        aria-label={t("map.zoomIn")}
                     >
                         <Plus className="size-4" aria-hidden="true" />
                     </button>
@@ -1136,7 +1134,7 @@ function InteractiveJourneyMap({
                         type="button"
                         className={ctrlBtn}
                         onClick={() => mapRef.current?.zoomOut()}
-                        aria-label="تصغير"
+                        aria-label={t("map.zoomOut")}
                     >
                         <Minus className="size-4" aria-hidden="true" />
                     </button>
@@ -1144,7 +1142,7 @@ function InteractiveJourneyMap({
                         type="button"
                         className={ctrlBtn}
                         onClick={reset}
-                        aria-label="إعادة ضبط الخريطة"
+                        aria-label={t("map.reset")}
                     >
                         <RotateCcw className="size-4" aria-hidden="true" />
                     </button>
@@ -1157,7 +1155,7 @@ function InteractiveJourneyMap({
 
             {playing && (
                 <span className="sr-only" aria-live="polite">
-                    جارٍ تشغيل الرحلة
+                    {t("map.playingAnnounce")}
                 </span>
             )}
         </div>
@@ -1166,15 +1164,12 @@ function InteractiveJourneyMap({
 
 /* --------------------------- Details panel ---------------------------- */
 
-function DestinationDetailsPanel({
-    stop,
-    index,
-    total,
-    onShowDetails,
-}) {
+function DestinationDetailsPanel({ stop, index, total, onShowDetails }) {
+    const t = useTranslations("TripDetails");
+    const getCategory = useCategory();
     const [imageIndex, setImageIndex] = useState(0);
     const image = stop.images[imageIndex];
-    const cat = CATEGORY[stop.category];
+    const cat = getCategory(stop.category);
     return (
         <article
             className="mm-fade flex h-full flex-col overflow-hidden rounded-sm border border-[#705337]/50 bg-[#101412]"
@@ -1203,7 +1198,7 @@ function DestinationDetailsPanel({
             <div
                 className="flex gap-2 px-5 pt-3"
                 role="tablist"
-                aria-label="معرض صور المحطة"
+                aria-label={t("details.galleryLabel")}
             >
                 {stop.images.map((img, i) => (
                     <button
@@ -1235,7 +1230,7 @@ function DestinationDetailsPanel({
                         className="h-px w-6 bg-[#705337]"
                         aria-hidden="true"
                     />
-                    المحطة {index + 1} من {total}
+                    {t("stationOf", { current: index + 1, total })}
                 </p>
                 <h3
                     className="mt-2 text-3xl text-[#E0BD86]"
@@ -1258,7 +1253,7 @@ function DestinationDetailsPanel({
                                     className="size-3.5"
                                     aria-hidden="true"
                                 />{" "}
-                                الفترة التاريخية
+                                {t("details.period")}
                             </dt>
                             <dd className="mt-1 leading-relaxed text-[#E8E2D8]">
                                 {stop.period}
@@ -1281,7 +1276,7 @@ function DestinationDetailsPanel({
                         onClick={onShowDetails}
                         className="flex-1 py-2.5"
                     >
-                        عرض التفاصيل
+                        {t("details.showDetails")}
                     </GoldButton>
 
                     <Link
@@ -1290,7 +1285,7 @@ function DestinationDetailsPanel({
                         className={`inline-flex items-center justify-center gap-2 rounded-sm border border-[#705337] px-4 py-2.5 text-sm text-[#E8E2D8] transition-colors duration-300 hover:border-[#C5A06A] hover:text-[#E0BD86] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0BD86]`}
                     >
                         <LocateFixed className="size-4" aria-hidden="true" />{" "}
-                        عرض في خرائط جوجل
+                        {t("details.openInGoogleMaps")}
                     </Link>
                 </div>
             </div>
@@ -1310,7 +1305,9 @@ const CARD_IMAGE_HEIGHTS = [
 ];
 
 function DestinationCard({ stop, index, active, onSelect, onShowOnMap }) {
-    const cat = CATEGORY[stop.category];
+    const t = useTranslations("TripDetails");
+    const getCategory = useCategory();
+    const cat = getCategory(stop.category);
     return (
         <div
             className={`group relative flex h-full flex-col overflow-hidden rounded-sm border bg-[#101412] transition-all duration-500 ${
@@ -1364,8 +1361,8 @@ function DestinationCard({ stop, index, active, onSelect, onShowOnMap }) {
                 onClick={onShowOnMap}
                 className="flex items-center justify-center gap-2 border-t border-[#705337]/40 py-2.5 text-xs text-[#E0BD86] transition-colors hover:bg-[#C5A06A]/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#E0BD86]"
             >
-                <LocateFixed className="size-3.5" aria-hidden="true" /> عرض على
-                الخريطة
+                <LocateFixed className="size-3.5" aria-hidden="true" />{" "}
+                {t("showOnMap")}
             </button>
         </div>
     );
@@ -1447,11 +1444,12 @@ function TripTimeline({ stops, selected, onSelect, onShowOnMap }) {
 /* ------------------------- Immersion / viewer ------------------------- */
 
 function DepthImageViewer({ stop, reducedMotion }) {
+    const t = useTranslations("TripDetails");
     const ref = useRef(null);
     const [imageIndex, setImageIndex] = useState(0);
     const image = stop.images[imageIndex];
 
-    const handleMove = e => {
+    const handleMove = (e) => {
         if (reducedMotion || !ref.current) return;
         const r = ref.current.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
@@ -1471,7 +1469,7 @@ function DepthImageViewer({ stop, reducedMotion }) {
     };
     const handleLeave = () => {
         if (!ref.current) return;
-        ["--rx", "--ry", "--tx", "--ty"].forEach(v =>
+        ["--rx", "--ry", "--tx", "--ty"].forEach((v) =>
             ref.current.style.setProperty(
                 v,
                 v.startsWith("--r") ? "0deg" : "0px",
@@ -1508,7 +1506,10 @@ function DepthImageViewer({ stop, reducedMotion }) {
                                 key={img.src}
                                 type="button"
                                 onClick={() => setImageIndex(i)}
-                                aria-label={`عرض الصورة ${i + 1}: ${img.alt}`}
+                                aria-label={t("immersion.viewImage", {
+                                    number: i + 1,
+                                    alt: img.alt,
+                                })}
                                 aria-pressed={i === imageIndex}
                                 className={`h-1.5 rounded-full transition-all ${i === imageIndex ? "w-8 bg-[#C5A06A]" : "w-4 bg-[#E8E2D8]/40 hover:bg-[#E8E2D8]/70"}`}
                             />
@@ -1521,16 +1522,15 @@ function DepthImageViewer({ stop, reducedMotion }) {
 }
 
 function DestinationImmersion({ stop, index, reducedMotion, onShowOnMap }) {
-    const cat = CATEGORY[stop.category];
+    const t = useTranslations("TripDetails");
+    const getCategory = useCategory();
+    const cat = getCategory(stop.category);
     const facts = [
-        { label: "الموقع", value: stop.governorate },
-        { label: "نوع الموقع", value: cat.label },
-        // {
-        //     label: "التراث العالمي",
-        //     value: "ضمن موقع طيبة القديمة وجبانتها — يونسكو 1979",
-        // },
+        { label: t("immersion.location"), value: stop.governorate },
+        { label: t("immersion.type"), value: cat.label },
     ];
-    if (stop.period) facts.push({ label: "الفترة", value: stop.period });
+    if (stop.period)
+        facts.push({ label: t("immersion.period"), value: stop.period });
     return (
         <div
             key={stop.id}
@@ -1544,7 +1544,9 @@ function DestinationImmersion({ stop, index, reducedMotion, onShowOnMap }) {
                 />
             </div>
             <div className="lg:col-span-5">
-                <SectionLabel>المحطة {pad(index + 1)} — نظرة أعمق</SectionLabel>
+                <SectionLabel>
+                    {t("immersion.sectionLabel", { number: pad(index + 1) })}
+                </SectionLabel>
                 <h2
                     className="mt-4 text-4xl text-[#E0BD86] md:text-5xl"
                     style={{ fontFamily: "var(--mm-display)" }}
@@ -1555,7 +1557,7 @@ function DestinationImmersion({ stop, index, reducedMotion, onShowOnMap }) {
                     {stop.description}
                 </p>
                 <dl className="mt-8 divide-y divide-[#705337]/40 border-y border-[#705337]/40">
-                    {facts.map(f => (
+                    {facts.map((f) => (
                         <div
                             key={f.label}
                             className="grid grid-cols-3 gap-4 py-3 text-sm"
@@ -1568,8 +1570,8 @@ function DestinationImmersion({ stop, index, reducedMotion, onShowOnMap }) {
                     ))}
                 </dl>
                 <GhostButton onClick={onShowOnMap} className="mt-8">
-                    <LocateFixed className="size-4" aria-hidden="true" /> عرض
-                    على الخريطة
+                    <LocateFixed className="size-4" aria-hidden="true" />{" "}
+                    {t("showOnMap")}
                 </GhostButton>
             </div>
         </div>
@@ -1579,30 +1581,31 @@ function DestinationImmersion({ stop, index, reducedMotion, onShowOnMap }) {
 /* --------------------------- Practical info --------------------------- */
 
 function TripInformation({ distanceKm, onSelect, TRIP }) {
+    const t = useTranslations("TripDetails");
     const rows = [
         {
             icon: MapPin,
-            label: "عدد المحطات",
-            value: `${TRIP.stops.length} محطات`,
+            label: t("info.stopsCount"),
+            value: t("hero.stopsCount", { count: TRIP.stops.length }),
         },
         {
             icon: Route,
-            label: "المسافة التقريبية",
-            value: `≈ ${distanceKm.toFixed(1)} كم`,
+            label: t("info.approxDistance"),
+            value: t("hero.distanceValue", { km: distanceKm.toFixed(1) }),
         },
     ];
     return (
         <div className="grid gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
-                <SectionLabel>معلومات عملية</SectionLabel>
+                <SectionLabel>{t("info.label")}</SectionLabel>
                 <h2
                     className="mt-4 text-4xl text-[#E0BD86]"
                     style={{ fontFamily: "var(--mm-display)" }}
                 >
-                    قبل أن تنطلق
+                    {t("info.title")}
                 </h2>
                 <dl className="mt-8 divide-y divide-[#705337]/40 border-y border-[#705337]/40">
-                    {rows.map(r => (
+                    {rows.map((r) => (
                         <div
                             key={r.label}
                             className="flex items-start gap-4 py-4"
@@ -1631,14 +1634,14 @@ function TripInformation({ distanceKm, onSelect, TRIP }) {
                 <ul className="mt-6 space-y-2">
                     {[
                         {
-                            label: "وزارة السياحة والآثار — المواقع الأثرية",
+                            label: t("info.linkMonuments"),
                             href: "https://egymonuments.gov.eg/",
                         },
                         {
-                            label: "اليونسكو — طيبة القديمة وجبانتها",
+                            label: t("info.linkUnesco"),
                             href: "https://whc.unesco.org/en/list/87/",
                         },
-                    ].map(l => (
+                    ].map((l) => (
                         <li key={l.href}>
                             <a
                                 href={l.href}
@@ -1663,7 +1666,7 @@ function TripInformation({ distanceKm, onSelect, TRIP }) {
                         className="size-4 text-[#C5A06A]"
                         aria-hidden="true"
                     />
-                    ترتيب الزيارة
+                    {t("info.visitOrder")}
                 </p>
                 <div className="mt-6 grid gap-6 sm:grid-cols-2">
                     <div className="border-t border-[#C5A06A]/60 pt-4">
@@ -1699,11 +1702,10 @@ function TripInformation({ distanceKm, onSelect, TRIP }) {
 /* -------------------------------- Page -------------------------------- */
 
 export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
-    const lang = "ar";
+    const t = useTranslations("TripDetails");
+    const lang = useLocale();
+    const isRtl = lang === "ar";
     const TRIP = useMemo(() => getLocalizedTrip(arEnTrip, lang), [lang]);
-    // const TRIP = arEnTrip;
-
-    console.log(TRIP);
 
     const reducedMotion = useReducedMotion();
     const stops = TRIP.stops;
@@ -1715,11 +1717,10 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
     const { selected, goTo, play } = player;
 
     const distanceKm = useMemo(() => {
-        // إذا كانت legs موجودة، نحسب المسافة الحقيقية للشارع
         if (!legs || legs.length === 0) return 0;
 
         let total = 0;
-        legs.forEach(leg => {
+        legs.forEach((leg) => {
             for (let i = 0; i < leg.length - 1; i++) {
                 total += haversineKm(leg[i], leg[i + 1]);
             }
@@ -1730,15 +1731,15 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
     const handleSelect = useCallback(
         (i, opts = {}) => {
             goTo(i);
-            if (opts.flash) setFlashKey(k => k + 1);
+            if (opts.flash) setFlashKey((k) => k + 1);
         },
         [goTo],
     );
 
     const showOnMap = useCallback(
-        i => {
+        (i) => {
             goTo(i);
-            setFlashKey(k => k + 1);
+            setFlashKey((k) => k + 1);
             scrollIntoViewIfNeeded(mapSectionRef.current);
         },
         [goTo],
@@ -1756,12 +1757,11 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
 
     return (
         <div
-            dir="rtl"
-            lang="ar"
+            dir={isRtl ? "rtl" : "ltr"}
+            lang={lang}
             className={`${displayFont.variable} ${bodyFont.variable} mm-root min-h-screen bg-[#050707] text-[#E8E2D8]`}
         >
             <style>{CSS}</style>
-            {/* <SiteHeader /> */}
             <main>
                 <TripHero
                     TRIP={TRIP}
@@ -1779,23 +1779,24 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
                 <section
                     ref={mapSectionRef}
                     aria-labelledby="map-title"
-                    className="scroll-mt-4 border-t border-[#705337]/30 py-16 lg:py-20"
+                    className="scroll-mt-4 border-t  border-[#705337]/30 py-16 lg:py-20"
                 >
                     <div className="mx-auto max-w-8xl px-5 lg:px-10">
                         <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6">
                             <div>
-                                <SectionLabel>الخريطة التفاعلية</SectionLabel>
+                                <SectionLabel>
+                                    {t("page.mapLabel")}
+                                </SectionLabel>
                                 <h2
                                     id="map-title"
                                     className="mt-3 text-4xl text-[#E0BD86] md:text-5xl"
                                     style={{ fontFamily: "var(--mm-display)" }}
                                 >
-                                    اكتشف المحطات
+                                    {t("page.mapTitle")}
                                 </h2>
                             </div>
                             <p className="max-w-md text-sm leading-relaxed text-[#AAA9A3]">
-                                المواقع على الخريطة حقيقية، ويصل بينها مسار
-                                توضيحي
+                                {t("page.mapNote")}
                             </p>
                         </Reveal>
 
@@ -1840,13 +1841,15 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
                     <div className="mx-auto max-w-8xl px-5 lg:px-10">
                         <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
                             <div>
-                                <SectionLabel>رحلة الاستكشاف</SectionLabel>
+                                <SectionLabel>
+                                    {t("page.timelineLabel")}
+                                </SectionLabel>
                                 <h2
                                     id="timeline-title"
                                     className="mt-3 text-4xl text-[#E0BD86] md:text-5xl"
                                     style={{ fontFamily: "var(--mm-display)" }}
                                 >
-                                    محطات الرحلة
+                                    {t("page.timelineTitle")}
                                 </h2>
                             </div>
                             <p dir="ltr" className="text-sm text-[#AAA9A3]">
@@ -1858,7 +1861,7 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
                         <TripTimeline
                             stops={stops}
                             selected={selected}
-                            onSelect={i => goTo(i)}
+                            onSelect={(i) => goTo(i)}
                             onShowOnMap={showOnMap}
                         />
                     </div>
@@ -1866,7 +1869,7 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
 
                 <section
                     ref={immersionRef}
-                    aria-label="نظرة أعمق على المحطة المختارة"
+                    aria-label={t("page.immersionAria")}
                     className="scroll-mt-4 border-t border-[#705337]/30 bg-gradient-to-b from-[#101412] to-[#050707] py-16 lg:py-24"
                 >
                     <div className="mx-auto max-w-8xl px-5 lg:px-10">
@@ -1882,7 +1885,7 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
                 </section>
 
                 <section
-                    aria-label="معلومات عملية عن الرحلة"
+                    aria-label={t("page.infoAria")}
                     className="border-t border-[#705337]/30 py-16 lg:py-24"
                 >
                     <div className="mx-auto max-w-7xl px-5 lg:px-10">

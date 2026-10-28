@@ -1,7 +1,7 @@
 "use client";
 
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Header } from "@/components/home/Header";
 import { BrandMark } from "@/components/home/BrandMark";
 import { Closing } from "@/components/home/Closing";
 import { Hero } from "@/components/home/Hero";

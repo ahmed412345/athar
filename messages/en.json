@@ -342,5 +342,43 @@
             "immersionAria": "A closer look at the selected stop",
             "infoAria": "Practical information about the trip"
         }
+    },
+    "Artifact": {
+        "searchPlaceholder": "Search a museum, artifact, or trip...",
+        "museums": "Museums",
+        "artifacts": "Artifacts",
+        "trips": "Trips",
+        "education": "Education",
+        "menu": "Menu",
+        "collection": "Artifacts",
+        "museum": "The Egyptian Museum in Tahrir",
+        "location": "Egyptian Museum, Tahrir - Cairo",
+        "about": "About the artifact",
+        "story": "Historical story",
+        "period": "Period",
+        "materials": "Materials",
+        "dimensions": "Dimensions",
+        "length": "Length",
+        "width": "Width",
+        "height": "Height",
+        "excavationPlace": "Excavation place",
+        "excavator": "Excavator",
+        "artist": "Artist / maker",
+        "related": "Related artifacts",
+        "view3D": "3D",
+        "viewImages": "Images",
+        "loadingModel": "Loading 3D model...",
+        "modelError": "Couldn't load the 3D model",
+        "dragHint": "Drag to rotate • Pinch to zoom",
+        "prevImage": "Previous image",
+        "nextImage": "Next image",
+        "viewImage": "View full-size image",
+        "closeImage": "Close image",
+        "saveArtifact": "Save artifact",
+        "units": {
+            "cm": "cm",
+            "m": "m",
+            "mm": "mm"
+        }
     }
 }

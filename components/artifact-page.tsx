@@ -127,7 +127,7 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
             dir={isRtl ? "rtl" : "ltr"}
         >
             <div className="h-20 w-full"></div>
-            <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-4 sm:px-6 sm:pt-5 lg:px-8">
+            <div className="mx-auto max-w-350 px-4 pb-12 pt-4 sm:px-6 sm:pt-5 lg:px-8">
                 {/* Breadcrumb */}
                 <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#9e917e] sm:mb-5">
                     <Link href={`/${locale}`}>
@@ -144,10 +144,10 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                 <div className="grid items-start gap-5 lg:grid-cols-[1.1fr_.9fr] lg:gap-6">
                     {/* ---------------- Viewer + gallery ---------------- */}
                     <section className="min-w-0 overflow-hidden rounded-2xl border border-[#51422f] bg-[#0a0d0c]">
-                        <div className="relative h-[360px] bg-[radial-gradient(circle_at_50%_42%,rgba(142,91,35,.28),transparent_55%)] sm:h-[480px] lg:h-[560px]">
+                        <div className="relative h-90 bg-[radial-gradient(circle_at_50%_42%,rgba(142,91,35,.28),transparent_55%)] sm:h-120 lg:h-140">
                             {/* Mode switch */}
                             {model3D && !modelError && (
-                                <div className="absolute start-3 top-3 z-20 flex rounded-full border border-[#67563c] bg-[#111513]/85 p-1 text-sm backdrop-blur sm:start-4 sm:top-4">
+                                <div className="absolute inset-s-3 top-3 z-20 flex rounded-full border border-[#67563c] bg-[#111513]/85 p-1 text-sm backdrop-blur sm:inset-s-4 sm:top-4">
                                     <button
                                         onClick={() => setMode("3d")}
                                         className={`flex items-center gap-2 rounded-full px-3 py-1.5 transition sm:px-4 ${
@@ -200,7 +200,7 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                                         </div>
                                     )}
                                     {modelLoaded && (
-                                        <div className="pointer-events-none absolute bottom-3 end-3 z-10 flex items-center gap-2 rounded-full bg-[#0c100f]/80 px-3 py-1.5 text-xs text-[#d7b67c] sm:bottom-4 sm:end-4">
+                                        <div className="pointer-events-none absolute bottom-3 inset-e-3 z-10 flex items-center gap-2 rounded-full bg-[#0c100f]/80 px-3 py-1.5 text-xs text-[#d7b67c] sm:bottom-4 sm:inset-e-4">
                                             <Move3d className="size-4" />
                                             {tr("dragHint")}
                                         </div>
@@ -227,7 +227,7 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                             )}
 
                             {/* Dimensions badge */}
-                            <div className="pointer-events-none absolute bottom-3 start-3 z-10 flex items-center gap-2 rounded-xl border border-[#6d563a] bg-[#0c100f]/90 px-3 py-1.5 text-xs text-[#e8e2d8] sm:bottom-4 sm:start-4 sm:py-2 sm:text-sm">
+                            <div className="pointer-events-none absolute bottom-3 inset-s-3 z-10 flex items-center gap-2 rounded-xl border border-[#6d563a] bg-[#0c100f]/90 px-3 py-1.5 text-xs text-[#e8e2d8] sm:bottom-4 sm:inset-s-4 sm:py-2 sm:text-sm">
                                 <Ruler className="size-4 text-[#e0bd86]" />
                                 <span dir="ltr">
                                     {dimensions.length} × {dimensions.width} ×{" "}
@@ -261,7 +261,7 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                                         {tr("view3D")}
                                     </button>
                                 )}
-                                {pics.map((src, i) => (
+                                {pics.map((src:any, i:any) => (
                                     <button
                                         key={i}
                                         onClick={() => goTo(i)}
@@ -326,7 +326,7 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                                     {tr("materials")}
                                 </div>
                                 <div className="flex flex-wrap gap-2">
-                                    {content?.materials.map((m) => (
+                                    {content?.materials.map((m:any) => (
                                         <span
                                             key={m}
                                             className="rounded-full border border-[#16a6a0]/70 px-2.5 py-0.5 text-xs text-[#cde0d7]"
@@ -427,7 +427,7 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                 >
                     <button
                         onClick={() => setLightbox(false)}
-                        className="absolute end-4 top-4 rounded-full border border-[#8a6e47] p-3 text-[#ead7bb] sm:end-6 sm:top-6"
+                        className="absolute inset-e-4 top-4 rounded-full border border-[#8a6e47] p-3 text-[#ead7bb] sm:inset-e-6 sm:top-6"
                         aria-label={tr("closeImage")}
                     >
                         <X />

@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, motion, useSpring } from "framer-motion";
 
 import { C } from "@/lib/colors";
+import Link from "next/link";
 
 function TiltCard({ children, className = "" }) {
     const rx = useSpring(0, { stiffness: 120, damping: 14 });
@@ -222,7 +223,6 @@ export function GallerySection({
                                         >
                                             {tr("card2.desc")}
                                         </p>
-                                    
                                     </div>
                                 </TiltCard>
                             </Reveal>
@@ -264,88 +264,96 @@ export function GallerySection({
                                         }}
                                         className="group relative w-65 shrink-0 snap-start md:w-75"
                                     >
-                                        <div className="relative h-95 overflow-hidden rounded-2xl shadow-[0_10px_30px_-10px_rgba(0,0,0,0.7)] transition-all duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.85)]">
-                                            <img
-                                                src={img}
-                                                alt={info.name}
-                                                loading="lazy"
-                                                onError={(e) => {
-                                                    e.currentTarget.src =
-                                                        "/placeholder.svg";
-                                                }}
-                                                className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105"
-                                            />
+                                        <Link
+                                            href={`/${lang}/artifacts/${a._id}`}
+                                        >
+                                            <div className="relative h-95 overflow-hidden rounded-2xl shadow-[0_10px_30px_-10px_rgba(0,0,0,0.7)] transition-all duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.85)]">
+                                                <img
+                                                    src={img}
+                                                    alt={info.name}
+                                                    loading="lazy"
+                                                    onError={(e) => {
+                                                        e.currentTarget.src =
+                                                            "/placeholder.svg";
+                                                    }}
+                                                    className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105"
+                                                />
 
-                                            {/* تدرج ناعم من تحت عشان النص يتقرا */}
-                                            <div
-                                                className="absolute inset-0"
-                                                style={{
-                                                    background:
-                                                        "linear-gradient(to top, rgba(5,7,7,0.92) 0%, rgba(5,7,7,0.45) 35%, transparent 65%)",
-                                                }}
-                                            />
-                                            {/* تعتيم أكتر عند الـ hover عشان الوصف يبان */}
-                                            <div className="absolute inset-0 bg-[#050707]/50 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-                                            {/* زر الخريطة: دايرة زجاجية صغيرة في الزاوية، بدون border */}
-                                            {destination && (
-                                                <button
-                                                    type="button"
-                                                    onClick={() =>
-                                                        onDiscover(
-                                                            destination.id,
-                                                        )
-                                                    }
-                                                    className="absolute end-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-black/35 backdrop-blur-md transition-all hover:scale-110 hover:bg-[#C5A06A]/30 focus-visible:outline-2 focus-visible:outline-offset-2"
-                                                    aria-label={tr(
-                                                        "locateOnMap",
-                                                        {
-                                                            museum: destination.name,
-                                                        },
-                                                    )}
-                                                >
-                                                    <MapPin
-                                                        className="h-4 w-4"
-                                                        style={{
-                                                            color: C.champagne,
-                                                        }}
-                                                        aria-hidden="true"
-                                                    />
-                                                </button>
-                                            )}
-
-                                            {/* المحتوى */}
-                                            <div className="absolute inset-x-0 bottom-0 p-6">
-                                                {info.objectType && (
-                                                    <p
-                                                        className="mb-2 text-[10px] uppercase tracking-[0.28em]"
-                                                        style={{
-                                                            color: C.gold,
-                                                        }}
-                                                    >
-                                                        {info.objectType}
-                                                    </p>
-                                                )}
-                                                <h4
-                                                    className="mm-serif text-2xl leading-snug"
-                                                    style={{ color: C.ivory }}
-                                                >
-                                                    {info.name}
-                                                </h4>
+                                                {/* تدرج ناعم من تحت عشان النص يتقرا */}
                                                 <div
-                                                    className="mt-3 h-0.5 w-8 rounded-full transition-all duration-500 group-hover:w-14"
+                                                    className="absolute inset-0"
                                                     style={{
-                                                        background: C.gold,
+                                                        background:
+                                                            "linear-gradient(to top, rgba(5,7,7,0.92) 0%, rgba(5,7,7,0.45) 35%, transparent 65%)",
                                                     }}
                                                 />
-                                                <p
-                                                    className="mt-3 line-clamp-3 max-h-0 text-xs leading-relaxed opacity-0 transition-all duration-500 group-hover:max-h-24 group-hover:opacity-100"
-                                                    style={{ color: C.gray }}
-                                                >
-                                                    {info.about}
-                                                </p>
+                                                {/* تعتيم أكتر عند الـ hover عشان الوصف يبان */}
+                                                <div className="absolute inset-0 bg-[#050707]/50 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+                                                {/* زر الخريطة: دايرة زجاجية صغيرة في الزاوية، بدون border */}
+                                                {destination && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            onDiscover(
+                                                                destination.id,
+                                                            )
+                                                        }
+                                                        className="absolute inset-e-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-black/35 backdrop-blur-md transition-all hover:scale-110 hover:bg-[#C5A06A]/30 focus-visible:outline-2 focus-visible:outline-offset-2"
+                                                        aria-label={tr(
+                                                            "locateOnMap",
+                                                            {
+                                                                museum: destination.name,
+                                                            },
+                                                        )}
+                                                    >
+                                                        <MapPin
+                                                            className="h-4 w-4"
+                                                            style={{
+                                                                color: C.champagne,
+                                                            }}
+                                                            aria-hidden="true"
+                                                        />
+                                                    </button>
+                                                )}
+
+                                                {/* المحتوى */}
+                                                <div className="absolute inset-x-0 bottom-0 p-6">
+                                                    {info.objectType && (
+                                                        <p
+                                                            className="mb-2 text-[10px] uppercase tracking-[0.28em]"
+                                                            style={{
+                                                                color: C.gold,
+                                                            }}
+                                                        >
+                                                            {info.objectType}
+                                                        </p>
+                                                    )}
+                                                    <h4
+                                                        className="mm-serif text-2xl leading-snug"
+                                                        style={{
+                                                            color: C.ivory,
+                                                        }}
+                                                    >
+                                                        {info.name}
+                                                    </h4>
+                                                    <div
+                                                        className="mt-3 h-0.5 w-8 rounded-full transition-all duration-500 group-hover:w-14"
+                                                        style={{
+                                                            background: C.gold,
+                                                        }}
+                                                    />
+                                                    <p
+                                                        className="mt-3 line-clamp-3 max-h-0 text-xs leading-relaxed opacity-0 transition-all duration-500 group-hover:max-h-24 group-hover:opacity-100"
+                                                        style={{
+                                                            color: C.gray,
+                                                        }}
+                                                    >
+                                                        {info.about}
+                                                    </p>
+                                                </div>
                                             </div>
-                                        </div>
+                                        </Link>
                                     </motion.article>
                                 );
                             })}

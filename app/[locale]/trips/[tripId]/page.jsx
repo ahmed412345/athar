@@ -53,7 +53,7 @@ export default async function Page({ params }) {
         );
     } catch (error) {
         console.error("Failed to fetch route legs:", error);
-        const fallbackLatlngs = TRIP.stops.map((s) => s.coords);
+        const fallbackLatlngs = TRIP?.stops?.map((s) => s.coords);
         return (
             <TripDetailsPage
                 arEnTrip={TRIP}

@@ -192,14 +192,6 @@ export function Header() {
                             </span>
                         </button>
 
-                        <Link
-                            href="/trips"
-                            className="hidden whitespace-nowrap rounded-full border px-4 py-2 text-xs tracking-wide transition-colors hover:bg-[#C5A06A] hover:text-[#050707] md:inline-flex lg:px-5"
-                            style={{ borderColor: C.gold, color: C.champagne }}
-                        >
-                            {t("begin")}
-                        </Link>
-
                         {/* زر قائمة الموبايل */}
                         <button
                             type="button"
@@ -260,18 +252,6 @@ export function Header() {
                                     );
                                 })}
                             </ul>
-
-                            <Link
-                                href="/trips"
-                                onClick={() => setOpen(false)}
-                                className="mt-5 inline-flex w-full items-center justify-center rounded-full border px-5 py-3 text-sm tracking-wide transition-colors hover:bg-[#C5A06A] hover:text-[#050707] md:hidden"
-                                style={{
-                                    borderColor: C.gold,
-                                    color: C.champagne,
-                                }}
-                            >
-                                {t("begin")}
-                            </Link>
                         </motion.nav>
                     )}
                 </AnimatePresence>

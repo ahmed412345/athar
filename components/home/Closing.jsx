@@ -3,6 +3,7 @@ import { useScroll, useTransform, motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { useRef } from "react";
 import { C } from "@/lib/colors";
+import { Link } from "@/i18n/routing";
 
 export function Closing({ Reveal, Eyebrow, GoldButton }) {
     const t = useTranslations("Closing");
@@ -14,6 +15,7 @@ export function Closing({ Reveal, Eyebrow, GoldButton }) {
     });
     const scale = useTransform(scrollYProgress, [0, 1], [1.25, 1]);
     const op = useTransform(scrollYProgress, [0, 0.6], [0.25, 1]);
+
     return (
         <section
             ref={ref}
@@ -23,7 +25,7 @@ export function Closing({ Reveal, Eyebrow, GoldButton }) {
             <motion.img
                 style={{ scale, opacity: op }}
                 src="/musemap/closing.png"
-                alt="The colossal facade of Abu Simbel illuminated in gold at night"
+                alt={t("imageAlt")}
                 className="absolute inset-0 -z-10 h-full w-full object-cover object-top"
             />
             <div
@@ -59,18 +61,13 @@ export function Closing({ Reveal, Eyebrow, GoldButton }) {
                         className="mt-8 max-w-lg text-pretty leading-relaxed"
                         style={{ color: C.ivory }}
                     >
-                        MuseMap Egypt connects people with the museums and
-                        monuments that hold humanity’s oldest stories — so every
-                        visitor, student and researcher can find their way in.
+                        {t("description")}
                     </p>
                 </Reveal>
                 <Reveal delay={0.4} className="mt-10 flex flex-wrap gap-3">
-                    <GoldButton href="#museums">
-                        Explore Egypt’s Museums
-                    </GoldButton>
-                    <GoldButton href="#knowledge" variant="ghost">
-                        Discover MuseMap
-                    </GoldButton>
+                    <Link href={`/artifacts`}>
+                        <GoldButton>{t("btnPrimary")}</GoldButton>
+                    </Link>
                 </Reveal>
             </div>
         </section>

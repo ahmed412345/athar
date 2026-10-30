@@ -81,7 +81,7 @@
         "locateOnMap": "Locate {museum} on map"
     },
     "EducationSection": {
-        "eyebrow": "05 — Museum Education",
+        "eyebrow": "04 — Museum Education",
         "titlePart1": "Every Visit, a",
         "titleEmphasized": "Lesson in Wonder.",
         "buttonText": "Enter the Learning Hub",
@@ -105,9 +105,23 @@
         "finish": "Finish",
         "next": "Next"
     },
+    "Home": {
+        "journeys": {
+            "eyebrow": "03 — Cultural Journeys",
+            "title": "Travel Through",
+            "gold": "Time.",
+            "lead": "Curated itineraries that link museums, monuments and eras into one continuous story.",
+            "stopsCount": "{count, plural, one {# stop} other {# stops}}"
+        }
+    },
+
     "Closing": {
-        "closingA": "Preserving the Past.",
-        "closingB": "Empowering the Future."
+        "closingA": "Where History Meets",
+        "closingB": "Digital Innovation",
+        "description": "MuseMap Egypt connects people with the museums and monuments that hold humanity’s oldest stories — so every visitor, student and researcher can find their way in.",
+        "btnPrimary": "Explore Egypt’s Museums",
+        "btnSecondary": "Discover MuseMap",
+        "imageAlt": "The colossal facade of Abu Simbel illuminated in gold at night"
     },
     "Trips": {
         "tagline": "Your Journey into Egypt's History",

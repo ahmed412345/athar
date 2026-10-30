@@ -104,7 +104,7 @@ export function MuseumCard({ museum }) {
             : `${nf.format(n)} ${tr("currency")}`;
 
     return (
-        <div className="relative w-full lg:w-96 shrink-0 overflow-hidden p-5 shadow-2xl backdrop-blur-md flex flex-col gap-5 max-h-175 overflow-y-auto custom-sidebar-scroll">
+        <div className="relative w-full lg:w-96 shrink-0 overflow-hidden p-5 shadow-2xl backdrop-blur-md flex flex-col gap-5 max-h-150 overflow-y-auto custom-sidebar-scroll">
             {/* Image */}
             <div className="relative w-full h-64 rounded-2xl overflow-hidden group shrink-0">
                 {image ? (
@@ -322,7 +322,7 @@ export function MuseumCard({ museum }) {
 /*                                    Map                                     */
 /* -------------------------------------------------------------------------- */
 
-function LeafletMapContent({ museums, selectedIndex, setSelectedIndex }) {
+function LeafletMapContent({ museums, selectedIndex, onSelect }) {
     const [leafletModules, setLeafletModules] = useState(null);
     const mapRef = useRef(null);
 
@@ -368,7 +368,7 @@ function LeafletMapContent({ museums, selectedIndex, setSelectedIndex }) {
 
     if (!leafletModules || !icons) {
         return (
-            <div className="w-full h-96 md:h-175 rounded-3xl bg-neutral-900/50 border border-white/5 animate-pulse" />
+            <div className="w-full h-96 md:h-150 rounded-3xl bg-neutral-900/50 border border-white/5 animate-pulse" />
         );
     }
 
@@ -384,7 +384,7 @@ function LeafletMapContent({ museums, selectedIndex, setSelectedIndex }) {
                 zoom={11}
                 scrollWheelZoom={true}
                 attributionControl={false}
-                className="w-full h-96 md:h-175 rounded-2xl overflow-hidden z-10"
+                className="w-full h-96 md:h-150 rounded-2xl overflow-hidden z-10"
             >
                 <TileLayer
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -401,7 +401,7 @@ function LeafletMapContent({ museums, selectedIndex, setSelectedIndex }) {
                         }
                         zIndexOffset={index === selectedIndex ? 1000 : 0}
                         eventHandlers={{
-                            click: () => setSelectedIndex(index),
+                            click: () => onSelect(index),
                         }}
                     />
                 ))}
@@ -418,7 +418,7 @@ export function LeafletMap(props) {
 /*                                   Sidebar                                  */
 /* -------------------------------------------------------------------------- */
 
-function MuseumSidebar({ museums, selectedIndex, setSelectedIndex }) {
+function MuseumSidebar({ museums, selectedIndex, onSelect }) {
     const locale = useLocale();
     const tr = useTranslations("MapSection");
 
@@ -454,7 +454,7 @@ function MuseumSidebar({ museums, selectedIndex, setSelectedIndex }) {
                         return (
                             <button
                                 key={museum._id ?? index}
-                                onClick={() => setSelectedIndex(index)}
+                                onClick={() => onSelect(index)}
                                 className="w-full text-start p-3.5 rounded-sm cursor-pointer transition-all duration-300 flex items-center justify-between group border relative overflow-hidden"
                                 style={{
                                     backgroundColor: active
@@ -498,19 +498,31 @@ function MuseumSidebar({ museums, selectedIndex, setSelectedIndex }) {
 /*                                   Section                                  */
 /* -------------------------------------------------------------------------- */
 
-export function MapSection({ SectionTitle, museums = [] }) {
+// الـ state بيجي من الـ parent: selectedId = _id بتاع المتحف المحدد، و setSelectedId لتغييره.
+// لو الـ selectedId مش موجود في القائمة (أو null) بنعرض أول متحف.
+export function MapSection({
+    SectionTitle,
+    museums = [],
+    selectedId,
+    setSelectedId,
+}) {
     const locale = useLocale();
     const tr = useTranslations("MapSection");
-    const [selectedIndex, setSelectedIndex] = useState(0);
 
     const dir = locale === "ar" ? "rtl" : "ltr";
-    const selectedMuseum = museums[selectedIndex] ?? museums[0];
+
+    const selectedIndex = Math.max(
+        0,
+        museums.findIndex((m) => m._id === selectedId),
+    );
+    const selectedMuseum = museums[selectedIndex];
+    const selectMuseum = (index) => setSelectedId(museums[index]?._id);
 
     return (
         <section
             id="map"
             dir={dir}
-            className="relative scroll-mt-20 py-28 md:py-36"
+            className="relative scroll-mt-20 "
             aria-labelledby="map-title"
         >
             <div
@@ -550,13 +562,13 @@ export function MapSection({ SectionTitle, museums = [] }) {
                         <MuseumSidebar
                             museums={museums}
                             selectedIndex={selectedIndex}
-                            setSelectedIndex={setSelectedIndex}
+                            onSelect={selectMuseum}
                         />
 
                         <LeafletMap
                             museums={museums}
                             selectedIndex={selectedIndex}
-                            setSelectedIndex={setSelectedIndex}
+                            onSelect={selectMuseum}
                         />
 
                         <MuseumCard museum={selectedMuseum} />

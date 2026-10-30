@@ -1,28 +1,24 @@
 "use client";
 
-
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BrandMark } from "@/components/home/BrandMark";
 import { Closing } from "@/components/home/Closing";
 import { Hero } from "@/components/home/Hero";
 import { MapSection } from "@/components/home/MapSection";
 import { GallerySection } from "@/components/home/GallerySection";
-import { AIGuide } from "@/components/home/Section4";
+import { JourneysSection } from "@/components/home/JourneysSection";
 import { QUIZ } from "@/lib/quiz";
 import { C } from "@/lib/colors";
 import {
     AnimatePresence,
     motion,
     useInView,
-    useMotionValue,
     useReducedMotion,
     useScroll,
-    useSpring,
     useTransform,
 } from "framer-motion";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, OrbitControls, Sparkles } from "@react-three/drei";
-import * as THREE from "three";
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls, Sparkles } from "@react-three/drei";
 import {
     Cormorant_Garamond,
     Manrope,
@@ -31,37 +27,24 @@ import {
 import {
     Accessibility,
     ArrowRight,
-    ArrowUpRight,
     Baby,
     BookOpen,
-    Bus,
     Check,
-    Clock,
-    Compass,
-    Globe,
     Headphones,
     Info,
-    Landmark,
     Layers,
     Library,
-    MapPin,
-    Menu,
     Pause,
     Play,
     RotateCcw,
-    Route,
-    Search,
-    Send,
-    SlidersHorizontal,
-    Sparkles as SparklesIcon,
-    Ticket,
     Video,
-    Wallet,
     X,
 } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 import { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
+
+/* ---------------- fonts & constants ---------------- */
 
 const serif = Cormorant_Garamond({
     subsets: ["latin"],
@@ -81,7 +64,35 @@ const arabic = Noto_Kufi_Arabic({
 });
 
 const EASE = [0.22, 1, 0.36, 1];
-// BrandMark
+
+const VIDEOS = [
+    {
+        id: "v1",
+        title: "Inside the Hypostyle Hall",
+        len: "12:40",
+        img: "/musemap/karnak.png",
+    },
+    {
+        id: "v2",
+        title: "The Craft of Golden Masks",
+        len: "08:15",
+        img: "/musemap/mask.png",
+    },
+    {
+        id: "v3",
+        title: "Night at Abu Simbel",
+        len: "15:02",
+        img: "/musemap/closing.png",
+    },
+    {
+        id: "v4",
+        title: "Reading Canopic Jars",
+        len: "06:30",
+        img: "/musemap/canopic.png",
+    },
+];
+
+/* ---------------- primitives ---------------- */
 
 function GoldRule({ className = "" }) {
     return (
@@ -98,116 +109,6 @@ function GoldRule({ className = "" }) {
         />
     );
 }
-
-/* Prototype dataset — illustrative content, approximate coordinates */
-const DESTINATIONS = [
-    {
-        id: "gem",
-        name: "Grand Egyptian Museum",
-        city: "Giza",
-        governorate: "Giza",
-        category: "Museum",
-        period: "Multi-period",
-        collection: "Royal & Pharaonic",
-        lat: 29.9946,
-        lng: 31.1186,
-        img: "/musemap/gem.png",
-        desc: "A monumental museum beside the Giza plateau dedicated to ancient Egyptian heritage, including collections associated with King Tutankhamun.",
-    },
-    {
-        id: "tahrir",
-        name: "The Egyptian Museum, Tahrir",
-        city: "Cairo",
-        governorate: "Cairo",
-        category: "Museum",
-        period: "Multi-period",
-        collection: "Pharaonic antiquities",
-        lat: 30.0478,
-        lng: 31.2336,
-        img: "/musemap/tahrir.png",
-        desc: "One of the oldest archaeological museums in the region, located in central Cairo and home to a vast collection of pharaonic antiquities.",
-    },
-    {
-        id: "nmec",
-        name: "National Museum of Egyptian Civilization",
-        city: "Cairo",
-        governorate: "Cairo",
-        category: "Museum",
-        period: "Prehistoric to Modern",
-        collection: "Royal Mummies",
-        lat: 30.0083,
-        lng: 31.2483,
-        img: "/musemap/nmec.png",
-        desc: "Tells the story of Egyptian civilization across its eras and hosts the Royal Mummies Hall in Fustat.",
-    },
-    {
-        id: "alex",
-        name: "Alexandria National Museum",
-        city: "Alexandria",
-        governorate: "Alexandria",
-        category: "Museum",
-        period: "Greco-Roman",
-        collection: "Multi-period",
-        lat: 31.2001,
-        lng: 29.9131,
-        img: "/musemap/corridor.png",
-        desc: "A regional museum presenting Alexandria’s layered history, from pharaonic times through the Greco-Roman and later periods.",
-    },
-    {
-        id: "luxor",
-        name: "Luxor Museum",
-        city: "Luxor",
-        governorate: "Luxor",
-        category: "Museum",
-        period: "New Kingdom",
-        collection: "Statuary",
-        lat: 25.7069,
-        lng: 32.642,
-        img: "/musemap/mask.png",
-        desc: "A museum on the Nile corniche of Luxor known for refined statuary and objects from the Theban region.",
-    },
-    {
-        id: "karnak",
-        name: "Karnak Temple Complex",
-        city: "Luxor",
-        governorate: "Luxor",
-        category: "Archaeological Site",
-        period: "New Kingdom",
-        collection: "Temple architecture",
-        lat: 25.7188,
-        lng: 32.6573,
-        img: "/musemap/karnak.png",
-        desc: "A vast temple complex in ancient Thebes, famous for its Great Hypostyle Hall of towering carved columns.",
-    },
-    {
-        id: "nubian",
-        name: "Nubian Museum",
-        city: "Aswan",
-        governorate: "Aswan",
-        category: "Museum",
-        period: "Nubian",
-        collection: "Nubian heritage",
-        lat: 24.0789,
-        lng: 32.8888,
-        img: "/musemap/canopic.png",
-        desc: "A museum in Aswan devoted to the history, art and living culture of Nubia.",
-    },
-    {
-        id: "abusimbel",
-        name: "Abu Simbel Temples",
-        city: "Aswan",
-        governorate: "Aswan",
-        category: "Archaeological Site",
-        period: "New Kingdom",
-        collection: "Rock-cut temples",
-        lat: 22.3372,
-        lng: 31.6258,
-        img: "/musemap/closing.png",
-        desc: "Two rock-cut temples built in the reign of Ramesses II, relocated in the 1960s to protect them from rising waters.",
-    },
-];
-
-/* ---------------- primitives ---------------- */
 
 function Eyebrow({ children, tone = "gold" }) {
     const col = tone === "gold" ? C.gold : C.turquoise;
@@ -452,412 +353,11 @@ function LazyCanvas({
     );
 }
 
-/* ---------------- Hero search ---------------- */
-
-/* ---------------- Section 2 — Interactive Map ---------------- */
-
-/* ---------------- Section 3 — Gallery ---------------- */
-
-/* ---------------- Section 4 — AI Heritage Guide ---------------- */
-
-/* ---------------- Section 5 — Cultural Journeys ---------------- */
-
-const JOURNEYS = [
-    {
-        id: "j1",
-        title: "Ancient Egyptian Civilization",
-        theme: "Pharaonic Egypt",
-        img: "/musemap/karnak.png",
-        stops: ["Grand Egyptian Museum", "Karnak", "Abu Simbel"],
-        days: "5 days",
-        budget: "$$$",
-        interest: "history",
-    },
-    {
-        id: "j2",
-        title: "Museums of Cairo",
-        theme: "Urban heritage",
-        img: "/musemap/tahrir.png",
-        stops: ["Egyptian Museum", "NMEC", "Coptic Museum"],
-        days: "2 days",
-        budget: "$",
-        interest: "museums",
-    },
-    {
-        id: "j3",
-        title: "Family Learning Experiences",
-        theme: "All ages",
-        img: "/musemap/education.png",
-        stops: ["GEM", "NMEC", "Giza Plateau"],
-        days: "3 days",
-        budget: "$$",
-        interest: "family",
-    },
-    {
-        id: "j4",
-        title: "Archaeology & Heritage",
-        theme: "Field & excavation",
-        img: "/musemap/closing.png",
-        stops: ["Luxor Museum", "Karnak", "Nubian Museum"],
-        days: "4 days",
-        budget: "$$",
-        interest: "archaeology",
-    },
-    {
-        id: "j5",
-        title: "Accessible Cultural Visits",
-        theme: "Inclusive design",
-        img: "/musemap/nmec.png",
-        stops: ["GEM", "NMEC", "Alexandria National Museum"],
-        days: "3 days",
-        budget: "$$",
-        interest: "access",
-    },
-];
-
-function JourneyCard({ j, i }) {
-    return (
-        <article className="group relative flex h-full w-full flex-col">
-            <div className="flex items-center gap-4">
-                <span
-                    className="mm-serif text-5xl"
-                    style={{ color: `${C.gold}88` }}
-                >
-                    0{i + 1}
-                </span>
-                <span
-                    className="h-px flex-1"
-                    style={{
-                        background: `linear-gradient(90deg, ${C.gold}, ${C.turquoise}55)`,
-                    }}
-                />
-                <span
-                    className="h-3 w-3 rotate-45 border"
-                    style={{ borderColor: C.turquoise, background: C.black }}
-                    aria-hidden="true"
-                />
-            </div>
-            <div
-                className="relative mt-6 h-75 overflow-hidden rounded-[22px] border md:h-90"
-                style={{ borderColor: `${C.bronze}66` }}
-            >
-                <img
-                    src={j.img || "/placeholder.svg"}
-                    alt={`Illustrative scene for the ${j.title} journey`}
-                    className="h-full w-full object-cover transition-transform duration-[1.6s] group-hover:scale-110"
-                />
-                <div
-                    className="absolute inset-0"
-                    style={{
-                        background:
-                            "linear-gradient(to top, rgba(5,7,7,0.95), transparent 55%)",
-                    }}
-                />
-                <div className="absolute bottom-0 p-6">
-                    <p
-                        className="text-[10px] uppercase tracking-[0.28em]"
-                        style={{ color: C.turquoise }}
-                    >
-                        {j.theme}
-                    </p>
-                    <h3
-                        className="mm-serif mt-2 text-3xl leading-tight"
-                        style={{ color: C.ivory }}
-                    >
-                        {j.title}
-                    </h3>
-                </div>
-            </div>
-            <ol
-                className="mt-5 flex flex-wrap items-center gap-2 text-xs"
-                style={{ color: C.gray }}
-            >
-                {j.stops.map((s, k) => (
-                    <li key={s} className="flex items-center gap-2">
-                        {k > 0 && (
-                            <Route
-                                className="h-3 w-3"
-                                style={{ color: C.gold }}
-                                aria-hidden="true"
-                            />
-                        )}
-                        {s}
-                    </li>
-                ))}
-            </ol>
-            <div className="mt-3 flex gap-5 text-xs" style={{ color: C.gray }}>
-                <span className="flex items-center gap-1.5">
-                    <Clock
-                        className="h-3.5 w-3.5"
-                        style={{ color: C.gold }}
-                        aria-hidden="true"
-                    />{" "}
-                    {j.days}
-                </span>
-                <span className="flex items-center gap-1.5">
-                    <Wallet
-                        className="h-3.5 w-3.5"
-                        style={{ color: C.gold }}
-                        aria-hidden="true"
-                    />{" "}
-                    {j.budget}
-                </span>
-                <span className="text-[10px] italic">illustrative values</span>
-            </div>
-        </article>
-    );
-}
-
-function JourneyBuilder() {
-    const [interest, setInterest] = useState("history");
-    const [days, setDays] = useState(3);
-    const match = JOURNEYS.find((j) => j.interest === interest) || JOURNEYS[0];
-    const stopCount = Math.max(
-        1,
-        Math.min(match.stops.length, Math.ceil(days / 1.5)),
-    );
-    const opts = [
-        ["history", "History"],
-        ["museums", "Museums"],
-        ["family", "Family"],
-        ["archaeology", "Archaeology"],
-        ["access", "Accessibility"],
-    ];
-    return (
-        <div
-            className="rounded-[26px] border p-6 md:p-8"
-            style={{ borderColor: `${C.gold}55`, background: C.charcoal }}
-        >
-            <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="mm-serif text-3xl" style={{ color: C.ivory }}>
-                    Build My Journey
-                </h3>
-                <PrototypeTag>Planner preview</PrototypeTag>
-            </div>
-            <fieldset className="mt-6">
-                <legend
-                    className="text-[10px] uppercase tracking-[0.24em]"
-                    style={{ color: C.gold }}
-                >
-                    I’m interested in
-                </legend>
-                <div className="mt-3 flex flex-wrap gap-2">
-                    {opts.map(([v, l]) => (
-                        <button
-                            key={v}
-                            type="button"
-                            onClick={() => setInterest(v)}
-                            aria-pressed={interest === v}
-                            className="rounded-full border px-4 py-2 text-xs transition-colors"
-                            style={{
-                                borderColor:
-                                    interest === v ? C.gold : `${C.bronze}88`,
-                                color: interest === v ? C.champagne : C.gray,
-                                background:
-                                    interest === v
-                                        ? "rgba(197,160,106,0.12)"
-                                        : "transparent",
-                            }}
-                        >
-                            {l}
-                        </button>
-                    ))}
-                </div>
-            </fieldset>
-            <label className="mt-6 block">
-                <span
-                    className="flex justify-between text-[10px] uppercase tracking-[0.24em]"
-                    style={{ color: C.gold }}
-                >
-                    Days available{" "}
-                    <span style={{ color: C.champagne }}>{days}</span>
-                </span>
-                <input
-                    type="range"
-                    min={1}
-                    max={7}
-                    value={days}
-                    onChange={(e) => setDays(Number(e.target.value))}
-                    className="mt-3 w-full accent-[#C5A06A]"
-                />
-            </label>
-            <motion.div
-                key={`${interest}-${days}`}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mt-6 rounded-2xl border p-5"
-                style={{ borderColor: `${C.turquoise}55` }}
-            >
-                <p
-                    className="text-[10px] uppercase tracking-[0.24em]"
-                    style={{ color: C.turquoise }}
-                >
-                    Suggested route
-                </p>
-                <p
-                    className="mm-serif mt-1 text-2xl"
-                    style={{ color: C.ivory }}
-                >
-                    {match.title}
-                </p>
-                <p className="mt-2 text-sm" style={{ color: C.gray }}>
-                    {match.stops.slice(0, stopCount).join(" → ")}
-                </p>
-            </motion.div>
-            <ul
-                className="mt-6 grid grid-cols-2 gap-3 text-xs"
-                style={{ color: C.gray }}
-            >
-                {[
-                    [Landmark, "Nearby attractions"],
-                    [Bus, "Transport tips"],
-                    [Accessibility, "Accessibility info"],
-                    [Ticket, "Official booking links"],
-                ].map(([Icon, l]) => (
-                    <li key={l} className="flex items-center gap-2">
-                        <Icon
-                            className="h-3.5 w-3.5"
-                            style={{ color: C.gold }}
-                            aria-hidden="true"
-                        />{" "}
-                        {l}
-                    </li>
-                ))}
-            </ul>
-            <p className="mt-4 text-[11px]" style={{ color: C.gray }}>
-                Planned platform capabilities — not yet connected to live data.
-            </p>
-        </div>
-    );
-}
-
-function JourneysSection() {
-    const outer = useRef(null);
-    const track = useRef(null);
-    const [dist, setDist] = useState(0);
-    const [isRtl, setIsRtl] = useState(false);
-    useEffect(() => {
-        const measure = () => {
-            if (!track.current) return;
-            setDist(
-                Math.max(0, track.current.scrollWidth - window.innerWidth + 40),
-            );
-            setIsRtl(getComputedStyle(track.current).direction === "rtl");
-        };
-        measure();
-        window.addEventListener("resize", measure);
-        const ro = new ResizeObserver(measure);
-        if (track.current) ro.observe(track.current);
-        return () => {
-            window.removeEventListener("resize", measure);
-            ro.disconnect();
-        };
-    }, []);
-    const { scrollYProgress } = useScroll({
-        target: outer,
-        offset: ["start start", "end end"],
-    });
-    const x = useTransform(
-        scrollYProgress,
-        [0.05, 0.95],
-        [0, (isRtl ? 1 : -1) * dist],
-    );
-    const bar = useTransform(scrollYProgress, [0.05, 0.95], ["0%", "100%"]);
-
-    return (
-        <section
-            id="journeys"
-            className="relative scroll-mt-20"
-            aria-labelledby="journeys-title"
-        >
-            <div
-                ref={outer}
-                className="relative hidden lg:block"
-                style={{ height: "320vh" }}
-            >
-                <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-16">
-                    <div className="mx-auto w-full max-w-360 px-10">
-                        <div className="flex items-end justify-between gap-10">
-                            <SectionTitle
-                                id="journeys-title"
-                                eyebrow="04 — Cultural Journeys"
-                                title="Travel Through"
-                                gold="Time."
-                            />
-                            <div className="max-w-sm pb-2">
-                                <p
-                                    className="text-sm leading-relaxed"
-                                    style={{ color: C.gray }}
-                                >
-                                    Curated itineraries that link museums,
-                                    monuments and eras into one continuous
-                                    story.
-                                </p>
-                                <div
-                                    className="mt-5 h-px w-full"
-                                    style={{ background: `${C.bronze}66` }}
-                                >
-                                    <motion.div
-                                        className="h-px"
-                                        style={{
-                                            width: bar,
-                                            background: C.turquoise,
-                                        }}
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <motion.div
-                        ref={track}
-                        style={{ x }}
-                        className="mt-10 flex w-max gap-12 px-10 will-change-transform"
-                    >
-                        {JOURNEYS.map((j, i) => (
-                            <div key={j.id} className="w-95 shrink-0">
-                                <JourneyCard j={j} i={i} />
-                            </div>
-                        ))}
-                        <div className="w-110 shrink-0 self-center">
-                            <JourneyBuilder />
-                        </div>
-                    </motion.div>
-                </div>
-            </div>
-
-            <div className="px-5 py-28 md:px-10 lg:hidden">
-                <SectionTitle
-                    eyebrow="04 — Cultural Journeys"
-                    title="Travel Through"
-                    gold="Time."
-                    lead="Curated itineraries that link museums, monuments and eras into one continuous story."
-                />
-                <ol
-                    className="relative mt-14 space-y-14 border-s ps-8"
-                    style={{ borderColor: `${C.gold}55` }}
-                >
-                    {JOURNEYS.map((j, i) => (
-                        <li key={j.id} className="relative">
-                            <Reveal>
-                                <JourneyCard j={j} i={i} />
-                            </Reveal>
-                        </li>
-                    ))}
-                </ol>
-                <div className="mt-14">
-                    <JourneyBuilder />
-                </div>
-            </div>
-        </section>
-    );
-}
-
-/* ---------------- Section 6 — Education ---------------- */
+/* ---------------- Education ---------------- */
 
 function Quiz() {
     const locale = useLocale();
     const t = useTranslations("EducationSection");
-
     const isAr = locale === "ar";
 
     const [step, setStep] = useState(0);
@@ -867,7 +367,6 @@ function Quiz() {
     const done = step >= QUIZ.length;
     const rawCur = QUIZ[step];
 
-    // استخراج النصوص حسب اللغة الحالية
     const cur = rawCur
         ? {
               q: isAr ? rawCur.q_ar : rawCur.q_en,
@@ -1024,7 +523,7 @@ function Quiz() {
                             <motion.div
                                 initial={{ opacity: 0, y: 6 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="mt-4 flex flex-col md:flex-row items-start md:items-end justify-between gap-4"
+                                className="mt-4 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end"
                                 aria-live="polite"
                             >
                                 <p
@@ -1255,7 +754,7 @@ export function EducationSection() {
     );
 }
 
-/* ---------------- Section 7 — Immersive Digital Culture ---------------- */
+/* ---------------- Immersive Digital Culture ---------------- */
 
 function VirtualMuseum() {
     const [inside, setInside] = useState(false);
@@ -1403,33 +902,6 @@ function VirtualMuseum() {
     );
 }
 
-const VIDEOS = [
-    {
-        id: "v1",
-        title: "Inside the Hypostyle Hall",
-        len: "12:40",
-        img: "/musemap/karnak.png",
-    },
-    {
-        id: "v2",
-        title: "The Craft of Golden Masks",
-        len: "08:15",
-        img: "/musemap/mask.png",
-    },
-    {
-        id: "v3",
-        title: "Night at Abu Simbel",
-        len: "15:02",
-        img: "/musemap/closing.png",
-    },
-    {
-        id: "v4",
-        title: "Reading Canopic Jars",
-        len: "06:30",
-        img: "/musemap/canopic.png",
-    },
-];
-
 function VideoGallery() {
     const [cur, setCur] = useState(VIDEOS[0]);
     const [notice, setNotice] = useState(false);
@@ -1552,7 +1024,7 @@ function VideoGallery() {
                         }}
                     >
                         <img
-                            src={v.img || "/placeholder.svg"}
+                            src={v.img}
                             alt=""
                             className="h-full w-full object-cover"
                         />
@@ -1573,15 +1045,14 @@ function PodcastPlayer() {
         setIsMounted(true);
     }, []);
 
+    // Rounded to keep server and client markup identical (no hydration mismatch)
     const bars = useMemo(
         () =>
-            Array.from(
-                { length: 48 },
-                (_, i) =>
-                    (
-                        0.25 +
-                        Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.23)) * 0.75
-                    ).toFixed(2), // تقريب القيم لضمان التطابق التام بين السيرفر والعميل
+            Array.from({ length: 48 }, (_, i) =>
+                (
+                    0.25 +
+                    Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.23)) * 0.75
+                ).toFixed(2),
             ),
         [],
     );
@@ -1633,15 +1104,17 @@ function PodcastPlayer() {
 
     useEffect(() => () => stop(), [stop]);
 
-    // منع الاختلاف بين السيرفر والعميل برندر هيكل فارغ ثابت أثناء الـ SSR
+    const shellStyle = {
+        borderColor: `${C.gold}44`,
+        background: `radial-gradient(80% 80% at 100% 0%, rgba(22,166,160,0.1), transparent), ${C.black}`,
+    };
+
+    // Static shell during SSR to avoid hydration mismatch
     if (!isMounted) {
         return (
             <div
                 className="flex h-full flex-col justify-between gap-6 rounded-[28px] border p-6"
-                style={{
-                    borderColor: `${C.gold}44`,
-                    background: `radial-gradient(80% 80% at 100% 0%, rgba(22,166,160,0.1), transparent), ${C.black}`,
-                }}
+                style={shellStyle}
             >
                 <div className="h-24" />
             </div>
@@ -1652,10 +1125,7 @@ function PodcastPlayer() {
     return (
         <div
             className="flex h-full flex-col justify-between gap-6 rounded-[28px] border p-6"
-            style={{
-                borderColor: `${C.gold}44`,
-                background: `radial-gradient(80% 80% at 100% 0%, rgba(22,166,160,0.1), transparent), ${C.black}`,
-            }}
+            style={shellStyle}
         >
             <p
                 className="flex items-center gap-2 text-[11px] uppercase tracking-[0.3em]"
@@ -1778,486 +1248,11 @@ function CultureSection() {
     );
 }
 
-/* ---------------- Section 8 — Knowledge architecture ---------------- */
+/* ---------------- Footer ---------------- */
 
-const NODES = [
-    {
-        id: "Museums",
-        icon: Landmark,
-        desc: "Profiles, galleries, visitor info and collections for each museum.",
-    },
-    {
-        id: "Artifacts",
-        icon: SparklesIcon,
-        desc: "Objects linked to their museum, period, material and story.",
-    },
-    {
-        id: "Historical Periods",
-        icon: Clock,
-        desc: "A shared timeline connecting objects and places across eras.",
-    },
-    {
-        id: "Geographical Locations",
-        icon: MapPin,
-        desc: "Governorates, cities and coordinates powering the Living Map.",
-    },
-    {
-        id: "Educational Resources",
-        icon: BookOpen,
-        desc: "Lessons, quizzes and activities tied to real collections.",
-    },
-    {
-        id: "Cultural Journeys",
-        icon: Compass,
-        desc: "Routes assembled from museums, sites and visitor needs.",
-    },
-];
+function Footer() {
+    const navItems = useTranslations().raw("Nav");
 
-function KnowledgeGraph() {
-    const [isMounted, setIsMounted] = useState(false);
-    const [active, setActive] = useState(0);
-    const ref = useRef(null);
-    const inView = useInView(ref, { once: true, margin: "-100px" });
-
-    useEffect(() => {
-        setIsMounted(true);
-    }, []);
-
-    const cx = 400;
-    const cy = 260;
-    const pos = NODES.map((_, i) => {
-        const a = (i / NODES.length) * Math.PI * 2 - Math.PI / 2;
-        return [cx + Math.cos(a) * 300, cy + Math.sin(a) * 190];
-    });
-
-    if (!isMounted) {
-        return (
-            <div ref={ref} className="relative">
-                <div className="h-[540px] w-full" />
-            </div>
-        );
-    }
-
-    return (
-        <div ref={ref} className="relative">
-            <svg
-                viewBox="0 0 800 540"
-                className="h-auto w-full overflow-visible"
-                role="group"
-                aria-label="Knowledge base diagram"
-            >
-                <defs>
-                    <radialGradient id="coreGlow">
-                        <stop
-                            offset="0%"
-                            stopColor={C.champagne}
-                            stopOpacity="0.45"
-                        />
-                        <stop
-                            offset="100%"
-                            stopColor={C.champagne}
-                            stopOpacity="0"
-                        />
-                    </radialGradient>
-                </defs>
-                <ellipse
-                    cx={cx}
-                    cy={cy}
-                    rx="300"
-                    ry="190"
-                    fill="none"
-                    stroke={C.bronze}
-                    strokeOpacity="0.4"
-                    strokeDasharray="2 6"
-                />
-                {pos.map(([x, y], i) => (
-                    <g key={`e-${i}`}>
-                        <motion.line
-                            x1={cx}
-                            y1={cy}
-                            x2={x}
-                            y2={y}
-                            stroke={active === i ? C.turquoise : C.gold}
-                            strokeOpacity={active === i ? 0.9 : 0.35}
-                            strokeWidth={active === i ? 1.4 : 0.8}
-                            initial={{ pathLength: 0 }}
-                            animate={inView ? { pathLength: 1 } : {}}
-                            transition={{
-                                duration: 1.2,
-                                delay: 0.2 + i * 0.12,
-                            }}
-                        />
-                        {active === i && (
-                            <line
-                                x1={cx}
-                                y1={cy}
-                                x2={x}
-                                y2={y}
-                                stroke={C.champagne}
-                                strokeWidth="2"
-                                strokeDasharray="3 14"
-                                className="mm-dash-fast"
-                            />
-                        )}
-                    </g>
-                ))}
-                <circle cx={cx} cy={cy} r="110" fill="url(#coreGlow)" />
-                <circle
-                    cx={cx}
-                    cy={cy}
-                    r="68"
-                    fill={C.black}
-                    stroke={C.gold}
-                    strokeWidth="1.2"
-                />
-                <circle
-                    cx={cx}
-                    cy={cy}
-                    r="78"
-                    fill="none"
-                    stroke={C.gold}
-                    strokeOpacity="0.4"
-                    strokeDasharray="1 5"
-                    className="mm-spin-origin"
-                />
-                <text
-                    x={cx}
-                    y={cy - 6}
-                    textAnchor="middle"
-                    fill={C.champagne}
-                    fontSize="15"
-                    className="mm-serif"
-                >
-                    Egyptian Heritage
-                </text>
-                <text
-                    x={cx}
-                    y={cy + 14}
-                    textAnchor="middle"
-                    fill={C.ivory}
-                    fontSize="15"
-                    className="mm-serif"
-                >
-                    Knowledge Base
-                </text>
-                {pos.map(([x, y], i) => {
-                    const N = NODES[i];
-                    const Icon = N.icon;
-                    const on = active === i;
-                    return (
-                        <motion.g
-                            key={N.id}
-                            role="button"
-                            tabIndex={0}
-                            aria-label={N.id}
-                            aria-pressed={on}
-                            onMouseEnter={() => setActive(i)}
-                            onFocus={() => setActive(i)}
-                            onClick={() => setActive(i)}
-                            className="cursor-pointer outline-none"
-                            initial={{ opacity: 0 }}
-                            animate={inView ? { opacity: 1 } : {}}
-                            transition={{
-                                duration: 0.6,
-                                delay: 0.6 + i * 0.12,
-                            }}
-                        >
-                            <circle
-                                cx={x}
-                                cy={y}
-                                r="30"
-                                fill={on ? "rgba(22,166,160,0.18)" : C.charcoal}
-                                stroke={on ? C.turquoise : C.gold}
-                                strokeWidth="1"
-                            />
-                            <Icon
-                                x={x - 11}
-                                y={y - 11}
-                                width={22}
-                                height={22}
-                                color={on ? C.turquoise : C.champagne}
-                                strokeWidth={1.4}
-                            />
-                            <text
-                                x={x}
-                                y={y + (y > cy ? 54 : -44)}
-                                textAnchor="middle"
-                                fill={on ? C.champagne : C.ivory}
-                                fontSize="16"
-                                className="mm-serif"
-                            >
-                                {N.id}
-                            </text>
-                        </motion.g>
-                    );
-                })}
-            </svg>
-            <AnimatePresence mode="wait">
-                <motion.p
-                    key={active}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="mx-auto mt-4 max-w-md text-center text-sm"
-                    style={{ color: C.gray }}
-                    aria-live="polite"
-                >
-                    <span style={{ color: C.turquoise }}>
-                        {NODES[active].id}:
-                    </span>{" "}
-                    {NODES[active].desc}
-                </motion.p>
-            </AnimatePresence>
-        </div>
-    );
-}
-
-function countBy(key) {
-    const m = {};
-    DESTINATIONS.forEach((d) => {
-        m[d[key]] = (m[d[key]] || 0) + 1;
-    });
-    return Object.entries(m).sort((a, b) => b[1] - a[1]);
-}
-
-function AnalyticsPreview() {
-    const ref = useRef(null);
-    const inView = useInView(ref, { once: true, margin: "-80px" });
-    const byGov = countBy("governorate");
-    const byCat = countBy("category");
-    const byPeriod = countBy("period");
-    const total = DESTINATIONS.length;
-    const max = Math.max(...byGov.map((g) => g[1]));
-    const palette = [
-        C.champagne,
-        C.turquoise,
-        C.gold,
-        C.bronze,
-        "#8e8a7f",
-        "#3e7d78",
-    ];
-    const offsets = byPeriod.reduce((accArr, [, n], i) => {
-        accArr.push(
-            i === 0 ? 0 : accArr[i - 1] + (byPeriod[i - 1][1] / total) * 100,
-        );
-        return accArr;
-    }, []);
-    return (
-        <div ref={ref} className="grid gap-5 md:grid-cols-3">
-            <div
-                className="rounded-[22px] border p-6"
-                style={{ borderColor: `${C.bronze}66`, background: C.charcoal }}
-            >
-                <p
-                    className="text-[10px] uppercase tracking-[0.24em]"
-                    style={{ color: C.gold }}
-                >
-                    Geographical distribution
-                </p>
-                <ul className="mt-5 space-y-3">
-                    {byGov.map(([g, n], i) => (
-                        <li key={g}>
-                            <div
-                                className="flex justify-between text-xs"
-                                style={{ color: C.ivory }}
-                            >
-                                <span>{g}</span>
-                                <span style={{ color: C.gray }}>{n}</span>
-                            </div>
-                            <div
-                                className="mt-1.5 h-1.5 rounded-full"
-                                style={{ background: `${C.bronze}44` }}
-                            >
-                                <motion.div
-                                    className="h-full rounded-full"
-                                    style={{
-                                        background: `linear-gradient(90deg, ${C.gold}, ${C.champagne})`,
-                                    }}
-                                    initial={{ width: 0 }}
-                                    animate={
-                                        inView
-                                            ? { width: `${(n / max) * 100}%` }
-                                            : {}
-                                    }
-                                    transition={{
-                                        duration: 1,
-                                        delay: i * 0.1,
-                                        ease: EASE,
-                                    }}
-                                />
-                            </div>
-                        </li>
-                    ))}
-                </ul>
-            </div>
-            <div
-                className="rounded-[22px] border p-6"
-                style={{ borderColor: `${C.bronze}66`, background: C.charcoal }}
-            >
-                <p
-                    className="text-[10px] uppercase tracking-[0.24em]"
-                    style={{ color: C.gold }}
-                >
-                    Historical periods
-                </p>
-                <div className="mt-4 flex items-center gap-5">
-                    <svg
-                        viewBox="0 0 42 42"
-                        className="h-32 w-32 shrink-0 -rotate-90"
-                        aria-hidden="true"
-                    >
-                        <circle
-                            cx="21"
-                            cy="21"
-                            r="15.9155"
-                            fill="none"
-                            stroke={`${C.bronze}44`}
-                            strokeWidth="5"
-                        />
-                        {byPeriod.map(([p, n], i) => {
-                            const pct = (n / total) * 100;
-                            return (
-                                <motion.circle
-                                    key={p}
-                                    cx="21"
-                                    cy="21"
-                                    r="15.9155"
-                                    fill="none"
-                                    stroke={palette[i % palette.length]}
-                                    strokeWidth="5"
-                                    strokeDashoffset={-offsets[i]}
-                                    initial={{ strokeDasharray: "0 100" }}
-                                    animate={
-                                        inView
-                                            ? {
-                                                  strokeDasharray: `${Math.max(pct - 0.8, 0.5)} ${100 - pct + 0.8}`,
-                                              }
-                                            : {}
-                                    }
-                                    transition={{
-                                        duration: 1.2,
-                                        delay: 0.2 + i * 0.1,
-                                    }}
-                                />
-                            );
-                        })}
-                    </svg>
-                    <ul
-                        className="space-y-1.5 text-xs"
-                        style={{ color: C.ivory }}
-                    >
-                        {byPeriod.map(([p, n], i) => (
-                            <li key={p} className="flex items-center gap-2">
-                                <span
-                                    className="h-2 w-2 shrink-0 rounded-full"
-                                    style={{
-                                        background: palette[i % palette.length],
-                                    }}
-                                />
-                                {p} <span style={{ color: C.gray }}>({n})</span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </div>
-            <div
-                className="rounded-[22px] border p-6"
-                style={{ borderColor: `${C.bronze}66`, background: C.charcoal }}
-            >
-                <p
-                    className="text-[10px] uppercase tracking-[0.24em]"
-                    style={{ color: C.gold }}
-                >
-                    Destination categories
-                </p>
-                <div className="mt-5 flex h-36 items-end gap-6">
-                    {byCat.map(([c, n], i) => (
-                        <div
-                            key={c}
-                            className="flex flex-1 flex-col items-center gap-2"
-                        >
-                            <span
-                                className="mm-serif text-2xl"
-                                style={{ color: C.ivory }}
-                            >
-                                {n}
-                            </span>
-                            <motion.div
-                                className="w-full rounded-t-lg"
-                                style={{ background: i ? C.turquoise : C.gold }}
-                                initial={{ height: 0 }}
-                                animate={
-                                    inView
-                                        ? { height: `${(n / total) * 90}px` }
-                                        : {}
-                                }
-                                transition={{
-                                    duration: 1,
-                                    delay: 0.2 + i * 0.15,
-                                    ease: EASE,
-                                }}
-                            />
-                            <span
-                                className="text-center text-[11px]"
-                                style={{ color: C.gray }}
-                            >
-                                {c}
-                            </span>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </div>
-    );
-}
-
-function KnowledgeSection() {
-    return (
-        <section
-            id="knowledge"
-            className="relative scroll-mt-20 py-28 md:py-36"
-            aria-labelledby="knowledge-title"
-        >
-            <div
-                className="pointer-events-none absolute inset-0 -z-10"
-                style={{
-                    background:
-                        "radial-gradient(45% 40% at 50% 35%, rgba(197,160,106,0.08), transparent 70%)",
-                }}
-                aria-hidden="true"
-            />
-            <div className="mx-auto max-w-300 px-5 md:px-10">
-                <SectionTitle
-                    id="knowledge-title"
-                    align="center"
-                    eyebrow="07 — The Intelligence Behind the Heritage"
-                    title="One Knowledge Base."
-                    gold="Infinite Connections."
-                    lead="Every museum, artifact, era and route is linked — so discovery flows naturally from one story to the next."
-                />
-                <Reveal className="mt-12">
-                    <KnowledgeGraph />
-                </Reveal>
-                <div className="mt-20 flex flex-wrap items-center justify-between gap-4">
-                    <h3
-                        className="mm-serif text-3xl"
-                        style={{ color: C.ivory }}
-                    >
-                        Analytics preview
-                    </h3>
-                    <PrototypeTag>{`Sample data · ${DESTINATIONS.length} prototype destinations`}</PrototypeTag>
-                </div>
-                <div className="mt-6">
-                    <AnalyticsPreview />
-                </div>
-            </div>
-        </section>
-    );
-}
-
-/* ---------------- Closing + footer ---------------- */
-
-function Footer({ t }) {
     return (
         <footer
             className="relative border-t"
@@ -2297,17 +1292,18 @@ function Footer({ t }) {
                 </div>
                 <nav aria-label="Footer">
                     <ul className="flex flex-wrap gap-x-7 gap-y-3 text-sm">
-                        {t.nav.map(([id, l]) => (
-                            <li key={id}>
-                                <a
-                                    href={`#${id}`}
-                                    className="transition-colors hover:text-[#E0BD86]"
-                                    style={{ color: C.gray }}
-                                >
-                                    {l}
-                                </a>
-                            </li>
-                        ))}
+                        {Array.isArray(navItems) &&
+                            navItems.map((item, index) => (
+                                <li key={index}>
+                                    <Link
+                                        href={item.href}
+                                        className="transition-colors hover:text-[#E0BD86]"
+                                        style={{ color: C.gray }}
+                                    >
+                                        {item.title}
+                                    </Link>
+                                </li>
+                            ))}
                     </ul>
                 </nav>
             </div>
@@ -2319,10 +1315,6 @@ function Footer({ t }) {
                     © 2026 MuseMap Egypt · University graduation project
                     prototype
                 </p>
-                <p>
-                    Map data © OpenStreetMap contributors · Imagery is
-                    illustrative
-                </p>
             </div>
         </footer>
     );
@@ -2330,71 +1322,32 @@ function Footer({ t }) {
 
 /* ---------------- Root ---------------- */
 
-export default function MuseMapEgypt({ museums, artifacts }) {
-    // 1. جلب اللغة الحالية من الرابط مباشرة عبر next-intl (بدل الطريقة القديمة والـ localStorage)
-    const locale = useLocale();
-    const lang = locale; // للحفاظ على توافق المتغيرات القديمة مثل lang === "ar"
-
-    const [selectedId, setSelectedId] = useState("gem");
-    const [active, setActive] = useState("");
-
-    // (تم حذف كود الـ useState للـ lang والـ useEffect الخاص بالـ localStorage تماماً،
-    // لأن Next.js والـ Middleware و next-intl بيتولوا حفظ وحفظ لغة المستخدم وتوجيهه تلقائياً).
+export default function MuseMapEgypt({ museums, artifacts, homeTrip }) {
+    const lang = useLocale();
+    const isAr = lang === "ar";
+    const [selectedId, setSelectedId] = useState(null);
 
     useEffect(() => {
-        // الـ html lang و dir بيتم تحديثهم تلقائياً في الـ layout الأساسي،
-        // لكن لو حابب تسيبهم تأكيداً فلا مشكلة:
         document.documentElement.lang = lang;
-        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    }, [lang]);
-
-    useEffect(() => {
-        // ملاحظة: لو مصفوفة الروابط أصبحت ديناميكية، يمكنك جلبها بالطريقة المناسبة
-        const ids = ["gem", "map"]; // أو استبدالها بالمعرفات الخاصة بك
-        const obs = new IntersectionObserver(
-            (entries) =>
-                entries.forEach(
-                    (e) => e.isIntersecting && setActive(e.target.id),
-                ),
-            { rootMargin: "-45% 0px -50% 0px" },
-        );
-        ids.forEach((id) => {
-            const el = document.getElementById(id);
-            if (el) obs.observe(el);
-        });
-        return () => obs.disconnect();
-    }, []);
+        document.documentElement.dir = isAr ? "rtl" : "ltr";
+    }, [lang, isAr]);
 
     const goToDestination = useCallback((id) => {
         setSelectedId(id);
         document.getElementById("map")?.scrollIntoView({ behavior: "smooth" });
     }, []);
 
-    const onSearchPick = useCallback(
-        (r) => {
-            if (DESTINATIONS.some((d) => d.id === r.target))
-                goToDestination(r.target);
-            else
-                document
-                    .getElementById(r.target)
-                    ?.scrollIntoView({ behavior: "smooth" });
-        },
-        [goToDestination],
-    );
-
-    // خطوط اللغة العربية أو الإنجليزية
-    const headingFont =
-        lang === "ar" ? arabic.style.fontFamily : serif.style.fontFamily;
+    const headingFont = isAr ? arabic.style.fontFamily : serif.style.fontFamily;
 
     return (
         <div
-            dir={lang === "ar" ? "rtl" : "ltr"}
+            dir={isAr ? "rtl" : "ltr"}
             className={`${sans.className} relative min-h-screen overflow-x-clip antialiased selection:bg-[#C5A06A]/30`}
             style={{
                 background: C.black,
                 color: C.ivory,
                 "--mm-serif": headingFont,
-                fontFamily: lang === "ar" ? arabic.style.fontFamily : undefined,
+                fontFamily: isAr ? arabic.style.fontFamily : undefined,
             }}
         >
             <style>{`
@@ -2451,14 +1404,18 @@ export default function MuseMapEgypt({ museums, artifacts }) {
             <main>
                 <Hero
                     lang={lang}
-                    onSearchPick={onSearchPick}
                     LazyCanvas={LazyCanvas}
                     GoldButton={GoldButton}
                 />
-                <MapSection SectionTitle={SectionTitle} museums={museums} />
+                <MapSection
+                    SectionTitle={SectionTitle}
+                    museums={museums}
+                    selectedId={selectedId}
+                    setSelectedId={setSelectedId}
+                />
                 <GallerySection
                     onDiscover={goToDestination}
-                    DESTINATIONS={DESTINATIONS}
+                    DESTINATIONS={museums}
                     SectionTitle={SectionTitle}
                     Reveal={Reveal}
                     PrototypeTag={PrototypeTag}
@@ -2466,24 +1423,20 @@ export default function MuseMapEgypt({ museums, artifacts }) {
                     GoldRule={GoldRule}
                     artifacts={artifacts}
                 />
-                {/* <AIGuide
+                <JourneysSection
                     SectionTitle={SectionTitle}
-                    LazyCanvas={LazyCanvas}
-                    SceneLights={SceneLights}
-                    PrototypeTag={PrototypeTag}
-                /> */}
-                <JourneysSection />
+                    Reveal={Reveal}
+                    journeys={homeTrip}
+                />
                 <EducationSection />
                 <CultureSection />
-                <KnowledgeSection />
                 <Closing
-                    lang={lang}
                     Eyebrow={Eyebrow}
                     Reveal={Reveal}
                     GoldButton={GoldButton}
                 />
             </main>
-            {/* <Footer /> */}
+            <Footer />
         </div>
     );
 }

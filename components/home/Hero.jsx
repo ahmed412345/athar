@@ -442,7 +442,7 @@ function Words({ list, start = 0, gold = [], reduce }) {
     ));
 }
 
-export function Hero({ onSearchPick, LazyCanvas, GoldButton }) {
+export function Hero({ LazyCanvas, GoldButton }) {
     const t = useTranslations("Hero");
     const th = useTranslations("Header");
     const locale = useLocale();
@@ -594,7 +594,6 @@ export function Hero({ onSearchPick, LazyCanvas, GoldButton }) {
                     >
                         <HeroSearch
                             placeholder={t("search")}
-                            onPick={onSearchPick}
                         />
                     </motion.div>
                     <motion.div

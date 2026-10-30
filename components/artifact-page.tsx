@@ -185,6 +185,10 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                                             touch-action="pan-y"
                                             shadow-intensity="1"
                                             exposure="1.05"
+                                            // تحديد حدود حركة الكاميرا
+                                            camera-orbit="0deg 75deg 105%"
+                                            min-camera-orbit="auto 0deg auto"
+                                            max-camera-orbit="auto 90deg auto"
                                             style={{
                                                 width: "100%",
                                                 height: "100%",
@@ -261,7 +265,7 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                                         {tr("view3D")}
                                     </button>
                                 )}
-                                {pics.map((src:any, i:any) => (
+                                {pics.map((src: any, i: any) => (
                                     <button
                                         key={i}
                                         onClick={() => goTo(i)}
@@ -326,7 +330,7 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                                     {tr("materials")}
                                 </div>
                                 <div className="flex flex-wrap gap-2">
-                                    {content?.materials.map((m:any) => (
+                                    {content?.materials.map((m: any) => (
                                         <span
                                             key={m}
                                             className="rounded-full border border-[#16a6a0]/70 px-2.5 py-0.5 text-xs text-[#cde0d7]"

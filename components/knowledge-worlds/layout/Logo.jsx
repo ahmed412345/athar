@@ -1,11 +1,14 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 export function Logo() {
+    const t = useTranslations("KnowledgeWorlds.ui");
     return (
         <a
             href="/"
             className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A6A0] rounded-full"
-            aria-label="MUSEMAP EGYPT — الرئيسية"
+            aria-label={t("logoAria")}
         >
             <span className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#C5A06A]/60">
                 <span className="absolute inset-1 rounded-full border border-[#C5A06A]/30" />

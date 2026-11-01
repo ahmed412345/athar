@@ -9,6 +9,7 @@ import {
     GripVertical,
     RotateCcw,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { cx } from "@/components/knowledge-worlds/utils/cx";
 import { Btn } from "@/components/knowledge-worlds/ui/Btn";
@@ -21,6 +22,7 @@ const PERMS = [
 ];
 
 export function SequenceBuilder({ items, onSolved, successText, label }) {
+    const t = useTranslations("KnowledgeWorlds.sequence");
     const [round, setRound] = useState(0);
     const [order, setOrder] = useState(() => PERMS[0].map((i) => items[i].id));
     const [checked, setChecked] = useState(false);
@@ -70,7 +72,7 @@ export function SequenceBuilder({ items, onSolved, successText, label }) {
     return (
         <div className="space-y-4">
             <p className="text-sm text-[#AAA9A3]">{label}</p>
-            <ol className="space-y-2.5" aria-label="ترتيب المحطات">
+            <ol className="space-y-2.5" aria-label={t("listAria")}>
                 {order.map((id, idx) => {
                     const it = byId[id];
                     const state = checked
@@ -123,7 +125,9 @@ export function SequenceBuilder({ items, onSolved, successText, label }) {
                                     type="button"
                                     onClick={() => move(idx, -1)}
                                     disabled={idx === 0}
-                                    aria-label={`تحريك «${it.title}» إلى الأعلى`}
+                                    aria-label={t("moveUpAria", {
+                                        title: it.title,
+                                    })}
                                     className="rounded-md border border-white/10 p-1 text-[#E8E2D8] transition hover:border-[#16A6A0] disabled:opacity-25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A6A0]"
                                 >
                                     <ArrowUp className="h-3.5 w-3.5" />
@@ -132,7 +136,9 @@ export function SequenceBuilder({ items, onSolved, successText, label }) {
                                     type="button"
                                     onClick={() => move(idx, 1)}
                                     disabled={idx === order.length - 1}
-                                    aria-label={`تحريك «${it.title}» إلى الأسفل`}
+                                    aria-label={t("moveDownAria", {
+                                        title: it.title,
+                                    })}
                                     className="rounded-md border border-white/10 p-1 text-[#E8E2D8] transition hover:border-[#16A6A0] disabled:opacity-25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A6A0]"
                                 >
                                     <ArrowDown className="h-3.5 w-3.5" />
@@ -144,10 +150,10 @@ export function SequenceBuilder({ items, onSolved, successText, label }) {
             </ol>
             <div className="flex flex-wrap gap-3">
                 <Btn onClick={submit}>
-                    <Check className="h-4 w-4" /> تحقّق من الترتيب
+                    <Check className="h-4 w-4" /> {t("checkBtn")}
                 </Btn>
                 <Btn variant="subtle" onClick={restart}>
-                    <RotateCcw className="h-4 w-4" /> إعادة البدء
+                    <RotateCcw className="h-4 w-4" /> {t("restartBtn")}
                 </Btn>
             </div>
             {checked &&
@@ -155,7 +161,10 @@ export function SequenceBuilder({ items, onSolved, successText, label }) {
                     <Feedback ok>{successText}</Feedback>
                 ) : (
                     <Feedback ok={false}>
-                        {`${results.filter(Boolean).length} من ${results.length} في موضعها الصحيح. راجع المحطات المحددة باللون البرتقالي: فكّر في ما يجب أن يوجد أولًا حتى تظهر المحطة التالية.`}
+                        {t("partialFeedback", {
+                            correct: results.filter(Boolean).length,
+                            total: results.length,
+                        })}
                     </Feedback>
                 ))}
         </div>

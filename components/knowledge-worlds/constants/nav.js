@@ -1,6 +1,6 @@
 export const NAV = [
-    { href: "#worlds", label: "عوالم المعرفة" },
-    { href: "#workshop", label: "تعلّم بالتجربة" },
-    { href: "#language", label: "لغة العملة" },
-    { href: "#quiz", label: "الاختبار" },
+    { href: "#worlds", key: "worlds" },
+    { href: "#workshop", key: "workshop" },
+    { href: "#language", key: "language" },
+    { href: "#quiz", key: "quiz" },
 ];

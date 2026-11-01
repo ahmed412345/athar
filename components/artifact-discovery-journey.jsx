@@ -45,14 +45,14 @@ export default function ArtifactDiscoveryJourney({
                 {/* Raw HTML keeps server & client CSS text identical (no hydration mismatch). */}
                 <style dangerouslySetInnerHTML={{ __html: GLOBAL_CSS }} />
                 <main>
-                    <div className="w-full h-30"></div>
+                    <div className=" h-30"></div>
+
                     <Hero />
                     <EducationPrinciples />
                     <Journey nextPageHref={nextPageHref} />
                     <DiscoveryPortals />
                     <Closing nextPageHref={nextPageHref} />
                 </main>
-                <Footer />
             </div>
         </MotionConfig>
     );

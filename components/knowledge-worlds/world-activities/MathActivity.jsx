@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { cx } from "@/components/knowledge-worlds/utils/cx";
 import { fmt } from "@/components/knowledge-worlds/utils/fmt";
@@ -10,38 +11,36 @@ import { Feedback } from "@/components/knowledge-worlds/ui/Feedback";
 
 const LEVELS = {
     easy: {
-        label: "سهل",
         coins: [100, 500, 1000],
         products: [
-            { id: "bread", name: "خبز", price: 200 },
-            { id: "dates", name: "تمر", price: 300 },
-            { id: "water", name: "ماء", price: 100 },
-            { id: "cheese", name: "جبن", price: 400 },
+            { id: "bread", price: 200 },
+            { id: "dates", price: 300 },
+            { id: "water", price: 100 },
+            { id: "cheese", price: 400 },
         ],
     },
     medium: {
-        label: "متوسط",
         coins: [100, 500, 1000, 2000, 5000],
         products: [
-            { id: "bread", name: "خبز", price: 700 },
-            { id: "dates", name: "تمر", price: 1200 },
-            { id: "cheese", name: "جبن", price: 1500 },
-            { id: "oil", name: "زيت", price: 2300 },
+            { id: "bread", price: 700 },
+            { id: "dates", price: 1200 },
+            { id: "cheese", price: 1500 },
+            { id: "oil", price: 2300 },
         ],
     },
     hard: {
-        label: "متقدم",
         coins: [25, 50, 100, 500, 1000, 2000],
         products: [
-            { id: "bread", name: "خبز", price: 350 },
-            { id: "dates", name: "تمر", price: 725 },
-            { id: "cheese", name: "جبن", price: 1275 },
-            { id: "oil", name: "زيت", price: 1850 },
+            { id: "bread", price: 350 },
+            { id: "dates", price: 725 },
+            { id: "cheese", price: 1275 },
+            { id: "oil", price: 1850 },
         ],
     },
 };
 
 export function MathActivity({ onDone }) {
+    const t = useTranslations("KnowledgeWorlds.math");
     const [level, setLevel] = useState("easy");
     const [basket, setBasket] = useState({});
     const [payment, setPayment] = useState([]);
@@ -73,19 +72,43 @@ export function MathActivity({ onDone }) {
     const check = () => {
         const val = Math.round(parseFloat(answer.replace(",", ".")) * 100);
         if (Number.isNaN(val))
-            return setResult({ ok: false, text: "اكتب رقمًا صحيحًا للباقي." });
+            return setResult({ ok: false, type: "nan" });
         if (val === change) {
             setResult({
                 ok: true,
-                text: `صحيح! ${fmt(paid)} − ${fmt(total)} = ${fmt(change)}. الباقي هو الفرق بين المدفوع والمجموع.`,
+                type: "correct",
+                paid,
+                total,
+                change,
             });
             onDone?.();
         } else {
             setResult({
                 ok: false,
-                text: `إجابتك ${fmt(val)} ${val > change ? "أكبر" : "أصغر"} من الباقي الصحيح. اطرح المجموع (${fmt(total)}) من المبلغ المدفوع (${fmt(paid)}) وحاول مرة أخرى.`,
+                type: "wrong",
+                val,
+                paid,
+                total,
+                change,
             });
         }
+    };
+
+    const renderResult = () => {
+        if (!result) return null;
+        if (result.type === "nan") return t("nanError");
+        if (result.type === "correct")
+            return t("correctMsg", {
+                paid: fmt(result.paid),
+                total: fmt(result.total),
+                expected: fmt(result.change),
+            });
+        return t("wrongMsg", {
+            val: fmt(result.val),
+            cmp: result.val > result.change ? t("larger") : t("smaller"),
+            total: fmt(result.total),
+            paid: fmt(result.paid),
+        });
     };
 
     return (
@@ -93,9 +116,9 @@ export function MathActivity({ onDone }) {
             <div
                 className="flex flex-wrap gap-2"
                 role="radiogroup"
-                aria-label="مستوى الصعوبة"
+                aria-label={t("difficultyAria")}
             >
-                {Object.entries(LEVELS).map(([k, v]) => (
+                {Object.keys(LEVELS).map((k) => (
                     <button
                         key={k}
                         type="button"
@@ -109,59 +132,66 @@ export function MathActivity({ onDone }) {
                                 : "border-white/10 text-[#AAA9A3] hover:text-[#E8E2D8]",
                         )}
                     >
-                        {v.label}
+                        {t(`levels.${k}`)}
                     </button>
                 ))}
             </div>
 
             <div>
-                <p className="mb-2 text-xs text-[#AAA9A3]">
-                    1. اختر المنتجات وأضفها إلى السلة
-                </p>
+                <p className="mb-2 text-xs text-[#AAA9A3]">{t("step1")}</p>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                    {L.products.map((p) => (
-                        <div
-                            key={p.id}
-                            className="rounded-2xl border border-white/10 bg-[#101412] p-3"
-                        >
-                            <p className="text-sm text-[#E8E2D8]">{p.name}</p>
-                            <p
-                                className="font-display text-lg text-[#E0BD86]"
-                                dir="ltr"
+                    {L.products.map((p) => {
+                        const pName = t(`products.${p.id}`);
+                        return (
+                            <div
+                                key={p.id}
+                                className="rounded-2xl border border-white/10 bg-[#101412] p-3"
                             >
-                                {fmt(p.price)}
-                            </p>
-                            <div className="mt-2 flex items-center justify-between">
-                                <button
-                                    type="button"
-                                    onClick={() => qty(p.id, -1)}
-                                    aria-label={`إزالة ${p.name}`}
-                                    className="h-7 w-7 rounded-full border border-white/15 text-[#E8E2D8] hover:border-[#16A6A0]"
+                                <p className="text-sm text-[#E8E2D8]">
+                                    {pName}
+                                </p>
+                                <p
+                                    className="font-display text-lg text-[#E0BD86]"
+                                    dir="ltr"
                                 >
-                                    −
-                                </button>
-                                <span
-                                    className="text-sm text-[#E8E2D8]"
-                                    aria-live="polite"
-                                >
-                                    {basket[p.id] || 0}
-                                </span>
-                                <button
-                                    type="button"
-                                    onClick={() => qty(p.id, 1)}
-                                    aria-label={`إضافة ${p.name}`}
-                                    className="h-7 w-7 rounded-full border border-white/15 text-[#E8E2D8] hover:border-[#16A6A0]"
-                                >
-                                    +
-                                </button>
+                                    {fmt(p.price)}
+                                </p>
+                                <div className="mt-2 flex items-center justify-between">
+                                    <button
+                                        type="button"
+                                        onClick={() => qty(p.id, -1)}
+                                        aria-label={t("removeAria", {
+                                            name: pName,
+                                        })}
+                                        className="h-7 w-7 rounded-full border border-white/15 text-[#E8E2D8] hover:border-[#16A6A0]"
+                                    >
+                                        −
+                                    </button>
+                                    <span
+                                        className="text-sm text-[#E8E2D8]"
+                                        aria-live="polite"
+                                    >
+                                        {basket[p.id] || 0}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onClick={() => qty(p.id, 1)}
+                                        aria-label={t("addAria", {
+                                            name: pName,
+                                        })}
+                                        className="h-7 w-7 rounded-full border border-white/15 text-[#E8E2D8] hover:border-[#16A6A0]"
+                                    >
+                                        +
+                                    </button>
+                                </div>
                             </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
             </div>
 
             <div className="flex items-center justify-between rounded-2xl border border-[#C5A06A]/25 bg-[#C5A06A]/5 px-4 py-3">
-                <span className="text-sm text-[#AAA9A3]">2. مجموع السلة</span>
+                <span className="text-sm text-[#AAA9A3]">{t("step2")}</span>
                 <span
                     className="font-display text-2xl text-[#E0BD86]"
                     dir="ltr"
@@ -171,9 +201,7 @@ export function MathActivity({ onDone }) {
             </div>
 
             <div>
-                <p className="mb-2 text-xs text-[#AAA9A3]">
-                    3. اختر العملات التي ستدفعها (اضغط للإضافة)
-                </p>
+                <p className="mb-2 text-xs text-[#AAA9A3]">{t("step3")}</p>
                 <div className="flex flex-wrap gap-2">
                     {L.coins.map((c) => (
                         <button
@@ -192,7 +220,7 @@ export function MathActivity({ onDone }) {
                 </div>
                 <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
                     <span className="text-[#E8E2D8]">
-                        المدفوع: <span dir="ltr">{fmt(paid)}</span>
+                        {t("paidLabel")} <span dir="ltr">{fmt(paid)}</span>
                     </span>
                     {payment.length > 0 && (
                         <button
@@ -200,12 +228,12 @@ export function MathActivity({ onDone }) {
                             className="text-xs text-[#16A6A0] underline-offset-4 hover:underline"
                             onClick={() => setPayment([])}
                         >
-                            مسح الدفع
+                            {t("clearPayment")}
                         </button>
                     )}
                     {payment.length > 0 && paid < total && (
                         <span className="text-xs text-[#D07A5E]">
-                            المدفوع أقل من المجموع
+                            {t("paidLessWarning")}
                         </span>
                     )}
                 </div>
@@ -216,7 +244,7 @@ export function MathActivity({ onDone }) {
                     htmlFor="change-input"
                     className="mb-2 block text-xs text-[#AAA9A3]"
                 >
-                    4. احسب الباقي
+                    {t("step4")}
                 </label>
                 <div className="flex flex-wrap gap-2">
                     <input
@@ -233,17 +261,15 @@ export function MathActivity({ onDone }) {
                         onClick={check}
                         disabled={total === 0 || paid < total || answer === ""}
                     >
-                        تحقّق
+                        {t("checkBtn")}
                     </Btn>
                     <Btn variant="subtle" onClick={() => reset()}>
-                        <RotateCcw className="h-4 w-4" /> جولة جديدة
+                        <RotateCcw className="h-4 w-4" /> {t("newRoundBtn")}
                     </Btn>
                 </div>
             </div>
-            {result && <Feedback ok={result.ok}>{result.text}</Feedback>}
-            <p className="text-[11px] text-[#AAA9A3]">
-                الأسعار والعملات قيم محاكاة خيالية بوحدات تعليمية.
-            </p>
+            {result && <Feedback ok={result.ok}>{renderResult()}</Feedback>}
+            <p className="text-[11px] text-[#AAA9A3]">{t("disclaimer")}</p>
         </div>
     );
 }

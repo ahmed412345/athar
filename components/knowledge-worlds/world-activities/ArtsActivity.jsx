@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 import { Feedback } from "@/components/knowledge-worlds/ui/Feedback";
 import { CoinDesigner } from "@/components/knowledge-worlds/coin-designer/CoinDesigner";
 
 export function ArtsActivity({ onDone }) {
+    const t = useTranslations("KnowledgeWorlds.arts");
     const [n, setN] = useState(0);
     return (
         <div className="space-y-4">
@@ -16,13 +18,11 @@ export function ArtsActivity({ onDone }) {
                 }}
             />
             {n >= 3 ? (
-                <Feedback ok>
-                    رائع! لاحظ كيف يصنع الإطار التوازن، ويجذب الرمز المركزي
-                    العين، وتمنح الأنماط إيقاعًا بصريًا. على العملات الحقيقية
-                    تعكس هذه الاختيارات سياقها الثقافي والجهة المُصدِرة.
-                </Feedback>
+                <Feedback ok>{t("completedFeedback")}</Feedback>
             ) : (
-                <p className="text-xs text-[#AAA9A3]">{`أجرِ 3 تعديلات على التصميم على الأقل لإتمام النشاط (${n}/3).`}</p>
+                <p className="text-xs text-[#AAA9A3]">
+                    {t("progressHint", { count: n })}
+                </p>
             )}
         </div>
     );

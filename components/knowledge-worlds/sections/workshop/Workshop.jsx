@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { C } from "@/lib/colors";
 import { motion } from "framer-motion";
-import { ArrowLeft, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
 import { cx } from "@/components/knowledge-worlds/utils/cx";
 import { Reveal } from "@/components/knowledge-worlds/ui/Reveal";
@@ -17,18 +18,12 @@ const WORKSHOP = [
     {
         id: "draw",
         n: "01",
-        title: "ارسم العملة",
-        en: "Draw the Coin",
-        desc: "استكشف الأشكال والأنماط والنقوش بيديك.",
         img: "/workshop-draw.png",
         Comp: DrawCoinActivity,
     },
     {
         id: "compare",
         n: "02",
-        title: "قارن بين العملات",
-        en: "Compare Coins",
-        desc: "قارن السمات الظاهرة وتعرّف إلى دور السياق الموثّق.",
         img: "/coin-compare-a.png",
         img2: "/coin-compare-b.png",
         Comp: CompareActivity,
@@ -36,15 +31,16 @@ const WORKSHOP = [
     {
         id: "timeline",
         n: "03",
-        title: "ابنِ خطًا زمنيً��",
-        en: "Build a Timeline",
-        desc: "رتّب محطات موثّقة من تاريخ النقد في مصر.",
         img: "/workshop-timeline.png",
         Comp: TimelineActivity,
     },
 ];
 
 export function Workshop() {
+    const locale = useLocale();
+    const isAr = locale === "ar";
+    const ArrowIcon = isAr ? ArrowLeft : ArrowRight;
+    const t = useTranslations("KnowledgeWorlds.workshop");
     const [open, setOpen] = useState(null);
     const [done, setDone] = useState([]);
     const act = WORKSHOP.find((w) => w.id === open);
@@ -61,20 +57,18 @@ export function Workshop() {
             />
             <div className="relative mx-auto max-w-7xl">
                 <Reveal className="flex flex-col items-center text-center">
-                    <Eyebrow>LEARN BY DOING</Eyebrow>
+                    <Eyebrow>{t("eyebrow")}</Eyebrow>
                     <h2 className="mt-4 font-display text-5xl text-[#E0BD86] sm:text-6xl">
-                        تعلّم بالتجربة
+                        {t("title")}
                     </h2>
-                    <p className="mt-4 text-lg text-[#AAA9A3]">
-                        ورشة مصغّرة مستوحاة من الأنشطة العملية في المتحف.
-                    </p>
+                    <p className="mt-4 text-lg text-[#AAA9A3]">{t("lead")}</p>
                     <div
                         className="mt-8 flex items-center gap-4 rounded-full border border-[#C5A06A]/30 bg-[#101412] px-6 py-3"
                         role="status"
                         aria-live="polite"
                     >
                         <span className="text-sm text-[#E8E2D8]">
-                            {"أنشطة مكتملة: "}
+                            {t("completedCountLabel")}
                             <span
                                 className="font-display text-lg text-[#E0BD86]"
                                 dir="ltr"
@@ -100,6 +94,9 @@ export function Workshop() {
                 <div className="mt-16 grid gap-6 md:grid-cols-3">
                     {WORKSHOP.map((w, i) => {
                         const isDone = done.includes(w.id);
+                        const title = t(`items.${w.id}.title`);
+                        const en = t(`items.${w.id}.en`);
+                        const desc = t(`items.${w.id}.desc`);
                         return (
                             <Reveal key={w.id} delay={i * 0.12}>
                                 <motion.button
@@ -112,7 +109,7 @@ export function Workshop() {
                                         damping: 22,
                                     }}
                                     className={cx(
-                                        "group relative flex h-full w-full flex-col overflow-hidden rounded-[2rem] border bg-[#0b0e0d] text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A6A0] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050707]",
+                                        "group relative flex h-full w-full flex-col overflow-hidden rounded-[2rem] border bg-[#0b0e0d] text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A6A0] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050707]",
                                         isDone
                                             ? "border-[#16A6A0]/60"
                                             : "border-[#C5A06A]/20 hover:border-[#C5A06A]/60",
@@ -143,13 +140,13 @@ export function Workshop() {
                                             />
                                         )}
                                         <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e0d] via-[#0b0e0d]/20 to-transparent" />
-                                        <span className="absolute right-5 top-5 font-display text-5xl text-[#E0BD86]/90 drop-shadow-lg">
+                                        <span className="absolute inset-s-5 top-5 font-display text-5xl text-[#E0BD86]/90 drop-shadow-lg">
                                             {w.n}
                                         </span>
                                         {isDone && (
-                                            <span className="absolute left-5 top-5 flex items-center gap-1.5 rounded-full bg-[#16A6A0] px-3 py-1 text-xs font-medium text-[#050707]">
+                                            <span className="absolute inset-e-5 top-5 flex items-center gap-1.5 rounded-full bg-[#16A6A0] px-3 py-1 text-xs font-medium text-[#050707]">
                                                 <Check className="h-3.5 w-3.5" />{" "}
-                                                مكتمل
+                                                {t("completedBadge")}
                                             </span>
                                         )}
                                     </div>
@@ -158,19 +155,19 @@ export function Workshop() {
                                             className="text-[11px] tracking-[0.3em] text-[#16A6A0]"
                                             dir="ltr"
                                         >
-                                            {w.en.toUpperCase()}
+                                            {en.toUpperCase()}
                                         </p>
                                         <h3 className="mt-2 font-display text-3xl text-[#E8E2D8]">
-                                            {w.title}
+                                            {title}
                                         </h3>
                                         <p className="mt-3 flex-1 leading-relaxed text-[#AAA9A3]">
-                                            {w.desc}
+                                            {desc}
                                         </p>
                                         <span className="mt-6 inline-flex items-center gap-2 text-sm text-[#E0BD86] transition-all group-hover:gap-3">
                                             {isDone
-                                                ? "أعد التجربة"
-                                                : "ابدأ النشاط"}
-                                            <ArrowLeft className="h-4 w-4" />
+                                                ? t("retryBtn")
+                                                : t("startBtn")}
+                                            <ArrowIcon className="h-4 w-4" />
                                         </span>
                                     </div>
                                 </motion.button>
@@ -183,9 +180,14 @@ export function Workshop() {
             <Modal
                 open={!!act}
                 onClose={() => setOpen(null)}
-                title={act?.title}
+                title={act ? t(`items.${act.id}.title`) : ""}
                 subtitle={
-                    act ? `ACTIVITY ${act.n} — ${act.en.toUpperCase()}` : ""
+                    act
+                        ? t("activitySubtitle", {
+                              n: act.n,
+                              en: t(`items.${act.id}.en`).toUpperCase(),
+                          })
+                        : ""
                 }
             >
                 {act && (

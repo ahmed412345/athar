@@ -1,55 +1,35 @@
 "use client";
 
+import { useMemo } from "react";
+import { useTranslations } from "next-intl";
+
 import { Note } from "@/components/knowledge-worlds/ui/Note";
 import { SequenceBuilder } from "@/components/knowledge-worlds/world-activities/SequenceBuilder";
 
-const CONCEPT_STAGES = [
-    {
-        id: "barter",
-        title: "المقايضة والتبادل المباشر",
-        desc: "سلعة مقابل سلعة دون وسيط.",
-        why: "تبدأ الحاجة إلى التبادل قبل وجود وسيط متفق عليه.",
-    },
-    {
-        id: "early",
-        title: "أشكال النقود المبكرة",
-        desc: "سلع أو أوزان متفق على قيمتها كوسيط للتبادل.",
-        why: "اتفق الناس على وسيط مشترك يسهّل المقارنة بين السلع.",
-    },
-    {
-        id: "metal",
-        title: "العملات المعدنية",
-        desc: "قطع معدنية مسكوكة تحمل صورًا ونقوشًا.",
-        why: "السكّ يوحّد الشكل والوزن ويُظهر الجهة المُصدِرة.",
-    },
-    {
-        id: "paper",
-        title: "العملات الورقية",
-        desc: "أوراق تمثّل قيمة تضمنها جهة مُصدِرة.",
-        why: "الورق أخف حملًا ويعتمد على الثقة في الجهة المُصدِرة.",
-    },
-    {
-        id: "digital",
-        title: "المدفوعات الرقمية",
-        desc: "تحويل القيمة إلكترونيًا دون نقود ملموسة.",
-        why: "تنتقل القيمة كبيانات عبر أنظمة مصرفية وتقنية.",
-    },
-];
+const STAGE_IDS = ["barter", "early", "metal", "paper", "digital"];
 
 export function HistoryActivity({ onDone }) {
+    const t = useTranslations("KnowledgeWorlds.history");
+    const stages = useMemo(
+        () =>
+            STAGE_IDS.map((id) => ({
+                id,
+                title: t(`stages.${id}.title`),
+                desc: t(`stages.${id}.desc`),
+                why: t(`stages.${id}.why`),
+            })),
+        [t],
+    );
+
     return (
         <div className="space-y-4">
             <SequenceBuilder
-                items={CONCEPT_STAGES}
+                items={stages}
                 onSolved={onDone}
-                label="رتّب المراحل الخمس من الأقدم مفهوميًا إلى الأحدث. اسحب البطاقات أو استخدم أسهم التحريك."
-                successText="أحسنت! كل مرحلة تبني على حاجة ظهرت في المرحلة السابقة: من صعوبة المقايضة إلى وسيط متفق عليه، ثم توحيد الوسيط بالسكّ، فالتخفيف بالورق، فالتحويل الرقمي."
+                label={t("label")}
+                successText={t("successText")}
             />
-            <Note>
-                هذا نموذج تعليمي مفاهيمي عام، وليس تسلسلًا تاريخيًا شاملًا لكل
-                المجتمعات؛ فقد تعايشت أشكال تبادل مختلفة في الزمن نفسه، واختلف
-                التوقيت من مجتمع لآخر.
-            </Note>
+            <Note>{t("note")}</Note>
         </div>
     );
 }

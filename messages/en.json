@@ -971,5 +971,664 @@
             "lead": "Begin your journey and discover how a single small artifact can open a window onto an entire world.",
             "cta": "Continue to Worlds of Knowledge"
         }
+    },
+    "KnowledgeWorlds": {
+        "page": {
+            "skipToWorld": "Skip to selected world content",
+            "selectedWorldAria": "Selected knowledge world",
+            "goToWorldAria": "Go to {name} world"
+        },
+        "ui": {
+            "coinAlt": "Glowing archaeological coin at the center of the Worlds of Knowledge",
+            "closeModalAria": "Close modal",
+            "closeAria": "Close",
+            "logoAria": "MUSEMAP EGYPT — Home",
+            "nav": {
+                "worlds": "Knowledge Worlds",
+                "workshop": "Learn by Doing",
+                "language": "Language of the Coin",
+                "quiz": "Quiz"
+            }
+        },
+        "hero": {
+            "eyebrow": "INTERDISCIPLINARY LEARNING",
+            "title": "One Artifact... Multiple Worlds of Knowledge",
+            "lead": "Discover the many fields of knowledge a coin can bridge: from history and geography to mathematics, science, arts, economy, and language.",
+            "prompt": "Choose a field of knowledge to see how a coin becomes a bridge connecting it with other disciplines.",
+            "completedWorlds": "worlds completed"
+        },
+        "radial": {
+            "tablistAria": "The Seven Worlds of Knowledge",
+            "completedAria": "Completed"
+        },
+        "worldStage": {
+            "worldEyebrow": "WORLD 0{num} — {en}",
+            "imgAlt": "Atmosphere of the {name} world",
+            "miniActivityEyebrow": "MINI ACTIVITY",
+            "completed": "Completed"
+        },
+        "worlds": {
+            "history": {
+                "name": "History",
+                "en": "HISTORY",
+                "tagline": "A coin bears witness to its era",
+                "intro": "Every coin is a miniature document: its imagery and inscriptions can reveal the issuing authority, the symbols it chose, and how exchange was organized in its time.",
+                "points": [
+                    "From barter to an agreed-upon medium of exchange.",
+                    "The rise of minting and standardizing shape and weight.",
+                    "The link between coins, rulers, political authority, and historical periods.",
+                    "Reading imagery and inscriptions as historical evidence within a documented context."
+                ],
+                "activity": "Build a Timeline"
+            },
+            "geography": {
+                "name": "Geography",
+                "en": "GEOGRAPHY",
+                "tagline": "Place shapes the market",
+                "intro": "Rivers, coasts, deserts, and mountains determine what is produced and imported, and where markets and trade routes emerge.",
+                "points": [
+                    "The relationship between trade and geographic location.",
+                    "How resources and accessibility influence exchange.",
+                    "How geographic context helps us understand historical trade."
+                ],
+                "activity": "Connect Place to Trade"
+            },
+            "economy": {
+                "name": "Economy & Trade",
+                "en": "ECONOMY & TRADE",
+                "tagline": "From barter to purchase",
+                "intro": "Money is an intermediary that facilitates buying and selling and makes comparing the value of goods possible, instead of searching for someone who wants the exact item you hold.",
+                "points": [
+                    "Barter versus monetary exchange.",
+                    "The function of money in buying and selling.",
+                    "Currency denominations and purchasing decisions.",
+                    "Face value, purchasing power, and historical significance."
+                ],
+                "activity": "From Barter to Purchase"
+            },
+            "math": {
+                "name": "Mathematics & Calculation",
+                "en": "MATHEMATICS",
+                "tagline": "Calculation is the language of the market",
+                "intro": "Comparing denominations, totaling prices, and calculating change are everyday mathematical skills directly tied to coinage.",
+                "points": [
+                    "Comparing currency denominations.",
+                    "Addition, subtraction, multiplication, and division in buying scenarios.",
+                    "Calculating totals and change.",
+                    "Comparing monetary values."
+                ],
+                "activity": "Mini-Market Challenge"
+            },
+            "science": {
+                "name": "Science & Chemistry",
+                "en": "SCIENCE & CHEMISTRY",
+                "tagline": "A surface that tells the metal's story",
+                "intro": "In the conservation lab, specialists study a coin's color, texture, and corrosion to understand its condition and preserve it.",
+                "points": [
+                    "Observable properties of metals.",
+                    "Color, appearance, texture, and wear.",
+                    "Rust and patina (verdigris).",
+                    "Core concepts of metal composition and conservation."
+                ],
+                "activity": "Inspect the Coin Surface"
+            },
+            "geology": {
+                "name": "Geology",
+                "en": "GEOLOGY",
+                "tagline": "From rock to coin",
+                "intro": "Before a coin became a piece in the hand, its metal was part of mineral ore deep inside the Earth.",
+                "points": [
+                    "Mineral ores as the source of metals.",
+                    "The difference between ore, metal, and alloy.",
+                    "General properties of materials.",
+                    "Why different materials are chosen for different uses."
+                ],
+                "activity": "Discover the Material"
+            },
+            "arts": {
+                "name": "Art & Design",
+                "en": "ART & DESIGN",
+                "tagline": "A tiny canvas for grand art",
+                "intro": "On a small surface, the designer brings together portraits, symbols, script, and borders in a balanced composition that expresses its cultural context.",
+                "points": [
+                    "Decorative patterns on coins.",
+                    "Portraits, symbols, inscriptions, and frames.",
+                    "Artistic composition and visual balance.",
+                    "How design relates to cultural and historical context."
+                ],
+                "activity": "Design Your Coin"
+            }
+        },
+        "sequence": {
+            "listAria": "Sequence of stages",
+            "moveUpAria": "Move \"{title}\" up",
+            "moveDownAria": "Move \"{title}\" down",
+            "checkBtn": "Check Order",
+            "restartBtn": "Start Over",
+            "partialFeedback": "{correct} of {total} in the right position. Review the cards highlighted in orange: think about what had to exist first for the next stage to emerge."
+        },
+        "history": {
+            "label": "Order the five stages conceptually from oldest to newest. Drag the cards or use the arrow buttons.",
+            "successText": "Well done! Each stage builds on a need that arose in the previous one: from the difficulty of barter to an agreed-upon intermediary, then standardizing it by minting, lightening it with paper, and finally digital transfer.",
+            "note": "This is a general conceptual educational model, not a universal chronological sequence for all societies; different forms of exchange coexisted at the same time, and timing varied across cultures.",
+            "stages": {
+                "barter": {
+                    "title": "Barter & Direct Exchange",
+                    "desc": "Good for good without an intermediary.",
+                    "why": "The need for exchange begins before any agreed-upon medium exists."
+                },
+                "early": {
+                    "title": "Early Forms of Money",
+                    "desc": "Goods or weights of agreed value used as a medium of exchange.",
+                    "why": "People agreed on a shared medium to make comparing goods easier."
+                },
+                "metal": {
+                    "title": "Metal Coins",
+                    "desc": "Struck metal pieces bearing imagery and inscriptions.",
+                    "why": "Minting standardizes shape and weight and shows the issuing authority."
+                },
+                "paper": {
+                    "title": "Paper Currency",
+                    "desc": "Notes representing value guaranteed by an issuing authority.",
+                    "why": "Paper is lighter to carry and relies on trust in the issuing institution."
+                },
+                "digital": {
+                    "title": "Digital Payments",
+                    "desc": "Transferring value electronically without physical cash.",
+                    "why": "Value moves as data across banking and technological networks."
+                }
+            }
+        },
+        "geography": {
+            "prompt": "Select a location on the map to discover how place and resources shape trade.",
+            "mapDisclaimer": "Illustrative map — not a map of specific historical sites or routes",
+            "exploredCount": "Locations explored: {seen}/{total}",
+            "keyResource": "Key resource: {resource}",
+            "completedFeedback": "You discovered that location, resources, and accessibility determine what is produced and imported, and where markets arise. That is why coins can sometimes carry clues to trade links between places, provided a documented context confirms it.",
+            "places": {
+                "coast": {
+                    "name": "Sea Coast",
+                    "resource": "Port and maritime routes",
+                    "text": "Ports allow goods to arrive from distant lands across the sea, so markets grow, merchandise diversifies, and different languages and currencies meet."
+                },
+                "river": {
+                    "name": "River Banks",
+                    "resource": "Water, fertile soil, and river transport",
+                    "text": "A river supplies water for farming and an easy route for transporting heavy cargo, creating an agricultural surplus that can be traded or sold in other markets."
+                },
+                "oasis": {
+                    "name": "Desert Oasis",
+                    "resource": "Water in the heart of the desert",
+                    "text": "Oases become rest and supply stations for caravans, trading water, food, and local produce for goods carried by travelers."
+                },
+                "mountain": {
+                    "name": "Mountain Region",
+                    "resource": "Ores and stone",
+                    "text": "Proximity to ores and stone makes the area a source of raw materials, though difficult terrain raises transport costs and affects a good's value when it reaches market."
+                }
+            }
+        },
+        "economy": {
+            "phases": {
+                "barter": "Barter",
+                "money": "Buying with Money"
+            },
+            "goods": {
+                "wheat": "Wheat",
+                "jar": "Pottery Jar",
+                "fish": "Fish",
+                "linen": "Linen Cloth",
+                "dates": "Dates"
+            },
+            "traders": {
+                "potter": "Potter",
+                "fisher": "Fisherman",
+                "weaver": "Weaver"
+            },
+            "barterHoldingPrefix": "You have",
+            "barterNeedConnector": "and need a",
+            "barterPromptSuffix": ". Offer what you have to the traders.",
+            "hasLabel": "Has: {has}",
+            "offerLabel": "Offer {holding}",
+            "acceptedLog": "{name} accepted {holding} in exchange for {got}.",
+            "rejectedLog": "{name} declined: wants {wants}, not {holding}.",
+            "barterDoneFeedback": "You got the jar after {attempts} attempts! This is the 'coincidence of wants' problem: you must find someone who wants what you have and has what you want at the same time.",
+            "tryMoneyBtn": "Try Buying with Money",
+            "moneyPrompt": "The pottery jar costs {price} units. Choose the coins from your wallet to pay.",
+            "unitSrOnly": "units",
+            "selectedAmount": "Selected amount: {sum}",
+            "payBtn": "Pay",
+            "payUnder": "The amount {sum} is less than the price {price}. You need {diff} more units.",
+            "payExact": "You paid the exact amount! Just one transaction, without needing to search for someone who wants what you hold.",
+            "payChange": "Purchase complete! You paid {sum} and the price is {price}, so the seller returns {change} units in change. One transaction instead of a chain of barters.",
+            "noteIntro": "Notice the difference between:",
+            "noteTerm1": "Face Value",
+            "noteDesc1": "(the number written on the coin),",
+            "noteTerm2": "Purchasing Power",
+            "noteDesc2": "(what can actually be bought with it at a given time), and",
+            "noteTerm3": "Historical or Collectible Value",
+            "noteDesc3": "(the importance of the piece today as an artifact or collectible).",
+            "disclaimer": "Prices are fictional simulation values for educational purposes.",
+            "restartBtn": "Restart Simulation"
+        },
+        "math": {
+            "difficultyAria": "Difficulty level",
+            "levels": {
+                "easy": "Easy",
+                "medium": "Medium",
+                "hard": "Advanced"
+            },
+            "products": {
+                "bread": "Bread",
+                "dates": "Dates",
+                "water": "Water",
+                "cheese": "Cheese",
+                "oil": "Oil"
+            },
+            "step1": "1. Choose products and add them to your basket",
+            "removeAria": "Remove {name}",
+            "addAria": "Add {name}",
+            "step2": "2. Basket Total",
+            "step3": "3. Choose the coins you will pay with (click to add)",
+            "paidLabel": "Paid:",
+            "clearPayment": "Clear payment",
+            "paidLessWarning": "Paid amount is less than total",
+            "step4": "4. Calculate the change",
+            "checkBtn": "Check",
+            "newRoundBtn": "New Round",
+            "nanError": "Enter a valid number for the change.",
+            "correctMsg": "Correct! {paid} − {total} = {expected}. Change is the difference between amount paid and total.",
+            "larger": "larger",
+            "smaller": "smaller",
+            "wrongMsg": "Your answer {val} is {cmp} than the correct change. Subtract the total ({total}) from the amount paid ({paid}) and try again.",
+            "disclaimer": "Prices and coins are fictional simulation values in educational units."
+        },
+        "science": {
+            "prompt": "Choose a feature to inspect under the magnifying lens.",
+            "coinAlt": "Coin surface under inspection",
+            "zoomBadge": "2× Zoom — {name}",
+            "inspectedAria": "Inspected",
+            "showFullCoin": "Show full coin",
+            "completedFeedback": "You inspected all four features. Remember: visual appearance guides observation, but determining exact metal composition or proving authenticity requires specialized scientific analysis in conservation labs.",
+            "note": "Never clean historical coins with chemicals or scraping; doing so can strip layers carrying vital information and damage the artifact. Conservation is strictly for specialists.",
+            "features": {
+                "color": {
+                    "name": "Color",
+                    "text": "A coin's surface color depends on its metal type, but also changes over time due to reactions with air, soil, and moisture. Color alone is therefore not enough to identify the metal."
+                },
+                "texture": {
+                    "name": "Texture",
+                    "text": "Smooth or rough edges reveal traces of circulation, wear, and minting technique. We observe with the eye and lens and never touch original artifacts without supervision and gloves."
+                },
+                "corrosion": {
+                    "name": "Signs of Corrosion",
+                    "text": "Greenish spots are a layer that often forms on copper alloys called patina (verdigris). Some patina is stable and protects the surface, while active corrosion requires specialist treatment."
+                },
+                "relief": {
+                    "name": "Raised Relief",
+                    "text": "Raised imagery and inscriptions wear down at their highest points first. Their clarity helps assess condition, but is not enough on its own to determine age or authenticity."
+                }
+            }
+        },
+        "geology": {
+            "prompt": "Select a sample, then choose the general property that describes it.",
+            "samplePlaceholderKind": "Illustrative sample",
+            "selectFirstError": "Select a sample first, then choose its matching property.",
+            "correctMsg": "Correct! {name}: {kind}.",
+            "wrongMsg": "That is not the matching property. Think: is the sample a natural rock, an extracted metal, or a human-made mixture?",
+            "completedFeedback": "Well done! Ore is a natural source, metal is extracted from it, and an alloy is a mixture made by humans to improve properties. Coin makers choose materials based on hardness, rarity, and ease of minting.",
+            "disclaimer": "Samples use general illustrative colors and do not represent the documented composition of any specific artifact.",
+            "resetBtn": "Reset",
+            "samples": {
+                "ore": {
+                    "name": "Malachite Ore",
+                    "kind": "Mineral Ore",
+                    "prop": "A natural substance in rocks that contains a metal within its composition and requires processing to extract."
+                },
+                "copper": {
+                    "name": "Copper",
+                    "kind": "Metal",
+                    "prop": "A reddish metal that can be hammered and shaped and conducts heat well."
+                },
+                "bronze": {
+                    "name": "Bronze",
+                    "kind": "Alloy",
+                    "prop": "A mixture of two or more metals (often copper and tin) that is harder than its individual components alone."
+                },
+                "gold": {
+                    "name": "Gold",
+                    "kind": "Precious Metal",
+                    "prop": "Reacts very little with air and water, retaining its luster for a long time."
+                }
+            }
+        },
+        "coinDesigner": {
+            "previewAria": "Coin design preview: {shape}, {border} border, {pattern} pattern, {symbol} symbol, {finish} finish",
+            "badge": "Original visitor creation — not a historical artifact",
+            "undoBtn": "Undo",
+            "resetBtn": "Reset",
+            "savePngBtn": "Save Image",
+            "shapeLabel": "Coin Shape",
+            "shapes": {
+                "circle": "Circular",
+                "octagon": "Octagonal",
+                "scalloped": "Scalloped"
+            },
+            "borderLabel": "Decorative Border",
+            "borders": {
+                "beaded": "Beaded",
+                "rope": "Rope",
+                "double": "Double Ring",
+                "none": "None"
+            },
+            "patternLabel": "Geometric Pattern",
+            "patterns": {
+                "none": "None",
+                "rays": "Rays",
+                "petals": "Petals",
+                "lattice": "Lattice",
+                "rings": "Rings"
+            },
+            "symbolLabel": "Central Symbol",
+            "symbols": {
+                "sun": "Sun",
+                "star": "Star",
+                "wheat": "Wheat Ear",
+                "boat": "Boat",
+                "bird": "Bird",
+                "none": "None"
+            },
+            "finishLabel": "Metallic Finish",
+            "finishes": {
+                "gold": "Gold",
+                "silver": "Silver",
+                "bronze": "Bronze",
+                "copper": "Copper"
+            },
+            "stampsLegend": "Draw your motifs: pick a stamp type then click on the coin face",
+            "stamps": {
+                "dot": "Dot",
+                "star": "Star",
+                "petal": "Petal"
+            },
+            "clearStamps": "Clear motifs ({count})",
+            "textLabel": "Written Inscription (optional) — writing on coins is a means of communication",
+            "textPlaceholder": "e.g., My Museum"
+        },
+        "arts": {
+            "completedFeedback": "Awesome! Notice how the border creates balance, the central symbol draws the eye, and patterns give visual rhythm. On real coins, these choices reflect cultural context and the issuing authority.",
+            "progressHint": "Make at least 3 changes to the design to complete the activity ({count}/3)."
+        },
+        "language": {
+            "eyebrow": "LANGUAGE & COMMUNICATION",
+            "title": "Language of the Coin",
+            "lead": "Writing on coins is a means of communication and historical evidence. When letters or numerals are clear, they can be identified and read; illegible inscriptions, however, are never guessed at—we leave their decipherment to specialists.",
+            "matchTitle": "Match the Word to Its Meaning",
+            "matchPrompt": "Select a word, then choose its matching definition.",
+            "resetBtn": "Reset",
+            "completedFeedback": "You mastered the vocabulary of money and trade! These terms help you describe any numismatic piece and discuss its role.",
+            "wrongMsg": "That is not the matching definition—try again.",
+            "vocab": {
+                "coin": {
+                    "w": "Coin (العملة)",
+                    "d": "A piece or medium representing an agreed-upon value to facilitate exchange."
+                },
+                "barter": {
+                    "w": "Barter (المقايضة)",
+                    "d": "Trading one good directly for another without money."
+                },
+                "value": {
+                    "w": "Value (القيمة)",
+                    "d": "The degree of importance of something or what can be obtained in exchange for it."
+                },
+                "sell": {
+                    "w": "Selling (البيع)",
+                    "d": "Giving a good in exchange for receiving its price."
+                },
+                "buy": {
+                    "w": "Buying (الشراء)",
+                    "d": "Obtaining a good in exchange for paying its price."
+                },
+                "metal": {
+                    "w": "Metal (المعدن)",
+                    "d": "A substance extracted from the Earth from which coins and other objects are shaped."
+                },
+                "inscr": {
+                    "w": "Inscription (النقش)",
+                    "d": "Writing or imagery engraved or raised on the surface of an object."
+                }
+            }
+        },
+        "workshop": {
+            "eyebrow": "LEARN BY DOING",
+            "title": "Learn by Doing",
+            "lead": "A mini-workshop inspired by hands-on museum activities.",
+            "completedCountLabel": "Completed activities: ",
+            "completedBadge": "Completed",
+            "retryBtn": "Try Again",
+            "startBtn": "Start Activity",
+            "activitySubtitle": "ACTIVITY {n} — {en}",
+            "items": {
+                "draw": {
+                    "title": "Draw the Coin",
+                    "en": "Draw the Coin",
+                    "desc": "Explore shapes, patterns, and inscriptions hands-on."
+                },
+                "compare": {
+                    "title": "Compare Coins",
+                    "en": "Compare Coins",
+                    "desc": "Compare visible features and learn the role of documented context."
+                },
+                "timeline": {
+                    "title": "Build a Timeline",
+                    "en": "Build a Timeline",
+                    "desc": "Order documented milestones from the history of currency in Egypt."
+                }
+            },
+            "draw": {
+                "steps": [
+                    "Choose shape",
+                    "Add border & patterns",
+                    "Click to stamp motifs",
+                    "Choose metallic finish"
+                ],
+                "completedMsg": "You completed this activity.",
+                "progressMsg": "Meaningful interactions: {count}/3",
+                "restartBtn": "Start Over",
+                "completeBtn": "Complete Activity",
+                "completedBtn": "Completed"
+            },
+            "compare": {
+                "step1": "1. Choose two examples to compare.",
+                "step2Btn": "2. Show Comparison Table",
+                "featureHeader": "Feature",
+                "rows": {
+                    "shape": "Shape",
+                    "imagery": "Visible Imagery",
+                    "inscr": "Inscriptions & Script",
+                    "material": "Material Appearance"
+                },
+                "step3Legend": "3. What can be concluded from appearance alone?",
+                "questions": {
+                    "q1": "Each coin's exact minting date and location can be determined from its shape alone.",
+                    "q2": "Visible features can be described and compared, whereas date, origin, and metal require documented context and specialist analysis.",
+                    "q3": "A shiny golden appearance proves the coin is made of pure gold.",
+                    "q4": "The most corroded coin is always the oldest."
+                },
+                "correctFeedback": "Correct! Careful observation gives us description and comparison, but historical identity depends on documented context: findspot, records, specialist reading of inscriptions, and scientific testing.",
+                "wrongFeedback": "Not quite. Color, corrosion, and shape are affected by many factors and are not enough on their own to determine date, metal, or age. Try another answer.",
+                "disclaimer": "The examples are illustrated educational models, not documented artifacts from the museum collection; therefore no dates or historical identities are assigned to them.",
+                "restartBtn": "Start Over",
+                "completedMsg": "You completed this activity.",
+                "examples": {
+                    "a": {
+                        "name": "Example A",
+                        "shape": "Slightly oval with an irregular edge",
+                        "imagery": "Side profile of a human face",
+                        "inscr": "Traces of illegible marks around the rim",
+                        "material": "Silvery-gray appearance with dark tarnish"
+                    },
+                    "b": {
+                        "name": "Example B",
+                        "shape": "Round and thick",
+                        "imagery": "Geometric lines and a dotted border, without a portrait",
+                        "inscr": "Not visible due to corrosion",
+                        "material": "Coppery appearance with heavy green patina"
+                    },
+                    "c": {
+                        "name": "Example C",
+                        "shape": "Thin circle with a sharp rim",
+                        "imagery": "Central star-like symbol",
+                        "inscr": "Rings of tiny illegible marks",
+                        "material": "Shiny golden appearance"
+                    }
+                }
+            },
+            "timeline": {
+                "imgAlt": "Milestones in the evolution of exchange from grain to digital cards",
+                "label": "Order the milestones from oldest to newest. Drag the cards or use the arrows, then click 'Check Order'.",
+                "successText": "Excellent! You ordered key documented milestones in the history of currency in Egypt: from valuation by weight, to minted coins, to the dinar and dirham, paper banknotes, and finally digital payment.",
+                "note": "Brief general milestones for educational purposes; exact dates are omitted here—refer to specialized museum sources for detailed chronology.",
+                "completedMsg": "You completed this activity.",
+                "stages": {
+                    "e1": {
+                        "title": "Ancient Egypt: Exchange & Valuation by Weight",
+                        "desc": "Goods were valued using metal weight units such as the 'deben' before minted coins circulated widely.",
+                        "why": "Exchange preceded widespread minting; weights served as a tool to measure value."
+                    },
+                    "e2": {
+                        "title": "Ptolemaic Period: Spread of Coin Minting",
+                        "desc": "Minting metal coins became widespread in Egypt, with Alexandria serving as a major minting center.",
+                        "why": "Under Ptolemaic rule, the use of minted coinage became firmly established in economic life."
+                    },
+                    "e3": {
+                        "title": "Islamic Period: The Dinar and Dirham",
+                        "desc": "Egypt circulated gold dinars and silver dirhams and minted coins bearing calligraphic inscriptions.",
+                        "why": "Metallic coinage continued while its inscriptions transitioned to Arabic script."
+                    },
+                    "e4": {
+                        "title": "Late 19th Century: First Paper Banknotes",
+                        "desc": "The National Bank of Egypt issued the first Egyptian paper banknotes.",
+                        "why": "Egyptian paper currency emerged after many centuries of metallic coinage."
+                    },
+                    "e5": {
+                        "title": "Modern Era: Digital Payments",
+                        "desc": "Electronic payment methods and instant transfers are widespread alongside paper and metal currency.",
+                        "why": "Physical cash today coexists with the digital transfer of value."
+                    }
+                }
+            }
+        },
+        "quiz": {
+            "eyebrow": "KNOWLEDGE CHECK",
+            "title": "Test What You Discovered",
+            "questionCount": "Question {current} of {total}",
+            "progressAria": "Quiz progress",
+            "letters": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "correctPrefix": "Correct answer.",
+            "wrongPrefix": "Not the most accurate answer.",
+            "showResultBtn": "Show Result",
+            "nextQuestionBtn": "Next Question",
+            "scorePerfect": "Perfect score! You connected all seven worlds with deep understanding.",
+            "scoreGreat": "Great score! You have a solid understanding of the connections between coins and knowledge.",
+            "scoreGood": "Good start. Return to the worlds to discover more and try again.",
+            "retryBtn": "Retake Quiz",
+            "questions": [
+                {
+                    "world": "History",
+                    "q": "Why are imagery and inscriptions on coins considered important historical evidence?",
+                    "a": [
+                        "Because they determine the coin's market price today",
+                        "Because they can reveal the issuing authority and prevailing symbols when read within a documented context",
+                        "Because they always prove where the metal was mined",
+                        "Because they are merely decoration without meaning"
+                    ],
+                    "c": 1,
+                    "e": "Inscriptions and imagery are a source of information, but interpreting them requires specialist reading and a documented context."
+                },
+                {
+                    "world": "Geography",
+                    "q": "A city lies where a navigable river meets a sea coast. What is most likely expected?",
+                    "a": [
+                        "Trade will avoid it due to difficult access",
+                        "It will become a trade hub because goods can easily reach and leave it",
+                        "Its location will have no effect on trade",
+                        "It will rely on barter only"
+                    ],
+                    "c": 1,
+                    "e": "Easy land, river, and sea access attracts merchants and diversifies goods."
+                },
+                {
+                    "world": "Economy",
+                    "q": "What is the main problem in barter that money helped solve?",
+                    "a": [
+                        "Goods were too scarce",
+                        "The difficulty of finding someone who wants what you have and has what you want at the same time",
+                        "People did not need to exchange goods",
+                        "Barter was forbidden"
+                    ],
+                    "c": 1,
+                    "e": "This is the 'coincidence of wants' problem; money is an intermediary accepted by all, shortening the chain of exchanges."
+                },
+                {
+                    "world": "Mathematics",
+                    "q": "You bought two items priced at 7 and 8 units, and paid with a 20-unit note. What is the change?",
+                    "a": [
+                        "3",
+                        "15",
+                        "5",
+                        "13"
+                    ],
+                    "c": 2,
+                    "e": "Total is 7 + 8 = 15, and change is 20 − 15 = 5."
+                },
+                {
+                    "world": "Science",
+                    "q": "You found a coin with a shiny golden color. What is the most accurate conclusion?",
+                    "a": [
+                        "It is definitely made of pure gold",
+                        "It is counterfeit",
+                        "Color is an initial observation, and identifying the metal requires specialized scientific testing",
+                        "It is newly minted"
+                    ],
+                    "c": 2,
+                    "e": "Appearance alone neither determines composition nor proves authenticity; many alloys can look golden."
+                },
+                {
+                    "world": "Geology",
+                    "q": "What is the difference between mineral ore and an alloy?",
+                    "a": [
+                        "There is no difference between them",
+                        "Ore is a natural rock containing metal, whereas an alloy is a human-made mixture of metals",
+                        "An alloy is natural and ore is manufactured",
+                        "Ore refers only to gold"
+                    ],
+                    "c": 1,
+                    "e": "Metal is extracted from ore and may then be mixed with another metal to form an alloy with improved properties."
+                },
+                {
+                    "world": "Arts",
+                    "q": "Why do coin designers choose specific symbols and imagery?",
+                    "a": [
+                        "Only to fill empty space",
+                        "Because symbols carry cultural meanings and express the issuing authority and its values",
+                        "To reduce the coin's weight",
+                        "Because all coins must look identical"
+                    ],
+                    "c": 1,
+                    "e": "Design is a visual message connected to its cultural and historical context."
+                }
+            ]
+        },
+        "closing": {
+            "title": "You've discovered the worlds of knowledge... Time to discover a new artifact.",
+            "newJourneyBtn": "Start a New Discovery Journey",
+            "backToArtifactBtn": "Back to Artifact Discovery Journey"
+        }
     }
 }

@@ -1,9 +1,10 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { C } from "@/lib/colors";
 import { useReducedMotion } from "framer-motion";
 import { Download, RotateCcw, Undo2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { cx } from "@/components/knowledge-worlds/utils/cx";
 import { Btn } from "@/components/knowledge-worlds/ui/Btn";
@@ -12,31 +13,17 @@ import { shapePoints } from "@/components/knowledge-worlds/coin-designer/shapePo
 import { Relief } from "@/components/knowledge-worlds/coin-designer/Relief";
 import { OptionGroup } from "@/components/knowledge-worlds/coin-designer/OptionGroup";
 
-const SHAPES = { circle: "دائري", octagon: "مثمّن", scalloped: "مسنّن" };
+const SHAPE_KEYS = ["circle", "octagon", "scalloped"];
+const BORDER_KEYS = ["beaded", "rope", "double", "none"];
+const PATTERN_KEYS = ["none", "rays", "petals", "lattice", "rings"];
+const STAMP_KEYS = ["dot", "star", "petal"];
 
-const BORDERS = {
-    beaded: "حبيبات",
-    rope: "حبل",
-    double: "حلقتان",
-    none: "بدون",
+const FINISH_COLORS = {
+    gold: ["#F6E2A8", "#C5A06A", "#705337"],
+    silver: ["#F4F3EF", "#AAA9A3", "#4f504c"],
+    bronze: ["#E0A66A", "#9A6A3E", "#3e2a1a"],
+    copper: ["#F0A07A", "#B5603A", "#4f2414"],
 };
-
-const PATTERNS = {
-    none: "بدون",
-    rays: "أشعة",
-    petals: "بتلات",
-    lattice: "شبكة",
-    rings: "دوائر",
-};
-
-const FINISHES = {
-    gold: { label: "ذهبي", c: ["#F6E2A8", "#C5A06A", "#705337"] },
-    silver: { label: "فضي", c: ["#F4F3EF", "#AAA9A3", "#4f504c"] },
-    bronze: { label: "برونزي", c: ["#E0A66A", "#9A6A3E", "#3e2a1a"] },
-    copper: { label: "نحاسي", c: ["#F0A07A", "#B5603A", "#4f2414"] },
-};
-
-const STAMPS = { dot: "نقطة", star: "نجمة", petal: "بتلة" };
 
 const DEFAULT_DESIGN = {
     shape: "circle",
@@ -49,6 +36,7 @@ const DEFAULT_DESIGN = {
 };
 
 export function CoinDesigner({ onProgress }) {
+    const t = useTranslations("KnowledgeWorlds.coinDesigner");
     const [design, setDesign] = useState(DEFAULT_DESIGN);
     const [history, setHistory] = useState([]);
     const [changes, setChanges] = useState(0);
@@ -57,7 +45,44 @@ export function CoinDesigner({ onProgress }) {
     const svgRef = useRef(null);
     const reduce = useReducedMotion();
     const gid = useId().replace(/:/g, "");
-    const fin = FINISHES[design.finish].c;
+    const fin = FINISH_COLORS[design.finish];
+
+    const shapes = useMemo(
+        () => Object.fromEntries(SHAPE_KEYS.map((k) => [k, t(`shapes.${k}`)])),
+        [t],
+    );
+    const borders = useMemo(
+        () =>
+            Object.fromEntries(BORDER_KEYS.map((k) => [k, t(`borders.${k}`)])),
+        [t],
+    );
+    const patterns = useMemo(
+        () =>
+            Object.fromEntries(
+                PATTERN_KEYS.map((k) => [k, t(`patterns.${k}`)]),
+            ),
+        [t],
+    );
+    const symbols = useMemo(
+        () =>
+            Object.fromEntries(
+                Object.entries(SYMBOLS).map(([k, v]) => [
+                    k,
+                    { ...v, label: t(`symbols.${k}`) },
+                ]),
+            ),
+        [t],
+    );
+    const finishes = useMemo(
+        () =>
+            Object.fromEntries(
+                Object.entries(FINISH_COLORS).map(([k, c]) => [
+                    k,
+                    { label: t(`finishes.${k}`), c },
+                ]),
+            ),
+        [t],
+    );
 
     const commit = (patch) => {
         setHistory((h) => [...h.slice(-30), design]);
@@ -166,7 +191,13 @@ export function CoinDesigner({ onProgress }) {
                             className="w-full cursor-crosshair drop-shadow-[0_20px_40px_rgba(197,160,106,0.35)]"
                             onClick={placeStamp}
                             role="img"
-                            aria-label={`معاينة تصميم عملة: ${SHAPES[design.shape]}، إطار ${BORDERS[design.border]}، زخرفة ${PATTERNS[design.pattern]}، رمز ${SYMBOLS[design.symbol].label}، لمسة ${FINISHES[design.finish].label}`}
+                            aria-label={t("previewAria", {
+                                shape: shapes[design.shape],
+                                border: borders[design.border],
+                                pattern: patterns[design.pattern],
+                                symbol: symbols[design.symbol].label,
+                                finish: finishes[design.finish].label,
+                            })}
                         >
                             <defs>
                                 <radialGradient
@@ -228,7 +259,7 @@ export function CoinDesigner({ onProgress }) {
                     </div>
                 </div>
                 <p className="rounded-full border border-[#C5A06A]/30 px-3 py-1 text-[11px] text-[#E0BD86]">
-                    تصميم أصلي من إبداع الزائر — ليس قطعة أثرية تاريخية
+                    {t("badge")}
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
                     <Btn
@@ -236,39 +267,39 @@ export function CoinDesigner({ onProgress }) {
                         onClick={undo}
                         disabled={!history.length}
                     >
-                        <Undo2 className="h-4 w-4" /> تراجع
+                        <Undo2 className="h-4 w-4" /> {t("undoBtn")}
                     </Btn>
                     <Btn variant="subtle" onClick={reset}>
-                        <RotateCcw className="h-4 w-4" /> إعادة ضبط
+                        <RotateCcw className="h-4 w-4" /> {t("resetBtn")}
                     </Btn>
                     <Btn variant="ghost" onClick={exportPng}>
-                        <Download className="h-4 w-4" /> حفظ صورة
+                        <Download className="h-4 w-4" /> {t("savePngBtn")}
                     </Btn>
                 </div>
             </div>
 
             <div className="space-y-4">
                 <OptionGroup
-                    label="شكل العملة"
-                    options={SHAPES}
+                    label={t("shapeLabel")}
+                    options={shapes}
                     value={design.shape}
                     onPick={(k) => commit({ shape: k })}
                 />
                 <OptionGroup
-                    label="الإطار الزخرفي"
-                    options={BORDERS}
+                    label={t("borderLabel")}
+                    options={borders}
                     value={design.border}
                     onPick={(k) => commit({ border: k })}
                 />
                 <OptionGroup
-                    label="النمط الهندسي"
-                    options={PATTERNS}
+                    label={t("patternLabel")}
+                    options={patterns}
                     value={design.pattern}
                     onPick={(k) => commit({ pattern: k })}
                 />
                 <OptionGroup
-                    label="الرمز المركزي"
-                    options={SYMBOLS}
+                    label={t("symbolLabel")}
+                    options={symbols}
                     value={design.symbol}
                     onPick={(k) => commit({ symbol: k })}
                     render={(k, v) => (
@@ -284,8 +315,8 @@ export function CoinDesigner({ onProgress }) {
                     )}
                 />
                 <OptionGroup
-                    label="اللمسة المعدنية"
-                    options={FINISHES}
+                    label={t("finishLabel")}
+                    options={finishes}
                     value={design.finish}
                     onPick={(k) => commit({ finish: k })}
                     render={(k, v) => (
@@ -303,10 +334,10 @@ export function CoinDesigner({ onProgress }) {
                 />
                 <fieldset>
                     <legend className="mb-2 text-xs text-[#AAA9A3]">
-                        ارسم زخارفك: اختر نوعًا ثم اضغط على وجه العملة
+                        {t("stampsLegend")}
                     </legend>
                     <div className="flex flex-wrap items-center gap-1.5">
-                        {Object.entries(STAMPS).map(([k, v]) => (
+                        {STAMP_KEYS.map((k) => (
                             <button
                                 key={k}
                                 type="button"
@@ -319,7 +350,7 @@ export function CoinDesigner({ onProgress }) {
                                         : "border-white/10 text-[#AAA9A3]",
                                 )}
                             >
-                                {v}
+                                {t(`stamps.${k}`)}
                             </button>
                         ))}
                         {design.stamps.length > 0 && (
@@ -328,7 +359,9 @@ export function CoinDesigner({ onProgress }) {
                                 className="text-xs text-[#16A6A0] hover:underline"
                                 onClick={() => commit({ stamps: [] })}
                             >
-                                {`مسح الزخارف (${design.stamps.length})`}
+                                {t("clearStamps", {
+                                    count: design.stamps.length,
+                                })}
                             </button>
                         )}
                     </div>
@@ -338,7 +371,7 @@ export function CoinDesigner({ onProgress }) {
                         htmlFor={`txt-${gid}`}
                         className="mb-2 block text-xs text-[#AAA9A3]"
                     >
-                        نقش كتابي (اختياري) — الكتابة على العملات وس��لة تواصل
+                        {t("textLabel")}
                     </label>
                     <input
                         id={`txt-${gid}`}
@@ -350,7 +383,7 @@ export function CoinDesigner({ onProgress }) {
                         onBlur={(e) =>
                             e.target.value && commit({ text: e.target.value })
                         }
-                        placeholder="مثال: متحفي"
+                        placeholder={t("textPlaceholder")}
                         className="w-full rounded-full border border-white/15 bg-[#050707] px-4 py-2 text-sm text-[#E8E2D8] placeholder:text-[#AAA9A3]/50 focus:border-[#16A6A0] focus:outline-none"
                     />
                 </div>

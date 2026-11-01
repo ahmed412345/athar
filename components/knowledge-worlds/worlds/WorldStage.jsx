@@ -2,17 +2,26 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Check } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { WORLDS } from "@/components/knowledge-worlds/constants/worlds";
 
 export function WorldStage({ worldId, onDone, done }) {
+    const t = useTranslations("KnowledgeWorlds");
     const w = WORLDS.find((x) => x.id === worldId);
     const idx = WORLDS.findIndex((x) => x.id === worldId);
+    const name = t(`worlds.${w.id}.name`);
+    const en = t(`worlds.${w.id}.en`);
+    const tagline = t(`worlds.${w.id}.tagline`);
+    const intro = t(`worlds.${w.id}.intro`);
+    const points = t.raw(`worlds.${w.id}.points`);
+    const activity = t(`worlds.${w.id}.activity`);
+
     return (
         <div
             id="world-panel"
             role="tabpanel"
-            aria-label={w.name}
+            aria-label={name}
             className="scroll-mt-24"
         >
             <AnimatePresence mode="wait">
@@ -27,7 +36,7 @@ export function WorldStage({ worldId, onDone, done }) {
                     <div className="relative h-64 overflow-hidden sm:h-80">
                         <motion.img
                             src={w.image}
-                            alt={`أجواء عالم ${w.name}`}
+                            alt={t("worldStage.imgAlt", { name })}
                             loading="lazy"
                             className="absolute inset-0 h-full w-full object-cover"
                             initial={{ scale: 1.12 }}
@@ -46,13 +55,16 @@ export function WorldStage({ worldId, onDone, done }) {
                                     className="text-[11px] tracking-[0.35em] text-[#16A6A0]"
                                     dir="ltr"
                                 >
-                                    {`WORLD 0${idx + 1} — ${w.en}`}
+                                    {t("worldStage.worldEyebrow", {
+                                        num: idx + 1,
+                                        en,
+                                    })}
                                 </p>
                                 <h3 className="mt-2 font-display text-4xl text-[#E0BD86] sm:text-5xl">
-                                    {w.name}
+                                    {name}
                                 </h3>
                                 <p className="mt-2 text-sm text-[#E8E2D8]/80">
-                                    {w.tagline}
+                                    {tagline}
                                 </p>
                             </div>
                             <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#E0BD86]/50 bg-[#050707]/60 text-[#E0BD86] backdrop-blur">
@@ -66,10 +78,10 @@ export function WorldStage({ worldId, onDone, done }) {
                     <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[0.85fr_1.4fr]">
                         <div>
                             <p className="text-base leading-loose text-[#E8E2D8]">
-                                {w.intro}
+                                {intro}
                             </p>
                             <ul className="mt-6 space-y-3">
-                                {w.points.map((p) => (
+                                {points.map((p) => (
                                     <li
                                         key={p}
                                         className="flex items-start gap-3 text-sm leading-relaxed text-[#AAA9A3]"
@@ -90,15 +102,16 @@ export function WorldStage({ worldId, onDone, done }) {
                                         className="text-[11px] tracking-[0.3em] text-[#16A6A0]"
                                         dir="ltr"
                                     >
-                                        MINI ACTIVITY
+                                        {t("worldStage.miniActivityEyebrow")}
                                     </p>
                                     <h4 className="mt-1 font-display text-2xl text-[#E0BD86]">
-                                        {w.activity}
+                                        {activity}
                                     </h4>
                                 </div>
                                 {done.includes(w.id) && (
                                     <span className="flex items-center gap-1.5 rounded-full bg-[#16A6A0]/15 px-3 py-1 text-xs text-[#16A6A0]">
-                                        <Check className="h-3.5 w-3.5" /> مكتمل
+                                        <Check className="h-3.5 w-3.5" />{" "}
+                                        {t("worldStage.completed")}
                                     </span>
                                 )}
                             </div>

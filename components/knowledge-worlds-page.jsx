@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Reem_Kufi, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { MotionConfig } from "framer-motion";
+import { useLocale, useTranslations } from "next-intl";
 
 import { cx } from "@/components/knowledge-worlds/utils/cx";
 import { WORLDS } from "@/components/knowledge-worlds/constants/worlds";
@@ -10,10 +11,8 @@ import { WorldStage } from "@/components/knowledge-worlds/worlds/WorldStage";
 import { LanguageSection } from "@/components/knowledge-worlds/sections/LanguageSection";
 import { Workshop } from "@/components/knowledge-worlds/sections/workshop/Workshop";
 import { Quiz } from "@/components/knowledge-worlds/sections/Quiz";
-import { SiteHeader } from "@/components/knowledge-worlds/layout/SiteHeader";
 import { Hero } from "@/components/knowledge-worlds/sections/Hero";
 import { Closing } from "@/components/knowledge-worlds/sections/Closing";
-import { SiteFooter } from "@/components/knowledge-worlds/layout/SiteFooter";
 
 const display = Reem_Kufi({
     subsets: ["arabic", "latin"],
@@ -28,6 +27,9 @@ const body = IBM_Plex_Sans_Arabic({
 });
 
 export default function KnowledgeWorldsPage() {
+    const locale = useLocale();
+    const isAr = locale === "ar";
+    const t = useTranslations("KnowledgeWorlds");
     const [active, setActive] = useState("history");
     const [done, setDone] = useState([]);
     const select = (id) => {
@@ -45,8 +47,8 @@ export default function KnowledgeWorldsPage() {
     return (
         <MotionConfig reducedMotion="user">
             <div
-                dir="rtl"
-                lang="ar"
+                dir={isAr ? "rtl" : "ltr"}
+                lang={locale}
                 className={cx(
                     display.variable,
                     body.variable,
@@ -77,15 +79,14 @@ export default function KnowledgeWorldsPage() {
                 />
                 <a
                     href="#world-panel"
-                    className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#16A6A0] focus:px-4 focus:py-2 focus:text-[#050707]"
+                    className="sr-only focus:not-sr-only focus:fixed focus:inset-e-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#16A6A0] focus:px-4 focus:py-2 focus:text-[#050707]"
                 >
-                    تخطَّ إلى محتوى العالم المختار
+                    {t("page.skipToWorld")}
                 </a>
-                <SiteHeader />
                 <main>
                     <Hero active={active} onSelect={select} done={done} />
                     <section
-                        aria-label="العالم المعرفي المختار"
+                        aria-label={t("page.selectedWorldAria")}
                         className="px-5 pb-12 sm:px-8"
                     >
                         <div className="mx-auto max-w-7xl">
@@ -100,7 +101,9 @@ export default function KnowledgeWorldsPage() {
                                         key={w.id}
                                         type="button"
                                         onClick={() => setActive(w.id)}
-                                        aria-label={`انتقل إلى عالم ${w.name}`}
+                                        aria-label={t("page.goToWorldAria", {
+                                            name: t(`worlds.${w.id}.name`),
+                                        })}
                                         className={cx(
                                             "h-1.5 rounded-full transition-all duration-500",
                                             w.id === active
@@ -121,7 +124,6 @@ export default function KnowledgeWorldsPage() {
                     <Quiz />
                     <Closing />
                 </main>
-                <SiteFooter />
             </div>
         </MotionConfig>
     );

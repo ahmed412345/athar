@@ -3,13 +3,13 @@
 import { useRef } from "react";
 import { C } from "@/lib/colors";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ChevronLeft } from "lucide-react";
+import { useTranslations } from "next-intl";
 
-import { PAGE_ONE_HREF } from "@/components/knowledge-worlds/constants/pageOneHref";
 import { Eyebrow } from "@/components/knowledge-worlds/ui/Eyebrow";
 import { RadialDiagram } from "@/components/knowledge-worlds/worlds/RadialDiagram";
 
 export function Hero({ active, onSelect, done }) {
+    const t = useTranslations("KnowledgeWorlds.hero");
     const ref = useRef(null);
     const { scrollYProgress } = useScroll({
         target: ref,
@@ -22,6 +22,7 @@ export function Hero({ active, onSelect, done }) {
             id="worlds"
             className="relative scroll-mt-20 overflow-hidden px-5 pb-16 pt-10 sm:px-8"
         >
+            <div className=" h-30"></div>
             <motion.div
                 style={{ y: bgY }}
                 className="pointer-events-none absolute inset-0"
@@ -31,35 +32,13 @@ export function Hero({ active, onSelect, done }) {
                 <div className="mm-motif absolute inset-0 opacity-[0.07]" />
             </motion.div>
             <div className="relative mx-auto max-w-7xl">
-                <nav aria-label="مسار التنقل" className="mb-10">
-                    <ol className="flex flex-wrap items-center gap-2 text-xs text-[#AAA9A3]">
-                        <li>التربية المتحفية</li>
-                        <li aria-hidden="true">
-                            <ChevronLeft className="h-3 w-3" />
-                        </li>
-                        <li>
-                            <a
-                                href={PAGE_ONE_HREF}
-                                className="transition hover:text-[#E0BD86]"
-                            >
-                                رحلة اكتشاف القطعة
-                            </a>
-                        </li>
-                        <li aria-hidden="true">
-                            <ChevronLeft className="h-3 w-3" />
-                        </li>
-                        <li aria-current="page" className="text-[#E0BD86]">
-                            عوالم المعرفة
-                        </li>
-                    </ol>
-                </nav>
                 <div className="flex flex-col items-center text-center">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8 }}
                     >
-                        <Eyebrow>INTERDISCIPLINARY LEARNING</Eyebrow>
+                        <Eyebrow>{t("eyebrow")}</Eyebrow>
                     </motion.div>
                     <motion.h1
                         initial={{ opacity: 0, y: 30 }}
@@ -76,7 +55,7 @@ export function Hero({ active, onSelect, done }) {
                             backgroundClip: "text",
                         }}
                     >
-                        قطعة واحدة... وعوالم متعددة من المعرفة
+                        {t("title")}
                     </motion.h1>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
@@ -84,9 +63,7 @@ export function Hero({ active, onSelect, done }) {
                         transition={{ duration: 0.9, delay: 0.25 }}
                         className="mt-6 max-w-2xl text-pretty text-lg leading-loose text-[#E8E2D8]/85"
                     >
-                        اكتشف مجالات معرفية كثيرة يمكن أن تصبح العملة جسرًا
-                        بينها: من التاريخ والجغرافيا إلى الرياضيات والعلوم
-                        والفنون والاقتصاد واللغة.
+                        {t("lead")}
                     </motion.p>
                     <motion.p
                         initial={{ opacity: 0 }}
@@ -94,8 +71,7 @@ export function Hero({ active, onSelect, done }) {
                         transition={{ delay: 0.5 }}
                         className="mt-3 text-sm text-[#AAA9A3]"
                     >
-                        اختر مجالًا معرفيًا لترى كيف يمكن أن تصبح العملة جسرًا
-                        يربط بينه وبين مجالات أخرى.
+                        {t("prompt")}
                     </motion.p>
                 </div>
                 <motion.div
@@ -116,7 +92,7 @@ export function Hero({ active, onSelect, done }) {
                 </motion.div>
                 <p className="mt-6 text-center text-xs text-[#AAA9A3]">
                     <span className="text-[#16A6A0]">{`${done.length}/7`}</span>{" "}
-                    عوالم أكملت نشاطها
+                    {t("completedWorlds")}
                 </p>
             </div>
         </section>

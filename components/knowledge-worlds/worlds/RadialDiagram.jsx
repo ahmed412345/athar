@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { roundCoord } from "@/lib/roundCoord";
 
 import { cx } from "@/components/knowledge-worlds/utils/cx";
@@ -10,11 +11,14 @@ import { Coin } from "@/components/knowledge-worlds/ui/Coin";
 import { WORLDS } from "@/components/knowledge-worlds/constants/worlds";
 
 export function RadialDiagram({ active, onSelect, done }) {
+    const t = useTranslations("KnowledgeWorlds");
     const [hover, setHover] = useState(null);
     const nodes = WORLDS.map((w, i) => {
         const a = ((-90 + (i * 360) / WORLDS.length) * Math.PI) / 180;
         return {
             ...w,
+            name: t(`worlds.${w.id}.name`),
+            tagline: t(`worlds.${w.id}.tagline`),
             x: roundCoord(50 + 41 * Math.cos(a)),
             y: roundCoord(50 + 41 * Math.sin(a)),
         };
@@ -98,7 +102,7 @@ export function RadialDiagram({ active, onSelect, done }) {
                 </div>
                 <div
                     role="tablist"
-                    aria-label="عوالم المعرفة السبعة"
+                    aria-label={t("radial.tablistAria")}
                     className="absolute inset-0"
                 >
                     {nodes.map((n, i) => {
@@ -138,10 +142,10 @@ export function RadialDiagram({ active, onSelect, done }) {
                                             aria-hidden="true"
                                         />
                                         {done.includes(n.id) && (
-                                            <span className="absolute -left-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#16A6A0] text-[#050707]">
+                                            <span className="absolute -inset-s-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#16A6A0] text-[#050707]">
                                                 <Check
                                                     className="h-3 w-3"
-                                                    aria-label="مكتمل"
+                                                    aria-label={t("radial.completedAria")}
                                                 />
                                             </span>
                                         )}
@@ -181,11 +185,12 @@ export function RadialDiagram({ active, onSelect, done }) {
                 </div>
                 <div
                     role="tablist"
-                    aria-label="عوالم المعرفة السبعة"
+                    aria-label={t("radial.tablistAria")}
                     className="-mx-5 mt-8 flex snap-x gap-2.5 overflow-x-auto px-5 pb-3"
                 >
                     {WORLDS.map((w) => {
                         const on = w.id === active;
+                        const name = t(`worlds.${w.id}.name`);
                         return (
                             <button
                                 key={w.id}
@@ -210,11 +215,11 @@ export function RadialDiagram({ active, onSelect, done }) {
                                     )}
                                     aria-hidden="true"
                                 />
-                                {w.name}
+                                {name}
                                 {done.includes(w.id) && (
                                     <Check
                                         className="h-3.5 w-3.5 text-[#16A6A0]"
-                                        aria-label="مكتمل"
+                                        aria-label={t("radial.completedAria")}
                                     />
                                 )}
                             </button>

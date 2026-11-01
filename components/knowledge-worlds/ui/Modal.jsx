@@ -3,8 +3,10 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export function Modal({ open, onClose, title, subtitle, children }) {
+    const t = useTranslations("KnowledgeWorlds.ui");
     const closeRef = useRef(null);
     useEffect(() => {
         if (!open) return;
@@ -30,7 +32,7 @@ export function Modal({ open, onClose, title, subtitle, children }) {
                 >
                     <button
                         type="button"
-                        aria-label="إغلاق النافذة"
+                        aria-label={t("closeModalAria")}
                         className="absolute inset-0 bg-black/80 backdrop-blur-sm"
                         onClick={onClose}
                     />
@@ -63,7 +65,7 @@ export function Modal({ open, onClose, title, subtitle, children }) {
                                 ref={closeRef}
                                 type="button"
                                 onClick={onClose}
-                                aria-label="إغلاق"
+                                aria-label={t("closeAria")}
                                 className="rounded-full border border-white/10 p-2 text-[#E8E2D8] transition hover:border-[#16A6A0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A6A0]"
                             >
                                 <X className="h-5 w-5" />

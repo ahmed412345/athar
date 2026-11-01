@@ -1,17 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 import { cx } from "@/components/knowledge-worlds/utils/cx";
 import { useSafeReducedMotion } from "@/components/knowledge-worlds/hooks/useSafeReducedMotion";
 
 const COIN_SRC = "/musemap-coin.png";
 
-export function Coin({
-    className,
-    spin = true,
-    alt = "عملة أثرية مضيئة في مركز عوالم المعرفة",
-}) {
+export function Coin({ className, spin = true, alt }) {
+    const t = useTranslations("KnowledgeWorlds.ui");
     const reduce = useSafeReducedMotion();
     return (
         <motion.div
@@ -33,7 +31,7 @@ export function Coin({
             >
                 <img
                     src={COIN_SRC}
-                    alt={alt}
+                    alt={alt ?? t("coinAlt")}
                     className="absolute left-1/2 top-1/2 h-auto w-[250%] max-w-none -translate-x-1/2 -translate-y-1/2 select-none"
                     draggable={false}
                 />

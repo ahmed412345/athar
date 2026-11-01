@@ -2,46 +2,20 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 import { cx } from "@/components/knowledge-worlds/utils/cx";
 import { Feedback } from "@/components/knowledge-worlds/ui/Feedback";
 
 const PLACES = [
-    {
-        id: "coast",
-        name: "ساحل بحري",
-        x: 22,
-        y: 16,
-        resource: "ميناء وطرق بحرية",
-        text: "تتيح الموانئ وصول السلع من مسافات بعيدة عبر البحر، فتنمو فيها الأسواق وتتنوّع البضائع وتلتقي فيها لغات وعملات مختلفة.",
-    },
-    {
-        id: "river",
-        name: "ضفاف نهر",
-        x: 50,
-        y: 50,
-        resource: "مياه وتربة خصبة ونقل نهري",
-        text: "يوفّر النهر مياهًا للزراعة وطريقًا سهلًا لنقل البضائع الثقيلة، فيتكوّن فائض زراعي يمكن مبادلته أو بيعه في أسواق أخرى.",
-    },
-    {
-        id: "oasis",
-        name: "واحة صحراوية",
-        x: 20,
-        y: 72,
-        resource: "ماء وسط الصحراء",
-        text: "تصبح الواحات محطات استراحة وتموين للقوافل، فتتبادل الماء والطعام والمنتجات المحلية مقابل سلع يحملها المسافرون.",
-    },
-    {
-        id: "mountain",
-        name: "منطقة جبلية",
-        x: 80,
-        y: 60,
-        resource: "خامات وأحجار",
-        text: "قرب الخامات والأحجار يجعل المكان مصدرًا للمواد الخام، لكن الوصول الصعب يرفع كلفة النقل ويؤثر في قيمة السلعة عند وصولها إلى السوق.",
-    },
+    { id: "coast", x: 22, y: 16 },
+    { id: "river", x: 50, y: 50 },
+    { id: "oasis", x: 20, y: 72 },
+    { id: "mountain", x: 80, y: 60 },
 ];
 
 export function GeographyActivity({ onDone }) {
+    const t = useTranslations("KnowledgeWorlds.geography");
     const [active, setActive] = useState(null);
     const [seen, setSeen] = useState([]);
     const select = (id) => {
@@ -55,10 +29,7 @@ export function GeographyActivity({ onDone }) {
     const place = PLACES.find((p) => p.id === active);
     return (
         <div className="space-y-4">
-            <p className="text-sm text-[#AAA9A3]">
-                اختر موقعًا على الخريطة لتكتشف كيف يؤثر المكان ومصادره في
-                التجارة.
-            </p>
+            <p className="text-sm text-[#AAA9A3]">{t("prompt")}</p>
             <div className="relative aspect-[16/11] overflow-hidden rounded-2xl border border-[#C5A06A]/20 bg-[#0a1110]">
                 <svg
                     viewBox="0 0 100 70"
@@ -173,16 +144,21 @@ export function GeographyActivity({ onDone }) {
                             />
                         </span>
                         <span className="mt-1.5 block whitespace-nowrap rounded-full bg-[#050707]/80 px-2 py-0.5 text-[11px] text-[#E8E2D8]">
-                            {p.name}
+                            {t(`places.${p.id}.name`)}
                         </span>
                     </button>
                 ))}
-                <span className="absolute bottom-2 left-2 rounded-full bg-[#050707]/80 px-3 py-1 text-[10px] text-[#AAA9A3]">
-                    خريطة توضيحية — ليست خريطة لمواقع أو طرق تاريخية محددة
+                <span className="absolute bottom-2 inset-s-2 rounded-full bg-[#050707]/80 px-3 py-1 text-[10px] text-[#AAA9A3]">
+                    {t("mapDisclaimer")}
                 </span>
             </div>
             <div className="flex items-center justify-between text-xs text-[#AAA9A3]">
-                <span>{`المواقع المستكشفة: ${seen.length}/${PLACES.length}`}</span>
+                <span>
+                    {t("exploredCount", {
+                        seen: seen.length,
+                        total: PLACES.length,
+                    })}
+                </span>
                 <div className="h-1 w-32 overflow-hidden rounded-full bg-white/10">
                     <motion.div
                         className="h-full bg-[#16A6A0]"
@@ -202,22 +178,21 @@ export function GeographyActivity({ onDone }) {
                         className="rounded-2xl border border-[#C5A06A]/25 bg-[#101412] p-4"
                     >
                         <p className="font-display text-lg text-[#E0BD86]">
-                            {place.name}
+                            {t(`places.${place.id}.name`)}
                         </p>
-                        <p className="mt-1 text-xs text-[#16A6A0]">{`المورد الأبرز: ${place.resource}`}</p>
+                        <p className="mt-1 text-xs text-[#16A6A0]">
+                            {t("keyResource", {
+                                resource: t(`places.${place.id}.resource`),
+                            })}
+                        </p>
                         <p className="mt-2 text-sm leading-relaxed text-[#E8E2D8]">
-                            {place.text}
+                            {t(`places.${place.id}.text`)}
                         </p>
                     </motion.div>
                 )}
             </AnimatePresence>
             {seen.length === PLACES.length && (
-                <Feedback ok>
-                    اكتشفت أن الموقع والموارد وسهولة الوصول تحدد ما يُنتَج وما
-                    يُستورَد، وأين تنشأ الأسواق. لهذا قد تحمل العملات أحيانًا
-                    دلائل على الصلات التجارية بين الأماكن، بشرط أن يُثبت ذلك
-                    سياق موثّق.
-                </Feedback>
+                <Feedback ok>{t("completedFeedback")}</Feedback>
             )}
         </div>
     );

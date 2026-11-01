@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { C } from "@/lib/colors";
 
@@ -9,6 +10,7 @@ import { PrimaryButton } from "@/components/artifact-discovery/ui/PrimaryButton"
 import { Coin3D } from "@/components/artifact-discovery/coin/Coin3D";
 
 export function Closing({ nextPageHref }) {
+    const t = useTranslations("ArtifactDiscovery");
     return (
         <section
             aria-labelledby="closing-title"
@@ -36,7 +38,7 @@ export function Closing({ nextPageHref }) {
                         <Coin3D
                             interactive={false}
                             thickness={10}
-                            ariaLabel="العملة التوضيحية"
+                            ariaLabel={t("coin.closingAlt")}
                         />
                     </div>
                 </Reveal>
@@ -46,7 +48,7 @@ export function Closing({ nextPageHref }) {
                         className="mm-display text-balance text-3xl leading-[1.5] sm:text-4xl lg:text-5xl"
                         style={{ color: C.champagne }}
                     >
-                        الماضي لا يتحدث وحده... نحن نتعلم كيف نقرأه.
+                        {t("closing.title")}
                     </h2>
                 </Reveal>
                 <Reveal delay={0.2}>
@@ -54,13 +56,12 @@ export function Closing({ nextPageHref }) {
                         className="max-w-xl text-pretty leading-8"
                         style={{ color: C.gray }}
                     >
-                        ابدأ رحلتك، واكتشف كيف يمكن لقطعة صغيرة أن تفتح نافذة
-                        على عالم كامل.
+                        {t("closing.lead")}
                     </p>
                 </Reveal>
                 <Reveal delay={0.3}>
                     <PrimaryButton href={nextPageHref}>
-                        انتقل إلى عوالم المعرفة
+                        {t("closing.cta")}
                     </PrimaryButton>
                 </Reveal>
             </div>

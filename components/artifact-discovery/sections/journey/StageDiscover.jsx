@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import { Award, Check, RefreshCw } from "lucide-react";
 import { C } from "@/lib/colors";
@@ -13,15 +14,6 @@ import { DemoBadge } from "@/components/artifact-discovery/ui/DemoBadge";
 import { Coin3D } from "@/components/artifact-discovery/coin/Coin3D";
 import { StageHeading } from "@/components/artifact-discovery/sections/journey/StageHeading";
 
-const LEARNED = [
-    "أهمية الملاحظة الدقيقة.",
-    "قراءة الرموز والنقوش.",
-    "الربط بين العملة والسياق التاريخي.",
-    "التمييز بين الدليل والاستنتاج.",
-    "فهم أهمية العملات في دراسة التاريخ والتبادل.",
-];
-
-/* ---------- Stage 04 ---------- */
 export function StageDiscover({
     finished,
     onFinish,
@@ -32,6 +24,8 @@ export function StageDiscover({
     onRestart,
     nextPageHref,
 }) {
+    const t = useTranslations("ArtifactDiscovery");
+    const learned = t.raw("discover.learned");
     return (
         <AnimatePresence mode="wait">
             {!finished ? (
@@ -43,31 +37,26 @@ export function StageDiscover({
                     className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14"
                 >
                     <div className="flex flex-col gap-6">
-                        <StageHeading num="04" title="اكتشف وتعلّم" />
+                        <StageHeading num="04" title={t("discover.title")} />
                         <div className="mm-panel flex flex-col gap-4 rounded-3xl p-6">
                             <DemoBadge className="self-start" />
                             <p
                                 className="text-xs font-semibold tracking-[0.15em]"
                                 style={{ color: C.turquoise }}
                             >
-                                تفسير نموذجي — هوية القطعة غير موثقة
+                                {t("discover.sampleTag")}
                             </p>
                             <p
                                 className="mm-display text-2xl leading-[1.7]"
                                 style={{ color: C.ivory }}
                             >
-                                تُظهر هذه العملة كيف تجمع قطعة صغيرة بين الفن
-                                والسلطة والاقتصاد.
+                                {t("discover.sampleHeading")}
                             </p>
                             <p
                                 className="text-sm leading-8"
                                 style={{ color: C.gray }}
                             >
-                                صورة بارزة توحي بجهة مُصدرة ذات مكانة، ورمز
-                                للعدل والقياس على الظهر، وكتابات تنتظر قراءة
-                                متخصصة. أقوى ما يمكن قوله بثقة هو أنها صُممت
-                                لتُرى وتُتداول — أما تحديد هويتها وعصرها ومعدنها
-                                فيحتاج إلى توثيق متحفي وتحليل علمي.
+                                {t("discover.sampleBody")}
                             </p>
                             {interpretation && (
                                 <p
@@ -77,11 +66,17 @@ export function StageDiscover({
                                         color: C.ivory,
                                     }}
                                 >
-                                    تفسيرك المختار:{" "}
+                                    {t("discover.yourChoicePrefix")}{" "}
                                     <span style={{ color: C.champagne }}>
-                                        {interpretation.title}
+                                        {t(
+                                            `analyze.items.${interpretation.id}.title`,
+                                        )}
                                     </span>{" "}
-                                    — {interpretation.strengthLabel}.
+                                    —{" "}
+                                    {t(
+                                        `analyze.items.${interpretation.id}.strengthLabel`,
+                                    )}
+                                    .
                                 </p>
                             )}
                         </div>
@@ -93,37 +88,40 @@ export function StageDiscover({
                                 className="mm-display mb-4 text-2xl"
                                 style={{ color: C.champagne }}
                             >
-                                ما تعلّمته في هذه الرحلة
+                                {t("discover.learnedTitle")}
                             </p>
                             <ul className="flex flex-col gap-3">
-                                {LEARNED.map((l, i) => (
-                                    <motion.li
-                                        key={l}
-                                        initial={{ opacity: 0, x: -14 }}
-                                        animate={{ opacity: 1, x: 0 }}
-                                        transition={{
-                                            delay: 0.2 + i * 0.12,
-                                            ease: EASE,
-                                        }}
-                                        className="flex items-center gap-3 rounded-xl border p-3 text-sm"
-                                        style={{
-                                            borderColor: `${C.gold}22`,
-                                            color: C.ivory,
-                                        }}
-                                    >
-                                        <span
-                                            className="grid size-6 shrink-0 place-items-center rounded-full"
-                                            style={{ background: C.turquoise }}
+                                {Array.isArray(learned) &&
+                                    learned.map((l, i) => (
+                                        <motion.li
+                                            key={l}
+                                            initial={{ opacity: 0, x: -14 }}
+                                            animate={{ opacity: 1, x: 0 }}
+                                            transition={{
+                                                delay: 0.2 + i * 0.12,
+                                                ease: EASE,
+                                            }}
+                                            className="flex items-center gap-3 rounded-xl border p-3 text-sm"
+                                            style={{
+                                                borderColor: `${C.gold}22`,
+                                                color: C.ivory,
+                                            }}
                                         >
-                                            <Check
-                                                aria-hidden="true"
-                                                className="size-3.5"
-                                                style={{ color: C.black }}
-                                            />
-                                        </span>
-                                        {l}
-                                    </motion.li>
-                                ))}
+                                            <span
+                                                className="grid size-6 shrink-0 place-items-center rounded-full"
+                                                style={{
+                                                    background: C.turquoise,
+                                                }}
+                                            >
+                                                <Check
+                                                    aria-hidden="true"
+                                                    className="size-3.5"
+                                                    style={{ color: C.black }}
+                                                />
+                                            </span>
+                                            {l}
+                                        </motion.li>
+                                    ))}
                             </ul>
                         </div>
                         <PrimaryButton
@@ -131,7 +129,7 @@ export function StageDiscover({
                             icon={Award}
                             className="self-start"
                         >
-                            اختم الرحلة
+                            {t("discover.finishBtn")}
                         </PrimaryButton>
                     </div>
                 </motion.div>
@@ -182,33 +180,35 @@ export function StageDiscover({
                                 autoRotate
                                 interactive={false}
                                 thickness={8}
-                                ariaLabel="وسام إكمال الرحلة"
+                                ariaLabel={t("coin.badgeAlt")}
                             />
                         </div>
                         <p
                             className="text-xs tracking-[0.22em]"
                             style={{ color: C.turquoise }}
                         >
-                            اكتملت الرحلة · {completedCount} / 4
+                            {t("discover.completedTag", {
+                                count: completedCount,
+                            })}
                         </p>
                         <h3
                             className="mm-display text-balance text-4xl sm:text-5xl"
                             style={{ color: C.champagne }}
                         >
-                            أحسنت! أصبحت مستكشفًا للتراث.
+                            {t("discover.congratsTitle")}
                         </h3>
                         <dl className="grid w-full grid-cols-3 gap-3">
                             {[
                                 {
-                                    k: "نقاط لاحظتها",
+                                    k: t("discover.stats.points"),
                                     v: `${exploredCount}/${HOTSPOTS.length}`,
                                 },
                                 {
-                                    k: "أدلة جمعتها",
+                                    k: t("discover.stats.evidence"),
                                     v: `${evidenceCount}/${EVIDENCE.length}`,
                                 },
                                 {
-                                    k: "مراحل أكملتها",
+                                    k: t("discover.stats.stages"),
                                     v: `${completedCount}/4`,
                                 },
                             ].map((s) => (
@@ -239,16 +239,14 @@ export function StageDiscover({
                             className="max-w-lg text-sm leading-8"
                             style={{ color: C.gray }}
                         >
-                            تعلّمت أن تلاحظ قبل أن تحكم، وأن تقرأ الرموز
-                            والنقوش، وأن تفرّق بين الدليل والاستنتاج، وأن تربط
-                            القطعة بسياقها التاريخي.
+                            {t("discover.summaryText")}
                         </p>
                         <div className="flex flex-wrap items-center justify-center gap-3">
                             <GhostButton icon={RefreshCw} onClick={onRestart}>
-                                أعد التجربة
+                                {t("discover.restartBtn")}
                             </GhostButton>
                             <PrimaryButton href={nextPageHref}>
-                                انتقل إلى عوالم المعرفة
+                                {t("discover.nextWorldsBtn")}
                             </PrimaryButton>
                         </div>
                     </div>

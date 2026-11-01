@@ -1,18 +1,49 @@
 {
     "Nav": [
-        { "href": "/", "title": "Home" },
-        { "href": "/trips", "title": "Journeys" },
-        { "href": "/museum-education", "title": "Museum Education" },
-        { "href": "/artifacts", "title": "Museums & Artifacts" }
+        {
+            "href": "/",
+            "title": "Home"
+        },
+        {
+            "href": "/trips",
+            "title": "Journeys"
+        },
+        {
+            "href": "/museum-education",
+            "title": "Museum Education"
+        },
+        {
+            "href": "/artifacts",
+            "title": "Museums & Artifacts"
+        }
     ],
     "Header": {
-        "eyebrow": ["Explore", "Discover", "Preserve"],
+        "eyebrow": [
+            "Explore",
+            "Discover",
+            "Preserve"
+        ],
         "begin": "Begin"
     },
     "Hero": {
-        "h1a": ["Egypt’s", "Ancient", "Wonders."],
-        "h1b": ["Reimagined", "for", "the", "Digital", "Age."],
-        "goldWords": ["Ancient", "Wonders.", "Digital", "Age."],
+        "h1a": [
+            "Egypt’s",
+            "Ancient",
+            "Wonders."
+        ],
+        "h1b": [
+            "Reimagined",
+            "for",
+            "the",
+            "Digital",
+            "Age."
+        ],
+        "goldWords": [
+            "Ancient",
+            "Wonders.",
+            "Digital",
+            "Age."
+        ],
         "sub": "A unified digital gateway to Egypt’s museums, artifacts, cultural journeys and intelligent learning — mapped, connected and brought to life.",
         "search": "Search a museum, artifact …",
         "cta1": "Begin Your Discovery",
@@ -49,7 +80,6 @@
         "events": "Events & Exhibitions",
         "noMuseums": "No museums available at the moment"
     },
-
     "GallerySection": {
         "eyebrow": "02 — Collections",
         "title": "Halls of ",
@@ -114,7 +144,6 @@
             "stopsCount": "{count, plural, one {# stop} other {# stops}}"
         }
     },
-
     "Closing": {
         "closingA": "Where History Meets",
         "closingB": "Digital Innovation",
@@ -158,7 +187,6 @@
         "featuredBadge": "Featured trip",
         "listLabel": "Trips list",
         "noResults": "No trips match your search",
-
         "cities": [
             {
                 "name": "Cairo",
@@ -393,6 +421,555 @@
             "cm": "cm",
             "m": "m",
             "mm": "mm"
+        }
+    },
+    "ArtifactDiscovery": {
+        "demoLabel": "Illustrative coin for learning purposes",
+        "coin": {
+            "aria3D": "3D illustrative coin",
+            "rotateHint": "Drag or use the arrow keys to rotate",
+            "frontAlt": "Obverse of the illustrative coin: raised profile portrait with a radiate crown and circular inscription",
+            "reverseAlt": "Reverse of the illustrative coin: standing figure holding scales and a staff",
+            "frontShortAlt": "Obverse of the illustrative coin",
+            "reverseShortAlt": "Reverse of the illustrative coin",
+            "centerAlt": "The illustrative coin at the center of the investigation board",
+            "badgeAlt": "Journey completion emblem",
+            "closingAlt": "The illustrative coin",
+            "frontLabel": "Obverse",
+            "reverseLabel": "Reverse",
+            "zoomIn": "Zoom in",
+            "zoomOut": "Zoom out",
+            "resetView": "Reset view"
+        },
+        "stages": [
+            {
+                "num": "01",
+                "title": "Observe",
+                "full": "Observe the Artifact"
+            },
+            {
+                "num": "02",
+                "title": "Explore",
+                "full": "Explore the Evidence"
+            },
+            {
+                "num": "03",
+                "title": "Analyze",
+                "full": "Analyze the Story"
+            },
+            {
+                "num": "04",
+                "title": "Discover",
+                "full": "Discover & Learn"
+            }
+        ],
+        "header": {
+            "homeAria": "MUSEMAP EGYPT — Home page",
+            "sectionsNavAria": "Page sections",
+            "links": {
+                "education": "Museum Education",
+                "journey": "Discovery Journey",
+                "portals": "Discovery Portals"
+            },
+            "page1": "01 · Discovery Journey",
+            "page2": "02 · Worlds of Knowledge",
+            "footerMeta": "Museum Education · Page 01 of 02",
+            "footerNext": "One Coin, Seven Worlds of Knowledge"
+        },
+        "hero": {
+            "eyebrow": "Artifact Discovery Journey",
+            "titleLine1": "Every artifact hides a story...",
+            "titleLine2": "Discover it yourself.",
+            "lead": "An interactive journey that transforms a museum visit from passively viewing objects into exploring and understanding history.",
+            "ctaStart": "Start the Discovery Journey",
+            "ctaHow": "See How We Learn from Artifacts",
+            "coinAria": "Illustrative coin — the artifact chosen for learning",
+            "selectedPiece": "Selected artifact for learning",
+            "toolbarAria": "Coin view controls",
+            "dragHint": "3D preview built from photographs of both sides — drag to rotate",
+            "orbital": {
+                "inscriptions": "Inscriptions",
+                "edges": "Edges",
+                "relief": "Raised Portrait",
+                "patina": "Color & Texture"
+            }
+        },
+        "principles": {
+            "eyebrow": "What Is Museum Education?",
+            "title": "A museum is more than a place to look",
+            "lead": "In museum education, every artifact becomes an open question, and every visitor a researcher who reads the evidence firsthand.",
+            "items": [
+                {
+                    "title": "Observation & Exploration",
+                    "text": "We look slowly and ask questions before judging; every small detail can spark a bigger question."
+                },
+                {
+                    "title": "Analysis & Connecting Evidence",
+                    "text": "We gather what we see, connect it to what we know, and clearly distinguish evidence from inference."
+                },
+                {
+                    "title": "Learning by Doing & Sharing",
+                    "text": "We learn when we experiment for ourselves and discuss our findings with others."
+                }
+            ]
+        },
+        "journey": {
+            "eyebrow": "Interactive Exhibition",
+            "title": "Four stages to read a single artifact",
+            "lead": "We won’t hand you the answer upfront. Observe, gather evidence, analyze it, and then discover what the coin can truly tell us.",
+            "stageLabel": "Stage",
+            "ofFour": "of 04",
+            "completedPrefix": "Completed",
+            "progressAria": "Discovery journey progress",
+            "completedSr": "— completed",
+            "skipNotice": "You can move freely, but the journey is deeper when you complete the stages in order.",
+            "backToPrev": "Return to previous stage"
+        },
+        "hotspots": {
+            "obverse": {
+                "label": "Obverse",
+                "text": "The obverse bears a raised profile portrait of a bearded man wearing a radiate crown. A portrait on a coin is often linked to the issuing authority, yet the image alone cannot confirm the person’s identity."
+            },
+            "reverse": {
+                "label": "Reverse",
+                "text": "The reverse shows a standing figure holding scales and a staff, alongside a star and wreath. Symbols on the reverse typically carry an idea or message the issuing authority wished to spread."
+            },
+            "relief": {
+                "label": "Relief",
+                "text": "Raised relief details — such as the crown’s rays and the hair and drapery — usually result from striking metal with an engraved die. The depth and sharpness of the relief reveal the die-engraver’s skill."
+            },
+            "inscription": {
+                "label": "Inscriptions",
+                "text": "Raised Latin letters run around the rim. Reading inscriptions and comparing them with specialist catalogs is essential for identifying the issuer — we do not rely on a definitive reading here."
+            },
+            "edge": {
+                "label": "Edges",
+                "text": "The edge is slightly irregular and shows signs of wear. Its shape can hint at how the coin was struck or how long it circulated, though direct physical examination is required."
+            },
+            "patina": {
+                "label": "Surface Color & Texture",
+                "text": "Greenish-turquoise patches appear in the recesses, contrasting with lighter high points and darker depths. Such surface color usually comes from environmental reaction, but by itself it proves neither metal composition nor age."
+            }
+        },
+        "observe": {
+            "title": "Observe the Artifact",
+            "prompt": "Look closely before forming a judgment. Select the glowing points on the coin, or use the list below.",
+            "hotspotsAria": "Observation points",
+            "hotspotBtnAria": "Observation point: {label}",
+            "exploredCount": "Explored {count} of {total} points",
+            "noteAria": "Observation: {label}",
+            "closeupAlt": "Close-up: {label}",
+            "closeNote": "Close observation",
+            "flipToReverse": "Flip to reverse",
+            "flipToFront": "Flip to obverse",
+            "question": "Which details can you observe on the coin?",
+            "multiHint": "You may select more than one answer.",
+            "checkBtn": "Check my observations",
+            "nextBtn": "Continue to Explore the Evidence",
+            "allSelectedMsg": "You spotted everything visible to the eye. Notice that every option you chose is a direct observation rather than a conclusion — which is the exact starting point we need.",
+            "someSelectedMsg": "You selected {count} of {total}. All options are valid observations; return to the glowing points to see what you missed.",
+            "items": {
+                "writing": {
+                    "text": "Circular inscriptions and lettering.",
+                    "feedback": "Sharp observation. Circular inscriptions along the rim are key to reading a coin, as they may carry a name, title, or motto."
+                },
+                "image": {
+                    "text": "A raised portrait or figure.",
+                    "feedback": "Correct. The raised portrait on the obverse and the standing figure on the reverse invite us to ask: who wanted to be seen, and why?"
+                },
+                "color": {
+                    "text": "Variations in color and surface texture.",
+                    "feedback": "Great eye. Contrasts in color and texture are part of the object’s story, though they remain visual observations rather than a chemical analysis."
+                },
+                "edges": {
+                    "text": "Details and wear along the edges.",
+                    "feedback": "Important detail. The beaded border and rim wear tell us something about how the coin was made and used."
+                }
+            }
+        },
+        "evidence": {
+            "title": "Explore the Evidence",
+            "prompt": "The coin has become an investigation board. Open each evidence unit and separate what you see from what you infer.",
+            "topics": [
+                "Language",
+                "Political Authority",
+                "Economic Systems",
+                "Artistic Conventions",
+                "Historical Context"
+            ],
+            "disclaimer": "Coins can offer evidence about these themes, but appearance alone proves neither authenticity, metal composition, nor exact date.",
+            "reviewedSr": "— reviewed",
+            "whatWeObserve": "What we observe",
+            "whatWeInterpret": "What we might interpret",
+            "emptyTitle": "Select an evidence unit from the board",
+            "emptyDesc": "Each unit shows what we directly observe, what we might interpret, and the limits of what we can claim.",
+            "reviewedAria": "Reviewed {count} of {total} evidence units",
+            "nextBtn": "Evidence gathered — Continue to Analysis",
+            "unlockHint": "Open all four units to unlock the analysis stage.",
+            "items": {
+                "inscriptions": {
+                    "title": "Inscriptions & Lettering",
+                    "tags": [
+                        "Language",
+                        "Political Authority"
+                    ],
+                    "observe": [
+                        "Raised Latin letters running around the rim on both sides.",
+                        "Some letters are worn or unclear to read."
+                    ],
+                    "interpret": [
+                        "The inscription may record the issuing authority’s name, titles, or motto.",
+                        "The script used can point to the cultural or administrative sphere in which the coin circulated."
+                    ],
+                    "caution": "A definitive reading requires a specialist and comparison with reference catalogs — we do not rely on a rough reading."
+                },
+                "symbols": {
+                    "title": "Images & Symbols",
+                    "tags": [
+                        "Artistic Conventions",
+                        "Political Authority"
+                    ],
+                    "observe": [
+                        "A profile portrait of a bearded man wearing a radiate crown.",
+                        "On the reverse, a standing figure holding scales and a staff."
+                    ],
+                    "interpret": [
+                        "A portrait often represents the authority that issued the coin.",
+                        "Scales are a common symbol of justice and fairness, potentially conveying a public message."
+                    ],
+                    "caution": "A symbol does not carry a single fixed meaning; its meaning shifts across cultures and eras."
+                },
+                "metal": {
+                    "title": "Metal & Surface Properties",
+                    "tags": [
+                        "Economic System"
+                    ],
+                    "observe": [
+                        "Dark brown surface with greenish-turquoise patches in the recesses.",
+                        "Signs of wear on the high points and along the edge."
+                    ],
+                    "interpret": [
+                        "The coloring may suggest a copper-bearing alloy.",
+                        "Wear can indicate extended circulation or burial and preservation conditions."
+                    ],
+                    "caution": "Appearance proves neither metal composition, authenticity, nor age; weight, measurement, and laboratory analysis are required."
+                },
+                "context": {
+                    "title": "Historical Context",
+                    "tags": [
+                        "Historical Context",
+                        "Exchange"
+                    ],
+                    "observe": [
+                        "No documented provenance or findspot information is available for this piece.",
+                        "Its design resembles known patterns of ancient coinage."
+                    ],
+                    "interpret": [
+                        "Findspot, associated finds, and museum records are what anchor a coin to its true historical period."
+                    ],
+                    "caution": "Stylistic similarity alone is not enough to date an artifact — documented context is decisive."
+                }
+            }
+        },
+        "analyze": {
+            "title": "Analyze the Story",
+            "prompt": "What might this coin tell us about the era it belongs to? Choose an interpretation and test it against the evidence.",
+            "groupSr": "Proposed interpretations",
+            "optionLabel": "Interpretation {num}",
+            "strengthLabel": "Strength of interpretation:",
+            "whatWeSee": "What we actually see",
+            "whatWeInfer": "What we can infer",
+            "seeSr": "What we see: ",
+            "inferSr": "What we infer: ",
+            "supports": "Supports",
+            "weakens": "Weakens",
+            "needsVerification": "What requires historical verification",
+            "tryAnotherHint": "Try another interpretation and compare. A historian chooses not the prettiest answer, but the one best supported by evidence.",
+            "nextBtn": "Continue to Discovery",
+            "emptyPrompt": "Choose one of the three interpretations to see how it holds up against the evidence.",
+            "items": {
+                "authority": {
+                    "title": "Issued by a ruling authority seeking to project its presence",
+                    "strengthLabel": "Partially supported",
+                    "rows": [
+                        {
+                            "see": "Raised portrait wearing a radiate crown",
+                            "infer": "The portrait represents a figure of status or authority",
+                            "type": "support"
+                        },
+                        {
+                            "see": "Circular inscription surrounding the portrait",
+                            "infer": "The inscription may state an official name or title",
+                            "type": "support"
+                        },
+                        {
+                            "see": "Worn letters that cannot be read with confidence",
+                            "infer": "We cannot identify the portrayed person at this stage",
+                            "type": "weaken"
+                        }
+                    ],
+                    "needed": [
+                        "Specialist reading of the full inscription",
+                        "Comparison of the type with documented coin catalogs"
+                    ]
+                },
+                "economy": {
+                    "title": "Used for exchange within an organized economic system",
+                    "strengthLabel": "Needs more evidence",
+                    "rows": [
+                        {
+                            "see": "Round flan with a regular beaded border",
+                            "infer": "Intentional, repeatable design suited for production",
+                            "type": "support"
+                        },
+                        {
+                            "see": "Scales held by the figure on the reverse",
+                            "infer": "A symbol associated with fairness and measurement",
+                            "type": "support"
+                        },
+                        {
+                            "see": "Unknown weight and denomination",
+                            "infer": "Purchasing power cannot be determined from shape alone",
+                            "type": "weaken"
+                        }
+                    ],
+                    "needed": [
+                        "Measuring weight and diameter",
+                        "Laboratory analysis of the metal",
+                        "Documenting findspot and associated artifacts"
+                    ]
+                },
+                "decorative": {
+                    "title": "A commemorative or decorative piece that never circulated",
+                    "strengthLabel": "Weak",
+                    "rows": [
+                        {
+                            "see": "Fine artistic detail in the relief",
+                            "infer": "High artistic care in the design",
+                            "type": "support"
+                        },
+                        {
+                            "see": "Inscriptions and layout following standard coin conventions",
+                            "infer": "Most likely designed to function as currency",
+                            "type": "weaken"
+                        },
+                        {
+                            "see": "Wear on the highest relief points",
+                            "infer": "May indicate handling and circulation",
+                            "type": "weaken"
+                        }
+                    ],
+                    "needed": [
+                        "Microscopic study of wear patterns",
+                        "Searching for parallel pieces in documented collections"
+                    ]
+                }
+            }
+        },
+        "discover": {
+            "title": "Discover & Learn",
+            "sampleTag": "Sample interpretation — artifact identity undocumented",
+            "sampleHeading": "This coin shows how a small object brings together art, authority, and economy.",
+            "sampleBody": "A raised portrait suggests an issuing authority of status, a reverse symbol evokes justice and measurement, and inscriptions await specialist reading. What we can say with confidence is that it was designed to be seen and exchanged — while determining its exact identity, date, and alloy requires museum documentation and scientific analysis.",
+            "yourChoicePrefix": "Your chosen interpretation:",
+            "learnedTitle": "What you learned on this journey",
+            "learned": [
+                "The importance of close observation.",
+                "Reading symbols and inscriptions.",
+                "Connecting a coin to its historical context.",
+                "Distinguishing between evidence and inference.",
+                "Understanding why coins matter in studying history and exchange."
+            ],
+            "finishBtn": "Complete the Journey",
+            "completedTag": "Journey Completed · {count} / 4",
+            "congratsTitle": "Well done! You have become a heritage explorer.",
+            "stats": {
+                "points": "Points observed",
+                "evidence": "Evidence gathered",
+                "stages": "Stages completed"
+            },
+            "summaryText": "You learned to observe before judging, read symbols and inscriptions, separate evidence from inference, and connect an artifact to its historical context.",
+            "restartBtn": "Try Again",
+            "nextWorldsBtn": "Continue to Worlds of Knowledge"
+        },
+        "portals": {
+            "eyebrow": "Optional Discovery Portals",
+            "title": "Four more doors into the very same coin",
+            "openPortal": "Open Portal",
+            "closeBackdropAria": "Close dialog",
+            "closeAria": "Close",
+            "items": {
+                "shape": {
+                    "title": "The Secret of Its Shape",
+                    "text": "Obverse, reverse, edges, relief, and inscriptions."
+                },
+                "value": {
+                    "title": "The Story of Its Value",
+                    "text": "Value, exchange, denominations, and buying decisions."
+                },
+                "time": {
+                    "title": "Its Journey Through Time",
+                    "text": "From barter to digital payments."
+                },
+                "future": {
+                    "title": "Its Future",
+                    "text": "Coin, paper, and digital: comparison and reflection."
+                }
+            },
+            "shape": {
+                "tablistAria": "Elements of the coin’s shape",
+                "coinAlt": "Illustrative coin — {label}",
+                "closeupAlt": "Close-up — {label}",
+                "tabs": {
+                    "front": {
+                        "label": "Obverse",
+                        "text": "The obverse usually carries the primary image — here a profile portrait with a radiate crown. The direction of the bust and truncation of the shoulders are stylistic markers."
+                    },
+                    "reverse": {
+                        "label": "Reverse",
+                        "text": "The reverse carries the message: a standing figure holding scales and a staff. Choosing a symbol is never random; it reflects a value the issuer wanted to highlight."
+                    },
+                    "edge": {
+                        "label": "Edges",
+                        "text": "The edge reveals traces of manufacture and use: is it regular? Are there striking cracks? Has it worn down from circulation?"
+                    },
+                    "relief": {
+                        "label": "Relief",
+                        "text": "Relief is how high the design rises above the coin’s field. The highest points wear down first, which is why they appear lighter than the recesses."
+                    },
+                    "text": {
+                        "label": "Inscriptions",
+                        "text": "Inscriptions usually curve along the border. Reading them starts at a specific point and requires knowledge of the language and abbreviations used."
+                    }
+                }
+            },
+            "value": {
+                "intro": "Value is an agreement among people. When a coin carries an agreed-upon value, exchange becomes much faster than barter. Try paying for an item in a virtual market.",
+                "chooseAria": "Choose an item",
+                "unit": "units",
+                "items": [
+                    {
+                        "name": "Loaf of bread",
+                        "price": 3
+                    },
+                    {
+                        "name": "Jar of oil",
+                        "price": 12
+                    },
+                    {
+                        "name": "Piece of cloth",
+                        "price": 27
+                    }
+                ],
+                "removeAria": "Remove a {d}-unit coin",
+                "addAria": "Add a {d}-unit coin",
+                "totalLabel": "Total:",
+                "statusZero": "Add coins to pay for the item.",
+                "statusUnder": "You need {diff} more units. Think: which denomination completes the amount with the fewest coins?",
+                "statusExact": "Exact payment! That is how multiple denominations make exchange smooth without needing change.",
+                "statusOver": "You paid {diff} units too many. The seller will need small change — which is why smaller denominations exist.",
+                "footnote": "Prices and denominations are hypothetical for learning purposes and do not represent a specific historical monetary system."
+            },
+            "time": {
+                "whatChanged": "What changed?",
+                "prev": "Previous",
+                "next": "Next",
+                "footnote": "A simplified conceptual sequence; in reality, these methods coexisted and overlapped across societies and eras.",
+                "steps": [
+                    {
+                        "title": "Barter",
+                        "text": "Direct exchange of one good for another. The challenge: both parties must want what the other has at the same time.",
+                        "shift": "Value is tied to the commodity itself."
+                    },
+                    {
+                        "title": "Metal Coins",
+                        "text": "Metal pieces with an agreed value and a design indicating the guaranteeing authority — easy to count, carry, and save.",
+                        "shift": "Value is backed by metal and the issuing authority."
+                    },
+                    {
+                        "title": "Paper Money",
+                        "text": "Light paper representing a value greater than its material, relying on public trust in the issuing institution.",
+                        "shift": "Value rests on trust rather than material."
+                    },
+                    {
+                        "title": "Digital Payments",
+                        "text": "Value transferred across cards, apps, and networks without anyone touching physical cash.",
+                        "shift": "Value has become information moving across a network."
+                    }
+                ]
+            },
+            "future": {
+                "caption": "Comparison of payment methods",
+                "criterionHeader": "Criterion",
+                "heads": [
+                    "Metal Coin",
+                    "Paper Money",
+                    "Digital Payment"
+                ],
+                "criteria": [
+                    {
+                        "k": "Can be touched",
+                        "v": [
+                            "Yes",
+                            "Yes",
+                            "No"
+                        ]
+                    },
+                    {
+                        "k": "Works offline",
+                        "v": [
+                            "Yes",
+                            "Yes",
+                            "Mostly no"
+                        ]
+                    },
+                    {
+                        "k": "Easy to carry in large amounts",
+                        "v": [
+                            "Hard",
+                            "Moderate",
+                            "Very easy"
+                        ]
+                    },
+                    {
+                        "k": "Leaves a physical trace for museums",
+                        "v": [
+                            "Yes",
+                            "Yes",
+                            "Digital trace"
+                        ]
+                    },
+                    {
+                        "k": "Remote payment speed",
+                        "v": [
+                            "Not possible",
+                            "Not possible",
+                            "Instant"
+                        ]
+                    }
+                ],
+                "question": "How do you expect people to pay twenty years from now?",
+                "groupAria": "Your prediction for the future of payment",
+                "options": {
+                    "digital": {
+                        "t": "Entirely digital",
+                        "r": "Perhaps. But think: how will future historians study our era if no physical coins remain to be touched?"
+                    },
+                    "mixed": {
+                        "t": "A mix of methods",
+                        "r": "That has often happened throughout history: new methods rarely erase old ones overnight; they coexist."
+                    },
+                    "new": {
+                        "t": "In a way not yet invented",
+                        "r": "An explorer’s imagination! Every payment method was once a new idea unimaginable to those who came before."
+                    }
+                }
+            }
+        },
+        "closing": {
+            "title": "The past does not speak on its own... we learn how to read it.",
+            "lead": "Begin your journey and discover how a single small artifact can open a window onto an entire world.",
+            "cta": "Continue to Worlds of Knowledge"
         }
     }
 }

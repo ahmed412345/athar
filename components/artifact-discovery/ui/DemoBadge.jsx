@@ -1,11 +1,11 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Info } from "lucide-react";
 import { C } from "@/lib/colors";
 
-const DEMO_LABEL = "عملة توضيحية لأغراض التعلم";
-
 export function DemoBadge({ className = "" }) {
+    const t = useTranslations("ArtifactDiscovery");
     return (
         <span
             className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium ${className}`}
@@ -16,7 +16,7 @@ export function DemoBadge({ className = "" }) {
             }}
         >
             <Info aria-hidden="true" className="size-3.5" />
-            {DEMO_LABEL}
+            {t("demoLabel")}
         </span>
     );
 }

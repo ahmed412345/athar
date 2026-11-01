@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Info, ScanSearch } from "lucide-react";
@@ -14,18 +15,12 @@ import { CoinFace } from "@/components/artifact-discovery/coin/CoinFace";
 import { StageHeading } from "@/components/artifact-discovery/sections/journey/StageHeading";
 import { EvidenceColumn } from "@/components/artifact-discovery/sections/journey/EvidenceColumn";
 
-const EVIDENCE_TOPICS = [
-    "اللغة",
-    "السلطة السياسية",
-    "النظم الاقتصادية",
-    "الأعراف الفنية",
-    "السياق التاريخي",
-];
-
-/* ---------- Stage 02 ---------- */
 export function StageExplore({ opened, setOpened, onNext }) {
+    const t = useTranslations("ArtifactDiscovery");
     const [active, setActive] = useState(null);
     const item = EVIDENCE.find((e) => e.id === active);
+    const itemTr = item ? t.raw(`evidence.items.${item.id}`) : null;
+    const topics = t.raw("evidence.topics");
     const positions = [
         { x: 16, y: 16 },
         { x: 84, y: 16 },
@@ -45,27 +40,26 @@ export function StageExplore({ opened, setOpened, onNext }) {
             <div className="flex flex-col gap-6">
                 <StageHeading
                     num="02"
-                    title="استكشف الأدلة"
-                    prompt="تحوّلت العملة إلى لوحة تحقيق. افتح كل وحدة أدلة، وافصل بين ما تراه وما تستنتجه."
+                    title={t("evidence.title")}
+                    prompt={t("evidence.prompt")}
                 >
                     <div className="flex flex-wrap gap-2 pt-1">
-                        {EVIDENCE_TOPICS.map((t) => (
-                            <span
-                                key={t}
-                                className="rounded-full border px-3 py-1 text-[11px]"
-                                style={{
-                                    borderColor: `${C.turquoise}55`,
-                                    color: C.turquoise,
-                                }}
-                            >
-                                {t}
-                            </span>
-                        ))}
+                        {Array.isArray(topics) &&
+                            topics.map((topic) => (
+                                <span
+                                    key={topic}
+                                    className="rounded-full border px-3 py-1 text-[11px]"
+                                    style={{
+                                        borderColor: `${C.turquoise}55`,
+                                        color: C.turquoise,
+                                    }}
+                                >
+                                    {topic}
+                                </span>
+                            ))}
                     </div>
                     <p className="text-sm leading-7" style={{ color: C.gray }}>
-                        يمكن للعملات أن تقدّم أدلة عن هذه الجوانب، لكن المظهر
-                        وحده لا يثبت الأصالة ولا تركيب المعدن ولا التاريخ
-                        الدقيق.
+                        {t("evidence.disclaimer")}
                     </p>
                 </StageHeading>
 
@@ -118,7 +112,7 @@ export function StageExplore({ opened, setOpened, onNext }) {
                         >
                             <CoinFace
                                 src={ASSETS.front}
-                                alt="العملة التوضيحية في مركز لوحة التحقيق"
+                                alt={t("coin.centerAlt")}
                                 sizes="180px"
                             />
                         </div>
@@ -168,11 +162,11 @@ export function StageExplore({ opened, setOpened, onNext }) {
                                     className="text-[11px] leading-5 sm:text-xs"
                                     style={{ color: C.ivory }}
                                 >
-                                    {e.title}
+                                    {t(`evidence.items.${e.id}.title`)}
                                 </span>
                                 {on && (
                                     <span className="sr-only">
-                                        — تمت مراجعته
+                                        {t("evidence.reviewedSr")}
                                     </span>
                                 )}
                             </button>
@@ -183,7 +177,7 @@ export function StageExplore({ opened, setOpened, onNext }) {
 
             <div className="flex flex-col gap-5">
                 <AnimatePresence mode="wait">
-                    {item ? (
+                    {item && itemTr ? (
                         <motion.article
                             key={item.id}
                             aria-live="polite"
@@ -196,7 +190,9 @@ export function StageExplore({ opened, setOpened, onNext }) {
                             <div className="relative aspect-[16/8] w-full">
                                 <Image
                                     src={item.image}
-                                    alt={`لقطة مقرّبة: ${item.title}`}
+                                    alt={t("observe.closeupAlt", {
+                                        label: itemTr.title,
+                                    })}
                                     fill
                                     sizes="(max-width: 1024px) 100vw, 600px"
                                     className="object-cover"
@@ -207,18 +203,18 @@ export function StageExplore({ opened, setOpened, onNext }) {
                                         background: `linear-gradient(to top, ${C.charcoal}, transparent 60%)`,
                                     }}
                                 />
-                                <div className="absolute bottom-4 right-5 flex flex-col gap-2">
+                                <div className="absolute bottom-4 inset-s-5 flex flex-col gap-2">
                                     <div className="flex gap-2">
-                                        {item.tags.map((t) => (
+                                        {itemTr.tags.map((tag) => (
                                             <span
-                                                key={t}
+                                                key={tag}
                                                 className="rounded-full px-2.5 py-0.5 text-[10px]"
                                                 style={{
                                                     background: `${C.black}cc`,
                                                     color: C.turquoise,
                                                 }}
                                             >
-                                                {t}
+                                                {tag}
                                             </span>
                                         ))}
                                     </div>
@@ -226,20 +222,20 @@ export function StageExplore({ opened, setOpened, onNext }) {
                                         className="mm-display text-2xl"
                                         style={{ color: C.champagne }}
                                     >
-                                        {item.title}
+                                        {itemTr.title}
                                     </h4>
                                 </div>
                             </div>
                             <div className="grid gap-4 p-5 sm:grid-cols-2">
                                 <EvidenceColumn
-                                    title="ما نلاحظه"
+                                    title={t("evidence.whatWeObserve")}
                                     tone="observe"
-                                    items={item.observe}
+                                    items={itemTr.observe}
                                 />
                                 <EvidenceColumn
-                                    title="ما قد نفسّره"
+                                    title={t("evidence.whatWeInterpret")}
                                     tone="interpret"
-                                    items={item.interpret}
+                                    items={itemTr.interpret}
                                 />
                             </div>
                             <p
@@ -253,7 +249,7 @@ export function StageExplore({ opened, setOpened, onNext }) {
                                     aria-hidden="true"
                                     className="mt-1.5 size-4 shrink-0"
                                 />
-                                {item.caution}
+                                {itemTr.caution}
                             </p>
                         </motion.article>
                     ) : (
@@ -273,14 +269,13 @@ export function StageExplore({ opened, setOpened, onNext }) {
                                 className="mm-display text-2xl"
                                 style={{ color: C.ivory }}
                             >
-                                اختر وحدة أدلة من اللوحة
+                                {t("evidence.emptyTitle")}
                             </p>
                             <p
                                 className="max-w-sm text-sm leading-7"
                                 style={{ color: C.gray }}
                             >
-                                كل وحدة تعرض ما نلاحظه مباشرة، وما يمكن أن
-                                نفسّره، وحدود ما نستطيع قوله.
+                                {t("evidence.emptyDesc")}
                             </p>
                         </motion.div>
                     )}
@@ -289,7 +284,10 @@ export function StageExplore({ opened, setOpened, onNext }) {
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <div
                         className="flex items-center gap-2"
-                        aria-label={`راجعت ${opened.size} من ${EVIDENCE.length} وحدات أدلة`}
+                        aria-label={t("evidence.reviewedAria", {
+                            count: opened.size,
+                            total: EVIDENCE.length,
+                        })}
                     >
                         {EVIDENCE.map((e) => (
                             <span
@@ -311,12 +309,12 @@ export function StageExplore({ opened, setOpened, onNext }) {
                         </span>
                     </div>
                     <PrimaryButton onClick={onNext} disabled={!allOpened}>
-                        جمعت الأدلة — تابع التحليل
+                        {t("evidence.nextBtn")}
                     </PrimaryButton>
                 </div>
                 {!allOpened && (
                     <p className="text-xs" style={{ color: C.gray }}>
-                        افتح الوحدات الأربع لتفعيل مرحلة التحليل.
+                        {t("evidence.unlockHint")}
                     </p>
                 )}
             </div>

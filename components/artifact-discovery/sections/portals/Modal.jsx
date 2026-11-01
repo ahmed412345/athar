@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
@@ -9,6 +10,8 @@ import { C } from "@/lib/colors";
 import { EASE } from "@/components/artifact-discovery/constants/ease";
 
 export function Modal({ open, onClose, title, image, children }) {
+    const t = useTranslations("ArtifactDiscovery.portals");
+    const isAr = useLocale() === "ar";
     const closeRef = useRef(null);
     const titleId = useId();
     useEffect(() => {
@@ -36,11 +39,11 @@ export function Modal({ open, onClose, title, image, children }) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    dir="rtl"
+                    dir={isAr ? "rtl" : "ltr"}
                 >
                     <button
                         type="button"
-                        aria-label="إغلاق النافذة"
+                        aria-label={t("closeBackdropAria")}
                         tabIndex={-1}
                         onClick={onClose}
                         className="absolute inset-0 cursor-default backdrop-blur-md"
@@ -78,7 +81,7 @@ export function Modal({ open, onClose, title, image, children }) {
                             />
                             <h2
                                 id={titleId}
-                                className="mm-display absolute bottom-3 right-6 text-3xl"
+                                className="mm-display absolute bottom-3 inset-s-6 text-3xl"
                                 style={{ color: C.champagne }}
                             >
                                 {title}
@@ -87,8 +90,8 @@ export function Modal({ open, onClose, title, image, children }) {
                                 ref={closeRef}
                                 type="button"
                                 onClick={onClose}
-                                aria-label="إغلاق"
-                                className="mm-icon-btn absolute top-4 left-4 grid size-10 place-items-center rounded-full"
+                                aria-label={t("closeAria")}
+                                className="mm-icon-btn absolute top-4 inset-e-4 grid size-10 place-items-center rounded-full"
                             >
                                 <X aria-hidden="true" className="size-5" />
                             </button>

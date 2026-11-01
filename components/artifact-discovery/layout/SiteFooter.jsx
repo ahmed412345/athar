@@ -1,10 +1,13 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { C } from "@/lib/colors";
 
 export function SiteFooter({ nextPageHref, homeHref }) {
+    const t = useTranslations("ArtifactDiscovery.header");
+    const Arrow = useLocale() === "ar" ? ArrowLeft : ArrowRight;
     return (
         <footer
             className="border-t"
@@ -19,13 +22,13 @@ export function SiteFooter({ nextPageHref, homeHref }) {
                 >
                     MUSEMAP EGYPT
                 </Link>
-                <p style={{ color: C.gray }}>تعليم متحفي · الصفحة 01 من 02</p>
+                <p style={{ color: C.gray }}>{t("footerMeta")}</p>
                 <Link
                     href={nextPageHref}
                     className="mm-navlink inline-flex items-center gap-2"
                 >
-                    عملة واحدة، سبعة عوالم من المعرفة
-                    <ArrowLeft aria-hidden="true" className="size-4" />
+                    {t("footerNext")}
+                    <Arrow aria-hidden="true" className="size-4" />
                 </Link>
             </div>
         </footer>

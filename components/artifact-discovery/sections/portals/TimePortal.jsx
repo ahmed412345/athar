@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import {
     BookOpen,
@@ -14,33 +15,18 @@ import { C } from "@/lib/colors";
 
 import { GhostButton } from "@/components/artifact-discovery/ui/GhostButton";
 
+const STEP_ICONS = [Hand, Coins, BookOpen, Sparkles];
+
 export function TimePortal() {
-    const steps = [
-        {
-            title: "المقايضة",
-            icon: Hand,
-            text: "تبادل سلعة بسلعة مباشرة. المشكلة: يجب أن يريد كل طرف ما يملكه الآخر في الوقت نفسه.",
-            shift: "القيمة مرتبطة بالسلعة ذاتها.",
-        },
-        {
-            title: "العملات المعدنية",
-            icon: Coins,
-            text: "قطع معدنية بقيمة متفق عليها وتصميم يدل على الجهة الضامنة. يسهل عدّها وحملها وادخارها.",
-            shift: "القيمة مضمونة بالمعدن والسلطة المُصدرة.",
-        },
-        {
-            title: "النقود الورقية",
-            icon: BookOpen,
-            text: "ورقة خفيفة تمثل قيمة أكبر من قيمة مادتها، وتعتمد على ثقة الناس في الجهة التي أصدرتها.",
-            shift: "القيمة قائمة على الثقة لا على المادة.",
-        },
-        {
-            title: "المدفوعات الرقمية",
-            icon: Sparkles,
-            text: "انتقال القيمة عبر بطاقات وتطبيقات وشبكات، دون أن يلمس أحد أي نقود.",
-            shift: "القيمة أصبحت معلومة تنتقل عبر الشبكة.",
-        },
-    ];
+    const t = useTranslations("ArtifactDiscovery.portals.time");
+    const isAr = useLocale() === "ar";
+    const PrevIcon = isAr ? ChevronRight : ChevronLeft;
+    const NextIcon = isAr ? ChevronLeft : ChevronRight;
+    const stepsData = t.raw("steps");
+    const steps = STEP_ICONS.map((icon, idx) => ({
+        ...stepsData[idx],
+        icon,
+    }));
     const [i, setI] = useState(1);
     const s = steps[i];
     return (
@@ -106,16 +92,16 @@ export function TimePortal() {
                         {s.text}
                     </p>
                     <p className="text-sm" style={{ color: C.turquoise }}>
-                        ما الذي تغيّر؟ {s.shift}
+                        {t("whatChanged")} {s.shift}
                     </p>
                 </motion.div>
             </AnimatePresence>
             <div className="flex items-center justify-between">
                 <GhostButton
-                    icon={ChevronRight}
+                    icon={PrevIcon}
                     onClick={() => setI((v) => Math.max(0, v - 1))}
                 >
-                    السابق
+                    {t("prev")}
                 </GhostButton>
                 <span className="text-xs" style={{ color: C.gray }}>
                     {i + 1} / {steps.length}
@@ -127,13 +113,12 @@ export function TimePortal() {
                     }
                     className="mm-btn-ghost inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm"
                 >
-                    التالي
-                    <ChevronLeft aria-hidden="true" className="size-4" />
+                    {t("next")}
+                    <NextIcon aria-hidden="true" className="size-4" />
                 </button>
             </div>
             <p className="text-xs" style={{ color: C.gray }}>
-                تسلسل مفاهيمي مبسّط؛ في الواقع تعايشت هذه الوسائل وتداخلت عبر
-                مجتمعات وعصور مختلفة.
+                {t("footnote")}
             </p>
         </div>
     );

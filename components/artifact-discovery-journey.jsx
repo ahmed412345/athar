@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import { Amiri, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import { C } from "@/lib/colors";
@@ -10,6 +11,7 @@ import { Journey } from "@/components/artifact-discovery/sections/journey/Journe
 import { DiscoveryPortals } from "@/components/artifact-discovery/sections/portals/DiscoveryPortals";
 import { Closing } from "@/components/artifact-discovery/sections/Closing";
 import { GLOBAL_CSS } from "@/components/artifact-discovery/styles/globalCss";
+import { Footer } from "@/components/home/Footer";
 
 const displayFont = Amiri({
     subsets: ["arabic", "latin"],
@@ -29,11 +31,14 @@ export default function ArtifactDiscoveryJourney({
     nextPageHref = "/museum-education/one-coin-seven-worlds",
     homeHref = "/",
 }) {
+    const locale = useLocale();
+    const isAr = locale === "ar";
+
     return (
         <MotionConfig reducedMotion="user">
             <div
-                dir="rtl"
-                lang="ar"
+                dir={isAr ? "rtl" : "ltr"}
+                lang={locale}
                 className={`${displayFont.variable} ${bodyFont.variable} mm-root relative min-h-screen overflow-x-clip antialiased`}
                 style={{ background: C.black, color: C.ivory }}
             >
@@ -47,6 +52,7 @@ export default function ArtifactDiscoveryJourney({
                     <DiscoveryPortals />
                     <Closing nextPageHref={nextPageHref} />
                 </main>
+                <Footer />
             </div>
         </MotionConfig>
     );

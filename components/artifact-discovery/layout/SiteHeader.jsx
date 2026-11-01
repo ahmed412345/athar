@@ -1,15 +1,17 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { C } from "@/lib/colors";
 
 import { scrollToId } from "@/components/artifact-discovery/utils/scrollToId";
 
 export function SiteHeader({ nextPageHref, homeHref }) {
+    const t = useTranslations("ArtifactDiscovery.header");
     const links = [
-        { id: "education", label: "التعليم المتحفي" },
-        { id: "journey", label: "رحلة الاكتشاف" },
-        { id: "portals", label: "بوابات الاكتشاف" },
+        { id: "education", label: t("links.education") },
+        { id: "journey", label: t("links.journey") },
+        { id: "portals", label: t("links.portals") },
     ];
     return (
         <header
@@ -20,7 +22,7 @@ export function SiteHeader({ nextPageHref, homeHref }) {
                 <Link
                     href={homeHref}
                     className="flex items-center gap-3"
-                    aria-label="MUSEMAP EGYPT — الصفحة الرئيسية"
+                    aria-label={t("homeAria")}
                 >
                     <span
                         aria-hidden="true"
@@ -41,7 +43,7 @@ export function SiteHeader({ nextPageHref, homeHref }) {
                     </span>
                 </Link>
                 <nav
-                    aria-label="أقسام الصفحة"
+                    aria-label={t("sectionsNavAria")}
                     className="hidden items-center gap-7 md:flex"
                 >
                     {links.map((l) => (
@@ -67,13 +69,13 @@ export function SiteHeader({ nextPageHref, homeHref }) {
                             color: C.champagne,
                         }}
                     >
-                        01 · رحلة الاكتشاف
+                        {t("page1")}
                     </span>
                     <Link
                         href={nextPageHref}
                         className="mm-navlink hidden rounded-full px-3 py-1.5 sm:inline"
                     >
-                        02 · عوالم المعرفة
+                        {t("page2")}
                     </Link>
                 </div>
             </div>

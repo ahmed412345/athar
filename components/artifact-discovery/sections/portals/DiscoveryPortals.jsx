@@ -1,8 +1,16 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import { ArrowLeft, Coins, Compass, Hourglass, Sparkles } from "lucide-react";
+import {
+    ArrowLeft,
+    ArrowRight,
+    Coins,
+    Compass,
+    Hourglass,
+    Sparkles,
+} from "lucide-react";
 import { C } from "@/lib/colors";
 
 import { ASSETS } from "@/components/artifact-discovery/constants/assets";
@@ -15,37 +23,16 @@ import { TimePortal } from "@/components/artifact-discovery/sections/portals/Tim
 import { FuturePortal } from "@/components/artifact-discovery/sections/portals/FuturePortal";
 
 const PORTALS = [
-    {
-        id: "shape",
-        title: "سر شكلها",
-        text: "الوجه والظهر والحواف والبروز والنقوش.",
-        image: ASSETS.portrait,
-        icon: Compass,
-    },
-    {
-        id: "value",
-        title: "حكاية قيمتها",
-        text: "القيمة والتبادل والفئات وقرار الشراء.",
-        image: ASSETS.value,
-        icon: Coins,
-    },
-    {
-        id: "time",
-        title: "رحلتها عبر الزمن",
-        text: "من المقايضة إلى المدفوعات الرقمية.",
-        image: ASSETS.time,
-        icon: Hourglass,
-    },
-    {
-        id: "future",
-        title: "مستقبلها",
-        text: "العملة والورق والرقمي: مقارنة وتأمّل.",
-        image: ASSETS.future,
-        icon: Sparkles,
-    },
+    { id: "shape", image: ASSETS.portrait, icon: Compass },
+    { id: "value", image: ASSETS.value, icon: Coins },
+    { id: "time", image: ASSETS.time, icon: Hourglass },
+    { id: "future", image: ASSETS.future, icon: Sparkles },
 ];
 
 export function DiscoveryPortals() {
+    const t = useTranslations("ArtifactDiscovery.portals");
+    const isAr = useLocale() === "ar";
+    const Arrow = isAr ? ArrowLeft : ArrowRight;
     const [open, setOpen] = useState(null);
     const close = useCallback(() => setOpen(null), []);
     const portal = PORTALS.find((p) => p.id === open);
@@ -58,13 +45,13 @@ export function DiscoveryPortals() {
         >
             <div className="mx-auto max-w-7xl px-5 lg:px-10">
                 <Reveal className="mb-12 flex flex-col items-center gap-4 text-center">
-                    <Eyebrow>بوابات اكتشاف اختيارية</Eyebrow>
+                    <Eyebrow>{t("eyebrow")}</Eyebrow>
                     <h2
                         id="portals-title"
                         className="mm-display text-balance text-3xl sm:text-4xl lg:text-5xl"
                         style={{ color: C.champagne }}
                     >
-                        أربعة أبواب أخرى إلى العملة نفسها
+                        {t("title")}
                     </h2>
                 </Reveal>
                 <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -112,22 +99,26 @@ export function DiscoveryPortals() {
                                         className="mm-display text-2xl"
                                         style={{ color: C.ivory }}
                                     >
-                                        {p.title}
+                                        {t(`items.${p.id}.title`)}
                                     </h3>
                                     <p
                                         className="text-sm leading-7"
                                         style={{ color: C.gray }}
                                     >
-                                        {p.text}
+                                        {t(`items.${p.id}.text`)}
                                     </p>
                                     <span
                                         className="inline-flex items-center gap-2 text-xs font-semibold"
                                         style={{ color: C.turquoise }}
                                     >
-                                        افتح البوابة
-                                        <ArrowLeft
+                                        {t("openPortal")}
+                                        <Arrow
                                             aria-hidden="true"
-                                            className="size-3.5 transition-transform group-hover:-translate-x-1"
+                                            className={`size-3.5 transition-transform ${
+                                                isAr
+                                                    ? "group-hover:-translate-x-1"
+                                                    : "group-hover:translate-x-1"
+                                            }`}
                                         />
                                     </span>
                                 </div>
@@ -140,7 +131,7 @@ export function DiscoveryPortals() {
             <Modal
                 open={!!portal}
                 onClose={close}
-                title={portal?.title}
+                title={portal ? t(`items.${portal.id}.title`) : ""}
                 image={portal?.image}
             >
                 {open === "shape" && <ShapePortal />}

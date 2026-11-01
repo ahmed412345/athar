@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useTranslations } from "next-intl";
 import { useReducedMotion } from "framer-motion";
 import { C } from "@/lib/colors";
 
@@ -17,8 +18,10 @@ export function Coin3D({
     priority = false,
     onVisibleSideChange,
     className = "",
-    ariaLabel = "عملة توضيحية ثلاثية الأبعاد",
+    ariaLabel,
 }) {
+    const t = useTranslations("ArtifactDiscovery.coin");
+    const resolvedAria = ariaLabel ?? t("aria3D");
     const reduced = useReducedMotion();
     const bodyRef = useRef(null);
     const onVisRef = useRef(onVisibleSideChange);
@@ -82,9 +85,9 @@ export function Coin3D({
         };
         window.addEventListener("pointermove", onMove, { passive: true });
 
-        const loop = (t) => {
-            const dt = Math.min(50, t - last);
-            last = t;
+        const loop = (time) => {
+            const dt = Math.min(50, time - last);
+            last = time;
             const s = state.current;
             const still = reducedRef.current;
             if (s.auto && !s.dragging && !still) s.target += dt * 0.016;
@@ -174,8 +177,8 @@ export function Coin3D({
             role={interactive ? "group" : "img"}
             aria-label={
                 interactive
-                    ? `${ariaLabel}. اسحب أو استخدم مفاتيح الأسهم للتدوير`
-                    : ariaLabel
+                    ? `${resolvedAria}. ${t("rotateHint")}`
+                    : resolvedAria
             }
             tabIndex={interactive ? 0 : -1}
             onPointerDown={handlePointerDown}
@@ -224,7 +227,7 @@ export function Coin3D({
                 >
                     <CoinFace
                         src={ASSETS.front}
-                        alt="الوجه الأمامي للعملة التوضيحية: صورة جانبية بارزة بتاج مشع وكتابة دائرية"
+                        alt={t("frontAlt")}
                         priority={priority}
                     />
                     <div
@@ -244,7 +247,7 @@ export function Coin3D({
                 >
                     <CoinFace
                         src={ASSETS.reverse}
-                        alt="الوجه الخلفي للعملة التوضيحية: شخص واقف يحمل ميزانًا وعصا"
+                        alt={t("reverseAlt")}
                         priority={priority}
                     />
                     <div

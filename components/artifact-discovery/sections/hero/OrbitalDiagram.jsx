@@ -1,14 +1,16 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { C } from "@/lib/colors";
 import { roundCoord } from "@/lib/roundCoord";
 
 export function OrbitalDiagram() {
+    const t = useTranslations("ArtifactDiscovery.hero.orbital");
     const markers = [
-        { angle: -60, label: "الكتابات", color: C.champagne },
-        { angle: 25, label: "الحواف", color: C.turquoise },
-        { angle: 150, label: "الصورة البارزة", color: C.champagne },
-        { angle: 215, label: "اللون والملمس", color: C.turquoise },
+        { angle: -60, label: t("inscriptions"), color: C.champagne },
+        { angle: 25, label: t("edges"), color: C.turquoise },
+        { angle: 150, label: t("relief"), color: C.champagne },
+        { angle: 215, label: t("patina"), color: C.turquoise },
     ];
     return (
         <div
@@ -76,7 +78,7 @@ export function OrbitalDiagram() {
                 const y = roundCoord(50 + Math.sin(a) * 45);
                 return (
                     <div
-                        key={m.label}
+                        key={m.angle}
                         className="absolute hidden -translate-x-1/2 -translate-y-1/2 items-center gap-2 sm:flex"
                         style={{ left: `${x}%`, top: `${y}%` }}
                     >

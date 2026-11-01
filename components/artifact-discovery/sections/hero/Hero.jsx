@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { CircleHelp, Move, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
@@ -21,6 +22,7 @@ import { OrbitalDiagram } from "@/components/artifact-discovery/sections/hero/Or
 import { Particles } from "@/components/artifact-discovery/sections/hero/Particles";
 
 export function Hero() {
+    const t = useTranslations("ArtifactDiscovery");
     const [command, setCommand] = useState(null);
     const [zoom, setZoom] = useState(1);
     const [visible, setVisible] = useState("front");
@@ -59,7 +61,7 @@ export function Hero() {
             <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-14 lg:grid-cols-[1fr_1.05fr] lg:gap-6 lg:px-10">
                 <div className="relative z-10 flex flex-col gap-7 text-center lg:text-start">
                     <Reveal>
-                        <Eyebrow>رحلة اكتشاف القطعة الأثرية</Eyebrow>
+                        <Eyebrow>{t("hero.eyebrow")}</Eyebrow>
                     </Reveal>
                     <Reveal delay={0.1}>
                         <h1
@@ -67,9 +69,9 @@ export function Hero() {
                             className="mm-display text-balance text-4xl leading-[1.35] sm:text-5xl lg:text-6xl"
                             style={{ color: C.champagne }}
                         >
-                            كل قطعة أثرية تخفي حكاية...
+                            {t("hero.titleLine1")}
                             <span className="block" style={{ color: C.ivory }}>
-                                اكتشفها بنفسك.
+                                {t("hero.titleLine2")}
                             </span>
                         </h1>
                     </Reveal>
@@ -78,8 +80,7 @@ export function Hero() {
                             className="mx-auto max-w-lg text-pretty text-base leading-8 lg:mx-0 lg:text-lg"
                             style={{ color: C.gray }}
                         >
-                            رحلة تفاعلية تحوّل زيارة المتحف من مشاهدة المقتنيات
-                            إلى استكشاف التاريخ وفهمه.
+                            {t("hero.lead")}
                         </p>
                     </Reveal>
                     <Reveal
@@ -87,13 +88,13 @@ export function Hero() {
                         className="flex flex-wrap items-center justify-center gap-3 lg:justify-start"
                     >
                         <PrimaryButton onClick={() => scrollToId("journey")}>
-                            ابدأ رحلة الاكتشاف
+                            {t("hero.ctaStart")}
                         </PrimaryButton>
                         <GhostButton
                             onClick={() => scrollToId("education")}
                             icon={CircleHelp}
                         >
-                            اكتشف كيف نتعلم من الآثار
+                            {t("hero.ctaHow")}
                         </GhostButton>
                     </Reveal>
                     <Reveal delay={0.4}>
@@ -116,7 +117,7 @@ export function Hero() {
                                         className="mm-display text-lg"
                                         style={{ color: C.ivory }}
                                     >
-                                        {s.title}
+                                        {t(`stages.${s.key}.title`)}
                                     </span>
                                 </li>
                             ))}
@@ -138,7 +139,7 @@ export function Hero() {
                                 parallax
                                 priority
                                 onVisibleSideChange={setVisible}
-                                ariaLabel="عملة توضيحية — القطعة المختارة للتعلم"
+                                ariaLabel={t("hero.coinAria")}
                             />
                         </motion.div>
                     </div>
@@ -152,17 +153,17 @@ export function Hero() {
                                 className="mm-pulse-dot size-1.5 rounded-full"
                                 style={{ background: C.turquoise }}
                             />
-                            القطعة المختارة للتعلم ·{" "}
+                            {t("hero.selectedPiece")} ·{" "}
                             {visible === "front"
-                                ? "الوجه الأمامي"
-                                : "الوجه الخلفي"}
+                                ? t("coin.frontLabel")
+                                : t("coin.reverseLabel")}
                         </p>
                         <DemoBadge />
                     </div>
 
                     <div
                         role="toolbar"
-                        aria-label="أدوات عرض العملة"
+                        aria-label={t("hero.toolbarAria")}
                         className="flex flex-wrap items-center justify-center gap-2 rounded-full border p-1.5"
                         style={{
                             borderColor: `${C.gold}2a`,
@@ -177,7 +178,7 @@ export function Hero() {
                             aria-pressed={visible === "front"}
                             className="mm-seg rounded-full px-4 py-2 text-xs font-medium"
                         >
-                            الوجه الأمامي
+                            {t("coin.frontLabel")}
                         </button>
                         <button
                             type="button"
@@ -187,7 +188,7 @@ export function Hero() {
                             aria-pressed={visible === "reverse"}
                             className="mm-seg rounded-full px-4 py-2 text-xs font-medium"
                         >
-                            الوجه الخلفي
+                            {t("coin.reverseLabel")}
                         </button>
                         <span
                             aria-hidden="true"
@@ -195,7 +196,7 @@ export function Hero() {
                             style={{ background: `${C.gold}33` }}
                         />
                         <IconButton
-                            label="تكبير"
+                            label={t("coin.zoomIn")}
                             onClick={() =>
                                 setZoom((z) =>
                                     Math.min(1.45, +(z + 0.15).toFixed(2)),
@@ -205,7 +206,7 @@ export function Hero() {
                             <ZoomIn aria-hidden="true" className="size-4" />
                         </IconButton>
                         <IconButton
-                            label="تصغير"
+                            label={t("coin.zoomOut")}
                             onClick={() =>
                                 setZoom((z) =>
                                     Math.max(0.75, +(z - 0.15).toFixed(2)),
@@ -215,7 +216,7 @@ export function Hero() {
                             <ZoomOut aria-hidden="true" className="size-4" />
                         </IconButton>
                         <IconButton
-                            label="إعادة ضبط العرض"
+                            label={t("coin.resetView")}
                             onClick={() => {
                                 setZoom(1);
                                 send({ type: "reset" });
@@ -229,8 +230,7 @@ export function Hero() {
                         style={{ color: `${C.gray}cc` }}
                     >
                         <Move aria-hidden="true" className="size-3.5" />
-                        معاينة ثلاثية الأبعاد مبنية على صور الوجهين — اسحب
-                        للتدوير
+                        {t("hero.dragHint")}
                     </p>
                 </div>
             </div>

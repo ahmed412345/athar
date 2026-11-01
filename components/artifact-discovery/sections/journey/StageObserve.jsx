@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -26,34 +27,8 @@ import { CoinFace } from "@/components/artifact-discovery/coin/CoinFace";
 import { StageHeading } from "@/components/artifact-discovery/sections/journey/StageHeading";
 import { HotspotDot } from "@/components/artifact-discovery/sections/journey/HotspotDot";
 
-const OBSERVATIONS = [
-    {
-        id: "writing",
-        text: "وجود كتابات ونقوش دائرية.",
-        feedback:
-            "ملاحظة دقيقة. الكتابات الدائرية حول الحافة من أهم مفاتيح القراءة، لأنها قد تحمل اسمًا أو لقبًا أو عبارة.",
-    },
-    {
-        id: "image",
-        text: "وجود صورة أو رمز بارز.",
-        feedback:
-            "صحيح. الصورة البارزة على الوجه، والشخص الواقف على الظهر، يدعوانا إلى السؤال: من أراد أن يُرى، ولماذا؟",
-    },
-    {
-        id: "color",
-        text: "وجود اختلافات في اللون والملمس.",
-        feedback:
-            "انتباه جميل. التباين في اللون والملمس جزء من قصة القطعة، لكنه ملاحظة ظاهرية وليس تحليلًا للمعدن.",
-    },
-    {
-        id: "edges",
-        text: "وجود تفاصيل على الحواف.",
-        feedback:
-            "ملاحظة مهمة. الإطار المنقّط والتآكل على الحافة يخبراننا شيئًا عن الصنع والاستخدام.",
-    },
-];
+const OBSERVATION_IDS = ["writing", "image", "color", "edges"];
 
-/* ---------- Stage 01 ---------- */
 export function StageObserve({
     explored,
     setExplored,
@@ -63,6 +38,7 @@ export function StageObserve({
     setChecked,
     onNext,
 }) {
+    const t = useTranslations("ArtifactDiscovery");
     const [active, setActive] = useState(null);
     const [side, setSide] = useState("front");
     const [zoom, setZoom] = useState(1);
@@ -87,6 +63,7 @@ export function StageObserve({
     };
 
     const highlight = hotspot && hotspot.side === side ? hotspot : null;
+    const hotspotLabel = hotspot ? t(`hotspots.${hotspot.id}.label`) : "";
 
     return (
         <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
@@ -130,8 +107,8 @@ export function StageObserve({
                                         }
                                         alt={
                                             faceSide === "front"
-                                                ? "الوجه الأمامي للعملة التوضيحية"
-                                                : "الوجه الخلفي للعملة التوضيحية"
+                                                ? t("coin.frontShortAlt")
+                                                : t("coin.reverseShortAlt")
                                         }
                                     />
                                     <div
@@ -185,11 +162,11 @@ export function StageObserve({
                         }
                     >
                         {side === "front"
-                            ? "اقلب إلى الوجه الخلفي"
-                            : "اقلب إلى الوجه الأمامي"}
+                            ? t("observe.flipToReverse")
+                            : t("observe.flipToFront")}
                     </GhostButton>
                     <IconButton
-                        label="تكبير"
+                        label={t("coin.zoomIn")}
                         onClick={() =>
                             setZoom((z) => Math.min(1.3, +(z + 0.1).toFixed(2)))
                         }
@@ -197,7 +174,7 @@ export function StageObserve({
                         <ZoomIn aria-hidden="true" className="size-4" />
                     </IconButton>
                     <IconButton
-                        label="تصغير"
+                        label={t("coin.zoomOut")}
                         onClick={() =>
                             setZoom((z) => Math.max(0.8, +(z - 0.1).toFixed(2)))
                         }
@@ -205,7 +182,7 @@ export function StageObserve({
                         <ZoomOut aria-hidden="true" className="size-4" />
                     </IconButton>
                     <IconButton
-                        label="إعادة ضبط العرض"
+                        label={t("coin.resetView")}
                         onClick={() => {
                             setZoom(1);
                             setSide("front");
@@ -221,13 +198,13 @@ export function StageObserve({
             <div className="flex flex-col gap-8">
                 <StageHeading
                     num="01"
-                    title="لاحظ القطعة"
-                    prompt="انظر جيدًا قبل أن تحكم. اختر النقاط المضيئة على العملة، أو استخدم القائمة أدناه."
+                    title={t("observe.title")}
+                    prompt={t("observe.prompt")}
                 >
                     <div
                         className="flex flex-wrap gap-2 pt-2"
                         role="list"
-                        aria-label="نقاط الملاحظة"
+                        aria-label={t("observe.hotspotsAria")}
                     >
                         {HOTSPOTS.map((h) => (
                             <button
@@ -251,12 +228,15 @@ export function StageObserve({
                                         style={{ background: C.gold }}
                                     />
                                 )}
-                                {h.label}
+                                {t(`hotspots.${h.id}.label`)}
                             </button>
                         ))}
                     </div>
                     <p className="text-xs" style={{ color: C.gray }}>
-                        استكشفت {explored.size} من {HOTSPOTS.length} نقاط
+                        {t("observe.exploredCount", {
+                            count: explored.size,
+                            total: HOTSPOTS.length,
+                        })}
                     </p>
                 </StageHeading>
 
@@ -266,7 +246,9 @@ export function StageObserve({
                             key={hotspot.id}
                             role="region"
                             aria-live="polite"
-                            aria-label={`ملاحظة: ${hotspot.label}`}
+                            aria-label={t("observe.noteAria", {
+                                label: hotspotLabel,
+                            })}
                             initial={{ opacity: 0, y: 14 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
@@ -276,7 +258,9 @@ export function StageObserve({
                             <div className="relative size-24 shrink-0 overflow-hidden rounded-xl sm:size-28">
                                 <Image
                                     src={hotspot.image}
-                                    alt={`لقطة مقرّبة: ${hotspot.label}`}
+                                    alt={t("observe.closeupAlt", {
+                                        label: hotspotLabel,
+                                    })}
                                     fill
                                     sizes="112px"
                                     className="object-cover"
@@ -287,20 +271,20 @@ export function StageObserve({
                                     className="mm-display text-xl"
                                     style={{ color: C.champagne }}
                                 >
-                                    {hotspot.label}
+                                    {hotspotLabel}
                                 </h4>
                                 <p
                                     className="text-sm leading-7"
                                     style={{ color: C.ivory }}
                                 >
-                                    {hotspot.text}
+                                    {t(`hotspots.${hotspot.id}.text`)}
                                 </p>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => setActive(null)}
-                                aria-label="إغلاق الملاحظة"
-                                className="mm-icon-btn absolute top-3 left-3 grid size-8 place-items-center rounded-full"
+                                aria-label={t("observe.closeNote")}
+                                className="mm-icon-btn absolute top-3 inset-e-3 grid size-8 place-items-center rounded-full"
                             >
                                 <X aria-hidden="true" className="size-4" />
                             </button>
@@ -309,25 +293,23 @@ export function StageObserve({
                 </AnimatePresence>
 
                 <fieldset className="mm-panel flex flex-col gap-4 rounded-2xl p-5">
-                    <legend className="sr-only">
-                        ما التفاصيل التي يمكنك ملاحظتها على العملة؟
-                    </legend>
+                    <legend className="sr-only">{t("observe.question")}</legend>
                     <p
                         className="mm-display text-xl"
                         style={{ color: C.ivory }}
                         aria-hidden="true"
                     >
-                        ما التفاصيل التي يمكنك ملاحظتها على العملة؟
+                        {t("observe.question")}
                     </p>
                     <p className="text-xs" style={{ color: C.gray }}>
-                        يمكنك اختيار أكثر من إجابة.
+                        {t("observe.multiHint")}
                     </p>
                     <div className="grid gap-2 sm:grid-cols-2">
-                        {OBSERVATIONS.map((o) => {
-                            const on = observations.has(o.id);
+                        {OBSERVATION_IDS.map((id) => {
+                            const on = observations.has(id);
                             return (
                                 <label
-                                    key={o.id}
+                                    key={id}
                                     className="mm-option flex cursor-pointer items-start gap-3 rounded-xl p-3 text-sm"
                                     data-on={on}
                                 >
@@ -335,7 +317,7 @@ export function StageObserve({
                                         type="checkbox"
                                         className="sr-only"
                                         checked={on}
-                                        onChange={() => toggleObservation(o.id)}
+                                        onChange={() => toggleObservation(id)}
                                     />
                                     <span
                                         aria-hidden="true"
@@ -357,7 +339,7 @@ export function StageObserve({
                                         )}
                                     </span>
                                     <span style={{ color: C.ivory }}>
-                                        {o.text}
+                                        {t(`observe.items.${id}.text`)}
                                     </span>
                                 </label>
                             );
@@ -377,11 +359,11 @@ export function StageObserve({
                                     className="flex flex-col gap-2 border-t pt-4"
                                     style={{ borderColor: `${C.gold}22` }}
                                 >
-                                    {OBSERVATIONS.filter((o) =>
-                                        observations.has(o.id),
-                                    ).map((o, i) => (
+                                    {OBSERVATION_IDS.filter((id) =>
+                                        observations.has(id),
+                                    ).map((id, i) => (
                                         <motion.li
-                                            key={o.id}
+                                            key={id}
                                             initial={{ opacity: 0, x: -8 }}
                                             animate={{ opacity: 1, x: 0 }}
                                             transition={{ delay: i * 0.1 }}
@@ -393,7 +375,7 @@ export function StageObserve({
                                                 className="mt-1.5 size-3.5 shrink-0"
                                                 style={{ color: C.turquoise }}
                                             />
-                                            {o.feedback}
+                                            {t(`observe.items.${id}.feedback`)}
                                         </motion.li>
                                     ))}
                                 </ul>
@@ -404,9 +386,13 @@ export function StageObserve({
                                         color: C.ivory,
                                     }}
                                 >
-                                    {observations.size === OBSERVATIONS.length
-                                        ? "لاحظت كل ما يمكن رؤيته بالعين. وانتبه: كل ما اخترته ملاحظات وليس استنتاجات — وهذا بالضبط ما نحتاجه في البداية."
-                                        : `اخترت ${observations.size} من ${OBSERVATIONS.length}. جميع الخيارات ملاحظات صحيحة؛ عُد إلى النقاط المضيئة لتكتشف ما فاتك.`}
+                                    {observations.size ===
+                                    OBSERVATION_IDS.length
+                                        ? t("observe.allSelectedMsg")
+                                        : t("observe.someSelectedMsg", {
+                                              count: observations.size,
+                                              total: OBSERVATION_IDS.length,
+                                          })}
                                 </p>
                             </motion.div>
                         )}
@@ -425,11 +411,11 @@ export function StageObserve({
                                         : ""
                                 }
                             >
-                                تحقق من ملاحظاتي
+                                {t("observe.checkBtn")}
                             </GhostButton>
                         ) : (
                             <PrimaryButton onClick={onNext}>
-                                تابع إلى استكشاف الأدلة
+                                {t("observe.nextBtn")}
                             </PrimaryButton>
                         )}
                     </div>

@@ -1,36 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import { C } from "@/lib/colors";
 
+const OPTION_IDS = ["digital", "mixed", "new"];
+
 export function FuturePortal() {
-    const criteria = [
-        { k: "يمكن لمسها", v: ["نعم", "نعم", "لا"] },
-        { k: "تعمل دون شبكة", v: ["نعم", "نعم", "غالبًا لا"] },
-        { k: "سهولة الحمل بكميات كبيرة", v: ["صعبة", "متوسطة", "سهلة جدًا"] },
-        { k: "تترك أثرًا ماديًا للمتاحف", v: ["نعم", "نعم", "أثر رقمي"] },
-        { k: "سرعة الدفع عن بُعد", v: ["غير ممكنة", "غير ممكنة", "فورية"] },
-    ];
-    const options = [
-        {
-            id: "digital",
-            t: "رقميًا بالكامل",
-            r: "ربما. لكن فكّر: كيف سيدرس مؤرخو المستقبل عصرنا إن لم تبقَ عملات يمكن لمسها؟",
-        },
-        {
-            id: "mixed",
-            t: "مزيج من الوسائل",
-            r: "هذا ما حدث كثيرًا عبر التاريخ: الوسائل الجديدة لا تلغي القديمة فورًا، بل تتعايش معها.",
-        },
-        {
-            id: "new",
-            t: "بطريقة لم تُخترع بعد",
-            r: "خيال المستكشف! كل وسيلة دفع كانت يومًا فكرة جديدة لم يتخيلها من سبقوها.",
-        },
-    ];
+    const t = useTranslations("ArtifactDiscovery.portals.future");
+    const criteria = t.raw("criteria");
+    const heads = t.raw("heads");
     const [choice, setChoice] = useState(null);
-    const heads = ["العملة المعدنية", "النقود الورقية", "الدفع الرقمي"];
     return (
         <div className="flex flex-col gap-6">
             <div
@@ -38,9 +19,7 @@ export function FuturePortal() {
                 style={{ borderColor: `${C.gold}22` }}
             >
                 <table className="w-full min-w-[480px] text-sm">
-                    <caption className="sr-only">
-                        مقارنة بين وسائل الدفع
-                    </caption>
+                    <caption className="sr-only">{t("caption")}</caption>
                     <thead>
                         <tr style={{ background: `${C.black}88` }}>
                             <th
@@ -48,7 +27,7 @@ export function FuturePortal() {
                                 className="p-3 text-start font-medium"
                                 style={{ color: C.gray }}
                             >
-                                المعيار
+                                {t("criterionHeader")}
                             </th>
                             {heads.map((h) => (
                                 <th
@@ -92,25 +71,25 @@ export function FuturePortal() {
             </div>
             <div className="flex flex-col gap-3">
                 <p className="mm-display text-xl" style={{ color: C.ivory }}>
-                    كيف تتوقع أن يدفع الناس بعد عشرين عامًا؟
+                    {t("question")}
                 </p>
                 <div
                     role="radiogroup"
-                    aria-label="توقعك لمستقبل الدفع"
+                    aria-label={t("groupAria")}
                     className="grid gap-2 sm:grid-cols-3"
                 >
-                    {options.map((o) => (
+                    {OPTION_IDS.map((id) => (
                         <button
-                            key={o.id}
+                            key={id}
                             type="button"
                             role="radio"
-                            aria-checked={choice === o.id}
-                            onClick={() => setChoice(o.id)}
+                            aria-checked={choice === id}
+                            onClick={() => setChoice(id)}
                             className="mm-option rounded-xl p-3 text-sm"
-                            data-on={choice === o.id}
+                            data-on={choice === id}
                             style={{ color: C.ivory }}
                         >
-                            {o.t}
+                            {t(`options.${id}.t`)}
                         </button>
                     ))}
                 </div>
@@ -128,7 +107,7 @@ export function FuturePortal() {
                             }}
                             aria-live="polite"
                         >
-                            {options.find((o) => o.id === choice).r}
+                            {t(`options.${choice}.r`)}
                         </motion.p>
                     )}
                 </AnimatePresence>

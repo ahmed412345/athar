@@ -1,15 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Minus, Plus } from "lucide-react";
 import { C } from "@/lib/colors";
 
 export function ValuePortal() {
-    const items = [
-        { name: "رغيف خبز", price: 3 },
-        { name: "جرة زيت", price: 12 },
-        { name: "قطعة قماش", price: 27 },
-    ];
+    const t = useTranslations("ArtifactDiscovery.portals.value");
+    const items = t.raw("items");
     const denominations = [1, 5, 10];
     const [itemIdx, setItemIdx] = useState(0);
     const [counts, setCounts] = useState({ 1: 0, 5: 0, 10: 0 });
@@ -24,33 +22,31 @@ export function ValuePortal() {
         }));
 
     let status;
-    if (total === 0)
-        status = { tone: C.gray, text: "أضف قطعًا نقدية لتدفع ثمن السلعة." };
+    if (total === 0) status = { tone: C.gray, text: t("statusZero") };
     else if (diff < 0)
         status = {
             tone: C.champagne,
-            text: `ينقصك ${-diff} وحدة. فكّر: أي فئة تكمل المبلغ بأقل عدد من القطع؟`,
+            text: t("statusUnder", { diff: -diff }),
         };
     else if (diff === 0)
         status = {
             tone: C.turquoise,
-            text: "دفعت المبلغ بدقة! هكذا تسهّل الفئات المختلفة التبادل دون حاجة إلى باقٍ.",
+            text: t("statusExact"),
         };
     else
         status = {
             tone: C.champagne,
-            text: `دفعت أكثر بـ ${diff} وحدة. سيحتاج البائع إلى «فكّة» من فئات أصغر — ولهذا وُجدت الفئات الصغيرة.`,
+            text: t("statusOver", { diff }),
         };
 
     return (
         <div className="flex flex-col gap-6">
             <p className="leading-8" style={{ color: C.gray }}>
-                القيمة اتفاق بين الناس. حين تحمل العملة قيمة متفقًا عليها، يصبح
-                التبادل أسرع من المقايضة. جرّب أن تدفع ثمن سلعة في سوق افتراضي.
+                {t("intro")}
             </p>
             <div
                 role="radiogroup"
-                aria-label="اختر سلعة"
+                aria-label={t("chooseAria")}
                 className="grid grid-cols-3 gap-2"
             >
                 {items.map((it, i) => (
@@ -73,7 +69,7 @@ export function ValuePortal() {
                             className="text-xs"
                             style={{ color: C.turquoise }}
                         >
-                            {it.price} وحدة
+                            {it.price} {t("unit")}
                         </span>
                     </button>
                 ))}
@@ -97,7 +93,7 @@ export function ValuePortal() {
                         <div className="flex items-center gap-2">
                             <button
                                 type="button"
-                                aria-label={`إزالة قطعة من فئة ${d}`}
+                                aria-label={t("removeAria", { d })}
                                 onClick={() => change(d, -1)}
                                 className="mm-icon-btn grid size-8 place-items-center rounded-full"
                             >
@@ -115,7 +111,7 @@ export function ValuePortal() {
                             </span>
                             <button
                                 type="button"
-                                aria-label={`إضافة قطعة من فئة ${d}`}
+                                aria-label={t("addAria", { d })}
                                 onClick={() => change(d, 1)}
                                 className="mm-icon-btn grid size-8 place-items-center rounded-full"
                             >
@@ -131,22 +127,21 @@ export function ValuePortal() {
                 aria-live="polite"
             >
                 <p className="text-sm" style={{ color: C.gray }}>
-                    المجموع:{" "}
+                    {t("totalLabel")}{" "}
                     <span
                         className="mm-display text-xl"
                         style={{ color: C.ivory }}
                     >
                         {total}
                     </span>{" "}
-                    / {price} وحدة
+                    / {price} {t("unit")}
                 </p>
                 <p className="text-sm leading-7" style={{ color: status.tone }}>
                     {status.text}
                 </p>
             </div>
             <p className="text-xs" style={{ color: C.gray }}>
-                الأسعار والفئات افتراضية لأغراض التعلم، ولا تمثل نظامًا نقديًا
-                تاريخيًا بعينه.
+                {t("footnote")}
             </p>
         </div>
     );

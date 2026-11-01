@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import { CircleHelp, Eye, Lightbulb } from "lucide-react";
 import { C } from "@/lib/colors";
@@ -10,17 +11,19 @@ import { INTERPRETATIONS } from "@/components/artifact-discovery/constants/inter
 import { PrimaryButton } from "@/components/artifact-discovery/ui/PrimaryButton";
 import { StageHeading } from "@/components/artifact-discovery/sections/journey/StageHeading";
 
-/* ---------- Stage 03 ---------- */
 export function StageAnalyze({ selected, setSelected, onNext }) {
+    const t = useTranslations("ArtifactDiscovery.analyze");
+    const isAr = useLocale() === "ar";
     const item = INTERPRETATIONS.find((i) => i.id === selected);
+    const itemTr = item ? t.raw(`items.${item.id}`) : null;
     const groupId = useId();
     return (
         <div className="flex flex-col gap-10">
             <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:items-end">
                 <StageHeading
                     num="03"
-                    title="حلّل القصة"
-                    prompt="ماذا يمكن أن تخبرنا هذه العملة عن العصر الذي تنتمي إليه؟ اختر تفسيرًا، ثم اختبره أمام الأدلة."
+                    title={t("title")}
+                    prompt={t("prompt")}
                 />
                 <div
                     role="radiogroup"
@@ -28,7 +31,7 @@ export function StageAnalyze({ selected, setSelected, onNext }) {
                     className="grid gap-3 sm:grid-cols-3"
                 >
                     <span id={groupId} className="sr-only">
-                        التفسيرات المقترحة
+                        {t("groupSr")}
                     </span>
                     {INTERPRETATIONS.map((it, i) => {
                         const on = selected === it.id;
@@ -46,13 +49,13 @@ export function StageAnalyze({ selected, setSelected, onNext }) {
                                     className="text-[11px] tracking-[0.2em]"
                                     style={{ color: on ? C.turquoise : C.gold }}
                                 >
-                                    تفسير {i + 1}
+                                    {t("optionLabel", { num: i + 1 })}
                                 </span>
                                 <span
                                     className="mm-display text-lg leading-8"
                                     style={{ color: C.ivory }}
                                 >
-                                    {it.title}
+                                    {t(`items.${it.id}.title`)}
                                 </span>
                             </button>
                         );
@@ -61,7 +64,7 @@ export function StageAnalyze({ selected, setSelected, onNext }) {
             </div>
 
             <AnimatePresence mode="wait">
-                {item ? (
+                {item && itemTr ? (
                     <motion.div
                         key={item.id}
                         initial={{ opacity: 0, y: 20 }}
@@ -76,13 +79,13 @@ export function StageAnalyze({ selected, setSelected, onNext }) {
                                 className="mm-display text-2xl"
                                 style={{ color: C.champagne }}
                             >
-                                {item.title}
+                                {itemTr.title}
                             </p>
                             <div
                                 className="flex items-center gap-3 text-xs"
                                 style={{ color: C.gray }}
                             >
-                                قوة التفسير:
+                                {t("strengthLabel")}
                                 <span className="flex gap-1" aria-hidden="true">
                                     {[1, 2, 3].map((n) => (
                                         <span
@@ -98,7 +101,7 @@ export function StageAnalyze({ selected, setSelected, onNext }) {
                                     ))}
                                 </span>
                                 <span style={{ color: C.turquoise }}>
-                                    {item.strengthLabel}
+                                    {itemTr.strengthLabel}
                                 </span>
                             </div>
                         </div>
@@ -109,7 +112,7 @@ export function StageAnalyze({ selected, setSelected, onNext }) {
                                 style={{ color: C.turquoise }}
                             >
                                 <Eye aria-hidden="true" className="size-4" />
-                                ما نراه بالفعل
+                                {t("whatWeSee")}
                             </p>
                             <span />
                             <p
@@ -120,12 +123,12 @@ export function StageAnalyze({ selected, setSelected, onNext }) {
                                     aria-hidden="true"
                                     className="size-4"
                                 />
-                                ما يمكن أن نستنتجه
+                                {t("whatWeInfer")}
                             </p>
                         </div>
 
                         <ul className="flex flex-col gap-3">
-                            {item.rows.map((r, i) => {
+                            {itemTr.rows.map((r, i) => {
                                 const support = r.type === "support";
                                 const lineColor = support
                                     ? C.turquoise
@@ -147,16 +150,20 @@ export function StageAnalyze({ selected, setSelected, onNext }) {
                                             }}
                                         >
                                             <span className="sr-only">
-                                                ما نراه:{" "}
+                                                {t("seeSr")}
                                             </span>
                                             {r.see}
                                         </motion.div>
                                         <div className="relative flex h-8 items-center md:h-auto">
                                             <motion.span
                                                 aria-hidden="true"
-                                                className="absolute inset-x-0 top-1/2 h-px origin-right"
+                                                className={`absolute inset-x-0 top-1/2 h-px ${
+                                                    isAr
+                                                        ? "origin-right"
+                                                        : "origin-left"
+                                                }`}
                                                 style={{
-                                                    background: `linear-gradient(to left, ${C.turquoise}, ${lineColor})`,
+                                                    background: `linear-gradient(to ${isAr ? "left" : "right"}, ${C.turquoise}, ${lineColor})`,
                                                 }}
                                                 initial={{ scaleX: 0 }}
                                                 animate={{ scaleX: 1 }}
@@ -188,7 +195,9 @@ export function StageAnalyze({ selected, setSelected, onNext }) {
                                                         : C.ivory,
                                                 }}
                                             >
-                                                {support ? "يدعم" : "يُضعف"}
+                                                {support
+                                                    ? t("supports")
+                                                    : t("weakens")}
                                             </motion.span>
                                         </div>
                                         <motion.div
@@ -205,7 +214,7 @@ export function StageAnalyze({ selected, setSelected, onNext }) {
                                             }}
                                         >
                                             <span className="sr-only">
-                                                ما نستنتجه:{" "}
+                                                {t("inferSr")}
                                             </span>
                                             {r.infer}
                                         </motion.div>
@@ -232,10 +241,10 @@ export function StageAnalyze({ selected, setSelected, onNext }) {
                                     aria-hidden="true"
                                     className="size-4"
                                 />
-                                ما يحتاج إلى تحقق تاريخي
+                                {t("needsVerification")}
                             </p>
                             <ul className="flex flex-wrap gap-2">
-                                {item.needed.map((n) => (
+                                {itemTr.needed.map((n) => (
                                     <li
                                         key={n}
                                         className="rounded-full px-3 py-1 text-xs"
@@ -258,11 +267,10 @@ export function StageAnalyze({ selected, setSelected, onNext }) {
                                 className="max-w-lg text-sm leading-7"
                                 style={{ color: C.gray }}
                             >
-                                جرّب تفسيرًا آخر وقارن. المؤرخ لا يختار الإجابة
-                                الأجمل، بل الأكثر استنادًا إلى الأدلة.
+                                {t("tryAnotherHint")}
                             </p>
                             <PrimaryButton onClick={onNext}>
-                                تابع إلى الاكتشاف
+                                {t("nextBtn")}
                             </PrimaryButton>
                         </div>
                     </motion.div>
@@ -275,15 +283,19 @@ export function StageAnalyze({ selected, setSelected, onNext }) {
                         className="mm-panel grid gap-4 rounded-3xl p-8 md:grid-cols-3"
                     >
                         {[
-                            { icon: Eye, t: "ما نراه بالفعل", c: C.turquoise },
+                            {
+                                icon: Eye,
+                                t: t("whatWeSee"),
+                                c: C.turquoise,
+                            },
                             {
                                 icon: Lightbulb,
-                                t: "ما يمكن أن نستنتجه",
+                                t: t("whatWeInfer"),
                                 c: C.champagne,
                             },
                             {
                                 icon: CircleHelp,
-                                t: "ما يحتاج إلى تحقق تاريخي",
+                                t: t("needsVerification"),
                                 c: C.gold,
                             },
                         ].map((b) => (
@@ -309,8 +321,7 @@ export function StageAnalyze({ selected, setSelected, onNext }) {
                             className="text-center text-sm md:col-span-3"
                             style={{ color: C.gray }}
                         >
-                            اختر أحد التفسيرات الثلاثة لترى كيف تصمد أمام
-                            الأدلة.
+                            {t("emptyPrompt")}
                         </p>
                     </motion.div>
                 )}

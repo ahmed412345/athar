@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Info } from "lucide-react";
 import { C } from "@/lib/colors";
@@ -17,6 +18,8 @@ import { StageAnalyze } from "@/components/artifact-discovery/sections/journey/S
 import { StageDiscover } from "@/components/artifact-discovery/sections/journey/StageDiscover";
 
 export function Journey({ nextPageHref }) {
+    const t = useTranslations("ArtifactDiscovery");
+    const isAr = useLocale() === "ar";
     const [stage, setStage] = useState(0);
     const [completed, setCompleted] = useState(() => new Set());
     const [notice, setNotice] = useState(false);
@@ -80,26 +83,25 @@ export function Journey({ nextPageHref }) {
             />
             <div className="relative mx-auto max-w-7xl px-5 lg:px-10">
                 <Reveal className="flex flex-col items-center gap-4 text-center">
-                    <Eyebrow>المعرض التفاعلي</Eyebrow>
+                    <Eyebrow>{t("journey.eyebrow")}</Eyebrow>
                     <h2
                         id="journey-title"
                         className="mm-display text-balance text-3xl sm:text-4xl lg:text-5xl"
                         style={{ color: C.champagne }}
                     >
-                        أربع مراحل لقراءة قطعة واحدة
+                        {t("journey.title")}
                     </h2>
                     <p
                         className="max-w-xl text-pretty leading-8"
                         style={{ color: C.gray }}
                     >
-                        لن نخبرك بالإجابة الآن. لاحظ، واجمع الأدلة، وحلّلها، ثم
-                        اكتشف ما يمكن أن تقوله العملة حقًا.
+                        {t("journey.lead")}
                     </p>
                 </Reveal>
 
                 <div
                     id="journey-stage"
-                    className="relative z-30 mt-12 lg:sticky lg:top-16 scroll-mt-20 rounded-2xl border px-4 py-4 backdrop-blur-xl sm:px-6"
+                    className="relative z-30 mt-12 scroll-mt-20 rounded-2xl border px-4 py-4 backdrop-blur-xl sm:px-6 lg:sticky lg:top-16"
                     style={{
                         borderColor: `${C.gold}26`,
                         background: `${C.black}d9`,
@@ -110,14 +112,14 @@ export function Journey({ nextPageHref }) {
                         style={{ color: C.gray }}
                     >
                         <span>
-                            المرحلة{" "}
+                            {t("journey.stageLabel")}{" "}
                             <span style={{ color: C.champagne }}>
                                 {STAGES[stage].num}
                             </span>{" "}
-                            من 04
+                            {t("journey.ofFour")}
                         </span>
                         <span>
-                            اكتمل{" "}
+                            {t("journey.completedPrefix")}{" "}
                             <span style={{ color: C.turquoise }}>
                                 {Math.round(progress * 100)}%
                             </span>
@@ -127,15 +129,15 @@ export function Journey({ nextPageHref }) {
                         className="relative mb-4 h-[3px] overflow-hidden rounded-full"
                         style={{ background: `${C.gold}1f` }}
                         role="progressbar"
-                        aria-label="تقدم رحلة الاكتشاف"
+                        aria-label={t("journey.progressAria")}
                         aria-valuemin={0}
                         aria-valuemax={100}
                         aria-valuenow={Math.round(progress * 100)}
                     >
                         <motion.div
-                            className="absolute inset-y-0 right-0 rounded-full"
+                            className="absolute inset-y-0 inset-s-0 rounded-full"
                             style={{
-                                background: `linear-gradient(to left, ${C.gold}, ${C.turquoise})`,
+                                background: `linear-gradient(to ${isAr ? "left" : "right"}, ${C.gold}, ${C.turquoise})`,
                             }}
                             animate={{ width: `${progress * 100}%` }}
                             transition={{ duration: 0.9, ease: EASE }}
@@ -192,15 +194,15 @@ export function Journey({ nextPageHref }) {
                                             }}
                                         >
                                             <span className="sm:hidden">
-                                                {s.title}
+                                                {t(`stages.${s.key}.title`)}
                                             </span>
                                             <span className="hidden sm:inline">
-                                                {s.full}
+                                                {t(`stages.${s.key}.full`)}
                                             </span>
                                             {done && (
                                                 <span className="sr-only">
                                                     {" "}
-                                                    — مكتملة
+                                                    {t("journey.completedSr")}
                                                 </span>
                                             )}
                                         </span>
@@ -218,19 +220,18 @@ export function Journey({ nextPageHref }) {
                             initial={{ opacity: 0, y: -6 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0 }}
-                            className="mt-4 flex items-center justify-center gap-2 text-center text-sm"
+                            className="mt-4 flex flex-wrap items-center justify-center gap-2 text-center text-sm"
                             style={{ color: C.champagne }}
                         >
                             <Info aria-hidden="true" className="size-4" />
-                            يمكنك التنقل بحرية، لكن الرحلة أعمق حين تُكمل
-                            المراحل بالترتيب.
+                            {t("journey.skipNotice")}
                             <button
                                 type="button"
                                 onClick={() => goTo(Math.max(0, stage - 1))}
                                 className="underline underline-offset-4"
                                 style={{ color: C.turquoise }}
                             >
-                                عُد للمرحلة السابقة
+                                {t("journey.backToPrev")}
                             </button>
                         </motion.p>
                     )}

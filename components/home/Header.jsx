@@ -6,7 +6,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { Globe, Menu, X } from "lucide-react";
 import { C } from "@/lib/colors";
-import { BrandMark } from "./BrandMark";
+import Logo from "./logo";
 
 export function Header() {
     const t = useTranslations("Header");
@@ -87,31 +87,7 @@ export function Header() {
                 }}
             >
                 <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:gap-4 sm:px-5 md:h-20 md:gap-6 md:px-10">
-                    <Link
-                        href="/"
-                        className="flex min-w-0 shrink items-center gap-2 sm:gap-3"
-                        aria-label="MuseMap Egypt home"
-                    >
-                        {BrandMark && (
-                            <span className="shrink-0">
-                                <BrandMark />
-                            </span>
-                        )}
-                        <span className="min-w-0 leading-tight">
-                            <span
-                                className="mm-serif block truncate text-base tracking-[0.12em] sm:text-lg sm:tracking-[0.2em]"
-                                style={{ color: C.champagne }}
-                            >
-                                MuseMap Egypt
-                            </span>
-                            <span
-                                className="hidden text-[9px] uppercase tracking-[0.42em] sm:block"
-                                style={{ color: C.gray }}
-                            >
-                                Digital Heritage
-                            </span>
-                        </span>
-                    </Link>
+                    <Logo />
 
                     {/* القائمة الرئيسية للشاشات الكبيرة */}
                     <nav

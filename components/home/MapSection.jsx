@@ -325,6 +325,7 @@ export function MuseumCard({ museum }) {
 function LeafletMapContent({ museums, selectedIndex, onSelect }) {
     const [leafletModules, setLeafletModules] = useState(null);
     const mapRef = useRef(null);
+    
 
     useEffect(() => {
         Promise.all([import("react-leaflet"), import("leaflet")]).then(

@@ -12,6 +12,7 @@
         "@base-ui/react": "^1.5.0",
         "@google/model-viewer": "^4.4.0",
         "@lottiefiles/dotlottie-react": "^0.20.0",
+        "@maptiler/leaflet-maptilersdk": "^4.1.1",
         "@react-three/drei": "^10.7.9",
         "@react-three/fiber": "^9.8.2",
         "@vercel/analytics": "1.6.1",

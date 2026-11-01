@@ -3,9 +3,9 @@
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { PAGE_ONE_HREF } from "@/components/knowledge-worlds/constants/pageOneHref";
 import { Reveal } from "@/components/knowledge-worlds/ui/Reveal";
 import { Coin } from "@/components/knowledge-worlds/ui/Coin";
+import { Link } from "@/i18n/routing";
 
 export function Closing() {
     const locale = useLocale();
@@ -26,19 +26,19 @@ export function Closing() {
                     {t("title")}
                 </h2>
                 <div className="mt-10 flex flex-wrap justify-center gap-3">
-                    <a
-                        href={PAGE_ONE_HREF}
+                    <Link
+                        href={`/museum-education`}
                         className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#E0BD86] to-[#C5A06A] px-7 py-3.5 font-medium text-[#050707] shadow-[0_10px_40px_-10px_rgba(197,160,106,0.7)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A6A0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050707]"
                     >
                         <Sparkles className="h-4 w-4" /> {t("newJourneyBtn")}
-                    </a>
-                    <a
-                        href={PAGE_ONE_HREF}
+                    </Link>
+                    <Link
+                        href={`/museum-education`}
                         className="inline-flex items-center gap-2 rounded-full border border-[#C5A06A]/40 px-7 py-3.5 text-[#E0BD86] transition hover:bg-[#C5A06A]/10"
                     >
                         <BackArrow className="h-4 w-4" />{" "}
                         {t("backToArtifactBtn")}
-                    </a>
+                    </Link>
                 </div>
             </Reveal>
         </section>

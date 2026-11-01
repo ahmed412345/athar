@@ -27,7 +27,6 @@ export default async function Page({ searchParams }: PageProps) {
                 trips = result.data;
             }
         }
-        console.log(trips);
     } catch (e) {
         console.error("Error fetching trips:", e);
     }

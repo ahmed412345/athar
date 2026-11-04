@@ -68,27 +68,59 @@ const EASE = [0.22, 1, 0.36, 1];
 const VIDEOS = [
     {
         id: "v1",
-        title: "Inside the Hypostyle Hall",
+        title: {
+            en: "Inside the Hypostyle Hall",
+            ar: "صالة الأعمدة الكبرى بالكرنك",
+        },
+        desc: {
+            en: "134 towering sandstone columns of Karnak Temple.",
+            ar: "134 عموداً أسطورياً من الحجر الرملي بمعبد الكرنك.",
+        },
         len: "12:40",
         img: "/musemap/karnak.png",
+        youtubeId: "ZbMe49ZMqk8",
     },
     {
         id: "v2",
-        title: "The Craft of Golden Masks",
+        title: {
+            en: "The Craft of Golden Masks",
+            ar: "صناعة قناع توت عنخ آمون الذهبي",
+        },
+        desc: {
+            en: "Mastery of gold and lapis lazuli in Ancient Egypt.",
+            ar: "روائع الصياغة والذهب واللازورد في مصر القديمة.",
+        },
         len: "08:15",
         img: "/musemap/mask.png",
+        youtubeId: "6iLe83zVzsk",
     },
     {
         id: "v3",
-        title: "Night at Abu Simbel",
+        title: {
+            en: "Night at Abu Simbel",
+            ar: "معبد أبو سمبل: أسرار المعبد العظيم",
+        },
+        desc: {
+            en: "Astronomical solar alignment & monumental relocation.",
+            ar: "ظاهرة تعامد الشمس والأعجوبة الهندسية للإنقاذ.",
+        },
         len: "15:02",
         img: "/musemap/closing.png",
+        youtubeId: "Pe9p3VuAvw8",
     },
     {
         id: "v4",
-        title: "Reading Canopic Jars",
+        title: {
+            en: "Grand Egyptian Museum",
+            ar: "المتحف المصري الكبير",
+        },
+        desc: {
+            en: "Architectural masterpiece and treasures of civilization.",
+            ar: "صرح معماري عالمي يحتضن كنوز الحضارة المصرية.",
+        },
         len: "06:30",
-        img: "/musemap/canopic.png",
+        img: "/musemap/gem.png",
+        youtubeId: "XjkGrZOecps",
     },
 ];
 
@@ -757,6 +789,7 @@ export function EducationSection() {
 /* ---------------- Immersive Digital Culture ---------------- */
 
 function VirtualMuseum() {
+    const t = useTranslations("CultureSection.virtualMuseum");
     const [inside, setInside] = useState(false);
     const reduce = useReducedMotion();
     return (
@@ -766,7 +799,7 @@ function VirtualMuseum() {
         >
             <motion.img
                 src="/musemap/corridor.png"
-                alt="A long museum corridor lined with pharaoh statues leading to a glowing turquoise portal"
+                alt={t("tag")}
                 className="absolute inset-0 h-full w-full object-cover"
                 animate={{
                     scale: inside ? 2.1 : 1,
@@ -801,15 +834,17 @@ function VirtualMuseum() {
                                     className="h-3.5 w-3.5"
                                     aria-hidden="true"
                                 />{" "}
-                                Virtual Museums
+                                {t("tag")}
                             </p>
                             <h3
                                 className="mm-serif mt-4 max-w-md text-5xl leading-[0.95] md:text-6xl"
                                 style={{ color: C.ivory }}
                             >
-                                Walk the{" "}
-                                <em style={{ color: C.champagne }}>halls</em>{" "}
-                                from anywhere.
+                                {t("titlePart1")}{" "}
+                                <em style={{ color: C.champagne }}>
+                                    {t("titleEmphasized")}
+                                </em>{" "}
+                                {t("titlePart2")}
                             </h3>
                         </div>
                         <div className="flex flex-wrap items-end justify-between gap-6">
@@ -817,11 +852,10 @@ function VirtualMuseum() {
                                 className="max-w-sm text-sm leading-relaxed"
                                 style={{ color: C.ivory }}
                             >
-                                Dimensional galleries with rotatable artifacts,
-                                spatial audio and curator notes.
+                                {t("desc")}
                             </p>
                             <GoldButton onClick={() => setInside(true)}>
-                                Step Inside
+                                {t("stepInside")}
                             </GoldButton>
                         </div>
                     </motion.div>
@@ -834,14 +868,14 @@ function VirtualMuseum() {
                         transition={{ delay: reduce ? 0 : 0.9 }}
                         className="absolute inset-0 flex flex-col"
                     >
-                        <div className="flex flex-wrap items-center justify-between gap-3 p-6">
+                        <div className="flex flex-wrap items-center justify-between gap-3 p-6 z-10">
                             <PrototypeTag>
-                                3D prototype · drag to rotate
+                                {t("modelTag")}
                             </PrototypeTag>
                             <button
                                 type="button"
                                 onClick={() => setInside(false)}
-                                className="flex items-center gap-2 rounded-full border px-4 py-2 text-xs"
+                                className="flex items-center gap-2 rounded-full border px-4 py-2 text-xs transition-colors hover:bg-white/10"
                                 style={{
                                     borderColor: C.gold,
                                     color: C.ivory,
@@ -849,7 +883,7 @@ function VirtualMuseum() {
                                 }}
                             >
                                 <X className="h-3.5 w-3.5" aria-hidden="true" />{" "}
-                                Exit gallery
+                                {t("exitGallery")}
                             </button>
                         </div>
                         <div className="relative flex-1">
@@ -877,22 +911,18 @@ function VirtualMuseum() {
                                 />
                             </LazyCanvas>
                         </div>
-                        <div className="p-6 text-center">
+                        <div className="p-6 text-center z-10">
                             <p
                                 className="mm-serif text-2xl"
                                 style={{ color: C.ivory }}
                             >
-                                Granite Obelisk ·{" "}
-                                <span style={{ color: C.champagne }}>
-                                    Gilded Pyramidion
-                                </span>
+                                {t("obeliskTitle")}
                             </p>
                             <p
                                 className="mt-1 text-xs"
                                 style={{ color: C.gray }}
                             >
-                                Procedural 3D study — scanned museum models will
-                                replace it in the full platform.
+                                {t("obeliskDesc")}
                             </p>
                         </div>
                     </motion.div>
@@ -903,8 +933,17 @@ function VirtualMuseum() {
 }
 
 function VideoGallery() {
+    const t = useTranslations("CultureSection.videoGallery");
+    const locale = useLocale();
+    const isAr = locale === "ar";
     const [cur, setCur] = useState(VIDEOS[0]);
-    const [notice, setNotice] = useState(false);
+    const [isPlaying, setIsPlaying] = useState(false);
+
+    const getTitle = (v) =>
+        typeof v.title === "object" ? v.title[locale] || v.title.en : v.title;
+    const getDesc = (v) =>
+        typeof v.desc === "object" ? v.desc[locale] || v.desc.en : v.desc;
+
     return (
         <div
             className="flex h-full flex-col gap-4 rounded-[28px] border p-5"
@@ -916,136 +955,146 @@ function VideoGallery() {
                     style={{ color: C.gold }}
                 >
                     <Video className="h-3.5 w-3.5" aria-hidden="true" />{" "}
-                    Educational Videos
+                    {t("tag")}
                 </p>
-                <PrototypeTag>Previews</PrototypeTag>
+                <PrototypeTag>{t("badge")}</PrototypeTag>
             </div>
-            <div className="relative aspect-video overflow-hidden rounded-2xl">
-                <AnimatePresence mode="wait">
-                    <motion.img
-                        key={cur.id}
-                        src={cur.img}
-                        alt={`Thumbnail for ${cur.title}`}
-                        initial={{ opacity: 0, scale: 1.05 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.6 }}
-                        className="absolute inset-0 h-full w-full object-cover"
-                    />
-                </AnimatePresence>
-                <div
-                    className="absolute inset-0"
-                    style={{
-                        background:
-                            "linear-gradient(to top, rgba(5,7,7,0.9), transparent 60%)",
-                    }}
-                />
-                <div className="absolute inset-0 grid place-items-center">
-                    <button
-                        type="button"
-                        onClick={() => setNotice(true)}
-                        className="grid h-16 w-16 place-items-center rounded-full border backdrop-blur transition-transform hover:scale-110"
-                        style={{
-                            borderColor: C.champagne,
-                            background: "rgba(5,7,7,0.4)",
-                        }}
-                        aria-label={`Play ${cur.title}`}
-                    >
-                        <Play
-                            className="ms-1 h-6 w-6"
-                            style={{ color: C.champagne }}
+            <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
+                {isPlaying ? (
+                    <div className="relative h-full w-full">
+                        <iframe
+                            className="h-full w-full border-0"
+                            src={`https://www.youtube-nocookie.com/embed/${cur.youtubeId}?autoplay=1&rel=0`}
+                            title={getTitle(cur)}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
                         />
-                    </button>
-                </div>
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between p-4">
-                    <p className="mm-serif text-2xl" style={{ color: C.ivory }}>
-                        {cur.title}
-                    </p>
-                    <span className="text-xs" style={{ color: C.gray }}>
-                        {cur.len}
-                    </span>
-                </div>
-                <AnimatePresence>
-                    {notice && (
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            className="absolute inset-0 grid place-items-center p-6 text-center"
-                            style={{ background: "rgba(5,7,7,0.88)" }}
-                            role="status"
+                        <button
+                            type="button"
+                            onClick={() => setIsPlaying(false)}
+                            className="absolute top-3 end-3 z-20 flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs backdrop-blur-md transition-colors hover:bg-black/80"
+                            style={{
+                                borderColor: C.gold,
+                                color: C.ivory,
+                                background: "rgba(5,7,7,0.75)",
+                            }}
+                            aria-label={t("closeVideo")}
                         >
-                            <div>
-                                <p
-                                    className="mm-serif text-2xl"
+                            <X className="h-3.5 w-3.5" />
+                            <span>{t("closeVideo")}</span>
+                        </button>
+                    </div>
+                ) : (
+                    <>
+                        <AnimatePresence mode="wait">
+                            <motion.img
+                                key={cur.id}
+                                src={cur.img}
+                                alt={`Thumbnail for ${getTitle(cur)}`}
+                                initial={{ opacity: 0, scale: 1.05 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0 }}
+                                transition={{ duration: 0.6 }}
+                                className="absolute inset-0 h-full w-full object-cover"
+                            />
+                        </AnimatePresence>
+                        <div
+                            className="absolute inset-0"
+                            style={{
+                                background:
+                                    "linear-gradient(to top, rgba(5,7,7,0.92), transparent 60%)",
+                            }}
+                        />
+                        <div className="absolute inset-0 grid place-items-center">
+                            <button
+                                type="button"
+                                onClick={() => setIsPlaying(true)}
+                                className="grid h-16 w-16 place-items-center rounded-full border backdrop-blur transition-transform hover:scale-110 active:scale-95"
+                                style={{
+                                    borderColor: C.champagne,
+                                    background: "rgba(5,7,7,0.45)",
+                                }}
+                                aria-label={`${t("watchNow")} - ${getTitle(cur)}`}
+                            >
+                                <Play
+                                    className={`${isAr ? "me-0.5" : "ms-0.5"} h-6 w-6`}
                                     style={{ color: C.champagne }}
-                                >
-                                    Coming soon
-                                </p>
+                                />
+                            </button>
+                        </div>
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between p-4">
+                            <div className="me-2">
                                 <p
-                                    className="mt-2 text-xs"
-                                    style={{ color: C.gray }}
+                                    className="mm-serif text-xl md:text-2xl leading-tight"
+                                    style={{ color: C.ivory }}
                                 >
-                                    This film is a preview card. Videos will be
-                                    published with the full platform.
+                                    {getTitle(cur)}
                                 </p>
-                                <button
-                                    type="button"
-                                    onClick={() => setNotice(false)}
-                                    className="mt-4 rounded-full border px-4 py-1.5 text-xs"
-                                    style={{
-                                        borderColor: C.gold,
-                                        color: C.ivory,
-                                    }}
-                                >
-                                    Close
-                                </button>
+                                {cur.desc && (
+                                    <p className="mt-1 text-xs text-stone-300 line-clamp-1">
+                                        {getDesc(cur)}
+                                    </p>
+                                )}
                             </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+                            <span
+                                className="shrink-0 text-xs font-mono"
+                                style={{ color: C.gray }}
+                            >
+                                {cur.len}
+                            </span>
+                        </div>
+                    </>
+                )}
             </div>
             <div className="grid grid-cols-4 gap-3">
-                {VIDEOS.map((v) => (
-                    <button
-                        key={v.id}
-                        type="button"
-                        onClick={() => {
-                            setCur(v);
-                            setNotice(false);
-                        }}
-                        aria-pressed={cur.id === v.id}
-                        aria-label={v.title}
-                        className="relative aspect-4/3 overflow-hidden rounded-xl border-2 transition-all hover:opacity-100"
-                        style={{
-                            borderColor:
-                                cur.id === v.id ? C.gold : "transparent",
-                            opacity: cur.id === v.id ? 1 : 0.55,
-                        }}
-                    >
-                        <img
-                            src={v.img}
-                            alt=""
-                            className="h-full w-full object-cover"
-                        />
-                    </button>
-                ))}
+                {VIDEOS.map((v) => {
+                    const active = cur.id === v.id;
+                    return (
+                        <button
+                            key={v.id}
+                            type="button"
+                            onClick={() => {
+                                setCur(v);
+                                setIsPlaying(false);
+                            }}
+                            aria-pressed={active}
+                            aria-label={getTitle(v)}
+                            className="relative aspect-4/3 overflow-hidden rounded-xl border-2 transition-all hover:opacity-100"
+                            style={{
+                                borderColor: active ? C.gold : "transparent",
+                                opacity: active ? 1 : 0.55,
+                            }}
+                        >
+                            <img
+                                src={v.img}
+                                alt=""
+                                className="h-full w-full object-cover"
+                            />
+                        </button>
+                    );
+                })}
             </div>
         </div>
     );
 }
 
 function PodcastPlayer() {
+    const t = useTranslations("CultureSection.podcast");
     const [isMounted, setIsMounted] = useState(false);
     const [playing, setPlaying] = useState(false);
-    const [elapsed, setElapsed] = useState(0);
-    const audio = useRef(null);
+    const [currentTime, setCurrentTime] = useState(0);
+    const [duration, setDuration] = useState(82);
+    const audioRef = useRef(null);
 
     useEffect(() => {
         setIsMounted(true);
+        return () => {
+            if (audioRef.current) {
+                audioRef.current.pause();
+            }
+        };
     }, []);
 
-    // Rounded to keep server and client markup identical (no hydration mismatch)
     const bars = useMemo(
         () =>
             Array.from({ length: 48 }, (_, i) =>
@@ -1057,59 +1106,56 @@ function PodcastPlayer() {
         [],
     );
 
-    const stop = useCallback(() => {
-        const a = audio.current;
-        if (a) {
-            a.gain.gain.setTargetAtTime(0, a.ctx.currentTime, 0.3);
-            const ctx = a.ctx;
-            setTimeout(() => ctx.close(), 800);
-            audio.current = null;
-        }
-        setPlaying(false);
-    }, []);
-
     const toggle = () => {
-        if (playing) return stop();
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        const ctx = new Ctx();
-        const gain = ctx.createGain();
-        gain.gain.value = 0;
-        gain.connect(ctx.destination);
-        [110, 164.81, 220.5].forEach((f, i) => {
-            const o = ctx.createOscillator();
-            o.type = i === 2 ? "triangle" : "sine";
-            o.frequency.value = f;
-            const g = ctx.createGain();
-            g.gain.value = i === 2 ? 0.08 : 0.25;
-            const lfo = ctx.createOscillator();
-            lfo.frequency.value = 0.1 + i * 0.07;
-            const lg = ctx.createGain();
-            lg.gain.value = 0.12;
-            lfo.connect(lg).connect(g.gain);
-            o.connect(g).connect(gain);
-            o.start();
-            lfo.start();
-        });
-        gain.gain.setTargetAtTime(0.06, ctx.currentTime, 0.8);
-        audio.current = { ctx, gain };
-        setPlaying(true);
+        const a = audioRef.current;
+        if (!a) return;
+        if (playing) {
+            a.pause();
+            setPlaying(false);
+        } else {
+            a.play()
+                .then(() => setPlaying(true))
+                .catch(() => {});
+        }
     };
 
-    useEffect(() => {
-        if (!playing) return;
-        const iv = setInterval(() => setElapsed((e) => (e + 1) % 60), 1000);
-        return () => clearInterval(iv);
-    }, [playing]);
+    const handleTimeUpdate = () => {
+        if (audioRef.current) {
+            setCurrentTime(audioRef.current.currentTime);
+        }
+    };
 
-    useEffect(() => () => stop(), [stop]);
+    const handleLoadedMetadata = () => {
+        if (audioRef.current && audioRef.current.duration) {
+            setDuration(audioRef.current.duration);
+        }
+    };
+
+    const handleEnded = () => {
+        setPlaying(false);
+        setCurrentTime(0);
+    };
+
+    const handleSeek = (e) => {
+        if (!audioRef.current || !duration) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const ratio = (e.clientX - rect.left) / rect.width;
+        const target = Math.max(0, Math.min(duration, ratio * duration));
+        audioRef.current.currentTime = target;
+        setCurrentTime(target);
+    };
+
+    const formatTime = (secs) => {
+        const m = Math.floor(secs / 60);
+        const s = Math.floor(secs % 60);
+        return `${m}:${String(s).padStart(2, "0")}`;
+    };
 
     const shellStyle = {
         borderColor: `${C.gold}44`,
         background: `radial-gradient(80% 80% at 100% 0%, rgba(22,166,160,0.1), transparent), ${C.black}`,
     };
 
-    // Static shell during SSR to avoid hydration mismatch
     if (!isMounted) {
         return (
             <div
@@ -1121,27 +1167,37 @@ function PodcastPlayer() {
         );
     }
 
-    const progress = elapsed / 60;
+    const progress = duration > 0 ? currentTime / duration : 0;
+
     return (
         <div
             className="flex h-full flex-col justify-between gap-6 rounded-[28px] border p-6"
             style={shellStyle}
         >
+            <audio
+                ref={audioRef}
+                src="/musemap/audio-scarab.mp3"
+                preload="metadata"
+                onTimeUpdate={handleTimeUpdate}
+                onLoadedMetadata={handleLoadedMetadata}
+                onEnded={handleEnded}
+            />
+
             <p
                 className="flex items-center gap-2 text-[11px] uppercase tracking-[0.3em]"
                 style={{ color: C.gold }}
             >
                 <Headphones className="h-3.5 w-3.5" aria-hidden="true" />{" "}
-                Cultural Podcasts
+                {t("tag")}
             </p>
             <div className="flex items-center gap-5">
                 <div
-                    className="relative h-24 w-24 shrink-0 overflow-hidden transition-[border-radius] duration-700"
+                    className="relative h-24 w-24 shrink-0 overflow-hidden transition-[border-radius] duration-700 shadow-md"
                     style={{ borderRadius: playing ? "9999px" : "1rem" }}
                 >
                     <img
                         src="/musemap/scarab.png"
-                        alt="Episode artwork: a golden winged scarab"
+                        alt={t("title")}
                         className={`h-full w-full object-cover ${playing ? "mm-spin-slow" : ""}`}
                     />
                 </div>
@@ -1150,28 +1206,33 @@ function PodcastPlayer() {
                         className="text-[10px] uppercase tracking-[0.24em]"
                         style={{ color: C.turquoise }}
                     >
-                        Episode 01
+                        {t("episode")}
                     </p>
                     <p
                         className="mm-serif mt-1 text-2xl leading-tight"
                         style={{ color: C.ivory }}
                     >
-                        Voices of the Scarab
+                        {t("title")}
                     </p>
                     <p className="mt-1 text-xs" style={{ color: C.gray }}>
-                        Symbols of rebirth in Egyptian art
+                        {t("subtitle")}
                     </p>
                 </div>
             </div>
-            <div className="flex h-16 items-center gap-0.75" aria-hidden="true">
+            <div
+                className="flex h-16 items-center gap-0.75 cursor-pointer py-2"
+                onClick={handleSeek}
+                title="Click to seek"
+                aria-label="Audio waveform progress"
+            >
                 {bars.map((h, i) => (
                     <span
                         key={i}
-                        className={`mm-wave flex-1 rounded-full ${playing ? "" : "mm-wave-paused"}`}
+                        className={`mm-wave flex-1 rounded-full transition-colors duration-150 ${playing ? "" : "mm-wave-paused"}`}
                         style={{
                             height: `${h * 100}%`,
                             background:
-                                i / bars.length < progress
+                                i / bars.length <= progress
                                     ? C.champagne
                                     : `${C.bronze}aa`,
                             animationDelay: `${(i % 12) * 0.08}s`,
@@ -1183,15 +1244,11 @@ function PodcastPlayer() {
                 <button
                     type="button"
                     onClick={toggle}
-                    className="grid h-12 w-12 place-items-center rounded-full transition-transform hover:scale-105"
+                    className="grid h-12 w-12 shrink-0 place-items-center rounded-full transition-transform hover:scale-105 active:scale-95"
                     style={{
                         background: `linear-gradient(135deg, ${C.champagne}, ${C.gold})`,
                     }}
-                    aria-label={
-                        playing
-                            ? "Pause ambient preview"
-                            : "Play ambient preview"
-                    }
+                    aria-label={playing ? t("pause") : t("play")}
                 >
                     {playing ? (
                         <Pause className="h-5 w-5" style={{ color: C.black }} />
@@ -1203,12 +1260,12 @@ function PodcastPlayer() {
                     )}
                 </button>
                 <div className="flex-1">
-                    <p className="text-xs" style={{ color: C.ivory }}>
-                        0:{String(elapsed).padStart(2, "0")}{" "}
-                        <span style={{ color: C.gray }}>/ 1:00</span>
+                    <p className="text-xs font-mono" style={{ color: C.ivory }}>
+                        {formatTime(currentTime)}{" "}
+                        <span style={{ color: C.gray }}>/ {formatTime(duration)}</span>
                     </p>
-                    <p className="text-[11px]" style={{ color: C.gray }}>
-                        Synthesized ambient sample — episodes coming soon
+                    <p className="text-[11px] mt-0.5" style={{ color: C.gray }}>
+                        {t("desc")}
                     </p>
                 </div>
             </div>
@@ -1216,7 +1273,8 @@ function PodcastPlayer() {
     );
 }
 
-function CultureSection() {
+export function CultureSection() {
+    const t = useTranslations("CultureSection");
     return (
         <section
             id="culture"
@@ -1226,9 +1284,9 @@ function CultureSection() {
             <div className="mx-auto max-w-360 px-5 md:px-10">
                 <SectionTitle
                     id="culture-title"
-                    eyebrow="06 — Immersive Digital Culture"
-                    title="Heritage You Can"
-                    gold="See, Hear & Enter."
+                    eyebrow={t("eyebrow")}
+                    title={t("titlePart1")}
+                    gold={t("titleEmphasized")}
                 />
                 <div className="mt-16 grid gap-6 lg:grid-cols-12">
                     <Reveal className="lg:col-span-7">

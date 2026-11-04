@@ -92,7 +92,7 @@ const VIDEOS = [
         },
         len: "08:15",
         img: "/musemap/mask.png",
-        youtubeId: "6iLe83zVzsk",
+        youtubeId: "DD9vYBV6ZAY",
     },
     {
         id: "v3",
@@ -106,7 +106,7 @@ const VIDEOS = [
         },
         len: "15:02",
         img: "/musemap/closing.png",
-        youtubeId: "Pe9p3VuAvw8",
+        youtubeId: "D2qoZDdg6ho",
     },
     {
         id: "v4",
@@ -869,9 +869,7 @@ function VirtualMuseum() {
                         className="absolute inset-0 flex flex-col"
                     >
                         <div className="flex flex-wrap items-center justify-between gap-3 p-6 z-10">
-                            <PrototypeTag>
-                                {t("modelTag")}
-                            </PrototypeTag>
+                            <PrototypeTag>{t("modelTag")}</PrototypeTag>
                             <button
                                 type="button"
                                 onClick={() => setInside(false)}
@@ -1262,7 +1260,9 @@ function PodcastPlayer() {
                 <div className="flex-1">
                     <p className="text-xs font-mono" style={{ color: C.ivory }}>
                         {formatTime(currentTime)}{" "}
-                        <span style={{ color: C.gray }}>/ {formatTime(duration)}</span>
+                        <span style={{ color: C.gray }}>
+                            / {formatTime(duration)}
+                        </span>
                     </p>
                     <p className="text-[11px] mt-0.5" style={{ color: C.gray }}>
                         {t("desc")}

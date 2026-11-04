@@ -61,20 +61,15 @@ const PINS = [
 
 function HeroSearch({ placeholder }) {
     const [q, setQ] = useState("");
-    const router = useRouter();
     const local = useLocale();
+    const linkRef = useRef(null);
 
-    const handleSearch = () => {
-        const trimmedTerm = q.trim();
-        router.push(
-            `/${local}/artifacts?text=${encodeURIComponent(trimmedTerm)}`,
-        );
-    };
+    const searchHref = `/${local}/artifacts?text=${encodeURIComponent(q.trim())}`;
 
     const onKeyDown = (e) => {
         if (e.key === "Enter") {
             e.preventDefault();
-            handleSearch();
+            linkRef.current?.click(); // يضغط على اللينك فيلقطه الـ NavigationLoader تلقائياً!
         }
     };
 
@@ -93,9 +88,6 @@ function HeroSearch({ placeholder }) {
                     style={{ color: C.gold }}
                     aria-hidden="true"
                 />
-                <label htmlFor="hero-search" className="sr-only">
-                    {placeholder}
-                </label>
                 <input
                     id="hero-search"
                     autoComplete="off"
@@ -106,9 +98,9 @@ function HeroSearch({ placeholder }) {
                     className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-[#AAA9A3]/70"
                     style={{ color: C.ivory }}
                 />
-                <button
-                    type="button"
-                    onClick={handleSearch}
+                <Link
+                    ref={linkRef}
+                    href={searchHref}
                     className="grid h-10 w-10 shrink-0 place-items-center rounded-full transition-transform hover:scale-105"
                     style={{
                         background: `linear-gradient(135deg, ${C.champagne}, ${C.gold})`,
@@ -119,7 +111,7 @@ function HeroSearch({ placeholder }) {
                         className="h-4 w-4 rtl:rotate-180"
                         style={{ color: C.black }}
                     />
-                </button>
+                </Link>
             </div>
         </div>
     );

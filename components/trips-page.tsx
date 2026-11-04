@@ -1,10 +1,9 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
-import { ArrowLeft, Loader2, Search } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { ArrowLeft, Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 const heroImage = "/egypt-hero.png";
 
@@ -15,11 +14,8 @@ export default function TripsPage() {
     const locale = useLocale();
     const cities = tr.raw("cities") as City[];
 
-    const router = useRouter();
     const [query, setQuery] = useState("");
-
-    // 1. إضافة useTransition لإظهار حالة تحميل فورية عند الضغط على زر البحث
-    const [isPending, startTransition] = useTransition();
+    const searchLinkRef = useRef<HTMLAnchorElement>(null);
 
     const filteredCities = useMemo(() => {
         const q = query.trim().toLowerCase();
@@ -28,14 +24,13 @@ export default function TripsPage() {
         );
     }, [cities, query]);
 
+    // تجهيز رابط البحث ديناميكياً
+    const searchHref = `/${locale}/trips/search?text=${encodeURIComponent(query.trim())}`;
+
     const handleSearchSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-
-        startTransition(() => {
-            router.push(
-                `/${locale}/trips/search?text=${encodeURIComponent(query.trim())}`,
-            );
-        });
+        // محاكاة الضغط على اللينك عند ضغط Enter ليلتقطه NavigationLoader فوراً
+        searchLinkRef.current?.click();
     };
 
     return (
@@ -80,18 +75,15 @@ export default function TripsPage() {
                                 />
                             </div>
 
-                            <button
-                                type="submit"
-                                disabled={isPending}
+                            {/* استبدال زر الـ submit بمكون Link مربوط بـ ref */}
+                            <Link
+                                ref={searchLinkRef}
+                                href={searchHref}
                                 aria-label={tr("explore")}
-                                className="flex size-12 shrink-0 items-center justify-center self-end rounded-full bg-[#C5A06A] text-[#050707] transition hover:bg-[#E0BD86] disabled:opacity-70 sm:self-auto cursor-pointer"
+                                className="flex size-12 shrink-0 items-center justify-center self-end rounded-full bg-[#C5A06A] text-[#050707] transition hover:bg-[#E0BD86] sm:self-auto cursor-pointer"
                             >
-                                {isPending ? (
-                                    <Loader2 className="size-5 animate-spin" />
-                                ) : (
-                                    <Search className="size-5" />
-                                )}
-                            </button>
+                                <Search className="size-5" />
+                            </Link>
                         </form>
 
                         <div className="mt-7 flex items-center gap-3 text-sm text-[#E8E2D8]/60">
@@ -115,7 +107,6 @@ export default function TripsPage() {
                     <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
                         {filteredCities.map(({ name, image }) => {
                             return (
-                                /* 2. استبدال button بـ Link لتفعيل التحميل المسبق السريع */
                                 <Link
                                     key={name}
                                     href={`/${locale}/trips/search?text=${encodeURIComponent(name)}`}

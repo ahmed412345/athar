@@ -17,6 +17,7 @@ import * as THREE from "three";
 
 import { ArrowRight, ArrowUpRight, MapPin, Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import Link from "next/link";
 
 const EASE = [0.22, 1, 0.36, 1];
 const EGYPT_OUTLINE = [

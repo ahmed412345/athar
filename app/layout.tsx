@@ -15,7 +15,7 @@ export const metadata: Metadata = {
         "Ancient Egypt",
         "Tutankhamun",
         "Virtual Museums",
-        "Cultural Journeys", 
+        "Cultural Journeys",
     ],
     icons: {
         icon: "/logo.png",

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations, useLocale } from "next-intl";
-import { Link, usePathname, useRouter } from "@/i18n/routing";
+import { Link, usePathname } from "@/i18n/routing";
 import { Globe, Menu, X } from "lucide-react";
 import { C } from "@/lib/colors";
 import Logo from "./logo";
@@ -14,8 +14,8 @@ export function Header() {
     const navItems = tRaw.raw("Nav"); // جلب مصفوفة الروابط من ملف الترجمة مباشرة
 
     const locale = useLocale();
-    const router = useRouter();
     const pathname = usePathname();
+    const nextLocale = locale === "en" ? "ar" : "en";
 
     const [scrolled, setScrolled] = useState(false);
     const [open, setOpen] = useState(false);
@@ -50,11 +50,6 @@ export function Header() {
             document.body.style.overflow = prev;
         };
     }, [open]);
-
-    const toggleLanguage = () => {
-        const nextLocale = locale === "en" ? "ar" : "en";
-        router.replace(pathname, { locale: nextLocale });
-    };
 
     // دالة ذكية للتحقق مما إذا كانت التبويبة نشطة (تتدعم المطابقة التامة أو لو المسار يبدأ بها)
     const checkIsActive = (href) => {
@@ -129,10 +124,11 @@ export function Header() {
                     </nav>
 
                     <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-                        {/* زر تغيير اللغة */}
-                        <button
-                            type="button"
-                            onClick={toggleLanguage}
+                        {/* رابط تغيير اللغة باستخدام Link ليلتقطه NavigationLoader */}
+                        <Link
+                            href={pathname}
+                            locale={nextLocale}
+                            replace
                             className="flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-2 text-xs transition-colors hover:border-[#C5A06A] sm:gap-2 sm:px-3"
                             style={{
                                 borderColor: `${C.bronze}88`,
@@ -166,7 +162,7 @@ export function Header() {
                             >
                                 عربي
                             </span>
-                        </button>
+                        </Link>
 
                         {/* زر قائمة الموبايل */}
                         <button

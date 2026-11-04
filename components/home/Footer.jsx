@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { C } from "@/lib/colors";
 import { BrandMark } from "./BrandMark";
+import Logo from "./logo";
 
 export function Footer() {
     const navItems = useTranslations().raw("Nav");
@@ -28,23 +29,7 @@ export function Footer() {
                 />
             </svg>
             <div className="mx-auto flex max-w-360 flex-col gap-10 px-5 py-14 md:flex-row md:items-center md:justify-between md:px-10">
-                <div className="flex items-center gap-3">
-                    <BrandMark className="h-10 w-10" />
-                    <div>
-                        <p
-                            className="mm-serif tracking-[0.24em]"
-                            style={{ color: C.champagne }}
-                        >
-                            MUSEMAP EGYPT
-                        </p>
-                        <p
-                            className="text-[10px] uppercase tracking-[0.36em]"
-                            style={{ color: C.gray }}
-                        >
-                            Egyptian Museums Digital Hub
-                        </p>
-                    </div>
-                </div>
+                <Logo />
                 <nav aria-label="Footer">
                     <ul className="flex flex-wrap gap-x-7 gap-y-3 text-sm">
                         {Array.isArray(navItems) &&

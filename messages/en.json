@@ -1,4 +1,7 @@
 {
+    "Logo": {
+        "heritage": "Digital Heritage"
+    },
     "Nav": [
         {
             "href": "/",
@@ -18,32 +21,13 @@
         }
     ],
     "Header": {
-        "eyebrow": [
-            "Explore",
-            "Discover",
-            "Preserve"
-        ],
+        "eyebrow": ["Explore", "Discover", "Preserve"],
         "begin": "Begin"
     },
     "Hero": {
-        "h1a": [
-            "Egypt’s",
-            "Ancient",
-            "Wonders."
-        ],
-        "h1b": [
-            "Reimagined",
-            "for",
-            "the",
-            "Digital",
-            "Age."
-        ],
-        "goldWords": [
-            "Ancient",
-            "Wonders.",
-            "Digital",
-            "Age."
-        ],
+        "h1a": ["Egypt’s", "Ancient", "Wonders."],
+        "h1b": ["Reimagined", "for", "the", "Digital", "Age."],
+        "goldWords": ["Ancient", "Wonders.", "Digital", "Age."],
         "sub": "A unified digital gateway to Egypt’s museums, artifacts, cultural journeys and intelligent learning — mapped, connected and brought to life.",
         "search": "Search a museum, artifact …",
         "cta1": "Begin Your Discovery",
@@ -609,10 +593,7 @@
             "items": {
                 "inscriptions": {
                     "title": "Inscriptions & Lettering",
-                    "tags": [
-                        "Language",
-                        "Political Authority"
-                    ],
+                    "tags": ["Language", "Political Authority"],
                     "observe": [
                         "Raised Latin letters running around the rim on both sides.",
                         "Some letters are worn or unclear to read."
@@ -625,10 +606,7 @@
                 },
                 "symbols": {
                     "title": "Images & Symbols",
-                    "tags": [
-                        "Artistic Conventions",
-                        "Political Authority"
-                    ],
+                    "tags": ["Artistic Conventions", "Political Authority"],
                     "observe": [
                         "A profile portrait of a bearded man wearing a radiate crown.",
                         "On the reverse, a standing figure holding scales and a staff."
@@ -641,9 +619,7 @@
                 },
                 "metal": {
                     "title": "Metal & Surface Properties",
-                    "tags": [
-                        "Economic System"
-                    ],
+                    "tags": ["Economic System"],
                     "observe": [
                         "Dark brown surface with greenish-turquoise patches in the recesses.",
                         "Signs of wear on the high points and along the edge."
@@ -656,10 +632,7 @@
                 },
                 "context": {
                     "title": "Historical Context",
-                    "tags": [
-                        "Historical Context",
-                        "Exchange"
-                    ],
+                    "tags": ["Historical Context", "Exchange"],
                     "observe": [
                         "No documented provenance or findspot information is available for this piece.",
                         "Its design resembles known patterns of ancient coinage."
@@ -901,51 +874,27 @@
             "future": {
                 "caption": "Comparison of payment methods",
                 "criterionHeader": "Criterion",
-                "heads": [
-                    "Metal Coin",
-                    "Paper Money",
-                    "Digital Payment"
-                ],
+                "heads": ["Metal Coin", "Paper Money", "Digital Payment"],
                 "criteria": [
                     {
                         "k": "Can be touched",
-                        "v": [
-                            "Yes",
-                            "Yes",
-                            "No"
-                        ]
+                        "v": ["Yes", "Yes", "No"]
                     },
                     {
                         "k": "Works offline",
-                        "v": [
-                            "Yes",
-                            "Yes",
-                            "Mostly no"
-                        ]
+                        "v": ["Yes", "Yes", "Mostly no"]
                     },
                     {
                         "k": "Easy to carry in large amounts",
-                        "v": [
-                            "Hard",
-                            "Moderate",
-                            "Very easy"
-                        ]
+                        "v": ["Hard", "Moderate", "Very easy"]
                     },
                     {
                         "k": "Leaves a physical trace for museums",
-                        "v": [
-                            "Yes",
-                            "Yes",
-                            "Digital trace"
-                        ]
+                        "v": ["Yes", "Yes", "Digital trace"]
                     },
                     {
                         "k": "Remote payment speed",
-                        "v": [
-                            "Not possible",
-                            "Not possible",
-                            "Instant"
-                        ]
+                        "v": ["Not possible", "Not possible", "Instant"]
                     }
                 ],
                 "question": "How do you expect people to pay twenty years from now?",
@@ -1524,12 +1473,7 @@
             "title": "Test What You Discovered",
             "questionCount": "Question {current} of {total}",
             "progressAria": "Quiz progress",
-            "letters": [
-                "A",
-                "B",
-                "C",
-                "D"
-            ],
+            "letters": ["A", "B", "C", "D"],
             "correctPrefix": "Correct answer.",
             "wrongPrefix": "Not the most accurate answer.",
             "showResultBtn": "Show Result",
@@ -1578,12 +1522,7 @@
                 {
                     "world": "Mathematics",
                     "q": "You bought two items priced at 7 and 8 units, and paid with a 20-unit note. What is the change?",
-                    "a": [
-                        "3",
-                        "15",
-                        "5",
-                        "13"
-                    ],
+                    "a": ["3", "15", "5", "13"],
                     "c": 2,
                     "e": "Total is 7 + 8 = 15, and change is 20 − 15 = 5."
                 },

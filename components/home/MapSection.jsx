@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { Landmark, Images } from "lucide-react";
+import { Landmark, Images, Loader2 } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 import { useLocale, useTranslations } from "next-intl";
 import { C } from "@/lib/colors";
@@ -29,10 +29,14 @@ const toLatLng = (museum) => {
 export function MuseumCard({ museum }) {
     const locale = useLocale();
     const [activeImgIndex, setActiveImgIndex] = useState(0);
+    const [mainLoading, setMainLoading] = useState(true);
+    const [loadedThumbs, setLoadedThumbs] = useState({});
 
-    // إعادة تعيين الصورة الأولى عند تغيير المتحف المحدد
+    // إعادة تعيين الحالات عند تغيير المتحف المحدد
     useEffect(() => {
         setActiveImgIndex(0);
+        setMainLoading(true);
+        setLoadedThumbs({});
     }, [museum?._id]);
 
     if (!museum) return null;
@@ -41,23 +45,50 @@ export function MuseumCard({ museum }) {
     const pics = museum.pics ?? [];
     const currentImage = pics[activeImgIndex] ?? pics[0];
 
+    const handleSelectImage = (idx) => {
+        if (idx === activeImgIndex) return;
+        setMainLoading(true);
+        setActiveImgIndex(idx);
+    };
+
+    const handleThumbLoad = (idx) => {
+        setLoadedThumbs((prev) => ({ ...prev, [idx]: true }));
+    };
+
     return (
         <div className="relative w-full lg:w-96 shrink-0 overflow-hidden p-5 shadow-2xl backdrop-blur-md flex flex-col gap-5 max-h-150 overflow-y-auto custom-sidebar-scroll">
             {/* Main Image */}
-            <div className="relative w-full h-64 rounded-2xl overflow-hidden group shrink-0">
+            <div
+                className="relative w-full h-64 rounded-2xl overflow-hidden group shrink-0"
+                style={{ backgroundColor: `${C.black}60` }}
+            >
                 {currentImage ? (
-                    <Image
-                        src={currentImage}
-                        alt={content.name || "Museum"}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 384px"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
+                    <>
+                        {/* مؤشر التحميل للصورة الرئيسية */}
+                        {mainLoading && (
+                            <div className="absolute inset-0 flex items-center justify-center z-10 bg-black/40 backdrop-blur-xs">
+                                <Loader2
+                                    className="w-8 h-8 animate-spin"
+                                    style={{ color: C.turquoise }}
+                                />
+                            </div>
+                        )}
+
+                        <Image
+                            key={currentImage}
+                            src={currentImage}
+                            alt={content.name || "Museum"}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 384px"
+                            onLoad={() => setMainLoading(false)}
+                            onError={() => setMainLoading(false)}
+                            className={`object-cover transition-all duration-500 group-hover:scale-105 ${
+                                mainLoading ? "opacity-0" : "opacity-100"
+                            }`}
+                        />
+                    </>
                 ) : (
-                    <div
-                        className="w-full h-full flex items-center justify-center"
-                        style={{ backgroundColor: `${C.black}60` }}
-                    >
+                    <div className="w-full h-full flex items-center justify-center">
                         <Landmark
                             className="w-12 h-12"
                             style={{ color: `${C.gold}60` }}
@@ -70,7 +101,7 @@ export function MuseumCard({ museum }) {
                 {/* Museum Type Badge */}
                 {content.type && (
                     <span
-                        className="absolute top-4 start-4 px-3 py-1 text-xs font-bold tracking-wider rounded-full backdrop-blur-md z-10"
+                        className="absolute top-4 start-4 px-3 py-1 text-xs font-bold tracking-wider rounded-full backdrop-blur-md z-20"
                         style={{
                             backgroundColor: `${C.charcoal}99`,
                             color: C.champagne,
@@ -84,7 +115,7 @@ export function MuseumCard({ museum }) {
                 {/* Photos Counter Badge */}
                 {pics.length > 1 && (
                     <span
-                        className="absolute bottom-3 end-3 px-2.5 py-1 text-[11px] font-medium rounded-full backdrop-blur-md flex items-center gap-1.5 z-10"
+                        className="absolute bottom-3 end-3 px-2.5 py-1 text-[11px] font-medium rounded-full backdrop-blur-md flex items-center gap-1.5 z-20"
                         style={{
                             backgroundColor: `${C.black}80`,
                             color: C.champagne,
@@ -100,30 +131,50 @@ export function MuseumCard({ museum }) {
                 )}
             </div>
 
-            {/* Image Thumbnails (تظهر في حال وجود أكثر من صورة في pics) */}
+            {/* Image Thumbnails */}
             {pics.length > 1 && (
                 <div className="flex items-center gap-2 overflow-x-auto pb-1 shrink-0">
                     {pics.map((pic, idx) => {
                         const isSelected = idx === activeImgIndex;
+                        const isThumbLoaded = !!loadedThumbs[idx];
+
                         return (
                             <button
                                 key={idx}
                                 type="button"
-                                onClick={() => setActiveImgIndex(idx)}
+                                onClick={() => handleSelectImage(idx)}
                                 className="relative w-16 h-12 rounded-lg overflow-hidden shrink-0 cursor-pointer transition-all duration-200"
                                 style={{
+                                    backgroundColor: `${C.black}60`,
                                     border: isSelected
                                         ? `2px solid ${C.turquoise}`
                                         : `1px solid ${C.gold}25`,
                                     opacity: isSelected ? 1 : 0.6,
                                 }}
                             >
+                                {/* مؤشر التحميل على الـ Thumbnail (يظهر لو المصغرة نفسها لم تحمل بعد، أو لو هي المختارة والصورة الكبيرة قيد التحميل) */}
+                                {(!isThumbLoaded ||
+                                    (isSelected && mainLoading)) && (
+                                    <div className="absolute inset-0 flex items-center justify-center z-10 bg-black/50">
+                                        <Loader2
+                                            className="w-4 h-4 animate-spin"
+                                            style={{ color: C.turquoise }}
+                                        />
+                                    </div>
+                                )}
+
                                 <Image
                                     src={pic}
                                     alt={`${content.name || "Museum"} - ${idx + 1}`}
                                     fill
                                     sizes="64px"
-                                    className="object-cover"
+                                    onLoad={() => handleThumbLoad(idx)}
+                                    onError={() => handleThumbLoad(idx)}
+                                    className={`object-cover transition-opacity duration-300 ${
+                                        isThumbLoaded
+                                            ? "opacity-100"
+                                            : "opacity-0"
+                                    }`}
                                 />
                             </button>
                         );
@@ -157,7 +208,6 @@ export function MuseumCard({ museum }) {
         </div>
     );
 }
-
 /* -------------------------------------------------------------------------- */
 /*                                     Map                                    */
 /* -------------------------------------------------------------------------- */

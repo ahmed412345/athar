@@ -1,1670 +1,1822 @@
 {
-    "Logo": {
-        "heritage": "Digital Heritage"
+  "Logo": {
+    "heritage": "Digital Heritage"
+  },
+  "Nav": [
+    {
+      "href": "/",
+      "title": "Home"
     },
-    "Nav": [
-        {
-            "href": "/",
-            "title": "Home"
-        },
-        {
-            "href": "/trips",
-            "title": "Journeys"
-        },
-        {
-            "href": "/museum-education",
-            "title": "Museum Education"
-        },
-        {
-            "href": "/artifacts",
-            "title": "Museums & Artifacts"
-        }
+    {
+      "href": "/trips",
+      "title": "Journeys"
+    },
+    {
+      "href": "/museum-education",
+      "title": "Museum Education"
+    },
+    {
+      "href": "/artifacts",
+      "title": "Museums & Artifacts"
+    },
+    {
+      "href": "/kemet-game",
+      "title": "Secrets of Kemet"
+    }
+  ],
+  "Header": {
+    "eyebrow": [
+      "Explore",
+      "Discover",
+      "Preserve"
     ],
-    "Header": {
-        "eyebrow": [
-            "Explore",
-            "Discover",
-            "Preserve"
-        ],
-        "begin": "Begin"
+    "begin": "Begin"
+  },
+  "Hero": {
+    "h1a": [
+      "Egypt’s",
+      "Ancient",
+      "Wonders."
+    ],
+    "h1b": [
+      "Reimagined",
+      "for",
+      "the",
+      "Digital",
+      "Age."
+    ],
+    "goldWords": [
+      "Ancient",
+      "Wonders.",
+      "Digital",
+      "Age."
+    ],
+    "sub": "A unified digital gateway to Egypt’s museums, artifacts, cultural journeys and intelligent learning — mapped, connected and brought to life.",
+    "search": "Search a museum, artifact …",
+    "cta1": "Begin Your Discovery",
+    "cta2": "Explore the Map",
+    "scroll": "Scroll to enter",
+    "heroPanels": {
+      "panelsA": {
+        "title": "Tutankhamun",
+        "meta": "New Kingdom",
+        "sub": "18th Dynasty"
+      },
+      "panelsB": {
+        "title": "Canopic Jar",
+        "meta": "Funerary objects",
+        "sub": "Egyptian Museum, Cairo"
+      }
+    }
+  },
+  "MapSection": {
+    "eyebrow": "01 — The Living Map",
+    "title": "Every Destination",
+    "gold": "Has a Story.",
+    "lead": "Trace the Nile from the Mediterranean to Nubia. Filter museums and archaeological sites, then step into each place’s story.",
+    "museumsList": "Museums List",
+    "opens": "Opens",
+    "closes": "Closes",
+    "currency": "EGP",
+    "openingDate": "Opening Date",
+    "capacity": "Capacity",
+    "tickets": "Ticket Prices",
+    "egyptians": "For Egyptians",
+    "foreigners": "For Foreigners / Others",
+    "collections": "Collections & Holdings",
+    "events": "Events & Exhibitions",
+    "noMuseums": "No museums available at the moment"
+  },
+  "GallerySection": {
+    "eyebrow": "02 — Collections",
+    "title": "Halls of ",
+    "gold": "Living Memory",
+    "lead": "From the Giza plateau to the halls of Tahrir and Fustat — wander through Egypt's greatest museums and artifacts spanning five millennia of history.",
+    "category": "Featured Museum · Giza",
+    "titlePart1": "Grand",
+    "titleEmphasized": "Egyptian",
+    "titlePart2": "Museum",
+    "buttonText": "Discover on Map",
+    "tags": "Royal & Pharaonic · Multi-Era",
+    "description1": "A monumental museum adjacent to the Giza plateau dedicated to ancient Egyptian heritage, including collections associated with King Tutankhamun.",
+    "discoverButton": "Discover",
+    "card1": {
+      "category": "Museum · Cairo",
+      "name": "The Egyptian Museum in Tahrir",
+      "desc": "One of the oldest archaeological museums in the region, located in downtown Cairo, housing a massive collection of pharaonic antiquities."
     },
-    "Hero": {
-        "h1a": [
-            "Egypt’s",
-            "Ancient",
-            "Wonders."
-        ],
-        "h1b": [
-            "Reimagined",
-            "for",
-            "the",
-            "Digital",
-            "Age."
-        ],
-        "goldWords": [
-            "Ancient",
-            "Wonders.",
-            "Digital",
-            "Age."
-        ],
-        "sub": "A unified digital gateway to Egypt’s museums, artifacts, cultural journeys and intelligent learning — mapped, connected and brought to life.",
-        "search": "Search a museum, artifact …",
-        "cta1": "Begin Your Discovery",
-        "cta2": "Explore the Map",
-        "scroll": "Scroll to enter",
-        "heroPanels": {
-            "panelsA": {
-                "title": "Tutankhamun",
-                "meta": "New Kingdom",
-                "sub": "18th Dynasty"
-            },
-            "panelsB": {
-                "title": "Canopic Jar",
-                "meta": "Funerary objects",
-                "sub": "Egyptian Museum, Cairo"
-            }
+    "card2": {
+      "category": "Museum · Cairo",
+      "name": "National Museum of Egyptian Civilization",
+      "desc": "Tells the story of Egyptian civilization across various eras and hosts the Royal Mummies Hall in Fustat."
+    },
+    "highlights": "Artifact Highlights",
+    "gemAlt": "Grand Egyptian Museum view",
+    "tahrirAlt": "Egyptian Museum in Tahrir view",
+    "nmecAlt": "National Museum of Egyptian Civilization view",
+    "empty": "No artifacts available in this section currently.",
+    "locateOnMap": "Locate {museum} on map"
+  },
+  "EducationSection": {
+    "eyebrow": "04 — Museum Education",
+    "titlePart1": "Every Visit, a",
+    "titleEmphasized": "Lesson in Wonder.",
+    "buttonText": "Enter the Learning Hub",
+    "imgAlt": "Students gathered with a guide beneath a towering ancient Egyptian statue",
+    "cardA": {
+      "title": "Young Explorers",
+      "desc": "Age-appropriate trails, hieroglyph puzzles and hands-on activities that turn galleries into adventures."
+    },
+    "cardB": {
+      "title": "University & Research",
+      "desc": "Structured museum records, historical context and curated reading resources."
+    },
+    "cardC": {
+      "title": "Inclusive Experiences",
+      "desc": "Audio description, easy-read content and accessible routes for visitors of every ability."
+    },
+    "quizPreview": "Quiz preview",
+    "complete": "Complete",
+    "completionMessage": "Well explored. The full Learning Hub will add guided lessons for every museum.",
+    "tryAgain": "Try again",
+    "finish": "Finish",
+    "next": "Next"
+  },
+  "Home": {
+    "journeys": {
+      "eyebrow": "03 — Cultural Journeys",
+      "title": "Travel Through",
+      "gold": "Time.",
+      "lead": "Curated itineraries that link museums, monuments and eras into one continuous story.",
+      "stopsCount": "{count, plural, one {# stop} other {# stops}}"
+    }
+  },
+  "Closing": {
+    "closingA": "Where History Meets",
+    "closingB": "Digital Innovation",
+    "description": "MuseMap Egypt connects people with the museums and monuments that hold humanity’s oldest stories — so every visitor, student and researcher can find their way in.",
+    "btnPrimary": "Explore Egypt’s Museums",
+    "btnSecondary": "Discover MuseMap",
+    "imageAlt": "The colossal facade of Abu Simbel illuminated in gold at night"
+  },
+  "Trips": {
+    "tagline": "Your Journey into Egypt's History",
+    "heroTitle": "Discover Egypt Through Its Museums and Landmarks",
+    "searchPlaceholder": "Search for a governorate or trip...",
+    "allGovernorates": "All Governorates",
+    "date": "Any Date",
+    "filterBy": "Explore Trips by Governorate",
+    "popular": "Destinations Worth Discovering",
+    "categories": {
+      "history": "Journeys Through History",
+      "museums": "Museum Tours",
+      "heritage": "Heritage Landmarks",
+      "culture": "Culture and Civilization"
+    },
+    "resultsFor": "Search results for",
+    "allTrips": "All trips",
+    "tripType": "Trip type",
+    "history": "History",
+    "nature": "Nature",
+    "entertainment": "Entertainment",
+    "sortBy": "Sort by",
+    "recommended": "Recommended",
+    "days": "days",
+    "day": "One day",
+    "daysCount": "Two days",
+    "explore": "Explore trip",
+    "stops": "stops",
+    "heroImageAlt": "An Egyptian archaeological site at sunset",
+    "heroEyebrow": "HAND-PICKED TRIPS",
+    "heroTitleLine1": "Discover the story of",
+    "heroTitleHighlight": "every place",
+    "heroSubtitle": "Trips that take you to the heart of history and give you moments worth telling.",
+    "featuredBadge": "Featured trip",
+    "listLabel": "Trips list",
+    "noResults": "No trips match your search",
+    "cities": [
+      {
+        "name": "Cairo",
+        "image": "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Giza",
+        "image": "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Alexandria",
+        "image": "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Port Said",
+        "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Suez",
+        "image": "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Damietta",
+        "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Dakahlia",
+        "image": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Sharqia",
+        "image": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Qalyubia",
+        "image": "https://images.unsplash.com/photo-1441974231531-c6227db76e6?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Kafr El Sheikh",
+        "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Gharbia",
+        "image": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Monufia",
+        "image": "https://images.unsplash.com/photo-1441974231531-c6227db76e6?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Beheira",
+        "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Ismailia",
+        "image": "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Beni Suef",
+        "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Faiyum",
+        "image": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Minya",
+        "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Asyut",
+        "image": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Sohag",
+        "image": "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Qena",
+        "image": "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Luxor",
+        "image": "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Aswan",
+        "image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Red Sea",
+        "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "New Valley",
+        "image": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "Matrouh",
+        "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "North Sinai",
+        "image": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        "name": "South Sinai",
+        "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+      }
+    ]
+  },
+  "TripDetails": {
+    "stationOf": "Stop {current} of {total}",
+    "showOnMap": "Show on map",
+    "categories": {
+      "museum": "Museum",
+      "landmark": "Landmark / Archaeological site",
+      "restaurant": "Restaurant",
+      "cafe": "Café",
+      "park": "Public park",
+      "beach": "Beach / Corniche",
+      "sweets": "Sweets shop",
+      "rest_stop": "Rest stop",
+      "supermarket": "Supermarket",
+      "mall": "Shopping mall",
+      "hotel": "Hotel / Accommodation",
+      "other": "Other",
+      "unknown": "Item ({key})"
+    },
+    "hero": {
+      "breadcrumbLabel": "Breadcrumb",
+      "trips": "Trips",
+      "badge": "Discovery trip",
+      "eyebrow": "EXPLORE THE JOURNEY",
+      "stops": "Stops",
+      "stopsCount": "{count} stops",
+      "distance": "Distance",
+      "distanceValue": "≈ {km} km",
+      "start": "Start the journey",
+      "explore": "Explore the stops"
+    },
+    "progress": {
+      "label": "Journey progress"
+    },
+    "controls": {
+      "groupLabel": "Journey playback controls",
+      "prev": "Previous stop",
+      "next": "Next stop",
+      "pause": "Pause",
+      "play": "Play journey"
+    },
+    "legend": {
+      "title": "Map legend",
+      "route": "Route travelled"
+    },
+    "map": {
+      "fallbackLabel": "Illustrative map of the journey route",
+      "regionLabel": "Interactive map of the journey route in Luxor",
+      "loading": "Loading map…",
+      "errorFallback": "The geographic map couldn't be loaded — showing an illustrative route map instead.",
+      "tilesFailed": "Map imagery couldn't be loaded — locations and route are still accurate.",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "reset": "Reset map",
+      "playingAnnounce": "Journey is playing"
+    },
+    "details": {
+      "galleryLabel": "Stop photo gallery",
+      "period": "Historical period",
+      "showDetails": "View details",
+      "openInGoogleMaps": "Open in Google Maps"
+    },
+    "immersion": {
+      "viewImage": "View image {number}: {alt}",
+      "sectionLabel": "Stop {number} — A closer look",
+      "location": "Location",
+      "type": "Type",
+      "period": "Period"
+    },
+    "info": {
+      "label": "Practical information",
+      "title": "Before you set off",
+      "stopsCount": "Number of stops",
+      "approxDistance": "Approximate distance",
+      "linkMonuments": "Ministry of Tourism & Antiquities — Archaeological sites",
+      "linkUnesco": "UNESCO — Ancient Thebes with its Necropolis",
+      "visitOrder": "Visit order"
+    },
+    "page": {
+      "mapLabel": "Interactive map",
+      "mapTitle": "Discover the stops",
+      "mapNote": "The locations on the map are real, connected by an illustrative route.",
+      "timelineLabel": "The discovery journey",
+      "timelineTitle": "Journey stops",
+      "immersionAria": "A closer look at the selected stop",
+      "infoAria": "Practical information about the trip"
+    }
+  },
+  "Artifact": {
+    "searchPlaceholder": "Search a museum, artifact, or trip...",
+    "museums": "Museums",
+    "artifacts": "Artifacts",
+    "trips": "Trips",
+    "education": "Education",
+    "menu": "Menu",
+    "collection": "Artifacts",
+    "museum": "The Egyptian Museum in Tahrir",
+    "location": "Egyptian Museum, Tahrir - Cairo",
+    "about": "About the artifact",
+    "story": "Historical story",
+    "period": "Period",
+    "materials": "Materials",
+    "dimensions": "Dimensions",
+    "length": "Length",
+    "width": "Width",
+    "height": "Height",
+    "excavationPlace": "Excavation place",
+    "excavator": "Excavator",
+    "artist": "Artist / maker",
+    "related": "Related artifacts",
+    "view3D": "3D",
+    "viewImages": "Images",
+    "loadingModel": "Loading 3D model...",
+    "modelError": "Couldn't load the 3D model",
+    "dragHint": "Drag to rotate • Pinch to zoom",
+    "prevImage": "Previous image",
+    "nextImage": "Next image",
+    "viewImage": "View full-size image",
+    "closeImage": "Close image",
+    "saveArtifact": "Save artifact",
+    "units": {
+      "cm": "cm",
+      "m": "m",
+      "mm": "mm"
+    }
+  },
+  "ArtifactDiscovery": {
+    "demoLabel": "Illustrative coin for learning purposes",
+    "coin": {
+      "aria3D": "3D illustrative coin",
+      "rotateHint": "Drag or use the arrow keys to rotate",
+      "frontAlt": "Obverse of the illustrative coin: raised profile portrait with a radiate crown and circular inscription",
+      "reverseAlt": "Reverse of the illustrative coin: standing figure holding scales and a staff",
+      "frontShortAlt": "Obverse of the illustrative coin",
+      "reverseShortAlt": "Reverse of the illustrative coin",
+      "centerAlt": "The illustrative coin at the center of the investigation board",
+      "badgeAlt": "Journey completion emblem",
+      "closingAlt": "The illustrative coin",
+      "frontLabel": "Obverse",
+      "reverseLabel": "Reverse",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "resetView": "Reset view"
+    },
+    "stages": [
+      {
+        "num": "01",
+        "title": "Observe",
+        "full": "Observe the Artifact"
+      },
+      {
+        "num": "02",
+        "title": "Explore",
+        "full": "Explore the Evidence"
+      },
+      {
+        "num": "03",
+        "title": "Analyze",
+        "full": "Analyze the Story"
+      },
+      {
+        "num": "04",
+        "title": "Discover",
+        "full": "Discover & Learn"
+      }
+    ],
+    "header": {
+      "homeAria": "MUSEMAP EGYPT — Home page",
+      "sectionsNavAria": "Page sections",
+      "links": {
+        "education": "Museum Education",
+        "journey": "Discovery Journey",
+        "portals": "Discovery Portals"
+      },
+      "page1": "01 · Discovery Journey",
+      "page2": "02 · Worlds of Knowledge",
+      "footerMeta": "Museum Education · Page 01 of 02",
+      "footerNext": "One Coin, Seven Worlds of Knowledge"
+    },
+    "hero": {
+      "eyebrow": "Artifact Discovery Journey",
+      "titleLine1": "Every artifact hides a story...",
+      "titleLine2": "Discover it yourself.",
+      "lead": "An interactive journey that transforms a museum visit from passively viewing objects into exploring and understanding history.",
+      "ctaStart": "Start the Discovery Journey",
+      "ctaHow": "See How We Learn from Artifacts",
+      "coinAria": "Illustrative coin — the artifact chosen for learning",
+      "selectedPiece": "Selected artifact for learning",
+      "toolbarAria": "Coin view controls",
+      "dragHint": "3D preview built from photographs of both sides — drag to rotate",
+      "orbital": {
+        "inscriptions": "Inscriptions",
+        "edges": "Edges",
+        "relief": "Raised Portrait",
+        "patina": "Color & Texture"
+      }
+    },
+    "principles": {
+      "eyebrow": "What Is Museum Education?",
+      "title": "A museum is more than a place to look",
+      "lead": "In museum education, every artifact becomes an open question, and every visitor a researcher who reads the evidence firsthand.",
+      "items": [
+        {
+          "title": "Observation & Exploration",
+          "text": "We look slowly and ask questions before judging; every small detail can spark a bigger question."
+        },
+        {
+          "title": "Analysis & Connecting Evidence",
+          "text": "We gather what we see, connect it to what we know, and clearly distinguish evidence from inference."
+        },
+        {
+          "title": "Learning by Doing & Sharing",
+          "text": "We learn when we experiment for ourselves and discuss our findings with others."
         }
+      ]
     },
-    "MapSection": {
-        "eyebrow": "01 — The Living Map",
-        "title": "Every Destination",
-        "gold": "Has a Story.",
-        "lead": "Trace the Nile from the Mediterranean to Nubia. Filter museums and archaeological sites, then step into each place’s story.",
-        "museumsList": "Museums List",
-        "opens": "Opens",
-        "closes": "Closes",
-        "currency": "EGP",
-        "openingDate": "Opening Date",
-        "capacity": "Capacity",
-        "tickets": "Ticket Prices",
-        "egyptians": "For Egyptians",
-        "foreigners": "For Foreigners / Others",
-        "collections": "Collections & Holdings",
-        "events": "Events & Exhibitions",
-        "noMuseums": "No museums available at the moment"
+    "journey": {
+      "eyebrow": "Interactive Exhibition",
+      "title": "Four stages to read a single artifact",
+      "lead": "We won’t hand you the answer upfront. Observe, gather evidence, analyze it, and then discover what the coin can truly tell us.",
+      "stageLabel": "Stage",
+      "ofFour": "of 04",
+      "completedPrefix": "Completed",
+      "progressAria": "Discovery journey progress",
+      "completedSr": "— completed",
+      "skipNotice": "You can move freely, but the journey is deeper when you complete the stages in order.",
+      "backToPrev": "Return to previous stage"
     },
-    "GallerySection": {
-        "eyebrow": "02 — Collections",
-        "title": "Halls of ",
-        "gold": "Living Memory",
-        "lead": "From the Giza plateau to the halls of Tahrir and Fustat — wander through Egypt's greatest museums and artifacts spanning five millennia of history.",
-        "category": "Featured Museum · Giza",
-        "titlePart1": "Grand",
-        "titleEmphasized": "Egyptian",
-        "titlePart2": "Museum",
-        "buttonText": "Discover on Map",
-        "tags": "Royal & Pharaonic · Multi-Era",
-        "description1": "A monumental museum adjacent to the Giza plateau dedicated to ancient Egyptian heritage, including collections associated with King Tutankhamun.",
-        "discoverButton": "Discover",
-        "card1": {
-            "category": "Museum · Cairo",
-            "name": "The Egyptian Museum in Tahrir",
-            "desc": "One of the oldest archaeological museums in the region, located in downtown Cairo, housing a massive collection of pharaonic antiquities."
-        },
-        "card2": {
-            "category": "Museum · Cairo",
-            "name": "National Museum of Egyptian Civilization",
-            "desc": "Tells the story of Egyptian civilization across various eras and hosts the Royal Mummies Hall in Fustat."
-        },
-        "highlights": "Artifact Highlights",
-        "gemAlt": "Grand Egyptian Museum view",
-        "tahrirAlt": "Egyptian Museum in Tahrir view",
-        "nmecAlt": "National Museum of Egyptian Civilization view",
-        "empty": "No artifacts available in this section currently.",
-        "locateOnMap": "Locate {museum} on map"
+    "hotspots": {
+      "obverse": {
+        "label": "Obverse",
+        "text": "The obverse bears a raised profile portrait of a bearded man wearing a radiate crown. A portrait on a coin is often linked to the issuing authority, yet the image alone cannot confirm the person’s identity."
+      },
+      "reverse": {
+        "label": "Reverse",
+        "text": "The reverse shows a standing figure holding scales and a staff, alongside a star and wreath. Symbols on the reverse typically carry an idea or message the issuing authority wished to spread."
+      },
+      "relief": {
+        "label": "Relief",
+        "text": "Raised relief details — such as the crown’s rays and the hair and drapery — usually result from striking metal with an engraved die. The depth and sharpness of the relief reveal the die-engraver’s skill."
+      },
+      "inscription": {
+        "label": "Inscriptions",
+        "text": "Raised Latin letters run around the rim. Reading inscriptions and comparing them with specialist catalogs is essential for identifying the issuer — we do not rely on a definitive reading here."
+      },
+      "edge": {
+        "label": "Edges",
+        "text": "The edge is slightly irregular and shows signs of wear. Its shape can hint at how the coin was struck or how long it circulated, though direct physical examination is required."
+      },
+      "patina": {
+        "label": "Surface Color & Texture",
+        "text": "Greenish-turquoise patches appear in the recesses, contrasting with lighter high points and darker depths. Such surface color usually comes from environmental reaction, but by itself it proves neither metal composition nor age."
+      }
     },
-    "EducationSection": {
-        "eyebrow": "04 — Museum Education",
-        "titlePart1": "Every Visit, a",
-        "titleEmphasized": "Lesson in Wonder.",
-        "buttonText": "Enter the Learning Hub",
-        "imgAlt": "Students gathered with a guide beneath a towering ancient Egyptian statue",
-        "cardA": {
-            "title": "Young Explorers",
-            "desc": "Age-appropriate trails, hieroglyph puzzles and hands-on activities that turn galleries into adventures."
+    "observe": {
+      "title": "Observe the Artifact",
+      "prompt": "Look closely before forming a judgment. Select the glowing points on the coin, or use the list below.",
+      "hotspotsAria": "Observation points",
+      "hotspotBtnAria": "Observation point: {label}",
+      "exploredCount": "Explored {count} of {total} points",
+      "noteAria": "Observation: {label}",
+      "closeupAlt": "Close-up: {label}",
+      "closeNote": "Close observation",
+      "flipToReverse": "Flip to reverse",
+      "flipToFront": "Flip to obverse",
+      "question": "Which details can you observe on the coin?",
+      "multiHint": "You may select more than one answer.",
+      "checkBtn": "Check my observations",
+      "nextBtn": "Continue to Explore the Evidence",
+      "allSelectedMsg": "You spotted everything visible to the eye. Notice that every option you chose is a direct observation rather than a conclusion — which is the exact starting point we need.",
+      "someSelectedMsg": "You selected {count} of {total}. All options are valid observations; return to the glowing points to see what you missed.",
+      "items": {
+        "writing": {
+          "text": "Circular inscriptions and lettering.",
+          "feedback": "Sharp observation. Circular inscriptions along the rim are key to reading a coin, as they may carry a name, title, or motto."
         },
-        "cardB": {
-            "title": "University & Research",
-            "desc": "Structured museum records, historical context and curated reading resources."
+        "image": {
+          "text": "A raised portrait or figure.",
+          "feedback": "Correct. The raised portrait on the obverse and the standing figure on the reverse invite us to ask: who wanted to be seen, and why?"
         },
-        "cardC": {
-            "title": "Inclusive Experiences",
-            "desc": "Audio description, easy-read content and accessible routes for visitors of every ability."
+        "color": {
+          "text": "Variations in color and surface texture.",
+          "feedback": "Great eye. Contrasts in color and texture are part of the object’s story, though they remain visual observations rather than a chemical analysis."
         },
-        "quizPreview": "Quiz preview",
-        "complete": "Complete",
-        "completionMessage": "Well explored. The full Learning Hub will add guided lessons for every museum.",
-        "tryAgain": "Try again",
-        "finish": "Finish",
-        "next": "Next"
-    },
-    "Home": {
-        "journeys": {
-            "eyebrow": "03 — Cultural Journeys",
-            "title": "Travel Through",
-            "gold": "Time.",
-            "lead": "Curated itineraries that link museums, monuments and eras into one continuous story.",
-            "stopsCount": "{count, plural, one {# stop} other {# stops}}"
+        "edges": {
+          "text": "Details and wear along the edges.",
+          "feedback": "Important detail. The beaded border and rim wear tell us something about how the coin was made and used."
         }
+      }
     },
-    "Closing": {
-        "closingA": "Where History Meets",
-        "closingB": "Digital Innovation",
-        "description": "MuseMap Egypt connects people with the museums and monuments that hold humanity’s oldest stories — so every visitor, student and researcher can find their way in.",
-        "btnPrimary": "Explore Egypt’s Museums",
-        "btnSecondary": "Discover MuseMap",
-        "imageAlt": "The colossal facade of Abu Simbel illuminated in gold at night"
-    },
-    "Trips": {
-        "tagline": "Your Journey into Egypt's History",
-        "heroTitle": "Discover Egypt Through Its Museums and Landmarks",
-        "searchPlaceholder": "Search for a governorate or trip...",
-        "allGovernorates": "All Governorates",
-        "date": "Any Date",
-        "filterBy": "Explore Trips by Governorate",
-        "popular": "Destinations Worth Discovering",
-        "categories": {
-            "history": "Journeys Through History",
-            "museums": "Museum Tours",
-            "heritage": "Heritage Landmarks",
-            "culture": "Culture and Civilization"
+    "evidence": {
+      "title": "Explore the Evidence",
+      "prompt": "The coin has become an investigation board. Open each evidence unit and separate what you see from what you infer.",
+      "topics": [
+        "Language",
+        "Political Authority",
+        "Economic Systems",
+        "Artistic Conventions",
+        "Historical Context"
+      ],
+      "disclaimer": "Coins can offer evidence about these themes, but appearance alone proves neither authenticity, metal composition, nor exact date.",
+      "reviewedSr": "— reviewed",
+      "whatWeObserve": "What we observe",
+      "whatWeInterpret": "What we might interpret",
+      "emptyTitle": "Select an evidence unit from the board",
+      "emptyDesc": "Each unit shows what we directly observe, what we might interpret, and the limits of what we can claim.",
+      "reviewedAria": "Reviewed {count} of {total} evidence units",
+      "nextBtn": "Evidence gathered — Continue to Analysis",
+      "unlockHint": "Open all four units to unlock the analysis stage.",
+      "items": {
+        "inscriptions": {
+          "title": "Inscriptions & Lettering",
+          "tags": [
+            "Language",
+            "Political Authority"
+          ],
+          "observe": [
+            "Raised Latin letters running around the rim on both sides.",
+            "Some letters are worn or unclear to read."
+          ],
+          "interpret": [
+            "The inscription may record the issuing authority’s name, titles, or motto.",
+            "The script used can point to the cultural or administrative sphere in which the coin circulated."
+          ],
+          "caution": "A definitive reading requires a specialist and comparison with reference catalogs — we do not rely on a rough reading."
         },
-        "resultsFor": "Search results for",
-        "allTrips": "All trips",
-        "tripType": "Trip type",
-        "history": "History",
-        "nature": "Nature",
-        "entertainment": "Entertainment",
-        "sortBy": "Sort by",
-        "recommended": "Recommended",
-        "days": "days",
-        "day": "One day",
-        "daysCount": "Two days",
-        "explore": "Explore trip",
-        "stops": "stops",
-        "heroImageAlt": "An Egyptian archaeological site at sunset",
-        "heroEyebrow": "HAND-PICKED TRIPS",
-        "heroTitleLine1": "Discover the story of",
-        "heroTitleHighlight": "every place",
-        "heroSubtitle": "Trips that take you to the heart of history and give you moments worth telling.",
-        "featuredBadge": "Featured trip",
-        "listLabel": "Trips list",
-        "noResults": "No trips match your search",
-        "cities": [
-            {
-                "name": "Cairo",
-                "image": "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Giza",
-                "image": "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Alexandria",
-                "image": "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Port Said",
-                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Suez",
-                "image": "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Damietta",
-                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Dakahlia",
-                "image": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Sharqia",
-                "image": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Qalyubia",
-                "image": "https://images.unsplash.com/photo-1441974231531-c6227db76e6?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Kafr El Sheikh",
-                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Gharbia",
-                "image": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Monufia",
-                "image": "https://images.unsplash.com/photo-1441974231531-c6227db76e6?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Beheira",
-                "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Ismailia",
-                "image": "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Beni Suef",
-                "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Faiyum",
-                "image": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Minya",
-                "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Asyut",
-                "image": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Sohag",
-                "image": "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Qena",
-                "image": "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Luxor",
-                "image": "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Aswan",
-                "image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Red Sea",
-                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "New Valley",
-                "image": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "Matrouh",
-                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "North Sinai",
-                "image": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "South Sinai",
-                "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
-            }
-        ]
-    },
-    "TripDetails": {
-        "stationOf": "Stop {current} of {total}",
-        "showOnMap": "Show on map",
-        "categories": {
-            "museum": "Museum",
-            "landmark": "Landmark / Archaeological site",
-            "restaurant": "Restaurant",
-            "cafe": "Café",
-            "park": "Public park",
-            "beach": "Beach / Corniche",
-            "sweets": "Sweets shop",
-            "rest_stop": "Rest stop",
-            "supermarket": "Supermarket",
-            "mall": "Shopping mall",
-            "hotel": "Hotel / Accommodation",
-            "other": "Other",
-            "unknown": "Item ({key})"
+        "symbols": {
+          "title": "Images & Symbols",
+          "tags": [
+            "Artistic Conventions",
+            "Political Authority"
+          ],
+          "observe": [
+            "A profile portrait of a bearded man wearing a radiate crown.",
+            "On the reverse, a standing figure holding scales and a staff."
+          ],
+          "interpret": [
+            "A portrait often represents the authority that issued the coin.",
+            "Scales are a common symbol of justice and fairness, potentially conveying a public message."
+          ],
+          "caution": "A symbol does not carry a single fixed meaning; its meaning shifts across cultures and eras."
         },
-        "hero": {
-            "breadcrumbLabel": "Breadcrumb",
-            "trips": "Trips",
-            "badge": "Discovery trip",
-            "eyebrow": "EXPLORE THE JOURNEY",
-            "stops": "Stops",
-            "stopsCount": "{count} stops",
-            "distance": "Distance",
-            "distanceValue": "≈ {km} km",
-            "start": "Start the journey",
-            "explore": "Explore the stops"
+        "metal": {
+          "title": "Metal & Surface Properties",
+          "tags": [
+            "Economic System"
+          ],
+          "observe": [
+            "Dark brown surface with greenish-turquoise patches in the recesses.",
+            "Signs of wear on the high points and along the edge."
+          ],
+          "interpret": [
+            "The coloring may suggest a copper-bearing alloy.",
+            "Wear can indicate extended circulation or burial and preservation conditions."
+          ],
+          "caution": "Appearance proves neither metal composition, authenticity, nor age; weight, measurement, and laboratory analysis are required."
         },
-        "progress": {
-            "label": "Journey progress"
-        },
-        "controls": {
-            "groupLabel": "Journey playback controls",
-            "prev": "Previous stop",
-            "next": "Next stop",
-            "pause": "Pause",
-            "play": "Play journey"
-        },
-        "legend": {
-            "title": "Map legend",
-            "route": "Route travelled"
-        },
-        "map": {
-            "fallbackLabel": "Illustrative map of the journey route",
-            "regionLabel": "Interactive map of the journey route in Luxor",
-            "loading": "Loading map…",
-            "errorFallback": "The geographic map couldn't be loaded — showing an illustrative route map instead.",
-            "tilesFailed": "Map imagery couldn't be loaded — locations and route are still accurate.",
-            "zoomIn": "Zoom in",
-            "zoomOut": "Zoom out",
-            "reset": "Reset map",
-            "playingAnnounce": "Journey is playing"
-        },
-        "details": {
-            "galleryLabel": "Stop photo gallery",
-            "period": "Historical period",
-            "showDetails": "View details",
-            "openInGoogleMaps": "Open in Google Maps"
-        },
-        "immersion": {
-            "viewImage": "View image {number}: {alt}",
-            "sectionLabel": "Stop {number} — A closer look",
-            "location": "Location",
-            "type": "Type",
-            "period": "Period"
-        },
-        "info": {
-            "label": "Practical information",
-            "title": "Before you set off",
-            "stopsCount": "Number of stops",
-            "approxDistance": "Approximate distance",
-            "linkMonuments": "Ministry of Tourism & Antiquities — Archaeological sites",
-            "linkUnesco": "UNESCO — Ancient Thebes with its Necropolis",
-            "visitOrder": "Visit order"
-        },
-        "page": {
-            "mapLabel": "Interactive map",
-            "mapTitle": "Discover the stops",
-            "mapNote": "The locations on the map are real, connected by an illustrative route.",
-            "timelineLabel": "The discovery journey",
-            "timelineTitle": "Journey stops",
-            "immersionAria": "A closer look at the selected stop",
-            "infoAria": "Practical information about the trip"
+        "context": {
+          "title": "Historical Context",
+          "tags": [
+            "Historical Context",
+            "Exchange"
+          ],
+          "observe": [
+            "No documented provenance or findspot information is available for this piece.",
+            "Its design resembles known patterns of ancient coinage."
+          ],
+          "interpret": [
+            "Findspot, associated finds, and museum records are what anchor a coin to its true historical period."
+          ],
+          "caution": "Stylistic similarity alone is not enough to date an artifact — documented context is decisive."
         }
+      }
     },
-    "Artifact": {
-        "searchPlaceholder": "Search a museum, artifact, or trip...",
-        "museums": "Museums",
-        "artifacts": "Artifacts",
-        "trips": "Trips",
-        "education": "Education",
-        "menu": "Menu",
-        "collection": "Artifacts",
-        "museum": "The Egyptian Museum in Tahrir",
-        "location": "Egyptian Museum, Tahrir - Cairo",
-        "about": "About the artifact",
-        "story": "Historical story",
-        "period": "Period",
-        "materials": "Materials",
-        "dimensions": "Dimensions",
-        "length": "Length",
-        "width": "Width",
-        "height": "Height",
-        "excavationPlace": "Excavation place",
-        "excavator": "Excavator",
-        "artist": "Artist / maker",
-        "related": "Related artifacts",
-        "view3D": "3D",
-        "viewImages": "Images",
-        "loadingModel": "Loading 3D model...",
-        "modelError": "Couldn't load the 3D model",
-        "dragHint": "Drag to rotate • Pinch to zoom",
-        "prevImage": "Previous image",
-        "nextImage": "Next image",
-        "viewImage": "View full-size image",
-        "closeImage": "Close image",
-        "saveArtifact": "Save artifact",
-        "units": {
-            "cm": "cm",
-            "m": "m",
-            "mm": "mm"
-        }
-    },
-    "ArtifactDiscovery": {
-        "demoLabel": "Illustrative coin for learning purposes",
-        "coin": {
-            "aria3D": "3D illustrative coin",
-            "rotateHint": "Drag or use the arrow keys to rotate",
-            "frontAlt": "Obverse of the illustrative coin: raised profile portrait with a radiate crown and circular inscription",
-            "reverseAlt": "Reverse of the illustrative coin: standing figure holding scales and a staff",
-            "frontShortAlt": "Obverse of the illustrative coin",
-            "reverseShortAlt": "Reverse of the illustrative coin",
-            "centerAlt": "The illustrative coin at the center of the investigation board",
-            "badgeAlt": "Journey completion emblem",
-            "closingAlt": "The illustrative coin",
-            "frontLabel": "Obverse",
-            "reverseLabel": "Reverse",
-            "zoomIn": "Zoom in",
-            "zoomOut": "Zoom out",
-            "resetView": "Reset view"
-        },
-        "stages": [
+    "analyze": {
+      "title": "Analyze the Story",
+      "prompt": "What might this coin tell us about the era it belongs to? Choose an interpretation and test it against the evidence.",
+      "groupSr": "Proposed interpretations",
+      "optionLabel": "Interpretation {num}",
+      "strengthLabel": "Strength of interpretation:",
+      "whatWeSee": "What we actually see",
+      "whatWeInfer": "What we can infer",
+      "seeSr": "What we see: ",
+      "inferSr": "What we infer: ",
+      "supports": "Supports",
+      "weakens": "Weakens",
+      "needsVerification": "What requires historical verification",
+      "tryAnotherHint": "Try another interpretation and compare. A historian chooses not the prettiest answer, but the one best supported by evidence.",
+      "nextBtn": "Continue to Discovery",
+      "emptyPrompt": "Choose one of the three interpretations to see how it holds up against the evidence.",
+      "items": {
+        "authority": {
+          "title": "Issued by a ruling authority seeking to project its presence",
+          "strengthLabel": "Partially supported",
+          "rows": [
             {
-                "num": "01",
-                "title": "Observe",
-                "full": "Observe the Artifact"
+              "see": "Raised portrait wearing a radiate crown",
+              "infer": "The portrait represents a figure of status or authority",
+              "type": "support"
             },
             {
-                "num": "02",
-                "title": "Explore",
-                "full": "Explore the Evidence"
+              "see": "Circular inscription surrounding the portrait",
+              "infer": "The inscription may state an official name or title",
+              "type": "support"
             },
             {
-                "num": "03",
-                "title": "Analyze",
-                "full": "Analyze the Story"
-            },
-            {
-                "num": "04",
-                "title": "Discover",
-                "full": "Discover & Learn"
+              "see": "Worn letters that cannot be read with confidence",
+              "infer": "We cannot identify the portrayed person at this stage",
+              "type": "weaken"
             }
-        ],
-        "header": {
-            "homeAria": "MUSEMAP EGYPT — Home page",
-            "sectionsNavAria": "Page sections",
-            "links": {
-                "education": "Museum Education",
-                "journey": "Discovery Journey",
-                "portals": "Discovery Portals"
-            },
-            "page1": "01 · Discovery Journey",
-            "page2": "02 · Worlds of Knowledge",
-            "footerMeta": "Museum Education · Page 01 of 02",
-            "footerNext": "One Coin, Seven Worlds of Knowledge"
-        },
-        "hero": {
-            "eyebrow": "Artifact Discovery Journey",
-            "titleLine1": "Every artifact hides a story...",
-            "titleLine2": "Discover it yourself.",
-            "lead": "An interactive journey that transforms a museum visit from passively viewing objects into exploring and understanding history.",
-            "ctaStart": "Start the Discovery Journey",
-            "ctaHow": "See How We Learn from Artifacts",
-            "coinAria": "Illustrative coin — the artifact chosen for learning",
-            "selectedPiece": "Selected artifact for learning",
-            "toolbarAria": "Coin view controls",
-            "dragHint": "3D preview built from photographs of both sides — drag to rotate",
-            "orbital": {
-                "inscriptions": "Inscriptions",
-                "edges": "Edges",
-                "relief": "Raised Portrait",
-                "patina": "Color & Texture"
-            }
-        },
-        "principles": {
-            "eyebrow": "What Is Museum Education?",
-            "title": "A museum is more than a place to look",
-            "lead": "In museum education, every artifact becomes an open question, and every visitor a researcher who reads the evidence firsthand.",
-            "items": [
-                {
-                    "title": "Observation & Exploration",
-                    "text": "We look slowly and ask questions before judging; every small detail can spark a bigger question."
-                },
-                {
-                    "title": "Analysis & Connecting Evidence",
-                    "text": "We gather what we see, connect it to what we know, and clearly distinguish evidence from inference."
-                },
-                {
-                    "title": "Learning by Doing & Sharing",
-                    "text": "We learn when we experiment for ourselves and discuss our findings with others."
-                }
-            ]
-        },
-        "journey": {
-            "eyebrow": "Interactive Exhibition",
-            "title": "Four stages to read a single artifact",
-            "lead": "We won’t hand you the answer upfront. Observe, gather evidence, analyze it, and then discover what the coin can truly tell us.",
-            "stageLabel": "Stage",
-            "ofFour": "of 04",
-            "completedPrefix": "Completed",
-            "progressAria": "Discovery journey progress",
-            "completedSr": "— completed",
-            "skipNotice": "You can move freely, but the journey is deeper when you complete the stages in order.",
-            "backToPrev": "Return to previous stage"
-        },
-        "hotspots": {
-            "obverse": {
-                "label": "Obverse",
-                "text": "The obverse bears a raised profile portrait of a bearded man wearing a radiate crown. A portrait on a coin is often linked to the issuing authority, yet the image alone cannot confirm the person’s identity."
-            },
-            "reverse": {
-                "label": "Reverse",
-                "text": "The reverse shows a standing figure holding scales and a staff, alongside a star and wreath. Symbols on the reverse typically carry an idea or message the issuing authority wished to spread."
-            },
-            "relief": {
-                "label": "Relief",
-                "text": "Raised relief details — such as the crown’s rays and the hair and drapery — usually result from striking metal with an engraved die. The depth and sharpness of the relief reveal the die-engraver’s skill."
-            },
-            "inscription": {
-                "label": "Inscriptions",
-                "text": "Raised Latin letters run around the rim. Reading inscriptions and comparing them with specialist catalogs is essential for identifying the issuer — we do not rely on a definitive reading here."
-            },
-            "edge": {
-                "label": "Edges",
-                "text": "The edge is slightly irregular and shows signs of wear. Its shape can hint at how the coin was struck or how long it circulated, though direct physical examination is required."
-            },
-            "patina": {
-                "label": "Surface Color & Texture",
-                "text": "Greenish-turquoise patches appear in the recesses, contrasting with lighter high points and darker depths. Such surface color usually comes from environmental reaction, but by itself it proves neither metal composition nor age."
-            }
-        },
-        "observe": {
-            "title": "Observe the Artifact",
-            "prompt": "Look closely before forming a judgment. Select the glowing points on the coin, or use the list below.",
-            "hotspotsAria": "Observation points",
-            "hotspotBtnAria": "Observation point: {label}",
-            "exploredCount": "Explored {count} of {total} points",
-            "noteAria": "Observation: {label}",
-            "closeupAlt": "Close-up: {label}",
-            "closeNote": "Close observation",
-            "flipToReverse": "Flip to reverse",
-            "flipToFront": "Flip to obverse",
-            "question": "Which details can you observe on the coin?",
-            "multiHint": "You may select more than one answer.",
-            "checkBtn": "Check my observations",
-            "nextBtn": "Continue to Explore the Evidence",
-            "allSelectedMsg": "You spotted everything visible to the eye. Notice that every option you chose is a direct observation rather than a conclusion — which is the exact starting point we need.",
-            "someSelectedMsg": "You selected {count} of {total}. All options are valid observations; return to the glowing points to see what you missed.",
-            "items": {
-                "writing": {
-                    "text": "Circular inscriptions and lettering.",
-                    "feedback": "Sharp observation. Circular inscriptions along the rim are key to reading a coin, as they may carry a name, title, or motto."
-                },
-                "image": {
-                    "text": "A raised portrait or figure.",
-                    "feedback": "Correct. The raised portrait on the obverse and the standing figure on the reverse invite us to ask: who wanted to be seen, and why?"
-                },
-                "color": {
-                    "text": "Variations in color and surface texture.",
-                    "feedback": "Great eye. Contrasts in color and texture are part of the object’s story, though they remain visual observations rather than a chemical analysis."
-                },
-                "edges": {
-                    "text": "Details and wear along the edges.",
-                    "feedback": "Important detail. The beaded border and rim wear tell us something about how the coin was made and used."
-                }
-            }
-        },
-        "evidence": {
-            "title": "Explore the Evidence",
-            "prompt": "The coin has become an investigation board. Open each evidence unit and separate what you see from what you infer.",
-            "topics": [
-                "Language",
-                "Political Authority",
-                "Economic Systems",
-                "Artistic Conventions",
-                "Historical Context"
-            ],
-            "disclaimer": "Coins can offer evidence about these themes, but appearance alone proves neither authenticity, metal composition, nor exact date.",
-            "reviewedSr": "— reviewed",
-            "whatWeObserve": "What we observe",
-            "whatWeInterpret": "What we might interpret",
-            "emptyTitle": "Select an evidence unit from the board",
-            "emptyDesc": "Each unit shows what we directly observe, what we might interpret, and the limits of what we can claim.",
-            "reviewedAria": "Reviewed {count} of {total} evidence units",
-            "nextBtn": "Evidence gathered — Continue to Analysis",
-            "unlockHint": "Open all four units to unlock the analysis stage.",
-            "items": {
-                "inscriptions": {
-                    "title": "Inscriptions & Lettering",
-                    "tags": [
-                        "Language",
-                        "Political Authority"
-                    ],
-                    "observe": [
-                        "Raised Latin letters running around the rim on both sides.",
-                        "Some letters are worn or unclear to read."
-                    ],
-                    "interpret": [
-                        "The inscription may record the issuing authority’s name, titles, or motto.",
-                        "The script used can point to the cultural or administrative sphere in which the coin circulated."
-                    ],
-                    "caution": "A definitive reading requires a specialist and comparison with reference catalogs — we do not rely on a rough reading."
-                },
-                "symbols": {
-                    "title": "Images & Symbols",
-                    "tags": [
-                        "Artistic Conventions",
-                        "Political Authority"
-                    ],
-                    "observe": [
-                        "A profile portrait of a bearded man wearing a radiate crown.",
-                        "On the reverse, a standing figure holding scales and a staff."
-                    ],
-                    "interpret": [
-                        "A portrait often represents the authority that issued the coin.",
-                        "Scales are a common symbol of justice and fairness, potentially conveying a public message."
-                    ],
-                    "caution": "A symbol does not carry a single fixed meaning; its meaning shifts across cultures and eras."
-                },
-                "metal": {
-                    "title": "Metal & Surface Properties",
-                    "tags": [
-                        "Economic System"
-                    ],
-                    "observe": [
-                        "Dark brown surface with greenish-turquoise patches in the recesses.",
-                        "Signs of wear on the high points and along the edge."
-                    ],
-                    "interpret": [
-                        "The coloring may suggest a copper-bearing alloy.",
-                        "Wear can indicate extended circulation or burial and preservation conditions."
-                    ],
-                    "caution": "Appearance proves neither metal composition, authenticity, nor age; weight, measurement, and laboratory analysis are required."
-                },
-                "context": {
-                    "title": "Historical Context",
-                    "tags": [
-                        "Historical Context",
-                        "Exchange"
-                    ],
-                    "observe": [
-                        "No documented provenance or findspot information is available for this piece.",
-                        "Its design resembles known patterns of ancient coinage."
-                    ],
-                    "interpret": [
-                        "Findspot, associated finds, and museum records are what anchor a coin to its true historical period."
-                    ],
-                    "caution": "Stylistic similarity alone is not enough to date an artifact — documented context is decisive."
-                }
-            }
-        },
-        "analyze": {
-            "title": "Analyze the Story",
-            "prompt": "What might this coin tell us about the era it belongs to? Choose an interpretation and test it against the evidence.",
-            "groupSr": "Proposed interpretations",
-            "optionLabel": "Interpretation {num}",
-            "strengthLabel": "Strength of interpretation:",
-            "whatWeSee": "What we actually see",
-            "whatWeInfer": "What we can infer",
-            "seeSr": "What we see: ",
-            "inferSr": "What we infer: ",
-            "supports": "Supports",
-            "weakens": "Weakens",
-            "needsVerification": "What requires historical verification",
-            "tryAnotherHint": "Try another interpretation and compare. A historian chooses not the prettiest answer, but the one best supported by evidence.",
-            "nextBtn": "Continue to Discovery",
-            "emptyPrompt": "Choose one of the three interpretations to see how it holds up against the evidence.",
-            "items": {
-                "authority": {
-                    "title": "Issued by a ruling authority seeking to project its presence",
-                    "strengthLabel": "Partially supported",
-                    "rows": [
-                        {
-                            "see": "Raised portrait wearing a radiate crown",
-                            "infer": "The portrait represents a figure of status or authority",
-                            "type": "support"
-                        },
-                        {
-                            "see": "Circular inscription surrounding the portrait",
-                            "infer": "The inscription may state an official name or title",
-                            "type": "support"
-                        },
-                        {
-                            "see": "Worn letters that cannot be read with confidence",
-                            "infer": "We cannot identify the portrayed person at this stage",
-                            "type": "weaken"
-                        }
-                    ],
-                    "needed": [
-                        "Specialist reading of the full inscription",
-                        "Comparison of the type with documented coin catalogs"
-                    ]
-                },
-                "economy": {
-                    "title": "Used for exchange within an organized economic system",
-                    "strengthLabel": "Needs more evidence",
-                    "rows": [
-                        {
-                            "see": "Round flan with a regular beaded border",
-                            "infer": "Intentional, repeatable design suited for production",
-                            "type": "support"
-                        },
-                        {
-                            "see": "Scales held by the figure on the reverse",
-                            "infer": "A symbol associated with fairness and measurement",
-                            "type": "support"
-                        },
-                        {
-                            "see": "Unknown weight and denomination",
-                            "infer": "Purchasing power cannot be determined from shape alone",
-                            "type": "weaken"
-                        }
-                    ],
-                    "needed": [
-                        "Measuring weight and diameter",
-                        "Laboratory analysis of the metal",
-                        "Documenting findspot and associated artifacts"
-                    ]
-                },
-                "decorative": {
-                    "title": "A commemorative or decorative piece that never circulated",
-                    "strengthLabel": "Weak",
-                    "rows": [
-                        {
-                            "see": "Fine artistic detail in the relief",
-                            "infer": "High artistic care in the design",
-                            "type": "support"
-                        },
-                        {
-                            "see": "Inscriptions and layout following standard coin conventions",
-                            "infer": "Most likely designed to function as currency",
-                            "type": "weaken"
-                        },
-                        {
-                            "see": "Wear on the highest relief points",
-                            "infer": "May indicate handling and circulation",
-                            "type": "weaken"
-                        }
-                    ],
-                    "needed": [
-                        "Microscopic study of wear patterns",
-                        "Searching for parallel pieces in documented collections"
-                    ]
-                }
-            }
-        },
-        "discover": {
-            "title": "Discover & Learn",
-            "sampleTag": "Sample interpretation — artifact identity undocumented",
-            "sampleHeading": "This coin shows how a small object brings together art, authority, and economy.",
-            "sampleBody": "A raised portrait suggests an issuing authority of status, a reverse symbol evokes justice and measurement, and inscriptions await specialist reading. What we can say with confidence is that it was designed to be seen and exchanged — while determining its exact identity, date, and alloy requires museum documentation and scientific analysis.",
-            "yourChoicePrefix": "Your chosen interpretation:",
-            "learnedTitle": "What you learned on this journey",
-            "learned": [
-                "The importance of close observation.",
-                "Reading symbols and inscriptions.",
-                "Connecting a coin to its historical context.",
-                "Distinguishing between evidence and inference.",
-                "Understanding why coins matter in studying history and exchange."
-            ],
-            "finishBtn": "Complete the Journey",
-            "completedTag": "Journey Completed · {count} / 4",
-            "congratsTitle": "Well done! You have become a heritage explorer.",
-            "stats": {
-                "points": "Points observed",
-                "evidence": "Evidence gathered",
-                "stages": "Stages completed"
-            },
-            "summaryText": "You learned to observe before judging, read symbols and inscriptions, separate evidence from inference, and connect an artifact to its historical context.",
-            "restartBtn": "Try Again",
-            "nextWorldsBtn": "Continue to Worlds of Knowledge"
-        },
-        "portals": {
-            "eyebrow": "Optional Discovery Portals",
-            "title": "Four more doors into the very same coin",
-            "openPortal": "Open Portal",
-            "closeBackdropAria": "Close dialog",
-            "closeAria": "Close",
-            "items": {
-                "shape": {
-                    "title": "The Secret of Its Shape",
-                    "text": "Obverse, reverse, edges, relief, and inscriptions."
-                },
-                "value": {
-                    "title": "The Story of Its Value",
-                    "text": "Value, exchange, denominations, and buying decisions."
-                },
-                "time": {
-                    "title": "Its Journey Through Time",
-                    "text": "From barter to digital payments."
-                },
-                "future": {
-                    "title": "Its Future",
-                    "text": "Coin, paper, and digital: comparison and reflection."
-                }
-            },
-            "shape": {
-                "tablistAria": "Elements of the coin’s shape",
-                "coinAlt": "Illustrative coin — {label}",
-                "closeupAlt": "Close-up — {label}",
-                "tabs": {
-                    "front": {
-                        "label": "Obverse",
-                        "text": "The obverse usually carries the primary image — here a profile portrait with a radiate crown. The direction of the bust and truncation of the shoulders are stylistic markers."
-                    },
-                    "reverse": {
-                        "label": "Reverse",
-                        "text": "The reverse carries the message: a standing figure holding scales and a staff. Choosing a symbol is never random; it reflects a value the issuer wanted to highlight."
-                    },
-                    "edge": {
-                        "label": "Edges",
-                        "text": "The edge reveals traces of manufacture and use: is it regular? Are there striking cracks? Has it worn down from circulation?"
-                    },
-                    "relief": {
-                        "label": "Relief",
-                        "text": "Relief is how high the design rises above the coin’s field. The highest points wear down first, which is why they appear lighter than the recesses."
-                    },
-                    "text": {
-                        "label": "Inscriptions",
-                        "text": "Inscriptions usually curve along the border. Reading them starts at a specific point and requires knowledge of the language and abbreviations used."
-                    }
-                }
-            },
-            "value": {
-                "intro": "Value is an agreement among people. When a coin carries an agreed-upon value, exchange becomes much faster than barter. Try paying for an item in a virtual market.",
-                "chooseAria": "Choose an item",
-                "unit": "units",
-                "items": [
-                    {
-                        "name": "Loaf of bread",
-                        "price": 3
-                    },
-                    {
-                        "name": "Jar of oil",
-                        "price": 12
-                    },
-                    {
-                        "name": "Piece of cloth",
-                        "price": 27
-                    }
-                ],
-                "removeAria": "Remove a {d}-unit coin",
-                "addAria": "Add a {d}-unit coin",
-                "totalLabel": "Total:",
-                "statusZero": "Add coins to pay for the item.",
-                "statusUnder": "You need {diff} more units. Think: which denomination completes the amount with the fewest coins?",
-                "statusExact": "Exact payment! That is how multiple denominations make exchange smooth without needing change.",
-                "statusOver": "You paid {diff} units too many. The seller will need small change — which is why smaller denominations exist.",
-                "footnote": "Prices and denominations are hypothetical for learning purposes and do not represent a specific historical monetary system."
-            },
-            "time": {
-                "whatChanged": "What changed?",
-                "prev": "Previous",
-                "next": "Next",
-                "footnote": "A simplified conceptual sequence; in reality, these methods coexisted and overlapped across societies and eras.",
-                "steps": [
-                    {
-                        "title": "Barter",
-                        "text": "Direct exchange of one good for another. The challenge: both parties must want what the other has at the same time.",
-                        "shift": "Value is tied to the commodity itself."
-                    },
-                    {
-                        "title": "Metal Coins",
-                        "text": "Metal pieces with an agreed value and a design indicating the guaranteeing authority — easy to count, carry, and save.",
-                        "shift": "Value is backed by metal and the issuing authority."
-                    },
-                    {
-                        "title": "Paper Money",
-                        "text": "Light paper representing a value greater than its material, relying on public trust in the issuing institution.",
-                        "shift": "Value rests on trust rather than material."
-                    },
-                    {
-                        "title": "Digital Payments",
-                        "text": "Value transferred across cards, apps, and networks without anyone touching physical cash.",
-                        "shift": "Value has become information moving across a network."
-                    }
-                ]
-            },
-            "future": {
-                "caption": "Comparison of payment methods",
-                "criterionHeader": "Criterion",
-                "heads": [
-                    "Metal Coin",
-                    "Paper Money",
-                    "Digital Payment"
-                ],
-                "criteria": [
-                    {
-                        "k": "Can be touched",
-                        "v": [
-                            "Yes",
-                            "Yes",
-                            "No"
-                        ]
-                    },
-                    {
-                        "k": "Works offline",
-                        "v": [
-                            "Yes",
-                            "Yes",
-                            "Mostly no"
-                        ]
-                    },
-                    {
-                        "k": "Easy to carry in large amounts",
-                        "v": [
-                            "Hard",
-                            "Moderate",
-                            "Very easy"
-                        ]
-                    },
-                    {
-                        "k": "Leaves a physical trace for museums",
-                        "v": [
-                            "Yes",
-                            "Yes",
-                            "Digital trace"
-                        ]
-                    },
-                    {
-                        "k": "Remote payment speed",
-                        "v": [
-                            "Not possible",
-                            "Not possible",
-                            "Instant"
-                        ]
-                    }
-                ],
-                "question": "How do you expect people to pay twenty years from now?",
-                "groupAria": "Your prediction for the future of payment",
-                "options": {
-                    "digital": {
-                        "t": "Entirely digital",
-                        "r": "Perhaps. But think: how will future historians study our era if no physical coins remain to be touched?"
-                    },
-                    "mixed": {
-                        "t": "A mix of methods",
-                        "r": "That has often happened throughout history: new methods rarely erase old ones overnight; they coexist."
-                    },
-                    "new": {
-                        "t": "In a way not yet invented",
-                        "r": "An explorer’s imagination! Every payment method was once a new idea unimaginable to those who came before."
-                    }
-                }
-            }
-        },
-        "closing": {
-            "title": "The past does not speak on its own... we learn how to read it.",
-            "lead": "Begin your journey and discover how a single small artifact can open a window onto an entire world.",
-            "cta": "Continue to Worlds of Knowledge"
-        }
-    },
-    "KnowledgeWorlds": {
-        "page": {
-            "skipToWorld": "Skip to selected world content",
-            "selectedWorldAria": "Selected knowledge world",
-            "goToWorldAria": "Go to {name} world"
-        },
-        "ui": {
-            "coinAlt": "Glowing archaeological coin at the center of the Worlds of Knowledge",
-            "closeModalAria": "Close modal",
-            "closeAria": "Close",
-            "logoAria": "MUSEMAP EGYPT — Home",
-            "nav": {
-                "worlds": "Knowledge Worlds",
-                "workshop": "Learn by Doing",
-                "language": "Language of the Coin",
-                "quiz": "Quiz"
-            }
-        },
-        "hero": {
-            "eyebrow": "INTERDISCIPLINARY LEARNING",
-            "title": "One Artifact... Multiple Worlds of Knowledge",
-            "lead": "Discover the many fields of knowledge a coin can bridge: from history and geography to mathematics, science, arts, economy, and language.",
-            "prompt": "Choose a field of knowledge to see how a coin becomes a bridge connecting it with other disciplines.",
-            "completedWorlds": "worlds completed"
-        },
-        "radial": {
-            "tablistAria": "The Seven Worlds of Knowledge",
-            "completedAria": "Completed"
-        },
-        "worldStage": {
-            "worldEyebrow": "WORLD 0{num} — {en}",
-            "imgAlt": "Atmosphere of the {name} world",
-            "miniActivityEyebrow": "MINI ACTIVITY",
-            "completed": "Completed"
-        },
-        "worlds": {
-            "history": {
-                "name": "History",
-                "en": "HISTORY",
-                "tagline": "A coin bears witness to its era",
-                "intro": "Every coin is a miniature document: its imagery and inscriptions can reveal the issuing authority, the symbols it chose, and how exchange was organized in its time.",
-                "points": [
-                    "From barter to an agreed-upon medium of exchange.",
-                    "The rise of minting and standardizing shape and weight.",
-                    "The link between coins, rulers, political authority, and historical periods.",
-                    "Reading imagery and inscriptions as historical evidence within a documented context."
-                ],
-                "activity": "Build a Timeline"
-            },
-            "geography": {
-                "name": "Geography",
-                "en": "GEOGRAPHY",
-                "tagline": "Place shapes the market",
-                "intro": "Rivers, coasts, deserts, and mountains determine what is produced and imported, and where markets and trade routes emerge.",
-                "points": [
-                    "The relationship between trade and geographic location.",
-                    "How resources and accessibility influence exchange.",
-                    "How geographic context helps us understand historical trade."
-                ],
-                "activity": "Connect Place to Trade"
-            },
-            "economy": {
-                "name": "Economy & Trade",
-                "en": "ECONOMY & TRADE",
-                "tagline": "From barter to purchase",
-                "intro": "Money is an intermediary that facilitates buying and selling and makes comparing the value of goods possible, instead of searching for someone who wants the exact item you hold.",
-                "points": [
-                    "Barter versus monetary exchange.",
-                    "The function of money in buying and selling.",
-                    "Currency denominations and purchasing decisions.",
-                    "Face value, purchasing power, and historical significance."
-                ],
-                "activity": "From Barter to Purchase"
-            },
-            "math": {
-                "name": "Mathematics & Calculation",
-                "en": "MATHEMATICS",
-                "tagline": "Calculation is the language of the market",
-                "intro": "Comparing denominations, totaling prices, and calculating change are everyday mathematical skills directly tied to coinage.",
-                "points": [
-                    "Comparing currency denominations.",
-                    "Addition, subtraction, multiplication, and division in buying scenarios.",
-                    "Calculating totals and change.",
-                    "Comparing monetary values."
-                ],
-                "activity": "Mini-Market Challenge"
-            },
-            "science": {
-                "name": "Science & Chemistry",
-                "en": "SCIENCE & CHEMISTRY",
-                "tagline": "A surface that tells the metal's story",
-                "intro": "In the conservation lab, specialists study a coin's color, texture, and corrosion to understand its condition and preserve it.",
-                "points": [
-                    "Observable properties of metals.",
-                    "Color, appearance, texture, and wear.",
-                    "Rust and patina (verdigris).",
-                    "Core concepts of metal composition and conservation."
-                ],
-                "activity": "Inspect the Coin Surface"
-            },
-            "geology": {
-                "name": "Geology",
-                "en": "GEOLOGY",
-                "tagline": "From rock to coin",
-                "intro": "Before a coin became a piece in the hand, its metal was part of mineral ore deep inside the Earth.",
-                "points": [
-                    "Mineral ores as the source of metals.",
-                    "The difference between ore, metal, and alloy.",
-                    "General properties of materials.",
-                    "Why different materials are chosen for different uses."
-                ],
-                "activity": "Discover the Material"
-            },
-            "arts": {
-                "name": "Art & Design",
-                "en": "ART & DESIGN",
-                "tagline": "A tiny canvas for grand art",
-                "intro": "On a small surface, the designer brings together portraits, symbols, script, and borders in a balanced composition that expresses its cultural context.",
-                "points": [
-                    "Decorative patterns on coins.",
-                    "Portraits, symbols, inscriptions, and frames.",
-                    "Artistic composition and visual balance.",
-                    "How design relates to cultural and historical context."
-                ],
-                "activity": "Design Your Coin"
-            }
-        },
-        "sequence": {
-            "listAria": "Sequence of stages",
-            "moveUpAria": "Move \"{title}\" up",
-            "moveDownAria": "Move \"{title}\" down",
-            "checkBtn": "Check Order",
-            "restartBtn": "Start Over",
-            "partialFeedback": "{correct} of {total} in the right position. Review the cards highlighted in orange: think about what had to exist first for the next stage to emerge."
-        },
-        "history": {
-            "label": "Order the five stages conceptually from oldest to newest. Drag the cards or use the arrow buttons.",
-            "successText": "Well done! Each stage builds on a need that arose in the previous one: from the difficulty of barter to an agreed-upon intermediary, then standardizing it by minting, lightening it with paper, and finally digital transfer.",
-            "note": "This is a general conceptual educational model, not a universal chronological sequence for all societies; different forms of exchange coexisted at the same time, and timing varied across cultures.",
-            "stages": {
-                "barter": {
-                    "title": "Barter & Direct Exchange",
-                    "desc": "Good for good without an intermediary.",
-                    "why": "The need for exchange begins before any agreed-upon medium exists."
-                },
-                "early": {
-                    "title": "Early Forms of Money",
-                    "desc": "Goods or weights of agreed value used as a medium of exchange.",
-                    "why": "People agreed on a shared medium to make comparing goods easier."
-                },
-                "metal": {
-                    "title": "Metal Coins",
-                    "desc": "Struck metal pieces bearing imagery and inscriptions.",
-                    "why": "Minting standardizes shape and weight and shows the issuing authority."
-                },
-                "paper": {
-                    "title": "Paper Currency",
-                    "desc": "Notes representing value guaranteed by an issuing authority.",
-                    "why": "Paper is lighter to carry and relies on trust in the issuing institution."
-                },
-                "digital": {
-                    "title": "Digital Payments",
-                    "desc": "Transferring value electronically without physical cash.",
-                    "why": "Value moves as data across banking and technological networks."
-                }
-            }
-        },
-        "geography": {
-            "prompt": "Select a location on the map to discover how place and resources shape trade.",
-            "mapDisclaimer": "Illustrative map — not a map of specific historical sites or routes",
-            "exploredCount": "Locations explored: {seen}/{total}",
-            "keyResource": "Key resource: {resource}",
-            "completedFeedback": "You discovered that location, resources, and accessibility determine what is produced and imported, and where markets arise. That is why coins can sometimes carry clues to trade links between places, provided a documented context confirms it.",
-            "places": {
-                "coast": {
-                    "name": "Sea Coast",
-                    "resource": "Port and maritime routes",
-                    "text": "Ports allow goods to arrive from distant lands across the sea, so markets grow, merchandise diversifies, and different languages and currencies meet."
-                },
-                "river": {
-                    "name": "River Banks",
-                    "resource": "Water, fertile soil, and river transport",
-                    "text": "A river supplies water for farming and an easy route for transporting heavy cargo, creating an agricultural surplus that can be traded or sold in other markets."
-                },
-                "oasis": {
-                    "name": "Desert Oasis",
-                    "resource": "Water in the heart of the desert",
-                    "text": "Oases become rest and supply stations for caravans, trading water, food, and local produce for goods carried by travelers."
-                },
-                "mountain": {
-                    "name": "Mountain Region",
-                    "resource": "Ores and stone",
-                    "text": "Proximity to ores and stone makes the area a source of raw materials, though difficult terrain raises transport costs and affects a good's value when it reaches market."
-                }
-            }
+          ],
+          "needed": [
+            "Specialist reading of the full inscription",
+            "Comparison of the type with documented coin catalogs"
+          ]
         },
         "economy": {
-            "phases": {
-                "barter": "Barter",
-                "money": "Buying with Money"
+          "title": "Used for exchange within an organized economic system",
+          "strengthLabel": "Needs more evidence",
+          "rows": [
+            {
+              "see": "Round flan with a regular beaded border",
+              "infer": "Intentional, repeatable design suited for production",
+              "type": "support"
             },
-            "goods": {
-                "wheat": "Wheat",
-                "jar": "Pottery Jar",
-                "fish": "Fish",
-                "linen": "Linen Cloth",
-                "dates": "Dates"
+            {
+              "see": "Scales held by the figure on the reverse",
+              "infer": "A symbol associated with fairness and measurement",
+              "type": "support"
             },
-            "traders": {
-                "potter": "Potter",
-                "fisher": "Fisherman",
-                "weaver": "Weaver"
-            },
-            "barterHoldingPrefix": "You have",
-            "barterNeedConnector": "and need a",
-            "barterPromptSuffix": ". Offer what you have to the traders.",
-            "hasLabel": "Has: {has}",
-            "offerLabel": "Offer {holding}",
-            "acceptedLog": "{name} accepted {holding} in exchange for {got}.",
-            "rejectedLog": "{name} declined: wants {wants}, not {holding}.",
-            "barterDoneFeedback": "You got the jar after {attempts} attempts! This is the 'coincidence of wants' problem: you must find someone who wants what you have and has what you want at the same time.",
-            "tryMoneyBtn": "Try Buying with Money",
-            "moneyPrompt": "The pottery jar costs {price} units. Choose the coins from your wallet to pay.",
-            "unitSrOnly": "units",
-            "selectedAmount": "Selected amount: {sum}",
-            "payBtn": "Pay",
-            "payUnder": "The amount {sum} is less than the price {price}. You need {diff} more units.",
-            "payExact": "You paid the exact amount! Just one transaction, without needing to search for someone who wants what you hold.",
-            "payChange": "Purchase complete! You paid {sum} and the price is {price}, so the seller returns {change} units in change. One transaction instead of a chain of barters.",
-            "noteIntro": "Notice the difference between:",
-            "noteTerm1": "Face Value",
-            "noteDesc1": "(the number written on the coin),",
-            "noteTerm2": "Purchasing Power",
-            "noteDesc2": "(what can actually be bought with it at a given time), and",
-            "noteTerm3": "Historical or Collectible Value",
-            "noteDesc3": "(the importance of the piece today as an artifact or collectible).",
-            "disclaimer": "Prices are fictional simulation values for educational purposes.",
-            "restartBtn": "Restart Simulation"
-        },
-        "math": {
-            "difficultyAria": "Difficulty level",
-            "levels": {
-                "easy": "Easy",
-                "medium": "Medium",
-                "hard": "Advanced"
-            },
-            "products": {
-                "bread": "Bread",
-                "dates": "Dates",
-                "water": "Water",
-                "cheese": "Cheese",
-                "oil": "Oil"
-            },
-            "step1": "1. Choose products and add them to your basket",
-            "removeAria": "Remove {name}",
-            "addAria": "Add {name}",
-            "step2": "2. Basket Total",
-            "step3": "3. Choose the coins you will pay with (click to add)",
-            "paidLabel": "Paid:",
-            "clearPayment": "Clear payment",
-            "paidLessWarning": "Paid amount is less than total",
-            "step4": "4. Calculate the change",
-            "checkBtn": "Check",
-            "newRoundBtn": "New Round",
-            "nanError": "Enter a valid number for the change.",
-            "correctMsg": "Correct! {paid} − {total} = {expected}. Change is the difference between amount paid and total.",
-            "larger": "larger",
-            "smaller": "smaller",
-            "wrongMsg": "Your answer {val} is {cmp} than the correct change. Subtract the total ({total}) from the amount paid ({paid}) and try again.",
-            "disclaimer": "Prices and coins are fictional simulation values in educational units."
-        },
-        "science": {
-            "prompt": "Choose a feature to inspect under the magnifying lens.",
-            "coinAlt": "Coin surface under inspection",
-            "zoomBadge": "2× Zoom — {name}",
-            "inspectedAria": "Inspected",
-            "showFullCoin": "Show full coin",
-            "completedFeedback": "You inspected all four features. Remember: visual appearance guides observation, but determining exact metal composition or proving authenticity requires specialized scientific analysis in conservation labs.",
-            "note": "Never clean historical coins with chemicals or scraping; doing so can strip layers carrying vital information and damage the artifact. Conservation is strictly for specialists.",
-            "features": {
-                "color": {
-                    "name": "Color",
-                    "text": "A coin's surface color depends on its metal type, but also changes over time due to reactions with air, soil, and moisture. Color alone is therefore not enough to identify the metal."
-                },
-                "texture": {
-                    "name": "Texture",
-                    "text": "Smooth or rough edges reveal traces of circulation, wear, and minting technique. We observe with the eye and lens and never touch original artifacts without supervision and gloves."
-                },
-                "corrosion": {
-                    "name": "Signs of Corrosion",
-                    "text": "Greenish spots are a layer that often forms on copper alloys called patina (verdigris). Some patina is stable and protects the surface, while active corrosion requires specialist treatment."
-                },
-                "relief": {
-                    "name": "Raised Relief",
-                    "text": "Raised imagery and inscriptions wear down at their highest points first. Their clarity helps assess condition, but is not enough on its own to determine age or authenticity."
-                }
+            {
+              "see": "Unknown weight and denomination",
+              "infer": "Purchasing power cannot be determined from shape alone",
+              "type": "weaken"
             }
+          ],
+          "needed": [
+            "Measuring weight and diameter",
+            "Laboratory analysis of the metal",
+            "Documenting findspot and associated artifacts"
+          ]
         },
-        "geology": {
-            "prompt": "Select a sample, then choose the general property that describes it.",
-            "samplePlaceholderKind": "Illustrative sample",
-            "selectFirstError": "Select a sample first, then choose its matching property.",
-            "correctMsg": "Correct! {name}: {kind}.",
-            "wrongMsg": "That is not the matching property. Think: is the sample a natural rock, an extracted metal, or a human-made mixture?",
-            "completedFeedback": "Well done! Ore is a natural source, metal is extracted from it, and an alloy is a mixture made by humans to improve properties. Coin makers choose materials based on hardness, rarity, and ease of minting.",
-            "disclaimer": "Samples use general illustrative colors and do not represent the documented composition of any specific artifact.",
-            "resetBtn": "Reset",
-            "samples": {
-                "ore": {
-                    "name": "Malachite Ore",
-                    "kind": "Mineral Ore",
-                    "prop": "A natural substance in rocks that contains a metal within its composition and requires processing to extract."
-                },
-                "copper": {
-                    "name": "Copper",
-                    "kind": "Metal",
-                    "prop": "A reddish metal that can be hammered and shaped and conducts heat well."
-                },
-                "bronze": {
-                    "name": "Bronze",
-                    "kind": "Alloy",
-                    "prop": "A mixture of two or more metals (often copper and tin) that is harder than its individual components alone."
-                },
-                "gold": {
-                    "name": "Gold",
-                    "kind": "Precious Metal",
-                    "prop": "Reacts very little with air and water, retaining its luster for a long time."
-                }
+        "decorative": {
+          "title": "A commemorative or decorative piece that never circulated",
+          "strengthLabel": "Weak",
+          "rows": [
+            {
+              "see": "Fine artistic detail in the relief",
+              "infer": "High artistic care in the design",
+              "type": "support"
+            },
+            {
+              "see": "Inscriptions and layout following standard coin conventions",
+              "infer": "Most likely designed to function as currency",
+              "type": "weaken"
+            },
+            {
+              "see": "Wear on the highest relief points",
+              "infer": "May indicate handling and circulation",
+              "type": "weaken"
             }
-        },
-        "coinDesigner": {
-            "previewAria": "Coin design preview: {shape}, {border} border, {pattern} pattern, {symbol} symbol, {finish} finish",
-            "badge": "Original visitor creation — not a historical artifact",
-            "undoBtn": "Undo",
-            "resetBtn": "Reset",
-            "savePngBtn": "Save Image",
-            "shapeLabel": "Coin Shape",
-            "shapes": {
-                "circle": "Circular",
-                "octagon": "Octagonal",
-                "scalloped": "Scalloped"
-            },
-            "borderLabel": "Decorative Border",
-            "borders": {
-                "beaded": "Beaded",
-                "rope": "Rope",
-                "double": "Double Ring",
-                "none": "None"
-            },
-            "patternLabel": "Geometric Pattern",
-            "patterns": {
-                "none": "None",
-                "rays": "Rays",
-                "petals": "Petals",
-                "lattice": "Lattice",
-                "rings": "Rings"
-            },
-            "symbolLabel": "Central Symbol",
-            "symbols": {
-                "sun": "Sun",
-                "star": "Star",
-                "wheat": "Wheat Ear",
-                "boat": "Boat",
-                "bird": "Bird",
-                "none": "None"
-            },
-            "finishLabel": "Metallic Finish",
-            "finishes": {
-                "gold": "Gold",
-                "silver": "Silver",
-                "bronze": "Bronze",
-                "copper": "Copper"
-            },
-            "stampsLegend": "Draw your motifs: pick a stamp type then click on the coin face",
-            "stamps": {
-                "dot": "Dot",
-                "star": "Star",
-                "petal": "Petal"
-            },
-            "clearStamps": "Clear motifs ({count})",
-            "textLabel": "Written Inscription (optional) — writing on coins is a means of communication",
-            "textPlaceholder": "e.g., My Museum"
-        },
-        "arts": {
-            "completedFeedback": "Awesome! Notice how the border creates balance, the central symbol draws the eye, and patterns give visual rhythm. On real coins, these choices reflect cultural context and the issuing authority.",
-            "progressHint": "Make at least 3 changes to the design to complete the activity ({count}/3)."
-        },
-        "language": {
-            "eyebrow": "LANGUAGE & COMMUNICATION",
-            "title": "Language of the Coin",
-            "lead": "Writing on coins is a means of communication and historical evidence. When letters or numerals are clear, they can be identified and read; illegible inscriptions, however, are never guessed at—we leave their decipherment to specialists.",
-            "matchTitle": "Match the Word to Its Meaning",
-            "matchPrompt": "Select a word, then choose its matching definition.",
-            "resetBtn": "Reset",
-            "completedFeedback": "You mastered the vocabulary of money and trade! These terms help you describe any numismatic piece and discuss its role.",
-            "wrongMsg": "That is not the matching definition—try again.",
-            "vocab": {
-                "coin": {
-                    "w": "Coin (العملة)",
-                    "d": "A piece or medium representing an agreed-upon value to facilitate exchange."
-                },
-                "barter": {
-                    "w": "Barter (المقايضة)",
-                    "d": "Trading one good directly for another without money."
-                },
-                "value": {
-                    "w": "Value (القيمة)",
-                    "d": "The degree of importance of something or what can be obtained in exchange for it."
-                },
-                "sell": {
-                    "w": "Selling (البيع)",
-                    "d": "Giving a good in exchange for receiving its price."
-                },
-                "buy": {
-                    "w": "Buying (الشراء)",
-                    "d": "Obtaining a good in exchange for paying its price."
-                },
-                "metal": {
-                    "w": "Metal (المعدن)",
-                    "d": "A substance extracted from the Earth from which coins and other objects are shaped."
-                },
-                "inscr": {
-                    "w": "Inscription (النقش)",
-                    "d": "Writing or imagery engraved or raised on the surface of an object."
-                }
-            }
-        },
-        "workshop": {
-            "eyebrow": "LEARN BY DOING",
-            "title": "Learn by Doing",
-            "lead": "A mini-workshop inspired by hands-on museum activities.",
-            "completedCountLabel": "Completed activities: ",
-            "completedBadge": "Completed",
-            "retryBtn": "Try Again",
-            "startBtn": "Start Activity",
-            "activitySubtitle": "ACTIVITY {n} — {en}",
-            "items": {
-                "draw": {
-                    "title": "Draw the Coin",
-                    "en": "Draw the Coin",
-                    "desc": "Explore shapes, patterns, and inscriptions hands-on."
-                },
-                "compare": {
-                    "title": "Compare Coins",
-                    "en": "Compare Coins",
-                    "desc": "Compare visible features and learn the role of documented context."
-                },
-                "timeline": {
-                    "title": "Build a Timeline",
-                    "en": "Build a Timeline",
-                    "desc": "Order documented milestones from the history of currency in Egypt."
-                }
-            },
-            "draw": {
-                "steps": [
-                    "Choose shape",
-                    "Add border & patterns",
-                    "Click to stamp motifs",
-                    "Choose metallic finish"
-                ],
-                "completedMsg": "You completed this activity.",
-                "progressMsg": "Meaningful interactions: {count}/3",
-                "restartBtn": "Start Over",
-                "completeBtn": "Complete Activity",
-                "completedBtn": "Completed"
-            },
-            "compare": {
-                "step1": "1. Choose two examples to compare.",
-                "step2Btn": "2. Show Comparison Table",
-                "featureHeader": "Feature",
-                "rows": {
-                    "shape": "Shape",
-                    "imagery": "Visible Imagery",
-                    "inscr": "Inscriptions & Script",
-                    "material": "Material Appearance"
-                },
-                "step3Legend": "3. What can be concluded from appearance alone?",
-                "questions": {
-                    "q1": "Each coin's exact minting date and location can be determined from its shape alone.",
-                    "q2": "Visible features can be described and compared, whereas date, origin, and metal require documented context and specialist analysis.",
-                    "q3": "A shiny golden appearance proves the coin is made of pure gold.",
-                    "q4": "The most corroded coin is always the oldest."
-                },
-                "correctFeedback": "Correct! Careful observation gives us description and comparison, but historical identity depends on documented context: findspot, records, specialist reading of inscriptions, and scientific testing.",
-                "wrongFeedback": "Not quite. Color, corrosion, and shape are affected by many factors and are not enough on their own to determine date, metal, or age. Try another answer.",
-                "disclaimer": "The examples are illustrated educational models, not documented artifacts from the museum collection; therefore no dates or historical identities are assigned to them.",
-                "restartBtn": "Start Over",
-                "completedMsg": "You completed this activity.",
-                "examples": {
-                    "a": {
-                        "name": "Example A",
-                        "shape": "Slightly oval with an irregular edge",
-                        "imagery": "Side profile of a human face",
-                        "inscr": "Traces of illegible marks around the rim",
-                        "material": "Silvery-gray appearance with dark tarnish"
-                    },
-                    "b": {
-                        "name": "Example B",
-                        "shape": "Round and thick",
-                        "imagery": "Geometric lines and a dotted border, without a portrait",
-                        "inscr": "Not visible due to corrosion",
-                        "material": "Coppery appearance with heavy green patina"
-                    },
-                    "c": {
-                        "name": "Example C",
-                        "shape": "Thin circle with a sharp rim",
-                        "imagery": "Central star-like symbol",
-                        "inscr": "Rings of tiny illegible marks",
-                        "material": "Shiny golden appearance"
-                    }
-                }
-            },
-            "timeline": {
-                "imgAlt": "Milestones in the evolution of exchange from grain to digital cards",
-                "label": "Order the milestones from oldest to newest. Drag the cards or use the arrows, then click 'Check Order'.",
-                "successText": "Excellent! You ordered key documented milestones in the history of currency in Egypt: from valuation by weight, to minted coins, to the dinar and dirham, paper banknotes, and finally digital payment.",
-                "note": "Brief general milestones for educational purposes; exact dates are omitted here—refer to specialized museum sources for detailed chronology.",
-                "completedMsg": "You completed this activity.",
-                "stages": {
-                    "e1": {
-                        "title": "Ancient Egypt: Exchange & Valuation by Weight",
-                        "desc": "Goods were valued using metal weight units such as the 'deben' before minted coins circulated widely.",
-                        "why": "Exchange preceded widespread minting; weights served as a tool to measure value."
-                    },
-                    "e2": {
-                        "title": "Ptolemaic Period: Spread of Coin Minting",
-                        "desc": "Minting metal coins became widespread in Egypt, with Alexandria serving as a major minting center.",
-                        "why": "Under Ptolemaic rule, the use of minted coinage became firmly established in economic life."
-                    },
-                    "e3": {
-                        "title": "Islamic Period: The Dinar and Dirham",
-                        "desc": "Egypt circulated gold dinars and silver dirhams and minted coins bearing calligraphic inscriptions.",
-                        "why": "Metallic coinage continued while its inscriptions transitioned to Arabic script."
-                    },
-                    "e4": {
-                        "title": "Late 19th Century: First Paper Banknotes",
-                        "desc": "The National Bank of Egypt issued the first Egyptian paper banknotes.",
-                        "why": "Egyptian paper currency emerged after many centuries of metallic coinage."
-                    },
-                    "e5": {
-                        "title": "Modern Era: Digital Payments",
-                        "desc": "Electronic payment methods and instant transfers are widespread alongside paper and metal currency.",
-                        "why": "Physical cash today coexists with the digital transfer of value."
-                    }
-                }
-            }
-        },
-        "quiz": {
-            "eyebrow": "KNOWLEDGE CHECK",
-            "title": "Test What You Discovered",
-            "questionCount": "Question {current} of {total}",
-            "progressAria": "Quiz progress",
-            "letters": [
-                "A",
-                "B",
-                "C",
-                "D"
-            ],
-            "correctPrefix": "Correct answer.",
-            "wrongPrefix": "Not the most accurate answer.",
-            "showResultBtn": "Show Result",
-            "nextQuestionBtn": "Next Question",
-            "scorePerfect": "Perfect score! You connected all seven worlds with deep understanding.",
-            "scoreGreat": "Great score! You have a solid understanding of the connections between coins and knowledge.",
-            "scoreGood": "Good start. Return to the worlds to discover more and try again.",
-            "retryBtn": "Retake Quiz",
-            "questions": [
-                {
-                    "world": "History",
-                    "q": "Why are imagery and inscriptions on coins considered important historical evidence?",
-                    "a": [
-                        "Because they determine the coin's market price today",
-                        "Because they can reveal the issuing authority and prevailing symbols when read within a documented context",
-                        "Because they always prove where the metal was mined",
-                        "Because they are merely decoration without meaning"
-                    ],
-                    "c": 1,
-                    "e": "Inscriptions and imagery are a source of information, but interpreting them requires specialist reading and a documented context."
-                },
-                {
-                    "world": "Geography",
-                    "q": "A city lies where a navigable river meets a sea coast. What is most likely expected?",
-                    "a": [
-                        "Trade will avoid it due to difficult access",
-                        "It will become a trade hub because goods can easily reach and leave it",
-                        "Its location will have no effect on trade",
-                        "It will rely on barter only"
-                    ],
-                    "c": 1,
-                    "e": "Easy land, river, and sea access attracts merchants and diversifies goods."
-                },
-                {
-                    "world": "Economy",
-                    "q": "What is the main problem in barter that money helped solve?",
-                    "a": [
-                        "Goods were too scarce",
-                        "The difficulty of finding someone who wants what you have and has what you want at the same time",
-                        "People did not need to exchange goods",
-                        "Barter was forbidden"
-                    ],
-                    "c": 1,
-                    "e": "This is the 'coincidence of wants' problem; money is an intermediary accepted by all, shortening the chain of exchanges."
-                },
-                {
-                    "world": "Mathematics",
-                    "q": "You bought two items priced at 7 and 8 units, and paid with a 20-unit note. What is the change?",
-                    "a": [
-                        "3",
-                        "15",
-                        "5",
-                        "13"
-                    ],
-                    "c": 2,
-                    "e": "Total is 7 + 8 = 15, and change is 20 − 15 = 5."
-                },
-                {
-                    "world": "Science",
-                    "q": "You found a coin with a shiny golden color. What is the most accurate conclusion?",
-                    "a": [
-                        "It is definitely made of pure gold",
-                        "It is counterfeit",
-                        "Color is an initial observation, and identifying the metal requires specialized scientific testing",
-                        "It is newly minted"
-                    ],
-                    "c": 2,
-                    "e": "Appearance alone neither determines composition nor proves authenticity; many alloys can look golden."
-                },
-                {
-                    "world": "Geology",
-                    "q": "What is the difference between mineral ore and an alloy?",
-                    "a": [
-                        "There is no difference between them",
-                        "Ore is a natural rock containing metal, whereas an alloy is a human-made mixture of metals",
-                        "An alloy is natural and ore is manufactured",
-                        "Ore refers only to gold"
-                    ],
-                    "c": 1,
-                    "e": "Metal is extracted from ore and may then be mixed with another metal to form an alloy with improved properties."
-                },
-                {
-                    "world": "Arts",
-                    "q": "Why do coin designers choose specific symbols and imagery?",
-                    "a": [
-                        "Only to fill empty space",
-                        "Because symbols carry cultural meanings and express the issuing authority and its values",
-                        "To reduce the coin's weight",
-                        "Because all coins must look identical"
-                    ],
-                    "c": 1,
-                    "e": "Design is a visual message connected to its cultural and historical context."
-                }
-            ]
-        },
-        "closing": {
-            "title": "You've discovered the worlds of knowledge... Time to discover a new artifact.",
-            "newJourneyBtn": "Start a New Discovery Journey",
-            "backToArtifactBtn": "Back to Artifact Discovery Journey"
+          ],
+          "needed": [
+            "Microscopic study of wear patterns",
+            "Searching for parallel pieces in documented collections"
+          ]
         }
+      }
     },
-    "CultureSection": {
-        "eyebrow": "06 — Immersive Digital Culture",
-        "titlePart1": "Heritage You Can",
-        "titleEmphasized": "See, Hear & Enter.",
-        "virtualMuseum": {
-            "tag": "Virtual Museums",
-            "titlePart1": "Walk the",
-            "titleEmphasized": "halls",
-            "titlePart2": "from anywhere.",
-            "desc": "Dimensional galleries with rotatable artifacts, spatial audio and curator notes.",
-            "stepInside": "Step Inside",
-            "exitGallery": "Exit gallery",
-            "modelTag": "3D prototype · drag to rotate",
-            "obeliskTitle": "Granite Obelisk · Gilded Pyramidion",
-            "obeliskDesc": "Procedural 3D study — scanned museum models will replace it in the full platform."
+    "discover": {
+      "title": "Discover & Learn",
+      "sampleTag": "Sample interpretation — artifact identity undocumented",
+      "sampleHeading": "This coin shows how a small object brings together art, authority, and economy.",
+      "sampleBody": "A raised portrait suggests an issuing authority of status, a reverse symbol evokes justice and measurement, and inscriptions await specialist reading. What we can say with confidence is that it was designed to be seen and exchanged — while determining its exact identity, date, and alloy requires museum documentation and scientific analysis.",
+      "yourChoicePrefix": "Your chosen interpretation:",
+      "learnedTitle": "What you learned on this journey",
+      "learned": [
+        "The importance of close observation.",
+        "Reading symbols and inscriptions.",
+        "Connecting a coin to its historical context.",
+        "Distinguishing between evidence and inference.",
+        "Understanding why coins matter in studying history and exchange."
+      ],
+      "finishBtn": "Complete the Journey",
+      "completedTag": "Journey Completed · {count} / 4",
+      "congratsTitle": "Well done! You have become a heritage explorer.",
+      "stats": {
+        "points": "Points observed",
+        "evidence": "Evidence gathered",
+        "stages": "Stages completed"
+      },
+      "summaryText": "You learned to observe before judging, read symbols and inscriptions, separate evidence from inference, and connect an artifact to its historical context.",
+      "restartBtn": "Try Again",
+      "nextWorldsBtn": "Continue to Worlds of Knowledge"
+    },
+    "portals": {
+      "eyebrow": "Optional Discovery Portals",
+      "title": "Four more doors into the very same coin",
+      "openPortal": "Open Portal",
+      "closeBackdropAria": "Close dialog",
+      "closeAria": "Close",
+      "items": {
+        "shape": {
+          "title": "The Secret of Its Shape",
+          "text": "Obverse, reverse, edges, relief, and inscriptions."
         },
-        "videoGallery": {
-            "tag": "Educational Videos",
-            "badge": "Documentaries",
-            "watchNow": "Watch documentary",
-            "closeVideo": "Close video",
-            "nowPlaying": "Now playing"
+        "value": {
+          "title": "The Story of Its Value",
+          "text": "Value, exchange, denominations, and buying decisions."
         },
-        "podcast": {
-            "tag": "Cultural Audio & Podcast",
-            "episode": "Episode 01",
-            "title": "Voices of the Scarab",
-            "subtitle": "Symbols of rebirth & ancient atmospheres",
-            "desc": "Authentic ancient Egyptian ambient music & historical audio",
-            "play": "Play audio preview",
-            "pause": "Pause audio preview"
+        "time": {
+          "title": "Its Journey Through Time",
+          "text": "From barter to digital payments."
+        },
+        "future": {
+          "title": "Its Future",
+          "text": "Coin, paper, and digital: comparison and reflection."
         }
+      },
+      "shape": {
+        "tablistAria": "Elements of the coin’s shape",
+        "coinAlt": "Illustrative coin — {label}",
+        "closeupAlt": "Close-up — {label}",
+        "tabs": {
+          "front": {
+            "label": "Obverse",
+            "text": "The obverse usually carries the primary image — here a profile portrait with a radiate crown. The direction of the bust and truncation of the shoulders are stylistic markers."
+          },
+          "reverse": {
+            "label": "Reverse",
+            "text": "The reverse carries the message: a standing figure holding scales and a staff. Choosing a symbol is never random; it reflects a value the issuer wanted to highlight."
+          },
+          "edge": {
+            "label": "Edges",
+            "text": "The edge reveals traces of manufacture and use: is it regular? Are there striking cracks? Has it worn down from circulation?"
+          },
+          "relief": {
+            "label": "Relief",
+            "text": "Relief is how high the design rises above the coin’s field. The highest points wear down first, which is why they appear lighter than the recesses."
+          },
+          "text": {
+            "label": "Inscriptions",
+            "text": "Inscriptions usually curve along the border. Reading them starts at a specific point and requires knowledge of the language and abbreviations used."
+          }
+        }
+      },
+      "value": {
+        "intro": "Value is an agreement among people. When a coin carries an agreed-upon value, exchange becomes much faster than barter. Try paying for an item in a virtual market.",
+        "chooseAria": "Choose an item",
+        "unit": "units",
+        "items": [
+          {
+            "name": "Loaf of bread",
+            "price": 3
+          },
+          {
+            "name": "Jar of oil",
+            "price": 12
+          },
+          {
+            "name": "Piece of cloth",
+            "price": 27
+          }
+        ],
+        "removeAria": "Remove a {d}-unit coin",
+        "addAria": "Add a {d}-unit coin",
+        "totalLabel": "Total:",
+        "statusZero": "Add coins to pay for the item.",
+        "statusUnder": "You need {diff} more units. Think: which denomination completes the amount with the fewest coins?",
+        "statusExact": "Exact payment! That is how multiple denominations make exchange smooth without needing change.",
+        "statusOver": "You paid {diff} units too many. The seller will need small change — which is why smaller denominations exist.",
+        "footnote": "Prices and denominations are hypothetical for learning purposes and do not represent a specific historical monetary system."
+      },
+      "time": {
+        "whatChanged": "What changed?",
+        "prev": "Previous",
+        "next": "Next",
+        "footnote": "A simplified conceptual sequence; in reality, these methods coexisted and overlapped across societies and eras.",
+        "steps": [
+          {
+            "title": "Barter",
+            "text": "Direct exchange of one good for another. The challenge: both parties must want what the other has at the same time.",
+            "shift": "Value is tied to the commodity itself."
+          },
+          {
+            "title": "Metal Coins",
+            "text": "Metal pieces with an agreed value and a design indicating the guaranteeing authority — easy to count, carry, and save.",
+            "shift": "Value is backed by metal and the issuing authority."
+          },
+          {
+            "title": "Paper Money",
+            "text": "Light paper representing a value greater than its material, relying on public trust in the issuing institution.",
+            "shift": "Value rests on trust rather than material."
+          },
+          {
+            "title": "Digital Payments",
+            "text": "Value transferred across cards, apps, and networks without anyone touching physical cash.",
+            "shift": "Value has become information moving across a network."
+          }
+        ]
+      },
+      "future": {
+        "caption": "Comparison of payment methods",
+        "criterionHeader": "Criterion",
+        "heads": [
+          "Metal Coin",
+          "Paper Money",
+          "Digital Payment"
+        ],
+        "criteria": [
+          {
+            "k": "Can be touched",
+            "v": [
+              "Yes",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "k": "Works offline",
+            "v": [
+              "Yes",
+              "Yes",
+              "Mostly no"
+            ]
+          },
+          {
+            "k": "Easy to carry in large amounts",
+            "v": [
+              "Hard",
+              "Moderate",
+              "Very easy"
+            ]
+          },
+          {
+            "k": "Leaves a physical trace for museums",
+            "v": [
+              "Yes",
+              "Yes",
+              "Digital trace"
+            ]
+          },
+          {
+            "k": "Remote payment speed",
+            "v": [
+              "Not possible",
+              "Not possible",
+              "Instant"
+            ]
+          }
+        ],
+        "question": "How do you expect people to pay twenty years from now?",
+        "groupAria": "Your prediction for the future of payment",
+        "options": {
+          "digital": {
+            "t": "Entirely digital",
+            "r": "Perhaps. But think: how will future historians study our era if no physical coins remain to be touched?"
+          },
+          "mixed": {
+            "t": "A mix of methods",
+            "r": "That has often happened throughout history: new methods rarely erase old ones overnight; they coexist."
+          },
+          "new": {
+            "t": "In a way not yet invented",
+            "r": "An explorer’s imagination! Every payment method was once a new idea unimaginable to those who came before."
+          }
+        }
+      }
+    },
+    "closing": {
+      "title": "The past does not speak on its own... we learn how to read it.",
+      "lead": "Begin your journey and discover how a single small artifact can open a window onto an entire world.",
+      "cta": "Continue to Worlds of Knowledge"
     }
+  },
+  "KnowledgeWorlds": {
+    "page": {
+      "skipToWorld": "Skip to selected world content",
+      "selectedWorldAria": "Selected knowledge world",
+      "goToWorldAria": "Go to {name} world"
+    },
+    "ui": {
+      "coinAlt": "Glowing archaeological coin at the center of the Worlds of Knowledge",
+      "closeModalAria": "Close modal",
+      "closeAria": "Close",
+      "logoAria": "MUSEMAP EGYPT — Home",
+      "nav": {
+        "worlds": "Knowledge Worlds",
+        "workshop": "Learn by Doing",
+        "language": "Language of the Coin",
+        "quiz": "Quiz"
+      }
+    },
+    "hero": {
+      "eyebrow": "INTERDISCIPLINARY LEARNING",
+      "title": "One Artifact... Multiple Worlds of Knowledge",
+      "lead": "Discover the many fields of knowledge a coin can bridge: from history and geography to mathematics, science, arts, economy, and language.",
+      "prompt": "Choose a field of knowledge to see how a coin becomes a bridge connecting it with other disciplines.",
+      "completedWorlds": "worlds completed"
+    },
+    "radial": {
+      "tablistAria": "The Seven Worlds of Knowledge",
+      "completedAria": "Completed"
+    },
+    "worldStage": {
+      "worldEyebrow": "WORLD 0{num} — {en}",
+      "imgAlt": "Atmosphere of the {name} world",
+      "miniActivityEyebrow": "MINI ACTIVITY",
+      "completed": "Completed"
+    },
+    "worlds": {
+      "history": {
+        "name": "History",
+        "en": "HISTORY",
+        "tagline": "A coin bears witness to its era",
+        "intro": "Every coin is a miniature document: its imagery and inscriptions can reveal the issuing authority, the symbols it chose, and how exchange was organized in its time.",
+        "points": [
+          "From barter to an agreed-upon medium of exchange.",
+          "The rise of minting and standardizing shape and weight.",
+          "The link between coins, rulers, political authority, and historical periods.",
+          "Reading imagery and inscriptions as historical evidence within a documented context."
+        ],
+        "activity": "Build a Timeline"
+      },
+      "geography": {
+        "name": "Geography",
+        "en": "GEOGRAPHY",
+        "tagline": "Place shapes the market",
+        "intro": "Rivers, coasts, deserts, and mountains determine what is produced and imported, and where markets and trade routes emerge.",
+        "points": [
+          "The relationship between trade and geographic location.",
+          "How resources and accessibility influence exchange.",
+          "How geographic context helps us understand historical trade."
+        ],
+        "activity": "Connect Place to Trade"
+      },
+      "economy": {
+        "name": "Economy & Trade",
+        "en": "ECONOMY & TRADE",
+        "tagline": "From barter to purchase",
+        "intro": "Money is an intermediary that facilitates buying and selling and makes comparing the value of goods possible, instead of searching for someone who wants the exact item you hold.",
+        "points": [
+          "Barter versus monetary exchange.",
+          "The function of money in buying and selling.",
+          "Currency denominations and purchasing decisions.",
+          "Face value, purchasing power, and historical significance."
+        ],
+        "activity": "From Barter to Purchase"
+      },
+      "math": {
+        "name": "Mathematics & Calculation",
+        "en": "MATHEMATICS",
+        "tagline": "Calculation is the language of the market",
+        "intro": "Comparing denominations, totaling prices, and calculating change are everyday mathematical skills directly tied to coinage.",
+        "points": [
+          "Comparing currency denominations.",
+          "Addition, subtraction, multiplication, and division in buying scenarios.",
+          "Calculating totals and change.",
+          "Comparing monetary values."
+        ],
+        "activity": "Mini-Market Challenge"
+      },
+      "science": {
+        "name": "Science & Chemistry",
+        "en": "SCIENCE & CHEMISTRY",
+        "tagline": "A surface that tells the metal's story",
+        "intro": "In the conservation lab, specialists study a coin's color, texture, and corrosion to understand its condition and preserve it.",
+        "points": [
+          "Observable properties of metals.",
+          "Color, appearance, texture, and wear.",
+          "Rust and patina (verdigris).",
+          "Core concepts of metal composition and conservation."
+        ],
+        "activity": "Inspect the Coin Surface"
+      },
+      "geology": {
+        "name": "Geology",
+        "en": "GEOLOGY",
+        "tagline": "From rock to coin",
+        "intro": "Before a coin became a piece in the hand, its metal was part of mineral ore deep inside the Earth.",
+        "points": [
+          "Mineral ores as the source of metals.",
+          "The difference between ore, metal, and alloy.",
+          "General properties of materials.",
+          "Why different materials are chosen for different uses."
+        ],
+        "activity": "Discover the Material"
+      },
+      "arts": {
+        "name": "Art & Design",
+        "en": "ART & DESIGN",
+        "tagline": "A tiny canvas for grand art",
+        "intro": "On a small surface, the designer brings together portraits, symbols, script, and borders in a balanced composition that expresses its cultural context.",
+        "points": [
+          "Decorative patterns on coins.",
+          "Portraits, symbols, inscriptions, and frames.",
+          "Artistic composition and visual balance.",
+          "How design relates to cultural and historical context."
+        ],
+        "activity": "Design Your Coin"
+      }
+    },
+    "sequence": {
+      "listAria": "Sequence of stages",
+      "moveUpAria": "Move \"{title}\" up",
+      "moveDownAria": "Move \"{title}\" down",
+      "checkBtn": "Check Order",
+      "restartBtn": "Start Over",
+      "partialFeedback": "{correct} of {total} in the right position. Review the cards highlighted in orange: think about what had to exist first for the next stage to emerge."
+    },
+    "history": {
+      "label": "Order the five stages conceptually from oldest to newest. Drag the cards or use the arrow buttons.",
+      "successText": "Well done! Each stage builds on a need that arose in the previous one: from the difficulty of barter to an agreed-upon intermediary, then standardizing it by minting, lightening it with paper, and finally digital transfer.",
+      "note": "This is a general conceptual educational model, not a universal chronological sequence for all societies; different forms of exchange coexisted at the same time, and timing varied across cultures.",
+      "stages": {
+        "barter": {
+          "title": "Barter & Direct Exchange",
+          "desc": "Good for good without an intermediary.",
+          "why": "The need for exchange begins before any agreed-upon medium exists."
+        },
+        "early": {
+          "title": "Early Forms of Money",
+          "desc": "Goods or weights of agreed value used as a medium of exchange.",
+          "why": "People agreed on a shared medium to make comparing goods easier."
+        },
+        "metal": {
+          "title": "Metal Coins",
+          "desc": "Struck metal pieces bearing imagery and inscriptions.",
+          "why": "Minting standardizes shape and weight and shows the issuing authority."
+        },
+        "paper": {
+          "title": "Paper Currency",
+          "desc": "Notes representing value guaranteed by an issuing authority.",
+          "why": "Paper is lighter to carry and relies on trust in the issuing institution."
+        },
+        "digital": {
+          "title": "Digital Payments",
+          "desc": "Transferring value electronically without physical cash.",
+          "why": "Value moves as data across banking and technological networks."
+        }
+      }
+    },
+    "geography": {
+      "prompt": "Select a location on the map to discover how place and resources shape trade.",
+      "mapDisclaimer": "Illustrative map — not a map of specific historical sites or routes",
+      "exploredCount": "Locations explored: {seen}/{total}",
+      "keyResource": "Key resource: {resource}",
+      "completedFeedback": "You discovered that location, resources, and accessibility determine what is produced and imported, and where markets arise. That is why coins can sometimes carry clues to trade links between places, provided a documented context confirms it.",
+      "places": {
+        "coast": {
+          "name": "Sea Coast",
+          "resource": "Port and maritime routes",
+          "text": "Ports allow goods to arrive from distant lands across the sea, so markets grow, merchandise diversifies, and different languages and currencies meet."
+        },
+        "river": {
+          "name": "River Banks",
+          "resource": "Water, fertile soil, and river transport",
+          "text": "A river supplies water for farming and an easy route for transporting heavy cargo, creating an agricultural surplus that can be traded or sold in other markets."
+        },
+        "oasis": {
+          "name": "Desert Oasis",
+          "resource": "Water in the heart of the desert",
+          "text": "Oases become rest and supply stations for caravans, trading water, food, and local produce for goods carried by travelers."
+        },
+        "mountain": {
+          "name": "Mountain Region",
+          "resource": "Ores and stone",
+          "text": "Proximity to ores and stone makes the area a source of raw materials, though difficult terrain raises transport costs and affects a good's value when it reaches market."
+        }
+      }
+    },
+    "economy": {
+      "phases": {
+        "barter": "Barter",
+        "money": "Buying with Money"
+      },
+      "goods": {
+        "wheat": "Wheat",
+        "jar": "Pottery Jar",
+        "fish": "Fish",
+        "linen": "Linen Cloth",
+        "dates": "Dates"
+      },
+      "traders": {
+        "potter": "Potter",
+        "fisher": "Fisherman",
+        "weaver": "Weaver"
+      },
+      "barterHoldingPrefix": "You have",
+      "barterNeedConnector": "and need a",
+      "barterPromptSuffix": ". Offer what you have to the traders.",
+      "hasLabel": "Has: {has}",
+      "offerLabel": "Offer {holding}",
+      "acceptedLog": "{name} accepted {holding} in exchange for {got}.",
+      "rejectedLog": "{name} declined: wants {wants}, not {holding}.",
+      "barterDoneFeedback": "You got the jar after {attempts} attempts! This is the 'coincidence of wants' problem: you must find someone who wants what you have and has what you want at the same time.",
+      "tryMoneyBtn": "Try Buying with Money",
+      "moneyPrompt": "The pottery jar costs {price} units. Choose the coins from your wallet to pay.",
+      "unitSrOnly": "units",
+      "selectedAmount": "Selected amount: {sum}",
+      "payBtn": "Pay",
+      "payUnder": "The amount {sum} is less than the price {price}. You need {diff} more units.",
+      "payExact": "You paid the exact amount! Just one transaction, without needing to search for someone who wants what you hold.",
+      "payChange": "Purchase complete! You paid {sum} and the price is {price}, so the seller returns {change} units in change. One transaction instead of a chain of barters.",
+      "noteIntro": "Notice the difference between:",
+      "noteTerm1": "Face Value",
+      "noteDesc1": "(the number written on the coin),",
+      "noteTerm2": "Purchasing Power",
+      "noteDesc2": "(what can actually be bought with it at a given time), and",
+      "noteTerm3": "Historical or Collectible Value",
+      "noteDesc3": "(the importance of the piece today as an artifact or collectible).",
+      "disclaimer": "Prices are fictional simulation values for educational purposes.",
+      "restartBtn": "Restart Simulation"
+    },
+    "math": {
+      "difficultyAria": "Difficulty level",
+      "levels": {
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "Advanced"
+      },
+      "products": {
+        "bread": "Bread",
+        "dates": "Dates",
+        "water": "Water",
+        "cheese": "Cheese",
+        "oil": "Oil"
+      },
+      "step1": "1. Choose products and add them to your basket",
+      "removeAria": "Remove {name}",
+      "addAria": "Add {name}",
+      "step2": "2. Basket Total",
+      "step3": "3. Choose the coins you will pay with (click to add)",
+      "paidLabel": "Paid:",
+      "clearPayment": "Clear payment",
+      "paidLessWarning": "Paid amount is less than total",
+      "step4": "4. Calculate the change",
+      "checkBtn": "Check",
+      "newRoundBtn": "New Round",
+      "nanError": "Enter a valid number for the change.",
+      "correctMsg": "Correct! {paid} − {total} = {expected}. Change is the difference between amount paid and total.",
+      "larger": "larger",
+      "smaller": "smaller",
+      "wrongMsg": "Your answer {val} is {cmp} than the correct change. Subtract the total ({total}) from the amount paid ({paid}) and try again.",
+      "disclaimer": "Prices and coins are fictional simulation values in educational units."
+    },
+    "science": {
+      "prompt": "Choose a feature to inspect under the magnifying lens.",
+      "coinAlt": "Coin surface under inspection",
+      "zoomBadge": "2× Zoom — {name}",
+      "inspectedAria": "Inspected",
+      "showFullCoin": "Show full coin",
+      "completedFeedback": "You inspected all four features. Remember: visual appearance guides observation, but determining exact metal composition or proving authenticity requires specialized scientific analysis in conservation labs.",
+      "note": "Never clean historical coins with chemicals or scraping; doing so can strip layers carrying vital information and damage the artifact. Conservation is strictly for specialists.",
+      "features": {
+        "color": {
+          "name": "Color",
+          "text": "A coin's surface color depends on its metal type, but also changes over time due to reactions with air, soil, and moisture. Color alone is therefore not enough to identify the metal."
+        },
+        "texture": {
+          "name": "Texture",
+          "text": "Smooth or rough edges reveal traces of circulation, wear, and minting technique. We observe with the eye and lens and never touch original artifacts without supervision and gloves."
+        },
+        "corrosion": {
+          "name": "Signs of Corrosion",
+          "text": "Greenish spots are a layer that often forms on copper alloys called patina (verdigris). Some patina is stable and protects the surface, while active corrosion requires specialist treatment."
+        },
+        "relief": {
+          "name": "Raised Relief",
+          "text": "Raised imagery and inscriptions wear down at their highest points first. Their clarity helps assess condition, but is not enough on its own to determine age or authenticity."
+        }
+      }
+    },
+    "geology": {
+      "prompt": "Select a sample, then choose the general property that describes it.",
+      "samplePlaceholderKind": "Illustrative sample",
+      "selectFirstError": "Select a sample first, then choose its matching property.",
+      "correctMsg": "Correct! {name}: {kind}.",
+      "wrongMsg": "That is not the matching property. Think: is the sample a natural rock, an extracted metal, or a human-made mixture?",
+      "completedFeedback": "Well done! Ore is a natural source, metal is extracted from it, and an alloy is a mixture made by humans to improve properties. Coin makers choose materials based on hardness, rarity, and ease of minting.",
+      "disclaimer": "Samples use general illustrative colors and do not represent the documented composition of any specific artifact.",
+      "resetBtn": "Reset",
+      "samples": {
+        "ore": {
+          "name": "Malachite Ore",
+          "kind": "Mineral Ore",
+          "prop": "A natural substance in rocks that contains a metal within its composition and requires processing to extract."
+        },
+        "copper": {
+          "name": "Copper",
+          "kind": "Metal",
+          "prop": "A reddish metal that can be hammered and shaped and conducts heat well."
+        },
+        "bronze": {
+          "name": "Bronze",
+          "kind": "Alloy",
+          "prop": "A mixture of two or more metals (often copper and tin) that is harder than its individual components alone."
+        },
+        "gold": {
+          "name": "Gold",
+          "kind": "Precious Metal",
+          "prop": "Reacts very little with air and water, retaining its luster for a long time."
+        }
+      }
+    },
+    "coinDesigner": {
+      "previewAria": "Coin design preview: {shape}, {border} border, {pattern} pattern, {symbol} symbol, {finish} finish",
+      "badge": "Original visitor creation — not a historical artifact",
+      "undoBtn": "Undo",
+      "resetBtn": "Reset",
+      "savePngBtn": "Save Image",
+      "shapeLabel": "Coin Shape",
+      "shapes": {
+        "circle": "Circular",
+        "octagon": "Octagonal",
+        "scalloped": "Scalloped"
+      },
+      "borderLabel": "Decorative Border",
+      "borders": {
+        "beaded": "Beaded",
+        "rope": "Rope",
+        "double": "Double Ring",
+        "none": "None"
+      },
+      "patternLabel": "Geometric Pattern",
+      "patterns": {
+        "none": "None",
+        "rays": "Rays",
+        "petals": "Petals",
+        "lattice": "Lattice",
+        "rings": "Rings"
+      },
+      "symbolLabel": "Central Symbol",
+      "symbols": {
+        "sun": "Sun",
+        "star": "Star",
+        "wheat": "Wheat Ear",
+        "boat": "Boat",
+        "bird": "Bird",
+        "none": "None"
+      },
+      "finishLabel": "Metallic Finish",
+      "finishes": {
+        "gold": "Gold",
+        "silver": "Silver",
+        "bronze": "Bronze",
+        "copper": "Copper"
+      },
+      "stampsLegend": "Draw your motifs: pick a stamp type then click on the coin face",
+      "stamps": {
+        "dot": "Dot",
+        "star": "Star",
+        "petal": "Petal"
+      },
+      "clearStamps": "Clear motifs ({count})",
+      "textLabel": "Written Inscription (optional) — writing on coins is a means of communication",
+      "textPlaceholder": "e.g., My Museum"
+    },
+    "arts": {
+      "completedFeedback": "Awesome! Notice how the border creates balance, the central symbol draws the eye, and patterns give visual rhythm. On real coins, these choices reflect cultural context and the issuing authority.",
+      "progressHint": "Make at least 3 changes to the design to complete the activity ({count}/3)."
+    },
+    "language": {
+      "eyebrow": "LANGUAGE & COMMUNICATION",
+      "title": "Language of the Coin",
+      "lead": "Writing on coins is a means of communication and historical evidence. When letters or numerals are clear, they can be identified and read; illegible inscriptions, however, are never guessed at—we leave their decipherment to specialists.",
+      "matchTitle": "Match the Word to Its Meaning",
+      "matchPrompt": "Select a word, then choose its matching definition.",
+      "resetBtn": "Reset",
+      "completedFeedback": "You mastered the vocabulary of money and trade! These terms help you describe any numismatic piece and discuss its role.",
+      "wrongMsg": "That is not the matching definition—try again.",
+      "vocab": {
+        "coin": {
+          "w": "Coin (العملة)",
+          "d": "A piece or medium representing an agreed-upon value to facilitate exchange."
+        },
+        "barter": {
+          "w": "Barter (المقايضة)",
+          "d": "Trading one good directly for another without money."
+        },
+        "value": {
+          "w": "Value (القيمة)",
+          "d": "The degree of importance of something or what can be obtained in exchange for it."
+        },
+        "sell": {
+          "w": "Selling (البيع)",
+          "d": "Giving a good in exchange for receiving its price."
+        },
+        "buy": {
+          "w": "Buying (الشراء)",
+          "d": "Obtaining a good in exchange for paying its price."
+        },
+        "metal": {
+          "w": "Metal (المعدن)",
+          "d": "A substance extracted from the Earth from which coins and other objects are shaped."
+        },
+        "inscr": {
+          "w": "Inscription (النقش)",
+          "d": "Writing or imagery engraved or raised on the surface of an object."
+        }
+      }
+    },
+    "workshop": {
+      "eyebrow": "LEARN BY DOING",
+      "title": "Learn by Doing",
+      "lead": "A mini-workshop inspired by hands-on museum activities.",
+      "completedCountLabel": "Completed activities: ",
+      "completedBadge": "Completed",
+      "retryBtn": "Try Again",
+      "startBtn": "Start Activity",
+      "activitySubtitle": "ACTIVITY {n} — {en}",
+      "items": {
+        "draw": {
+          "title": "Draw the Coin",
+          "en": "Draw the Coin",
+          "desc": "Explore shapes, patterns, and inscriptions hands-on."
+        },
+        "compare": {
+          "title": "Compare Coins",
+          "en": "Compare Coins",
+          "desc": "Compare visible features and learn the role of documented context."
+        },
+        "timeline": {
+          "title": "Build a Timeline",
+          "en": "Build a Timeline",
+          "desc": "Order documented milestones from the history of currency in Egypt."
+        }
+      },
+      "draw": {
+        "steps": [
+          "Choose shape",
+          "Add border & patterns",
+          "Click to stamp motifs",
+          "Choose metallic finish"
+        ],
+        "completedMsg": "You completed this activity.",
+        "progressMsg": "Meaningful interactions: {count}/3",
+        "restartBtn": "Start Over",
+        "completeBtn": "Complete Activity",
+        "completedBtn": "Completed"
+      },
+      "compare": {
+        "step1": "1. Choose two examples to compare.",
+        "step2Btn": "2. Show Comparison Table",
+        "featureHeader": "Feature",
+        "rows": {
+          "shape": "Shape",
+          "imagery": "Visible Imagery",
+          "inscr": "Inscriptions & Script",
+          "material": "Material Appearance"
+        },
+        "step3Legend": "3. What can be concluded from appearance alone?",
+        "questions": {
+          "q1": "Each coin's exact minting date and location can be determined from its shape alone.",
+          "q2": "Visible features can be described and compared, whereas date, origin, and metal require documented context and specialist analysis.",
+          "q3": "A shiny golden appearance proves the coin is made of pure gold.",
+          "q4": "The most corroded coin is always the oldest."
+        },
+        "correctFeedback": "Correct! Careful observation gives us description and comparison, but historical identity depends on documented context: findspot, records, specialist reading of inscriptions, and scientific testing.",
+        "wrongFeedback": "Not quite. Color, corrosion, and shape are affected by many factors and are not enough on their own to determine date, metal, or age. Try another answer.",
+        "disclaimer": "The examples are illustrated educational models, not documented artifacts from the museum collection; therefore no dates or historical identities are assigned to them.",
+        "restartBtn": "Start Over",
+        "completedMsg": "You completed this activity.",
+        "examples": {
+          "a": {
+            "name": "Example A",
+            "shape": "Slightly oval with an irregular edge",
+            "imagery": "Side profile of a human face",
+            "inscr": "Traces of illegible marks around the rim",
+            "material": "Silvery-gray appearance with dark tarnish"
+          },
+          "b": {
+            "name": "Example B",
+            "shape": "Round and thick",
+            "imagery": "Geometric lines and a dotted border, without a portrait",
+            "inscr": "Not visible due to corrosion",
+            "material": "Coppery appearance with heavy green patina"
+          },
+          "c": {
+            "name": "Example C",
+            "shape": "Thin circle with a sharp rim",
+            "imagery": "Central star-like symbol",
+            "inscr": "Rings of tiny illegible marks",
+            "material": "Shiny golden appearance"
+          }
+        }
+      },
+      "timeline": {
+        "imgAlt": "Milestones in the evolution of exchange from grain to digital cards",
+        "label": "Order the milestones from oldest to newest. Drag the cards or use the arrows, then click 'Check Order'.",
+        "successText": "Excellent! You ordered key documented milestones in the history of currency in Egypt: from valuation by weight, to minted coins, to the dinar and dirham, paper banknotes, and finally digital payment.",
+        "note": "Brief general milestones for educational purposes; exact dates are omitted here—refer to specialized museum sources for detailed chronology.",
+        "completedMsg": "You completed this activity.",
+        "stages": {
+          "e1": {
+            "title": "Ancient Egypt: Exchange & Valuation by Weight",
+            "desc": "Goods were valued using metal weight units such as the 'deben' before minted coins circulated widely.",
+            "why": "Exchange preceded widespread minting; weights served as a tool to measure value."
+          },
+          "e2": {
+            "title": "Ptolemaic Period: Spread of Coin Minting",
+            "desc": "Minting metal coins became widespread in Egypt, with Alexandria serving as a major minting center.",
+            "why": "Under Ptolemaic rule, the use of minted coinage became firmly established in economic life."
+          },
+          "e3": {
+            "title": "Islamic Period: The Dinar and Dirham",
+            "desc": "Egypt circulated gold dinars and silver dirhams and minted coins bearing calligraphic inscriptions.",
+            "why": "Metallic coinage continued while its inscriptions transitioned to Arabic script."
+          },
+          "e4": {
+            "title": "Late 19th Century: First Paper Banknotes",
+            "desc": "The National Bank of Egypt issued the first Egyptian paper banknotes.",
+            "why": "Egyptian paper currency emerged after many centuries of metallic coinage."
+          },
+          "e5": {
+            "title": "Modern Era: Digital Payments",
+            "desc": "Electronic payment methods and instant transfers are widespread alongside paper and metal currency.",
+            "why": "Physical cash today coexists with the digital transfer of value."
+          }
+        }
+      }
+    },
+    "quiz": {
+      "eyebrow": "KNOWLEDGE CHECK",
+      "title": "Test What You Discovered",
+      "questionCount": "Question {current} of {total}",
+      "progressAria": "Quiz progress",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correctPrefix": "Correct answer.",
+      "wrongPrefix": "Not the most accurate answer.",
+      "showResultBtn": "Show Result",
+      "nextQuestionBtn": "Next Question",
+      "scorePerfect": "Perfect score! You connected all seven worlds with deep understanding.",
+      "scoreGreat": "Great score! You have a solid understanding of the connections between coins and knowledge.",
+      "scoreGood": "Good start. Return to the worlds to discover more and try again.",
+      "retryBtn": "Retake Quiz",
+      "questions": [
+        {
+          "world": "History",
+          "q": "Why are imagery and inscriptions on coins considered important historical evidence?",
+          "a": [
+            "Because they determine the coin's market price today",
+            "Because they can reveal the issuing authority and prevailing symbols when read within a documented context",
+            "Because they always prove where the metal was mined",
+            "Because they are merely decoration without meaning"
+          ],
+          "c": 1,
+          "e": "Inscriptions and imagery are a source of information, but interpreting them requires specialist reading and a documented context."
+        },
+        {
+          "world": "Geography",
+          "q": "A city lies where a navigable river meets a sea coast. What is most likely expected?",
+          "a": [
+            "Trade will avoid it due to difficult access",
+            "It will become a trade hub because goods can easily reach and leave it",
+            "Its location will have no effect on trade",
+            "It will rely on barter only"
+          ],
+          "c": 1,
+          "e": "Easy land, river, and sea access attracts merchants and diversifies goods."
+        },
+        {
+          "world": "Economy",
+          "q": "What is the main problem in barter that money helped solve?",
+          "a": [
+            "Goods were too scarce",
+            "The difficulty of finding someone who wants what you have and has what you want at the same time",
+            "People did not need to exchange goods",
+            "Barter was forbidden"
+          ],
+          "c": 1,
+          "e": "This is the 'coincidence of wants' problem; money is an intermediary accepted by all, shortening the chain of exchanges."
+        },
+        {
+          "world": "Mathematics",
+          "q": "You bought two items priced at 7 and 8 units, and paid with a 20-unit note. What is the change?",
+          "a": [
+            "3",
+            "15",
+            "5",
+            "13"
+          ],
+          "c": 2,
+          "e": "Total is 7 + 8 = 15, and change is 20 − 15 = 5."
+        },
+        {
+          "world": "Science",
+          "q": "You found a coin with a shiny golden color. What is the most accurate conclusion?",
+          "a": [
+            "It is definitely made of pure gold",
+            "It is counterfeit",
+            "Color is an initial observation, and identifying the metal requires specialized scientific testing",
+            "It is newly minted"
+          ],
+          "c": 2,
+          "e": "Appearance alone neither determines composition nor proves authenticity; many alloys can look golden."
+        },
+        {
+          "world": "Geology",
+          "q": "What is the difference between mineral ore and an alloy?",
+          "a": [
+            "There is no difference between them",
+            "Ore is a natural rock containing metal, whereas an alloy is a human-made mixture of metals",
+            "An alloy is natural and ore is manufactured",
+            "Ore refers only to gold"
+          ],
+          "c": 1,
+          "e": "Metal is extracted from ore and may then be mixed with another metal to form an alloy with improved properties."
+        },
+        {
+          "world": "Arts",
+          "q": "Why do coin designers choose specific symbols and imagery?",
+          "a": [
+            "Only to fill empty space",
+            "Because symbols carry cultural meanings and express the issuing authority and its values",
+            "To reduce the coin's weight",
+            "Because all coins must look identical"
+          ],
+          "c": 1,
+          "e": "Design is a visual message connected to its cultural and historical context."
+        }
+      ]
+    },
+    "closing": {
+      "title": "You've discovered the worlds of knowledge... Time to discover a new artifact.",
+      "newJourneyBtn": "Start a New Discovery Journey",
+      "backToArtifactBtn": "Back to Artifact Discovery Journey"
+    }
+  },
+  "CultureSection": {
+    "eyebrow": "06 — Immersive Digital Culture",
+    "titlePart1": "Heritage You Can",
+    "titleEmphasized": "See, Hear & Enter.",
+    "virtualMuseum": {
+      "tag": "Virtual Museums",
+      "titlePart1": "Walk the",
+      "titleEmphasized": "halls",
+      "titlePart2": "from anywhere.",
+      "desc": "Dimensional galleries with rotatable artifacts, spatial audio and curator notes.",
+      "stepInside": "Step Inside",
+      "exitGallery": "Exit gallery",
+      "modelTag": "3D prototype · drag to rotate",
+      "obeliskTitle": "Granite Obelisk · Gilded Pyramidion",
+      "obeliskDesc": "Procedural 3D study — scanned museum models will replace it in the full platform."
+    },
+    "videoGallery": {
+      "tag": "Educational Videos",
+      "badge": "Documentaries",
+      "watchNow": "Watch documentary",
+      "closeVideo": "Close video",
+      "nowPlaying": "Now playing"
+    },
+    "podcast": {
+      "tag": "Cultural Audio & Podcast",
+      "episode": "Episode 01",
+      "title": "Voices of the Scarab",
+      "subtitle": "Symbols of rebirth & ancient atmospheres",
+      "desc": "Authentic ancient Egyptian ambient music & historical audio",
+      "play": "Play audio preview",
+      "pause": "Pause audio preview"
+    }
+  },
+  "KemetGame": {
+    "name": "Secrets of Kemet",
+    "subtitle": "The Gate of Time",
+    "nameEn": "SECRETS OF KEMET",
+    "subtitleEn": "THE GATE OF TIME",
+    "fullTitle": "Secrets of Kemet — The Gate of Time",
+    "titleDesc": "Five ancient artifacts have been scattered across the lost temple. Collect them all to awaken the Gate of Time and uncover the secret of the final chamber.",
+    "lostTemple": "The Lost Temple",
+    "lostTempleSub": "THE LOST TEMPLE",
+    "canvasAria": "Game world: The Lost Temple",
+    "loadingTitle": "KEMET",
+    "loadingText": "Awakening the temple… {percent}%",
+    "myCollection": "My Collection",
+    "myCollectionCount": "{count}/5",
+    "myCollectionAria": "My collection: {count} of {total} artifacts",
+    "collectionHeader": "My Collection",
+    "discoveriesCount": "{count} of {total} discoveries",
+    "closeCollection": "Close collection",
+    "notDiscovered": "Not discovered yet",
+    "notDiscoveredHint": "Search the temple… some relics are hidden behind secret walls.",
+    "mute": "Mute audio",
+    "unmute": "Unmute audio",
+    "pause": "Pause game",
+    "resume": "Resume game",
+    "switchLangAria": "Switch to Arabic",
+    "continueJourney": "Continue Journey ({count}/{total})",
+    "newGame": "New Game",
+    "startAdventure": "Start Adventure",
+    "playAgain": "Play Again",
+    "completedBefore": "Completed before in {time}",
+    "controlsTouch": "Use on-screen buttons to move, jump, and interact",
+    "controlsKeyboard": "← → / A D to move · Space / W to jump · Shift to run · E to interact · Esc to pause",
+    "gateSilent": "The Gate Remains Dormant",
+    "gateNeedsAll": "The Gate requires all five artifacts. You are still missing:",
+    "close": "Close",
+    "closeAndContinue": "Close and continue playing",
+    "period": "Period:",
+    "material": "Material:",
+    "didYouKnow": "Did You Know?",
+    "finalTreasureNote": "A symbolic treasure inspired by ancient Egyptian royal pectorals.",
+    "artifactNote": "An illustrative artifact inspired by ancient Egyptian art, not an actual museum piece.",
+    "addToCollection": "Add to My Collection",
+    "completeAdventure": "Complete Adventure",
+    "later": "Later",
+    "echoesOfHistory": "Echoes of History",
+    "echoesOfHistoryEn": "ECHOES OF HISTORY",
+    "skip": "Skip",
+    "touchLeft": "Left",
+    "touchRight": "Right",
+    "touchJump": "Jump",
+    "touchInteract": "Interact",
+    "pausedTitle": "Game Paused",
+    "pausedSoundMuted": "Sound is muted",
+    "pausedSoundOn": "Sound is playing",
+    "confirmReset": "Confirm: Reset progress and restart",
+    "restartLevel": "Restart Level",
+    "autoSavedNotice": "Your progress is saved automatically on this device",
+    "congratulations": "Congratulations, Explorer!",
+    "victoryDesc": "You have awakened the Gate of Time and uncovered the secret of the final chamber in the lost temple.",
+    "earnedTitleLabel": "Earned Title",
+    "earnedTitle": "Guardian of Kemet's Secrets",
+    "statsDiscoveries": "Discoveries",
+    "statsTime": "Time",
+    "statsFalls": "Falls",
+    "viewCollection": "View Collection",
+    "doorMechanism": "An ancient mechanism stirs… the stone door opens",
+    "zones": {
+      "01": "The Temple Entrance",
+      "02": "The Broken Corridor",
+      "03": "The Hidden Chambers",
+      "04": "The Gate of Time"
+    },
+    "prompts": {
+      "leverTouch": "Tap interact button to pull the lever",
+      "leverKey": "Press E to pull the lever",
+      "gateTouch": "Tap interact button to activate the Gate of Time",
+      "gateKey": "Press E to activate the Gate of Time",
+      "doorClosed": "The stone door is sealed — search for a nearby lever",
+      "moveTouch": "Use arrows to move",
+      "moveKey": "Move with ← → or A / D",
+      "jumpTouch": "Tap jump — hold for higher jump",
+      "jumpKey": "Jump with Space or W — hold for higher jump",
+      "runTouch": "Keep holding direction to run",
+      "runKey": "Press Shift or keep moving to run",
+      "amuletHint": "Something is gleaming above… climb the stone steps",
+      "spikesHint": "Beware of bronze spikes",
+      "platformHint": "Ride the moving platform to cross the chasm",
+      "scarabHint": "Cracked walls may conceal secret passages",
+      "flamesHint": "Wait for flames to subside before crossing"
+    },
+    "artifacts": {
+      "amulet": {
+        "name": "Wedjat Eye Amulet",
+        "category": "Protection Amulet",
+        "period": "Old Kingdom through Late Period (c. 2686 – 332 BCE)",
+        "material": "Faience (glazed quartz paste)",
+        "desc": "Wedjat Eye amulets were among the most widely used in ancient Egypt, symbolizing protection, healing, and wholeness. Worn by the living and placed within mummy wrappings to safeguard the deceased.",
+        "fact": "Egyptian faience is not true ceramic, but a paste of crushed quartz that develops its turquoise glazed sheen during firing.",
+        "echo": "The Eye of Protection — Symbol of healing and wholeness"
+      },
+      "vessel": {
+        "name": "Ceremonial Vessel",
+        "category": "Ritual Vessels",
+        "period": "Old Kingdom through New Kingdom",
+        "material": "Calcite (Egyptian Alabaster)",
+        "desc": "Egyptians mastered stone carving since pre-dynastic times. Calcite vessels stored sacred aromatic oils and unguents for ritual and funerary ceremonies.",
+        "fact": "Artisans hollowed out stone vessels using reed drills and abrasive sand, often taking weeks of meticulous work for a single vessel.",
+        "echo": "The Artisan's Hand — Weeks of carving and polish"
+      },
+      "scarab": {
+        "name": "The Scarab",
+        "category": "Symbolic Amulet",
+        "period": "Middle Kingdom (c. 2055 BCE) onward",
+        "material": "Glazed Steatite Stone",
+        "desc": "Associated with Khepri, god of the rising sun and renewal; Egyptians saw the beetle rolling mud as an earthly mirror of the solar disc guided across the heavens.",
+        "fact": "Scarabs also served as royal seals engraved with names and titles, and Pharaoh Amenhotep III issued commemorative scarabs recording historic events.",
+        "echo": "Khepri — The rising sun of every dawn"
+      },
+      "statuette": {
+        "name": "Small Statuette",
+        "category": "Miniature Sculpture",
+        "period": "Inspired by Middle Kingdom Art",
+        "material": "Polychrome Painted Wood",
+        "desc": "Egyptian sculptors crafted statuettes for tomb owners with the left foot forward for stability and vital presence, ensuring eternal life in the underworld.",
+        "fact": "Artists followed a strict grid of squares to govern body proportions, creating astonishing artistic consistency across centuries.",
+        "echo": "The Sculptor's Grid — Timeless proportions across centuries"
+      },
+      "papyrus": {
+        "name": "Papyrus Fragment",
+        "category": "Inscribed Text",
+        "period": "Used since c. 3000 BCE and for millennia thereafter",
+        "material": "Papyrus plant fibers, carbon ink, and red ochre",
+        "desc": "Papyrus sheets were crafted from perpendicular plant strips pressed and dried. Scribes penned administrative, literary, and sacred texts in Hieratic script.",
+        "fact": "Among the oldest known inscribed papyri are the Wadi al-Jarf logs from Khufu's reign, describing stone transport for the Great Pyramid.",
+        "echo": "The Scribe's Reed — Carbon ink upon sacred papyrus"
+      },
+      "guardian": {
+        "name": "Guardian of Kemet's Secrets",
+        "category": "Final Treasure",
+        "period": "Symbolic treasure inspired by Middle and New Kingdom royal pectorals",
+        "material": "Gold inlaid with lapis lazuli, carnelian, and turquoise",
+        "desc": "When the five relics unite, the Gate of Time awakens to reveal its guardian: a winged golden pectoral cradling the sun disc, protecting Kemet's sacred memory.",
+        "fact": "Lapis lazuli was imported to ancient Egypt from the distant Badakhshan mountains in modern Afghanistan across trade routes spanning thousands of miles.",
+        "echo": "Wings of Protection — Kemet's everlasting sun"
+      }
+    },
+    "artifactAdded": "«{name}» added to your collection"
+  }
 }

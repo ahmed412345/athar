@@ -4,26 +4,45 @@ import "./globals.css";
 import { MotionConfig } from "framer-motion";
 
 export const metadata: Metadata = {
-    title: "MuseMap Egypt — Egyptian Museums Digital Hub",
+    title: "Kemet Eye — Digital Heritage",
     description:
-        "Discover Egypt’s museums, artifacts, cultural journeys and intelligent learning through an immersive digital heritage experience.",
-    generator: "v0.app",
+        "A unified digital gateway to Egypt’s museums, artifacts, cultural journeys, and intelligent learning — mapped, connected, and brought to life.",
+    applicationName: "Kemet Eye Digital Heritage",
+    keywords: [
+        "Kemet Eye",
+        "Egypt Digital Heritage",
+        "Egyptian Museums",
+        "Ancient Egypt",
+        "Tutankhamun",
+        "Virtual Museums",
+        "Cultural Journeys",
+    ],
     icons: {
-        icon: [
+        icon: "/logo.png",
+        shortcut: "/logo.png",
+        apple: "/logo.png",
+    },
+    openGraph: {
+        title: "Kemet Eye — Digital Heritage",
+        description:
+            "Egypt’s Ancient Wonders. Reimagined for the Digital Age. Discover museums, artifacts, and interactive heritage journeys.",
+        siteName: "Kemet Eye Digital Heritage",
+        images: [
             {
-                url: "/icon-light-32x32.png",
-                media: "(prefers-color-scheme: light)",
-            },
-            {
-                url: "/icon-dark-32x32.png",
-                media: "(prefers-color-scheme: dark)",
-            },
-            {
-                url: "/icon.svg",
-                type: "image/svg+xml",
+                url: "/logo.png",
+                width: 800,
+                height: 600,
+                alt: "Kemet Eye Logo",
             },
         ],
-        apple: "/apple-icon.png",
+        locale: "en_US",
+        type: "website",
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Kemet Eye — Digital Heritage",
+        description: "Egypt’s Ancient Wonders. Reimagined for the Digital Age.",
+        images: ["/logo.png"],
     },
 };
 
@@ -38,11 +57,9 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html suppressHydrationWarning>
+        <html lang="en" suppressHydrationWarning>
             <body className="antialiased">
-                <MotionConfig reducedMotion="user">
-                    {children}
-                    </MotionConfig>
+                <MotionConfig reducedMotion="user">{children}</MotionConfig>
                 {process.env.NODE_ENV === "production" && <Analytics />}
             </body>
         </html>

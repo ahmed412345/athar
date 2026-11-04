@@ -2725,16 +2725,6 @@ export default function KemetGamePage() {
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <Link
-            href={pathname}
-            locale={nextLocale}
-            replace
-            className="flex cursor-pointer items-center gap-1.5 rounded-full border border-[#C5A06A]/30 bg-[#101412] px-2.5 py-1 text-xs text-[#E8E2D8] transition hover:border-[#C5A06A] hover:text-[#E0BD86]"
-            aria-label={t('switchLangAria')}
-          >
-            <Globe className="size-3.5 text-[#C5A06A]" aria-hidden="true" />
-            <span className="font-semibold">{nextLocale.toUpperCase()}</span>
-          </Link>
           <button
             onClick={toggleMute}
             className="rounded-full p-2 text-[#E0BD86] transition hover:bg-[#C5A06A]/15"

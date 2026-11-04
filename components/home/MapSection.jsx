@@ -1,16 +1,8 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import {
-    MapPin,
-    Clock,
-    Ticket,
-    Users,
-    CalendarDays,
-    Landmark,
-    Layers,
-    Sparkles,
-} from "lucide-react";
+import Image from "next/image";
+import { Landmark, Images } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 import { useLocale, useTranslations } from "next-intl";
 import { C } from "@/lib/colors";
@@ -30,88 +22,36 @@ const toLatLng = (museum) => {
     return [lat ?? 30.0444, lng ?? 31.2336];
 };
 
-const useNumberFormat = (locale) =>
-    useMemo(
-        () => new Intl.NumberFormat(locale === "ar" ? "ar-EG" : "en-US"),
-        [locale],
-    );
-
-/* -------------------------------------------------------------------------- */
-/*                                Small parts                                 */
-/* -------------------------------------------------------------------------- */
-
-function InfoRow({ icon: Icon, label, value, C }) {
-    if (value === undefined || value === null || value === "") return null;
-    return (
-        <div
-            className="flex items-start gap-3 rounded-xl p-3"
-            style={{
-                backgroundColor: `${C.black}40`,
-                border: `1px solid ${C.gold}15`,
-            }}
-        >
-            <Icon
-                className="w-4 h-4 mt-0.5 shrink-0"
-                style={{ color: C.turquoise }}
-            />
-            <div className="flex flex-col gap-0.5 min-w-0">
-                <span className="text-[11px]" style={{ color: C.gray }}>
-                    {label}
-                </span>
-                <span
-                    className="text-sm font-semibold wrap-break-word"
-                    style={{ color: C.champagne }}
-                >
-                    {value}
-                </span>
-            </div>
-        </div>
-    );
-}
-
-function SectionLabel({ icon: Icon, children, C }) {
-    return (
-        <div
-            className="flex items-center gap-2 text-sm font-bold"
-            style={{ color: C.champagne }}
-        >
-            <Icon className="w-4 h-4" style={{ color: C.turquoise }} />
-            {children}
-        </div>
-    );
-}
-
 /* -------------------------------------------------------------------------- */
 /*                               Museum details                               */
 /* -------------------------------------------------------------------------- */
 
 export function MuseumCard({ museum }) {
     const locale = useLocale();
-    const tr = useTranslations("MapSection");
-    const nf = useNumberFormat(locale);
+    const [activeImgIndex, setActiveImgIndex] = useState(0);
+
+    // إعادة تعيين الصورة الأولى عند تغيير المتحف المحدد
+    useEffect(() => {
+        setActiveImgIndex(0);
+    }, [museum?._id]);
 
     if (!museum) return null;
 
     const content = getLocalized(museum, locale);
-    const image = museum.pics?.[0];
-    const price = museum.ticketsPrice;
-    const hasPrice =
-        price && (price.egyptian !== undefined || price.else !== undefined);
-
-    const money = (n) =>
-        n === undefined || n === null
-            ? null
-            : `${nf.format(n)} ${tr("currency")}`;
+    const pics = museum.pics ?? [];
+    const currentImage = pics[activeImgIndex] ?? pics[0];
 
     return (
         <div className="relative w-full lg:w-96 shrink-0 overflow-hidden p-5 shadow-2xl backdrop-blur-md flex flex-col gap-5 max-h-150 overflow-y-auto custom-sidebar-scroll">
-            {/* Image */}
+            {/* Main Image */}
             <div className="relative w-full h-64 rounded-2xl overflow-hidden group shrink-0">
-                {image ? (
-                    <img
-                        src={image}
+                {currentImage ? (
+                    <Image
+                        src={currentImage}
                         alt={content.name || "Museum"}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 384px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                 ) : (
                     <div
@@ -124,10 +64,13 @@ export function MuseumCard({ museum }) {
                         />
                     </div>
                 )}
-                <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
+
+                <div className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
+
+                {/* Museum Type Badge */}
                 {content.type && (
                     <span
-                        className="absolute top-4 start-4 px-3 py-1 text-xs font-bold tracking-wider rounded-full backdrop-blur-md"
+                        className="absolute top-4 start-4 px-3 py-1 text-xs font-bold tracking-wider rounded-full backdrop-blur-md z-10"
                         style={{
                             backgroundColor: `${C.charcoal}99`,
                             color: C.champagne,
@@ -137,20 +80,59 @@ export function MuseumCard({ museum }) {
                         {content.type}
                     </span>
                 )}
+
+                {/* Photos Counter Badge */}
+                {pics.length > 1 && (
+                    <span
+                        className="absolute bottom-3 end-3 px-2.5 py-1 text-[11px] font-medium rounded-full backdrop-blur-md flex items-center gap-1.5 z-10"
+                        style={{
+                            backgroundColor: `${C.black}80`,
+                            color: C.champagne,
+                            border: `1px solid ${C.gold}30`,
+                        }}
+                    >
+                        <Images
+                            className="w-3.5 h-3.5"
+                            style={{ color: C.turquoise }}
+                        />
+                        {activeImgIndex + 1} / {pics.length}
+                    </span>
+                )}
             </div>
 
-            {/* Title + about */}
-            <div className="flex flex-col gap-2.5">
-                {content.owner && (
-                    <div
-                        className="flex items-center gap-1.5 text-xs font-medium"
-                        style={{ color: C.turquoise }}
-                    >
-                        <MapPin className="w-4 h-4" />
-                        <span>{content.owner}</span>
-                    </div>
-                )}
+            {/* Image Thumbnails (تظهر في حال وجود أكثر من صورة في pics) */}
+            {pics.length > 1 && (
+                <div className="flex items-center gap-2 overflow-x-auto pb-1 shrink-0">
+                    {pics.map((pic, idx) => {
+                        const isSelected = idx === activeImgIndex;
+                        return (
+                            <button
+                                key={idx}
+                                type="button"
+                                onClick={() => setActiveImgIndex(idx)}
+                                className="relative w-16 h-12 rounded-lg overflow-hidden shrink-0 cursor-pointer transition-all duration-200"
+                                style={{
+                                    border: isSelected
+                                        ? `2px solid ${C.turquoise}`
+                                        : `1px solid ${C.gold}25`,
+                                    opacity: isSelected ? 1 : 0.6,
+                                }}
+                            >
+                                <Image
+                                    src={pic}
+                                    alt={`${content.name || "Museum"} - ${idx + 1}`}
+                                    fill
+                                    sizes="64px"
+                                    className="object-cover"
+                                />
+                            </button>
+                        );
+                    })}
+                </div>
+            )}
 
+            {/* Title + About */}
+            <div className="flex flex-col gap-3">
                 <h3
                     className="text-2xl font-bold tracking-tight leading-snug"
                     style={{ color: C.champagne }}
@@ -163,169 +145,26 @@ export function MuseumCard({ museum }) {
                     style={{ backgroundColor: `${C.gold}15` }}
                 />
 
-                <p
-                    className="text-sm leading-relaxed"
-                    style={{ color: C.gray }}
-                >
-                    {content.about}
-                </p>
+                {content.about && (
+                    <p
+                        className="text-sm leading-relaxed"
+                        style={{ color: C.gray }}
+                    >
+                        {content.about}
+                    </p>
+                )}
             </div>
-
-            {/* Quick info */}
-            <div className="grid grid-cols-2 gap-2.5">
-                <InfoRow
-                    icon={Clock}
-                    label={tr("opens")}
-                    value={museum.workTime?.open?.time}
-                    C={C}
-                />
-                <InfoRow
-                    icon={Clock}
-                    label={tr("closes")}
-                    value={museum.workTime?.close?.time}
-                    C={C}
-                />
-                <InfoRow
-                    icon={CalendarDays}
-                    label={tr("openingDate")}
-                    value={museum.openingDate}
-                    C={C}
-                />
-                <InfoRow
-                    icon={Users}
-                    label={tr("capacity")}
-                    value={museum.capacity ? nf.format(museum.capacity) : null}
-                    C={C}
-                />
-            </div>
-
-            {/* Tickets */}
-            {hasPrice && (
-                <div className="flex flex-col gap-2.5">
-                    <SectionLabel C={C} icon={Ticket}>
-                        {tr("tickets")}
-                    </SectionLabel>
-                    <div className="grid grid-cols-2 gap-2.5">
-                        <InfoRow
-                            icon={Ticket}
-                            label={tr("egyptians")}
-                            value={money(price.egyptian)}
-                            C={C}
-                        />
-                        <InfoRow
-                            icon={Ticket}
-                            label={tr("foreigners")}
-                            value={money(price.else)}
-                            C={C}
-                        />
-                    </div>
-                </div>
-            )}
-
-            {/* Collections */}
-            {content.collectionData?.length > 0 && (
-                <div className="flex flex-col gap-2.5">
-                    <SectionLabel C={C} icon={Layers}>
-                        {tr("collections")}
-                    </SectionLabel>
-                    <div className="flex flex-col gap-2">
-                        {content.collectionData.map((col, i) => (
-                            <details
-                                key={i}
-                                className="group rounded-xl p-3 open:bg-white/2"
-                                style={{
-                                    border: `1px solid ${C.gold}15`,
-                                    backgroundColor: `${C.black}30`,
-                                }}
-                            >
-                                <summary
-                                    className="cursor-pointer list-none flex items-center justify-between gap-2 text-sm font-semibold"
-                                    style={{ color: C.champagne }}
-                                >
-                                    <span>{col.name}</span>
-                                    <span
-                                        className="transition-transform group-open:rotate-180 text-xs"
-                                        style={{ color: C.turquoise }}
-                                    >
-                                        ▾
-                                    </span>
-                                </summary>
-                                {col.description && (
-                                    <p
-                                        className="mt-2 text-xs leading-relaxed"
-                                        style={{ color: C.gray }}
-                                    >
-                                        {col.description}
-                                    </p>
-                                )}
-                                {col.subCollection?.length > 0 && (
-                                    <ul className="mt-2 flex flex-wrap gap-1.5">
-                                        {col.subCollection.map((sub, j) => (
-                                            <li
-                                                key={j}
-                                                className="px-2 py-0.5 text-[11px] rounded-full"
-                                                style={{
-                                                    color: C.turquoise,
-                                                    border: `1px solid ${C.turquoise}40`,
-                                                }}
-                                            >
-                                                {sub}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                )}
-                            </details>
-                        ))}
-                    </div>
-                </div>
-            )}
-
-            {/* Events */}
-            {content.eventsAndExhibitions?.length > 0 && (
-                <div className="flex flex-col gap-2.5">
-                    <SectionLabel C={C} icon={Sparkles}>
-                        {tr("events")}
-                    </SectionLabel>
-                    <div className="flex flex-col gap-2">
-                        {content.eventsAndExhibitions.map((ev, i) => (
-                            <div
-                                key={i}
-                                className="ps-3 py-1"
-                                style={{
-                                    borderInlineStart: `2px solid ${C.turquoise}`,
-                                }}
-                            >
-                                <p
-                                    className="text-sm font-semibold"
-                                    style={{ color: C.champagne }}
-                                >
-                                    {ev.title}
-                                </p>
-                                {ev.description && (
-                                    <p
-                                        className="text-xs leading-relaxed"
-                                        style={{ color: C.gray }}
-                                    >
-                                        {ev.description}
-                                    </p>
-                                )}
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            )}
         </div>
     );
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                    Map                                     */
+/*                                     Map                                    */
 /* -------------------------------------------------------------------------- */
 
 function LeafletMapContent({ museums, selectedIndex, onSelect }) {
     const [leafletModules, setLeafletModules] = useState(null);
     const mapRef = useRef(null);
-    
 
     useEffect(() => {
         Promise.all([import("react-leaflet"), import("leaflet")]).then(
@@ -499,8 +338,6 @@ function MuseumSidebar({ museums, selectedIndex, onSelect }) {
 /*                                   Section                                  */
 /* -------------------------------------------------------------------------- */
 
-// الـ state بيجي من الـ parent: selectedId = _id بتاع المتحف المحدد، و setSelectedId لتغييره.
-// لو الـ selectedId مش موجود في القائمة (أو null) بنعرض أول متحف.
 export function MapSection({
     SectionTitle,
     museums = [],

@@ -43,6 +43,7 @@ export default async function Page() {
             museums={museums}
             artifacts={artifacts}
             homeTrip={homeTrip}
+            
         />
     );
 }

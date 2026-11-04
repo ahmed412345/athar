@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ArrowLeft, Search } from "lucide-react";
+import { useMemo, useState, useTransition } from "react";
+import { ArrowLeft, Loader2, Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -16,8 +16,10 @@ export default function TripsPage() {
     const cities = tr.raw("cities") as City[];
 
     const router = useRouter();
-
     const [query, setQuery] = useState("");
+
+    // 1. إضافة useTransition لإظهار حالة تحميل فورية عند الضغط على زر البحث
+    const [isPending, startTransition] = useTransition();
 
     const filteredCities = useMemo(() => {
         const q = query.trim().toLowerCase();
@@ -29,9 +31,11 @@ export default function TripsPage() {
     const handleSearchSubmit = (e: React.FormEvent) => {
         e.preventDefault();
 
-        router.push(
-            `/${locale}/trips/search?text=${encodeURIComponent(query)}`,
-        );
+        startTransition(() => {
+            router.push(
+                `/${locale}/trips/search?text=${encodeURIComponent(query.trim())}`,
+            );
+        });
     };
 
     return (
@@ -78,10 +82,15 @@ export default function TripsPage() {
 
                             <button
                                 type="submit"
+                                disabled={isPending}
                                 aria-label={tr("explore")}
-                                className="flex size-12 shrink-0 items-center justify-center self-end rounded-full bg-[#C5A06A] text-[#050707] transition hover:bg-[#E0BD86] sm:self-auto cursor-pointer"
+                                className="flex size-12 shrink-0 items-center justify-center self-end rounded-full bg-[#C5A06A] text-[#050707] transition hover:bg-[#E0BD86] disabled:opacity-70 sm:self-auto cursor-pointer"
                             >
-                                <Search className="size-5" />
+                                {isPending ? (
+                                    <Loader2 className="size-5 animate-spin" />
+                                ) : (
+                                    <Search className="size-5" />
+                                )}
                             </button>
                         </form>
 
@@ -106,17 +115,11 @@ export default function TripsPage() {
                     <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
                         {filteredCities.map(({ name, image }) => {
                             return (
-                                <button
+                                /* 2. استبدال button بـ Link لتفعيل التحميل المسبق السريع */
+                                <Link
                                     key={name}
-                                    type="button"
-                                    onClick={() =>
-                                        router.push(
-                                            `/${locale}/trips/search?text=${encodeURIComponent(
-                                                name,
-                                            )}`,
-                                        )
-                                    }
-                                    className="group relative min-h-40 overflow-hidden rounded-xl border border-white/10 bg-[#101412]/80 text-start transition hover:-translate-y-1 hover:border-[#C5A06A]/70 sm:min-h-44 cursor-pointer"
+                                    href={`/${locale}/trips/search?text=${encodeURIComponent(name)}`}
+                                    className="group relative block min-h-40 overflow-hidden rounded-xl border border-white/10 bg-[#101412]/80 text-start transition hover:-translate-y-1 hover:border-[#C5A06A]/70 sm:min-h-44"
                                 >
                                     <div
                                         className="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105"
@@ -134,7 +137,7 @@ export default function TripsPage() {
                                             <ArrowLeft className="size-4" />
                                         </span>
                                     </div>
-                                </button>
+                                </Link>
                             );
                         })}
                     </div>

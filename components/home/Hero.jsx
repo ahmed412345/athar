@@ -62,32 +62,13 @@ const PINS = [
 function HeroSearch({ placeholder }) {
     const [q, setQ] = useState("");
     const router = useRouter();
-    const timeoutRef = useRef(null);
     const local = useLocale();
-
-    // تنظيف التايمر عند مغادرة المكون (Unmount)
-    useEffect(() => {
-        return () => {
-            if (timeoutRef.current) {
-                clearTimeout(timeoutRef.current);
-            }
-        };
-    }, []);
 
     const handleSearch = () => {
         const trimmedTerm = q.trim();
-
-        // إلغاء أي تايمر سابق لو وُجد
-        if (timeoutRef.current) {
-            clearTimeout(timeoutRef.current);
-        }
-
-        // الانتظار لمدة نصف ثانية ثم الانتقال باستخدام router.push
-        timeoutRef.current = setTimeout(() => {
-            router.push(
-                `${local}/artifacts?text=${encodeURIComponent(trimmedTerm)}`,
-            );
-        }, 500);
+        router.push(
+            `/${local}/artifacts?text=${encodeURIComponent(trimmedTerm)}`,
+        );
     };
 
     const onKeyDown = (e) => {
@@ -143,7 +124,6 @@ function HeroSearch({ placeholder }) {
         </div>
     );
 }
-
 /* ---------------- Hero ---------------- */
 
 function project([lon, lat], w = 300, h = 290) {
@@ -592,9 +572,7 @@ export function Hero({ LazyCanvas, GoldButton }) {
                         transition={{ duration: 0.5, delay: 0.3, ease: EASE }}
                         className="relative z-20 mt-9"
                     >
-                        <HeroSearch
-                            placeholder={t("search")}
-                        />
+                        <HeroSearch placeholder={t("search")} />
                     </motion.div>
                     <motion.div
                         initial={{ opacity: 0, y: 10 }}

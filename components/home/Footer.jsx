@@ -1,13 +1,16 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { ExternalLink } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { C } from "@/lib/colors";
-import { BrandMark } from "./BrandMark";
+import { CREDIT } from "@/lib/credits";
 import Logo from "./logo";
 
 export function Footer() {
     const navItems = useTranslations().raw("Nav");
+    const locale = useLocale();
+    const lang = locale === "ar" ? "ar" : "en";
 
     return (
         <footer
@@ -28,6 +31,7 @@ export function Footer() {
                     strokeWidth="1"
                 />
             </svg>
+
             <div className="mx-auto flex max-w-360 flex-col gap-10 px-5 py-14 md:flex-row md:items-center md:justify-between md:px-10">
                 <Logo />
                 <nav aria-label="Footer">
@@ -47,13 +51,25 @@ export function Footer() {
                     </ul>
                 </nav>
             </div>
+
             <div
-                className="mx-auto flex max-w-360 flex-col gap-2 border-t px-5 py-6 text-[11px] md:flex-row md:justify-between md:px-10"
+                className="mx-auto flex max-w-360 flex-col gap-3 border-t px-5 py-6 text-[11px] md:flex-row md:items-center md:justify-between md:px-10"
                 style={{ borderColor: `${C.bronze}33`, color: C.gray }}
             >
                 <p>
                     © 2026 MuseMap Egypt · University graduation project
                     prototype
+                </p>
+
+                <p className="flex flex-wrap items-center gap-1.5">
+                    <span>{CREDIT.label[lang]}</span>
+                    <Link
+                        href={CREDIT.aboutHref}
+                        className="group inline-flex items-center gap-1 font-medium transition-colors duration-300 hover:text-[#E0BD86]"
+                        style={{ color: C.gold }}
+                    >
+                        {CREDIT.name[lang]}
+                    </Link>
                 </p>
             </div>
         </footer>

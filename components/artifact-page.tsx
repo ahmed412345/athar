@@ -424,14 +424,14 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
             {/* ---------------- Lightbox ---------------- */}
             {lightbox && (
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-6"
+                    className="fixed inset-0 z-1006 flex items-center justify-center bg-black/80 p-4 sm:p-6"
                     role="dialog"
                     aria-modal="true"
                     onClick={() => setLightbox(false)}
                 >
                     <button
                         onClick={() => setLightbox(false)}
-                        className="absolute inset-e-4 top-4 rounded-full border border-[#8a6e47] p-3 text-[#ead7bb] sm:inset-e-6 sm:top-6"
+                        className="absolute inset-e-4 cursor-pointer top-4 rounded-full border border-[#8a6e47] p-3 text-[#ead7bb] sm:inset-e-6 sm:top-6"
                         aria-label={tr("closeImage")}
                     >
                         <X />

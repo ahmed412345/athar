@@ -35,6 +35,7 @@ import {
 import "leaflet/dist/leaflet.css";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { Footer } from "./home/Footer";
 
 const displayFont = Amiri({
     subsets: ["arabic", "latin"],
@@ -1898,13 +1899,7 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
                 </section>
             </main>
 
-            <footer className="border-t border-[#705337]/30 py-8">
-                <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 text-xs text-[#AAA9A3] lg:px-10">
-                    <span className="flex items-center gap-3">
-                        <Logo /> MuseMap Egypt
-                    </span>
-                </div>
-            </footer>
+            <Footer />
         </div>
     );
 }

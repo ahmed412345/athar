@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
     motion,
+    useInView,
     useMotionValue,
     useScroll,
     useSpring,
@@ -12,12 +13,93 @@ import { useRouter } from "next/navigation";
 
 import { C } from "@/lib/colors";
 
-import { useFrame } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-import { ArrowRight, ArrowUpRight, MapPin, Search } from "lucide-react";
+import {
+    ArrowRight,
+    ArrowUpRight,
+    ExternalLink,
+    MapPin,
+    Search,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
+
+function GoldButton({
+    children,
+    href,
+    onClick,
+    variant = "solid",
+    className = "",
+}) {
+    const Comp = href ? "a" : "button";
+    const solid = variant === "solid";
+    return (
+        <Comp
+            href={href}
+            onClick={onClick}
+            type={href ? undefined : "button"}
+            className={`group inline-flex cursor-pointer items-center justify-center gap-3 rounded-full px-6 py-3.5 text-sm font-medium tracking-wide transition-all duration-500 hover:shadow-[0_10px_40px_-10px_rgba(224,189,134,0.6)] focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}
+            style={
+                solid
+                    ? {
+                          background: `linear-gradient(135deg, ${C.champagne}, ${C.gold} 55%, #9c7a48)`,
+                          color: C.black,
+                          outlineColor: C.champagne,
+                      }
+                    : {
+                          border: `1px solid ${C.gold}88`,
+                          color: C.ivory,
+                          outlineColor: C.champagne,
+                      }
+            }
+        >
+            {children}
+            <ArrowRight
+                className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                aria-hidden="true"
+            />
+        </Comp>
+    );
+}
+
+function LazyCanvas({
+    children,
+    className = "",
+    camera = { position: [0, 0, 6], fov: 40 },
+    label,
+}) {
+    const wrap = useRef(null);
+    const inView = useInView(wrap, { margin: "200px" });
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => {
+        if (inView) setMounted(true);
+    }, [inView]);
+    return (
+        <div
+            ref={wrap}
+            className={className}
+            role={label ? "img" : undefined}
+            aria-label={label}
+        >
+            {mounted && (
+                <Canvas
+                    dpr={[1, 1.6]}
+                    camera={camera}
+                    gl={{
+                        antialias: true,
+                        alpha: true,
+                        powerPreference: "high-performance",
+                    }}
+                    frameloop={inView ? "always" : "never"}
+                >
+                    {children}
+                </Canvas>
+            )}
+        </div>
+    );
+}
 
 const EASE = [0.22, 1, 0.36, 1];
 const EGYPT_OUTLINE = [
@@ -415,7 +497,7 @@ function Words({ list, start = 0, gold = [], reduce }) {
     ));
 }
 
-export function Hero({ LazyCanvas, GoldButton }) {
+export function Hero() {
     const t = useTranslations("Hero");
     const th = useTranslations("Header");
     const locale = useLocale();
@@ -529,6 +611,7 @@ export function Hero({ LazyCanvas, GoldButton }) {
                             ))}
                         </p>
                     </motion.div>
+
                     <h1
                         id="hero-title"
                         className="mm-serif mt-7 text-[2.9rem] font-normal leading-[0.98] sm:text-6xl xl:text-[5.4rem]"

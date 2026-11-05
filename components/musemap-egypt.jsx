@@ -1388,11 +1388,7 @@ export default function MuseMapEgypt({ museums, artifacts, homeTrip }) {
             </a>
 
             <main>
-                <Hero
-                    lang={lang}
-                    LazyCanvas={LazyCanvas}
-                    GoldButton={GoldButton}
-                />
+                <Hero />
                 <MapSection
                     SectionTitle={SectionTitle}
                     museums={museums}

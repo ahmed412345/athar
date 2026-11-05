@@ -67,10 +67,10 @@ export function MuseumCard({ museum }) {
     };
 
     return (
-        <div className="relative w-full lg:w-96 shrink-0 overflow-hidden p-5 shadow-2xl backdrop-blur-md flex flex-col gap-5 max-h-150 overflow-y-auto custom-sidebar-scroll">
+        <div className="relative w-full lg:w-96 shrink-0 p-5 shadow-2xl backdrop-blur-md flex flex-col gap-5">
             {/* Main Image */}
             <div
-                className="relative w-full min-h-64 rounded-2xl  group shrink-0"
+                className="relative w-full h-64 rounded-2xl overflow-hidden group shrink-0"
                 style={{ backgroundColor: `${C.black}60` }}
             >
                 {currentImage ? (
@@ -144,7 +144,7 @@ export function MuseumCard({ museum }) {
 
             {/* Image Thumbnails */}
             {pics.length > 1 && (
-                <div className="flex items-center gap-2 overflow-x-auto pb-1 shrink-0">
+                <div className="flex items-center gap-2 flex-wrap shrink-0">
                     {pics.map((pic, idx) => {
                         const isSelected = idx === activeImgIndex;
                         const isThumbLoaded = !!loadedThumbs[idx];
@@ -163,7 +163,6 @@ export function MuseumCard({ museum }) {
                                     opacity: isSelected ? 1 : 0.6,
                                 }}
                             >
-                                {/* مؤشر التحميل على الـ Thumbnail (يظهر لو المصغرة نفسها لم تحمل بعد، أو لو هي المختارة والصورة الكبيرة قيد التحميل) */}
                                 {(!isThumbLoaded ||
                                     (isSelected && mainLoading)) && (
                                     <div className="absolute inset-0 flex items-center justify-center z-10 bg-black/50">

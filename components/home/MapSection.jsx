@@ -8,7 +8,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { C } from "@/lib/colors";
 
 /* -------------------------------------------------------------------------- */
-/*                                   Helpers                                  */
+/*                                   Helpers                                  */
 /* -------------------------------------------------------------------------- */
 
 // يرجّع بيانات اللغة الحالية بناءً على الـ locale القادم من next-intl
@@ -18,23 +18,12 @@ const getLocalized = (museum, locale) => {
 
 // في الداتابيز: [longitude, latitude] — و Leaflet عاوز [latitude, longitude]
 const toLatLng = (museum) => {
-    const raw =
-        museum?.locationOnMap?.coordinates ??
-        museum?.locationOnMap ??
-        museum?.coordinates ??
-        [];
-
-    const lng = Number(raw[0]);
-    const lat = Number(raw[1]);
-
-    const validLat = !Number.isNaN(lat) && lat !== 0 ? lat : 30.0444;
-    const validLng = !Number.isNaN(lng) && lng !== 0 ? lng : 31.2336;
-
-    return [validLat, validLng];
+    const [lng, lat] = museum?.locationOnMap ?? [];
+    return [lat ?? 30.0444, lng ?? 31.2336];
 };
 
 /* -------------------------------------------------------------------------- */
-/*                               Museum details                               */
+/*                               Museum details                               */
 /* -------------------------------------------------------------------------- */
 
 export function MuseumCard({ museum }) {
@@ -219,31 +208,29 @@ export function MuseumCard({ museum }) {
     );
 }
 /* -------------------------------------------------------------------------- */
-/*                                     Map                                    */
+/*                                     Map                                    */
 /* -------------------------------------------------------------------------- */
 
 function LeafletMapContent({ museums, selectedIndex, onSelect }) {
     const [leafletModules, setLeafletModules] = useState(null);
+    const mapRef = useRef(null);
 
     useEffect(() => {
-        let isMounted = true;
         Promise.all([import("react-leaflet"), import("leaflet")]).then(
             ([reactLeafletMod, L]) => {
-                if (isMounted) {
-                    setLeafletModules({
-                        ...reactLeafletMod,
-                        L: L.default ?? L,
-                    });
-                }
+                setLeafletModules({ ...reactLeafletMod, L: L.default ?? L });
             },
         );
-        return () => {
-            isMounted = false;
-        };
     }, []);
 
     const selectedMuseum = museums[selectedIndex] ?? museums[0];
     const selectedPosition = selectedMuseum ? toLatLng(selectedMuseum) : null;
+
+    useEffect(() => {
+        if (mapRef.current && selectedPosition) {
+            mapRef.current.flyTo(selectedPosition, 13, { duration: 1.2 });
+        }
+    }, [selectedPosition?.[0], selectedPosition?.[1]]);
 
     const icons = useMemo(() => {
         if (!leafletModules) return null;
@@ -252,13 +239,13 @@ function LeafletMapContent({ museums, selectedIndex, onSelect }) {
             L.divIcon({
                 className: "custom-marker",
                 html: `<div style="
-                    width:${size}px;height:${size}px;
-                    background-color:${color};
-                    border:3px solid white;
-                    border-radius:50%;
-                    box-shadow:0 0 ${glow}px ${color};
-                    transition:all .3s;
-                "></div>`,
+                    width:${size}px;height:${size}px;
+                    background-color:${color};
+                    border:3px solid white;
+                    border-radius:50%;
+                    box-shadow:0 0 ${glow}px ${color};
+                    transition:all .3s;
+                "></div>`,
                 iconSize: [size, size],
                 iconAnchor: [size / 2, size / 2],
             });
@@ -276,58 +263,43 @@ function LeafletMapContent({ museums, selectedIndex, onSelect }) {
 
     if (!selectedPosition) return null;
 
-    const { MapContainer, TileLayer, Marker, useMap } = leafletModules;
-
-    // مكون فرعي للتحكم في حركة الخريطة عند تغير الـ State من الخارج أو الداخل
-    function MapController({ position }) {
-        const map = useMap();
-        const isFirstRender = useRef(true);
-
-        useEffect(() => {
-            if (!position) return;
-            // في أول تحميل نترك الـ zoom العام حتى يرى المستخدم كل النقاط
-            if (isFirstRender.current) {
-                isFirstRender.current = false;
-                return;
-            }
-            map.flyTo(position, 13, { animate: true, duration: 1.2 });
-        }, [map, position?.[0], position?.[1]]);
-
-        return null;
-    }
+    const { MapContainer, TileLayer, Marker } = leafletModules;
 
     return (
         <div className="relative flex-1 min-w-0 overflow-hidden p-2 shadow-sm shadow-neutral-950/20">
+                       {" "}
             <MapContainer
+                ref={mapRef}
                 center={selectedPosition}
-                zoom={6} // تقريب مبدئي يوضح كل النقاط على خريطة مصر
+                zoom={11}
                 scrollWheelZoom={true}
                 attributionControl={false}
                 className="w-full h-96 md:h-150 rounded-2xl overflow-hidden z-10"
             >
+                               {" "}
                 <TileLayer
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 />
-
-                {/* تحريك الخريطة تلقائياً عند تغير المتحف المختار */}
-                <MapController position={selectedPosition} />
-
-                {museums.map((museum, index) => {
-                    const isSelected = index === selectedIndex;
-                    return (
-                        <Marker
-                            key={`${museum._id ?? index}-${isSelected ? "active" : "normal"}`}
-                            position={toLatLng(museum)}
-                            icon={isSelected ? icons.active : icons.normal}
-                            zIndexOffset={isSelected ? 1000 : 0}
-                            eventHandlers={{
-                                click: () => onSelect?.(index),
-                            }}
-                        />
-                    );
-                })}
+                               {" "}
+                {museums.map((museum, index) => (
+                    <Marker
+                        key={museum._id ?? index}
+                        position={toLatLng(museum)}
+                        icon={
+                            index === selectedIndex
+                                ? icons.active
+                                : icons.normal
+                        }
+                        zIndexOffset={index === selectedIndex ? 1000 : 0}
+                        eventHandlers={{
+                            click: () => onSelect(index),
+                        }}
+                    />
+                ))}
+                           {" "}
             </MapContainer>
+                   {" "}
         </div>
     );
 }
@@ -337,7 +309,7 @@ export function LeafletMap(props) {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                   Sidebar                                  */
+/*                                   Sidebar                                  */
 /* -------------------------------------------------------------------------- */
 
 function MuseumSidebar({ museums, selectedIndex, onSelect }) {
@@ -346,14 +318,17 @@ function MuseumSidebar({ museums, selectedIndex, onSelect }) {
 
     return (
         <aside className="w-full lg:w-80 shrink-0 rounded-3xl p-5 shadow-2xl flex flex-col gap-4 max-h-175">
+                       {" "}
             <div
                 className="flex items-center justify-between pb-3 border-b"
                 style={{ borderColor: `${C.gold}20` }}
             >
+                               {" "}
                 <h2
                     className="font-bold text-base flex items-center gap-2.5"
                     style={{ color: C.champagne }}
                 >
+                                       {" "}
                     <span
                         className="w-2.5 h-2.5 rounded-full inline-block"
                         style={{
@@ -361,15 +336,19 @@ function MuseumSidebar({ museums, selectedIndex, onSelect }) {
                             boxShadow: `0 0 10px ${C.turquoise}`,
                         }}
                     />
-                    {tr("museumsList")}
+                                        {tr("museumsList")}               {" "}
                 </h2>
+                               {" "}
                 <span className="text-xs" style={{ color: C.gray }}>
-                    {museums.length}
+                                        {museums.length}               {" "}
                 </span>
+                           {" "}
             </div>
-
+                       {" "}
             <div className="custom-sidebar-scroll flex-1 overflow-y-auto">
+                               {" "}
                 <div className="p-1 space-y-2">
+                                       {" "}
                     {museums.map((museum, index) => {
                         const active = selectedIndex === index;
                         const content = getLocalized(museum, locale);
@@ -388,36 +367,49 @@ function MuseumSidebar({ museums, selectedIndex, onSelect }) {
                                     color: active ? C.champagne : C.ivory,
                                 }}
                             >
+                                                               {" "}
                                 {active && (
                                     <span
                                         className="absolute start-0 top-0 bottom-0 w-1.5"
                                         style={{ backgroundColor: C.turquoise }}
                                     />
                                 )}
+                                                               {" "}
                                 <div className="flex flex-col gap-1 ps-1.5">
+                                                                       {" "}
                                     <span className="font-bold text-sm tracking-wide group-hover:text-amber-200 transition-colors">
-                                        {content.name}
+                                                                               {" "}
+                                        {content.name}                         
+                                                 {" "}
                                     </span>
+                                                                       {" "}
                                     {content.type && (
                                         <span
                                             className="text-[11px]"
                                             style={{ color: C.gray }}
                                         >
-                                            {content.type}
+                                                                               
+                                                    {content.type}             
+                                                                     {" "}
                                         </span>
                                     )}
+                                                                   {" "}
                                 </div>
+                                                           {" "}
                             </button>
                         );
                     })}
+                                   {" "}
                 </div>
+                           {" "}
             </div>
+                   {" "}
         </aside>
     );
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                   Section                                  */
+/*                                   Section                                  */
 /* -------------------------------------------------------------------------- */
 
 export function MapSection({
@@ -431,17 +423,12 @@ export function MapSection({
 
     const dir = locale === "ar" ? "rtl" : "ltr";
 
-    // تحويل الطرفين لنص لضمان تطابق الـ ID مهما كان نوعه
-    const foundIndex = museums.findIndex(
-        (m) => String(m._id ?? m.id) === String(selectedId),
+    const selectedIndex = Math.max(
+        0,
+        museums.findIndex((m) => m._id === selectedId),
     );
-    const selectedIndex = foundIndex !== -1 ? foundIndex : 0;
-
     const selectedMuseum = museums[selectedIndex];
-    const selectMuseum = (index) => {
-        const targetId = museums[index]?._id ?? museums[index]?.id;
-        setSelectedId?.(targetId);
-    }; // <--- القوس ده كان ناقص عندك
+    const selectMuseum = (index) => setSelectedId(museums[index]?._id);
 
     return (
         <section
@@ -450,6 +437,7 @@ export function MapSection({
             className="relative scroll-mt-20 "
             aria-labelledby="map-title"
         >
+                       {" "}
             <div
                 className="pointer-events-none absolute inset-0 -z-10"
                 style={{
@@ -458,8 +446,11 @@ export function MapSection({
                 }}
                 aria-hidden="true"
             />
+                       {" "}
             <div className="mx-auto max-w-360 px-5 md:px-10">
+                               {" "}
                 <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end mb-10">
+                                       {" "}
                     <SectionTitle
                         id="map-title"
                         eyebrow={tr("eyebrow")}
@@ -467,14 +458,16 @@ export function MapSection({
                         gold={tr("gold")}
                         lead={tr("lead")}
                     />
+                                   {" "}
                 </div>
-
+                               {" "}
                 {museums.length === 0 ? (
                     <p
                         className="text-center py-20 text-sm"
                         style={{ color: C.gray }}
                     >
-                        {tr("noMuseums")}
+                                                {tr("noMuseums")}               
+                           {" "}
                     </p>
                 ) : (
                     <div
@@ -484,22 +477,26 @@ export function MapSection({
                             borderColor: `${C.gold}22`,
                         }}
                     >
+                                               {" "}
                         <MuseumSidebar
                             museums={museums}
                             selectedIndex={selectedIndex}
                             onSelect={selectMuseum}
                         />
-
+                                               {" "}
                         <LeafletMap
                             museums={museums}
                             selectedIndex={selectedIndex}
                             onSelect={selectMuseum}
                         />
-
-                        <MuseumCard museum={selectedMuseum} />
+                                               {" "}
+                        <MuseumCard museum={selectedMuseum} />                 
+                         {" "}
                     </div>
                 )}
+                           {" "}
             </div>
+                   {" "}
         </section>
     );
 }

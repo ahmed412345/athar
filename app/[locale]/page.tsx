@@ -10,8 +10,8 @@ export default async function Page() {
 
         // تنفيذ الـ fetch للطلبين معاً في نفس الوقت لتحقيق أقصى سرعة أداء
         const [res, res2] = await Promise.all([
-            fetch(`${API_URL}/example`, { next: { revalidate: 3600 } }),
-            fetch(`${API_URL}/hometrip`, { next: { revalidate: 3600 } }),
+            fetch(`${API_URL}/example`, { cache: "no-store" }),
+            fetch(`${API_URL}/hometrip`, { cache: "no-store" }),
         ]);
 
         // معالجة استجابة الطلب الأول (museums & artifacts)
@@ -43,7 +43,6 @@ export default async function Page() {
             museums={museums}
             artifacts={artifacts}
             homeTrip={homeTrip}
-            
         />
     );
 }

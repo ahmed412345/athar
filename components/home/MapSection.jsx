@@ -34,8 +34,10 @@ const getLocalized = (museum, locale) => {
 // استخراج صور المتحف بشكل آمن
 const getPics = (museum) => {
     if (!museum) return [];
-    if (Array.isArray(museum.pics) && museum.pics.length > 0) return museum.pics;
-    if (Array.isArray(museum.images) && museum.images.length > 0) return museum.images;
+    if (Array.isArray(museum.pics) && museum.pics.length > 0)
+        return museum.pics;
+    if (Array.isArray(museum.images) && museum.images.length > 0)
+        return museum.images;
     if (typeof museum.image === "string" && museum.image) return [museum.image];
     if (typeof museum.pic === "string" && museum.pic) return [museum.pic];
     return [];
@@ -284,7 +286,11 @@ function MapController({
         if (isFirstRun.current) {
             isFirstRun.current = false;
             // عند فتح الصفحة لأول مرة وبدون اختيار محدد مسبقاً، نظهر كادر يشمل كل المتاحف
-            if (!hasInitialSelected && allPositions && allPositions.length > 1) {
+            if (
+                !hasInitialSelected &&
+                allPositions &&
+                allPositions.length > 1
+            ) {
                 try {
                     map.fitBounds(allPositions, {
                         padding: [50, 50],
@@ -355,7 +361,8 @@ function LeafletMapContent({
     }, [validMuseums]);
 
     const selectedMuseum = museums[selectedIndex] ?? museums[0];
-    const selectedPosition = toLatLng(selectedMuseum) || allPositions[0] || DEFAULT_CENTER;
+    const selectedPosition =
+        toLatLng(selectedMuseum) || allPositions[0] || DEFAULT_CENTER;
 
     const icons = useMemo(() => {
         if (!leafletModules) return null;
@@ -474,7 +481,11 @@ function MuseumSidebar({ museums, selectedIndex, onSelect }) {
                         const content = getLocalized(museum, locale);
                         return (
                             <button
-                                key={museum._id ? `${museum._id}-${index}` : index}
+                                key={
+                                    museum._id
+                                        ? `${museum._id}-${index}`
+                                        : index
+                                }
                                 onClick={() => onSelect(index)}
                                 className="w-full text-start p-3.5 rounded-sm cursor-pointer transition-all duration-300 flex items-center justify-between group border relative overflow-hidden"
                                 style={{

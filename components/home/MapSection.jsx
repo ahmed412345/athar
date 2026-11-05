@@ -18,8 +18,19 @@ const getLocalized = (museum, locale) => {
 
 // في الداتابيز: [longitude, latitude] — و Leaflet عاوز [latitude, longitude]
 const toLatLng = (museum) => {
-    const [lng, lat] = museum?.locationOnMap ?? [];
-    return [lat ?? 30.0444, lng ?? 31.2336];
+    const raw =
+        museum?.locationOnMap?.coordinates ??
+        museum?.locationOnMap ??
+        museum?.coordinates ??
+        [];
+
+    const lng = Number(raw[0]);
+    const lat = Number(raw[1]);
+
+    const validLat = !Number.isNaN(lat) && lat !== 0 ? lat : 30.0444;
+    const validLng = !Number.isNaN(lng) && lng !== 0 ? lng : 31.2336;
+
+    return [validLat, validLng];
 };
 
 /* -------------------------------------------------------------------------- */
@@ -59,7 +70,7 @@ export function MuseumCard({ museum }) {
         <div className="relative w-full lg:w-96 shrink-0 overflow-hidden p-5 shadow-2xl backdrop-blur-md flex flex-col gap-5 max-h-150 overflow-y-auto custom-sidebar-scroll">
             {/* Main Image */}
             <div
-                className="relative w-full rounded-2xl  group shrink-0"
+                className="relative w-full min-h-64 rounded-2xl  group shrink-0"
                 style={{ backgroundColor: `${C.black}60` }}
             >
                 {currentImage ? (
@@ -214,24 +225,26 @@ export function MuseumCard({ museum }) {
 
 function LeafletMapContent({ museums, selectedIndex, onSelect }) {
     const [leafletModules, setLeafletModules] = useState(null);
-    const mapRef = useRef(null);
 
     useEffect(() => {
+        let isMounted = true;
         Promise.all([import("react-leaflet"), import("leaflet")]).then(
             ([reactLeafletMod, L]) => {
-                setLeafletModules({ ...reactLeafletMod, L: L.default ?? L });
+                if (isMounted) {
+                    setLeafletModules({
+                        ...reactLeafletMod,
+                        L: L.default ?? L,
+                    });
+                }
             },
         );
+        return () => {
+            isMounted = false;
+        };
     }, []);
 
     const selectedMuseum = museums[selectedIndex] ?? museums[0];
     const selectedPosition = selectedMuseum ? toLatLng(selectedMuseum) : null;
-
-    useEffect(() => {
-        if (mapRef.current && selectedPosition) {
-            mapRef.current.flyTo(selectedPosition, 13, { duration: 1.2 });
-        }
-    }, [selectedPosition?.[0], selectedPosition?.[1]]);
 
     const icons = useMemo(() => {
         if (!leafletModules) return null;
@@ -264,14 +277,31 @@ function LeafletMapContent({ museums, selectedIndex, onSelect }) {
 
     if (!selectedPosition) return null;
 
-    const { MapContainer, TileLayer, Marker } = leafletModules;
+    const { MapContainer, TileLayer, Marker, useMap } = leafletModules;
+
+    // مكون فرعي للتحكم في حركة الخريطة عند تغير الـ State من الخارج أو الداخل
+    function MapController({ position }) {
+        const map = useMap();
+        const isFirstRender = useRef(true);
+
+        useEffect(() => {
+            if (!position) return;
+            // في أول تحميل نترك الـ zoom العام حتى يرى المستخدم كل النقاط
+            if (isFirstRender.current) {
+                isFirstRender.current = false;
+                return;
+            }
+            map.flyTo(position, 13, { animate: true, duration: 1.2 });
+        }, [map, position?.[0], position?.[1]]);
+
+        return null;
+    }
 
     return (
         <div className="relative flex-1 min-w-0 overflow-hidden p-2 shadow-sm shadow-neutral-950/20">
             <MapContainer
-                ref={mapRef}
                 center={selectedPosition}
-                zoom={11}
+                zoom={6} // تقريب مبدئي يوضح كل النقاط على خريطة مصر
                 scrollWheelZoom={true}
                 attributionControl={false}
                 className="w-full h-96 md:h-150 rounded-2xl overflow-hidden z-10"
@@ -280,21 +310,24 @@ function LeafletMapContent({ museums, selectedIndex, onSelect }) {
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 />
-                {museums.map((museum, index) => (
-                    <Marker
-                        key={museum._id ?? index}
-                        position={toLatLng(museum)}
-                        icon={
-                            index === selectedIndex
-                                ? icons.active
-                                : icons.normal
-                        }
-                        zIndexOffset={index === selectedIndex ? 1000 : 0}
-                        eventHandlers={{
-                            click: () => onSelect(index),
-                        }}
-                    />
-                ))}
+
+                {/* تحريك الخريطة تلقائياً عند تغير المتحف المختار */}
+                <MapController position={selectedPosition} />
+
+                {museums.map((museum, index) => {
+                    const isSelected = index === selectedIndex;
+                    return (
+                        <Marker
+                            key={`${museum._id ?? index}-${isSelected ? "active" : "normal"}`}
+                            position={toLatLng(museum)}
+                            icon={isSelected ? icons.active : icons.normal}
+                            zIndexOffset={isSelected ? 1000 : 0}
+                            eventHandlers={{
+                                click: () => onSelect?.(index),
+                            }}
+                        />
+                    );
+                })}
             </MapContainer>
         </div>
     );
@@ -399,12 +432,17 @@ export function MapSection({
 
     const dir = locale === "ar" ? "rtl" : "ltr";
 
-    const selectedIndex = Math.max(
-        0,
-        museums.findIndex((m) => m._id === selectedId),
+    // تحويل الطرفين لنص لضمان تطابق الـ ID مهما كان نوعه
+    const foundIndex = museums.findIndex(
+        (m) => String(m._id ?? m.id) === String(selectedId),
     );
+    const selectedIndex = foundIndex !== -1 ? foundIndex : 0;
+
     const selectedMuseum = museums[selectedIndex];
-    const selectMuseum = (index) => setSelectedId(museums[index]?._id);
+    const selectMuseum = (index) => {
+        const targetId = museums[index]?._id ?? museums[index]?.id;
+        setSelectedId?.(targetId);
+    }; // <--- القوس ده كان ناقص عندك
 
     return (
         <section

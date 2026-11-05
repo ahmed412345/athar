@@ -59,7 +59,7 @@ export function MuseumCard({ museum }) {
         <div className="relative w-full lg:w-96 shrink-0 overflow-hidden p-5 shadow-2xl backdrop-blur-md flex flex-col gap-5 max-h-150 overflow-y-auto custom-sidebar-scroll">
             {/* Main Image */}
             <div
-                className="relative w-full h-64 rounded-2xl overflow-hidden group shrink-0"
+                className="relative w-full rounded-2xl  group shrink-0"
                 style={{ backgroundColor: `${C.black}60` }}
             >
                 {currentImage ? (

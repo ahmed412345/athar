@@ -18,19 +18,8 @@ const getLocalized = (museum, locale) => {
 
 // في الداتابيز: [longitude, latitude] — و Leaflet عاوز [latitude, longitude]
 const toLatLng = (museum) => {
-    const raw =
-        museum?.locationOnMap?.coordinates ??
-        museum?.locationOnMap ??
-        museum?.coordinates ??
-        [];
-
-    const lng = Number(raw[0]);
-    const lat = Number(raw[1]);
-
-    const validLat = !Number.isNaN(lat) && lat !== 0 ? lat : 30.0444;
-    const validLng = !Number.isNaN(lng) && lng !== 0 ? lng : 31.2336;
-
-    return [validLat, validLng];
+    const [lng, lat] = museum?.locationOnMap ?? [];
+    return [Number(lat) || 30.0444, Number(lng) || 31.2336];
 };
 
 /* -------------------------------------------------------------------------- */
@@ -279,19 +268,31 @@ function LeafletMapContent({ museums, selectedIndex, onSelect }) {
     const { MapContainer, TileLayer, Marker, useMap } = leafletModules;
 
     // مكون فرعي للتحكم في حركة الخريطة عند تغير الـ State من الخارج أو الداخل
-    function MapController({ position }) {
+    function MapController({ museums, selectedIndex, isInitial }) {
         const map = useMap();
-        const isFirstRender = useRef(true);
 
+        // 1. أول ما الخريطة تفتح: اظبط الكادر ليعرض كل المتاحف الموجودة
         useEffect(() => {
-            if (!position) return;
-            // في أول تحميل نترك الـ zoom العام حتى يرى المستخدم كل النقاط
-            if (isFirstRender.current) {
-                isFirstRender.current = false;
+            if (museums.length > 0) {
+                const bounds = museums.map((m) => toLatLng(m));
+                map.fitBounds(bounds, { padding: [50, 50], maxZoom: 12 });
+            }
+        }, [map, museums]);
+
+        // 2. لما المستخدم يختار متحف (أو يتغير الـ state من الخارج): اعمل زووم عليه
+        useEffect(() => {
+            if (isInitial.current) {
+                isInitial.current = false;
                 return;
             }
-            map.flyTo(position, 13, { animate: true, duration: 1.2 });
-        }, [map, position?.[0], position?.[1]]);
+            const target = museums[selectedIndex];
+            if (target) {
+                map.flyTo(toLatLng(target), 13, {
+                    animate: true,
+                    duration: 1.2,
+                });
+            }
+        }, [map, selectedIndex, museums]);
 
         return null;
     }

@@ -327,6 +327,7 @@ function LeafletMapContent({
     flyTrigger,
     hasInitialSelected,
 }) {
+    console.log(museums);
     const [leafletModules, setLeafletModules] = useState(null);
 
     useEffect(() => {

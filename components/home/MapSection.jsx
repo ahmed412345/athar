@@ -11,15 +11,59 @@ import { C } from "@/lib/colors";
 /*                                   Helpers                                  */
 /* -------------------------------------------------------------------------- */
 
-// يرجّع بيانات اللغة الحالية بناءً على الـ locale القادم من next-intl
+const DEFAULT_CENTER = [30.0444, 31.2336]; // وسط القاهرة الافتراضي [lat, lng]
+
+// استخراج البيانات المترجمة بحسب اللغة المختارة مع بدائل احتياطية
 const getLocalized = (museum, locale) => {
-    return museum?.[locale] ?? museum?.ar ?? museum?.en ?? {};
+    if (!museum) return {};
+    const loc = museum[locale] ?? museum.ar ?? museum.en;
+    if (loc && typeof loc === "object") {
+        return {
+            name: loc.name ?? museum.name ?? "",
+            about: loc.about ?? museum.about ?? museum.description ?? "",
+            type: loc.type ?? museum.type ?? "",
+        };
+    }
+    return {
+        name: museum.name ?? "",
+        about: museum.about ?? museum.description ?? "",
+        type: museum.type ?? "",
+    };
 };
 
-// في الداتابيز: [longitude, latitude] — و Leaflet عاوز [latitude, longitude]
+// استخراج صور المتحف بشكل آمن
+const getPics = (museum) => {
+    if (!museum) return [];
+    if (Array.isArray(museum.pics) && museum.pics.length > 0) return museum.pics;
+    if (Array.isArray(museum.images) && museum.images.length > 0) return museum.images;
+    if (typeof museum.image === "string" && museum.image) return [museum.image];
+    if (typeof museum.pic === "string" && museum.pic) return [museum.pic];
+    return [];
+};
+
+// في السيرفر/الداتابيز الإحداثيات بصيغة GeoJSON: [longitude, latitude]
+// ومكتبة Leaflet تتطلب: [latitude, longitude]
 const toLatLng = (museum) => {
-    const [lng, lat] = museum?.locationOnMap ?? [];
-    return [Number(lat) || 30.0444, Number(lng) || 31.2336];
+    if (!museum) return null;
+    const loc = museum.locationOnMap ?? museum.location;
+
+    if (Array.isArray(loc) && loc.length >= 2) {
+        const lng = Number(loc[0]);
+        const lat = Number(loc[1]);
+        if (!isNaN(lat) && !isNaN(lng)) {
+            return [lat, lng];
+        }
+    }
+
+    if (loc && typeof loc === "object") {
+        const lat = Number(loc.lat ?? loc.latitude);
+        const lng = Number(loc.lng ?? loc.longitude);
+        if (!isNaN(lat) && !isNaN(lng)) {
+            return [lat, lng];
+        }
+    }
+
+    return null;
 };
 
 /* -------------------------------------------------------------------------- */
@@ -37,12 +81,12 @@ export function MuseumCard({ museum }) {
         setActiveImgIndex(0);
         setMainLoading(true);
         setLoadedThumbs({});
-    }, [museum?._id]);
+    }, [museum?._id, museum?.id]);
 
     if (!museum) return null;
 
     const content = getLocalized(museum, locale);
-    const pics = museum.pics ?? [];
+    const pics = getPics(museum);
     const currentImage = pics[activeImgIndex] ?? pics[0];
 
     const handleSelectImage = (idx) => {
@@ -207,11 +251,76 @@ export function MuseumCard({ museum }) {
         </div>
     );
 }
+
 /* -------------------------------------------------------------------------- */
 /*                                     Map                                    */
 /* -------------------------------------------------------------------------- */
 
-function LeafletMapContent({ museums, selectedIndex, onSelect }) {
+// مكون خارجي للتحكم في حركة الخريطة (تم نقله هنا لكي لا يعاد إنشاؤه مع كل render)
+function MapController({
+    useMap,
+    targetPosition,
+    selectedIndex,
+    flyTrigger,
+    allPositions,
+    hasInitialSelected,
+}) {
+    const map = useMap();
+    const isFirstRun = useRef(true);
+
+    // ضبط حجم الخريطة لمنع ظهور مناطق رمادية عند أول ظهور
+    useEffect(() => {
+        if (!map) return;
+        const timer = setTimeout(() => {
+            map.invalidateSize();
+        }, 200);
+        return () => clearTimeout(timer);
+    }, [map]);
+
+    // تحريك وتوجيه الخريطة
+    useEffect(() => {
+        if (!map) return;
+
+        if (isFirstRun.current) {
+            isFirstRun.current = false;
+            // عند فتح الصفحة لأول مرة وبدون اختيار محدد مسبقاً، نظهر كادر يشمل كل المتاحف
+            if (!hasInitialSelected && allPositions && allPositions.length > 1) {
+                try {
+                    map.fitBounds(allPositions, {
+                        padding: [50, 50],
+                        maxZoom: 12,
+                    });
+                    return;
+                } catch {
+                    // في حال تعذر حساب الـ bounds
+                }
+            }
+
+            if (targetPosition) {
+                map.setView(targetPosition, 13);
+                return;
+            }
+        }
+
+        // عند تغيير المتحف المختار أو النقر عليه في القائمة أو الخريطة
+        if (targetPosition) {
+            map.flyTo(targetPosition, 14, {
+                animate: true,
+                duration: 1.2,
+            });
+        }
+    }, [map, targetPosition, selectedIndex, flyTrigger]);
+
+    return null;
+}
+
+function LeafletMapContent({
+    museums,
+    selectedIndex,
+    onSelect,
+    flyTrigger,
+    hasInitialSelected,
+}) {
     const [leafletModules, setLeafletModules] = useState(null);
 
     useEffect(() => {
@@ -231,8 +340,22 @@ function LeafletMapContent({ museums, selectedIndex, onSelect }) {
         };
     }, []);
 
+    // استخراج المواقع الصالحة فقط لجميع المتاحف مع الحفاظ على الفهرس الأصلي
+    const validMuseums = useMemo(() => {
+        return museums
+            .map((museum, index) => {
+                const pos = toLatLng(museum);
+                return pos ? { museum, index, position: pos } : null;
+            })
+            .filter(Boolean);
+    }, [museums]);
+
+    const allPositions = useMemo(() => {
+        return validMuseums.map((m) => m.position);
+    }, [validMuseums]);
+
     const selectedMuseum = museums[selectedIndex] ?? museums[0];
-    const selectedPosition = selectedMuseum ? toLatLng(selectedMuseum) : null;
+    const selectedPosition = toLatLng(selectedMuseum) || allPositions[0] || DEFAULT_CENTER;
 
     const icons = useMemo(() => {
         if (!leafletModules) return null;
@@ -263,45 +386,13 @@ function LeafletMapContent({ museums, selectedIndex, onSelect }) {
         );
     }
 
-    if (!selectedPosition) return null;
-
     const { MapContainer, TileLayer, Marker, useMap } = leafletModules;
-
-    // مكون فرعي للتحكم في حركة الخريطة عند تغير الـ State من الخارج أو الداخل
-    function MapController({ museums, selectedIndex, isInitial }) {
-        const map = useMap();
-
-        // 1. أول ما الخريطة تفتح: اظبط الكادر ليعرض كل المتاحف الموجودة
-        useEffect(() => {
-            if (museums.length > 0) {
-                const bounds = museums.map((m) => toLatLng(m));
-                map.fitBounds(bounds, { padding: [50, 50], maxZoom: 12 });
-            }
-        }, [map, museums]);
-
-        // 2. لما المستخدم يختار متحف (أو يتغير الـ state من الخارج): اعمل زووم عليه
-        useEffect(() => {
-            if (isInitial.current) {
-                isInitial.current = false;
-                return;
-            }
-            const target = museums[selectedIndex];
-            if (target) {
-                map.flyTo(toLatLng(target), 13, {
-                    animate: true,
-                    duration: 1.2,
-                });
-            }
-        }, [map, selectedIndex, museums]);
-
-        return null;
-    }
 
     return (
         <div className="relative flex-1 min-w-0 overflow-hidden p-2 shadow-sm shadow-neutral-950/20">
             <MapContainer
                 center={selectedPosition}
-                zoom={6} // تقريب مبدئي يوضح كل النقاط على خريطة مصر
+                zoom={6}
                 scrollWheelZoom={true}
                 attributionControl={false}
                 className="w-full h-96 md:h-150 rounded-2xl overflow-hidden z-10"
@@ -311,15 +402,22 @@ function LeafletMapContent({ museums, selectedIndex, onSelect }) {
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 />
 
-                {/* تحريك الخريطة تلقائياً عند تغير المتحف المختار */}
-                <MapController position={selectedPosition} />
+                {/* التحكم في حركة الكاميرا والزووم عند تغيير العنصر */}
+                <MapController
+                    useMap={useMap}
+                    targetPosition={toLatLng(selectedMuseum)}
+                    selectedIndex={selectedIndex}
+                    flyTrigger={flyTrigger}
+                    allPositions={allPositions}
+                    hasInitialSelected={hasInitialSelected}
+                />
 
-                {museums.map((museum, index) => {
+                {validMuseums.map(({ museum, index, position }) => {
                     const isSelected = index === selectedIndex;
                     return (
                         <Marker
-                            key={`${museum._id ?? index}-${isSelected ? "active" : "normal"}`}
-                            position={toLatLng(museum)}
+                            key={`${museum._id ?? museum.id ?? index}-${isSelected ? "active" : "normal"}`}
+                            position={position}
                             icon={isSelected ? icons.active : icons.normal}
                             zIndexOffset={isSelected ? 1000 : 0}
                             eventHandlers={{
@@ -376,7 +474,7 @@ function MuseumSidebar({ museums, selectedIndex, onSelect }) {
                         const content = getLocalized(museum, locale);
                         return (
                             <button
-                                key={museum._id ?? index}
+                                key={museum._id ? `${museum._id}-${index}` : index}
                                 onClick={() => onSelect(index)}
                                 className="w-full text-start p-3.5 rounded-sm cursor-pointer transition-all duration-300 flex items-center justify-between group border relative overflow-hidden"
                                 style={{
@@ -429,20 +527,45 @@ export function MapSection({
 }) {
     const locale = useLocale();
     const tr = useTranslations("MapSection");
-
     const dir = locale === "ar" ? "rtl" : "ltr";
 
-    // تحويل الطرفين لنص لضمان تطابق الـ ID مهما كان نوعه
-    const foundIndex = museums.findIndex(
-        (m) => String(m._id ?? m.id) === String(selectedId),
+    const safeMuseums = useMemo(
+        () => (Array.isArray(museums) ? museums : []),
+        [museums],
     );
-    const selectedIndex = foundIndex !== -1 ? foundIndex : 0;
 
-    const selectedMuseum = museums[selectedIndex];
-    const selectMuseum = (index) => {
-        const targetId = museums[index]?._id ?? museums[index]?.id;
-        setSelectedId?.(targetId);
-    }; // <--- القوس ده كان ناقص عندك
+    // حالة محلية للفهرس المختار لضمان الاستجابة الفورية عند النقر
+    const [localIndex, setLocalIndex] = useState(0);
+
+    // محفز تحريك الخريطة حتى لو تم النقر على نفس العنصر المختار مرة أخرى
+    const [flyTrigger, setFlyTrigger] = useState(0);
+
+    // مزامنة الفهرس عند تغيير selectedId من الخارج (مثلاً من قسم الـ Gallery)
+    useEffect(() => {
+        if (selectedId !== undefined && selectedId !== null) {
+            const idx = safeMuseums.findIndex(
+                (m) => String(m._id ?? m.id) === String(selectedId),
+            );
+            if (idx !== -1) {
+                setLocalIndex(idx);
+            }
+        }
+    }, [selectedId, safeMuseums]);
+
+    const activeIndex =
+        localIndex >= 0 && localIndex < safeMuseums.length ? localIndex : 0;
+    const selectedMuseum = safeMuseums[activeIndex];
+
+    const handleSelect = (index) => {
+        setLocalIndex(index);
+        setFlyTrigger((prev) => prev + 1);
+
+        const target = safeMuseums[index];
+        const targetId = target?._id ?? target?.id;
+        if (targetId && setSelectedId) {
+            setSelectedId(targetId);
+        }
+    };
 
     return (
         <section
@@ -470,7 +593,7 @@ export function MapSection({
                     />
                 </div>
 
-                {museums.length === 0 ? (
+                {safeMuseums.length === 0 ? (
                     <p
                         className="text-center py-20 text-sm"
                         style={{ color: C.gray }}
@@ -486,18 +609,27 @@ export function MapSection({
                         }}
                     >
                         <MuseumSidebar
-                            museums={museums}
-                            selectedIndex={selectedIndex}
-                            onSelect={selectMuseum}
+                            museums={safeMuseums}
+                            selectedIndex={activeIndex}
+                            onSelect={handleSelect}
                         />
 
                         <LeafletMap
-                            museums={museums}
-                            selectedIndex={selectedIndex}
-                            onSelect={selectMuseum}
+                            museums={safeMuseums}
+                            selectedIndex={activeIndex}
+                            onSelect={handleSelect}
+                            flyTrigger={flyTrigger}
+                            hasInitialSelected={Boolean(selectedId)}
                         />
 
-                        <MuseumCard museum={selectedMuseum} />
+                        <MuseumCard
+                            key={
+                                selectedMuseum?._id
+                                    ? `${selectedMuseum._id}-${activeIndex}`
+                                    : activeIndex
+                            }
+                            museum={selectedMuseum}
+                        />
                     </div>
                 )}
             </div>

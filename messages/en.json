@@ -1618,42 +1618,42 @@
         "nameEn": "SECRETS OF KEMET",
         "subtitleEn": "THE GATE OF TIME",
         "fullTitle": "Secrets of Kemet — The Gate of Time",
-        "titleDesc": "Five ancient artifacts have been scattered across the lost temple. Collect them all to awaken the Gate of Time and uncover the secret of the final chamber.",
+        "titleDesc": "Five ancient artifacts have been scattered across three acts in Kemet's temples and crypts. Collect them and master their relic powers to overcome guardians and awaken the Gate of Time.",
         "lostTemple": "The Lost Temple",
-        "lostTempleSub": "THE LOST TEMPLE",
-        "canvasAria": "Game world: The Lost Temple",
+        "lostTempleSub": "SECRETS OF KEMET",
+        "canvasAria": "Game world: Secrets of Kemet",
         "loadingTitle": "KEMET",
         "loadingText": "Awakening the temple… {percent}%",
-        "myCollection": "My Collection",
+        "myCollection": "Relics & Skills",
         "myCollectionCount": "{count}/5",
         "myCollectionAria": "My collection: {count} of {total} artifacts",
-        "collectionHeader": "My Collection",
-        "discoveriesCount": "{count} of {total} discoveries",
+        "collectionHeader": "My Collection & Relic Powers",
+        "discoveriesCount": "{count} of {total} discoveries & powers",
         "closeCollection": "Close collection",
         "notDiscovered": "Not discovered yet",
-        "notDiscoveredHint": "Search the temple… some relics are hidden behind secret walls.",
+        "notDiscoveredHint": "Explore the acts… each discovered artifact grants you a sacred ability.",
         "mute": "Mute audio",
         "unmute": "Unmute audio",
         "pause": "Pause game",
         "resume": "Resume game",
         "switchLangAria": "Switch to Arabic",
-        "continueJourney": "Continue Journey ({count}/{total})",
+        "continueJourney": "Continue Journey (Act {level} · {count}/{total})",
         "newGame": "New Game",
         "startAdventure": "Start Adventure",
         "playAgain": "Play Again",
         "completedBefore": "Completed before in {time}",
-        "controlsTouch": "Use on-screen buttons to move, jump, and interact",
-        "controlsKeyboard": "← → / A D to move · Space / W to jump · Shift to run · E to interact · Esc to pause",
-        "gateSilent": "The Gate Remains Dormant",
-        "gateNeedsAll": "The Gate requires all five artifacts. You are still missing:",
+        "controlsTouch": "Use on-screen buttons to move, jump, interact, and cast relic skills",
+        "controlsKeyboard": "A/D Move · Space Jump · Shift Run/Air-Dash · S Air-Stomp · Q Horus Vision · R Chant · E Interact",
+        "gateSilent": "The Gate Remains Sealed",
+        "gateNeedsAll": "The Gate requires discovering all artifacts in this act first:",
         "close": "Close",
         "closeAndContinue": "Close and continue playing",
         "period": "Period:",
         "material": "Material:",
         "didYouKnow": "Did You Know?",
         "finalTreasureNote": "A symbolic treasure inspired by ancient Egyptian royal pectorals.",
-        "artifactNote": "An illustrative artifact inspired by ancient Egyptian art, not an actual museum piece.",
-        "addToCollection": "Add to My Collection",
+        "artifactNote": "An illustrative artifact inspired by ancient Egyptian art that grants a special ability in-game.",
+        "addToCollection": "Add to Collection & Awaken Skill",
         "completeAdventure": "Complete Adventure",
         "later": "Later",
         "echoesOfHistory": "Echoes of History",
@@ -1663,49 +1663,187 @@
         "touchRight": "Right",
         "touchJump": "Jump",
         "touchInteract": "Interact",
+        "touchDash": "Dash",
+        "touchVision": "Vision",
+        "touchStomp": "Stomp",
+        "touchChant": "Chant",
         "pausedTitle": "Game Paused",
         "pausedSoundMuted": "Sound is muted",
         "pausedSoundOn": "Sound is playing",
         "confirmReset": "Confirm: Reset progress and restart",
-        "restartLevel": "Restart Level",
-        "autoSavedNotice": "Your progress is saved automatically on this device",
-        "congratulations": "Congratulations, Explorer!",
-        "victoryDesc": "You have awakened the Gate of Time and uncovered the secret of the final chamber in the lost temple.",
+        "restartLevel": "Restart Current Act",
+        "backToTitle": "Back to Title Screen",
+        "autoSavedNotice": "Your progress and unlocked skills are saved automatically on this device",
+        "congratulations": "Congratulations, Grand Explorer!",
+        "victoryDesc": "You conquered all three acts, mastered the five relic powers, and awakened the Gate of Time in the Hall of Ma'at.",
         "earnedTitleLabel": "Earned Title",
         "earnedTitle": "Guardian of Kemet's Secrets",
         "statsDiscoveries": "Discoveries",
-        "statsTime": "Time",
+        "statsTime": "Total Time",
         "statsFalls": "Falls",
-        "viewCollection": "View Collection",
+        "statsEnemies": "Guardians Overcome",
+        "viewCollection": "View Relics & Skills",
         "doorMechanism": "An ancient mechanism stirs… the stone door opens",
+        "levelLabel": "ACT 0{num}",
+        "selectLevel": "Select Act",
+        "levelLocked": "Locked — Complete Previous Act",
+        "nextLevel": "Proceed to Next Act",
+        "levelCompleteTitle": "Act Completed!",
+        "levelCompleteDesc": "You overcame the temple's hazards and solved the gate's trial. Prepare for the next act of your journey through Kemet.",
+        "skillUnlockedLabel": "Relic Power Awakened",
+        "skillReady": "Ready",
+        "skillActive": "Active",
+        "shieldBroken": "Sacred Alabaster Shield absorbed the hit! Recharges at the next checkpoint",
+        "shieldRestored": "Sacred Alabaster Shield restored",
+        "visionActivated": "Horus Vision reveals hidden passages and hazards!",
+        "chantActivated": "Scribe's Chant freezes guardians and moving platforms!",
+        "crumbleBroken": "Cracked floor shattered by the power of Ka Stomp!",
+        "mirrorRotated": "Bronze mirror rotated — Ra's solar beam reflects!",
+        "platePressed": "Heavy pressure plate engaged — gate unlocked!",
+        "enemyDefeated": "Enchanted guardian neutralized!",
+        "levels": {
+            "1": {
+                "name": "The Lost Temple — Karnak",
+                "enName": "ACT I · THE LOST TEMPLE OF KARNAK",
+                "subtitle": "Sunlit Ruins & Hidden Passages",
+                "desc": "Explore the ancient temple ruins, and discover the Wedjat Amulet, Ceremonial Vessel, and Sacred Scarab to overcome traps and guardians."
+            },
+            "2": {
+                "name": "Hidden Crypts of Saqqara",
+                "enName": "ACT II · UNDERWORLD OF SAQQARA",
+                "subtitle": "Shadow Tombs & Rising Sand Drafts",
+                "desc": "Descend into Saqqara's dark tombs, evade Ba spirits and Ushabti guards, and uncover the Small Statuette and Papyrus Fragment."
+            },
+            "3": {
+                "name": "Hall of Ma'at & Gate of Time",
+                "enName": "ACT III · HALL OF MA'AT & GATE OF TIME",
+                "subtitle": "Solar Mirrors & The Final Trial",
+                "desc": "Align solar beams across bronze mirrors and combine all five relic powers to unseal the Gate of Time and face Ma'at's trial."
+            }
+        },
+        "skills": {
+            "amulet": {
+                "name": "Horus Vision",
+                "key": "Q",
+                "short": "Reveal Secrets",
+                "desc": "Press Q to emit a turquoise pulse that reveals illusion walls, hidden ledges, and guardian sightlines for 4.5 seconds."
+            },
+            "vessel": {
+                "name": "Sacred Alabaster Shield",
+                "key": "Passive",
+                "short": "Damage Ward",
+                "desc": "Surrounds you with a ritual ward that absorbs one lethal hit from flames or guardians, recharging at checkpoints."
+            },
+            "scarab": {
+                "name": "Khepri Solar Dash",
+                "key": "Shift / X",
+                "short": "Air Dash",
+                "desc": "Press Shift or X while airborne to dash horizontally with solar speed across wide chasms and past hazards."
+            },
+            "statuette": {
+                "name": "Ka Anchor Stomp",
+                "key": "S / ↓",
+                "short": "Ground Slam",
+                "desc": "Press S or Down in mid-air to slam down with crushing force, shattering cracked floors, engaging heavy plates, and stunning Ushabti guards."
+            },
+            "papyrus": {
+                "name": "Scribe's Hieroglyphic Chant",
+                "key": "R",
+                "short": "Time Freeze",
+                "desc": "Press R to recite a sacred inscription that freezes guardians, moving platforms, and flame jets for 4 seconds."
+            }
+        },
+        "enemies": {
+            "scarab": "Cursed Stone Scarab",
+            "cobra": "Uraeus Flame Statue",
+            "ba": "Guardian Ba Spirit",
+            "ushabti": "Animated Ushabti Guard",
+            "apophis": "Shadow of Apophis"
+        },
+        "quiz": {
+            "title": "Trial of Ma'at's Scales",
+            "subtitle": "Prove your knowledge of the artifacts you discovered so the Gate Guardian grants you passage",
+            "correct": "True wisdom! The Scales of Ma'at tip in your favor and the seal opens.",
+            "wrong": "Not quite accurate — recall the wisdom of the artifacts and try again.",
+            "confirmAnswer": "Confirm Answer",
+            "unlockGateBtn": "Unseal Gate & Proceed",
+            "questions": {
+                "1": {
+                    "q": "What material was used to craft the turquoise-glazed Wedjat Eye protection amulet?",
+                    "a": [
+                        "Unfired Nile mud",
+                        "Egyptian Faience (self-glazing crushed quartz paste)",
+                        "Yellow ochre painted wood",
+                        "Black basalt stone"
+                    ],
+                    "c": 1,
+                    "hint": "Remember: Faience is not clay pottery, but sintered crushed quartz."
+                },
+                "2": {
+                    "q": "What geometric method did ancient Egyptian sculptors use to maintain consistent body proportions across centuries?",
+                    "a": [
+                        "Freehand carving without measurements",
+                        "Tracing sunset shadows only",
+                        "A standardized grid of squares governing body proportions",
+                        "Molten glass casting molds"
+                    ],
+                    "c": 2,
+                    "hint": "Recall the Small Statuette and the sculptor's grid."
+                },
+                "3": {
+                    "q": "Where was the blue lapis lazuli in the Guardian pectoral imported from, and what are the oldest known inscribed papyri?",
+                    "a": [
+                        "Lapis from Badakhshan (Afghanistan) & oldest papyri from Wadi al-Jarf under Khufu",
+                        "Lapis from Rome & papyrus from Greece",
+                        "Lapis from Sinai only & papyrus from the Ptolemaic era",
+                        "Synthetic lapis & papyrus carved from limestone"
+                    ],
+                    "c": 0,
+                    "hint": "Recall the Wadi al-Jarf logs and the trade routes of Badakhshan."
+                }
+            }
+        },
         "zones": {
-            "01": "The Temple Entrance",
+            "01": "Karnak Temple Entrance",
             "02": "The Broken Corridor",
             "03": "The Hidden Chambers",
-            "04": "The Gate of Time"
+            "04": "First Crypt Gate",
+            "05": "Saqqara Dark Descent",
+            "06": "Corridor of Ushabti Guards",
+            "07": "Hall of Sacred Papyri",
+            "08": "Underworld Gate",
+            "09": "Hall of Ra's Mirrors",
+            "10": "Suspended Bridge of Ka",
+            "11": "Sanctuary of Ma'at",
+            "12": "The Eternal Gate of Time"
         },
         "prompts": {
             "leverTouch": "Tap interact button to pull the lever",
             "leverKey": "Press E to pull the lever",
-            "gateTouch": "Tap interact button to activate the Gate of Time",
-            "gateKey": "Press E to activate the Gate of Time",
-            "doorClosed": "The stone door is sealed — search for a nearby lever",
+            "gateTouch": "Tap interact button to activate the Gate",
+            "gateKey": "Press E to activate the Gate",
+            "mirrorTouch": "Tap interact button to rotate the solar mirror",
+            "mirrorKey": "Press E to rotate the solar mirror and reflect the beam",
+            "doorClosed": "The stone door is sealed — find a lever, heavy plate, or solar mirror nearby",
             "moveTouch": "Use arrows to move",
             "moveKey": "Move with ← → or A / D",
             "jumpTouch": "Tap jump — hold for higher jump",
             "jumpKey": "Jump with Space or W — hold for higher jump",
             "runTouch": "Keep holding direction to run",
-            "runKey": "Press Shift or keep moving to run",
-            "amuletHint": "Something is gleaming above… climb the stone steps",
-            "spikesHint": "Beware of bronze spikes",
+            "runKey": "Press Shift to run — or in mid-air to Solar Dash once Scarab is unlocked",
+            "amuletHint": "Something gleams above… climb the stone steps to find the Wedjat Amulet",
+            "spikesHint": "Beware of bronze spikes and patrolling stone scarabs",
             "platformHint": "Ride the moving platform to cross the chasm",
-            "scarabHint": "Cracked walls may conceal secret passages",
-            "flamesHint": "Wait for flames to subside before crossing"
+            "scarabHint": "Press Q to cast Horus Vision and reveal secret walls",
+            "flamesHint": "Time the flames or press R (Scribe's Chant) to freeze them",
+            "stompHint": "Jump and press S or ↓ in mid-air to shatter cracked floors or engage heavy plates",
+            "windHint": "Rising sand draft — jump inside the wind column to soar upward",
+            "mirrorHint": "Rotate the bronze mirror with E to align the solar beam with the gate"
         },
         "artifacts": {
             "amulet": {
                 "name": "Wedjat Eye Amulet",
-                "category": "Protection Amulet",
+                "category": "Protection Amulet · Unlocks Horus Vision",
                 "period": "Old Kingdom through Late Period (c. 2686 – 332 BCE)",
                 "material": "Faience (glazed quartz paste)",
                 "desc": "Wedjat Eye amulets were among the most widely used in ancient Egypt, symbolizing protection, healing, and wholeness. Worn by the living and placed within mummy wrappings to safeguard the deceased.",
@@ -1714,7 +1852,7 @@
             },
             "vessel": {
                 "name": "Ceremonial Vessel",
-                "category": "Ritual Vessels",
+                "category": "Ritual Vessels · Unlocks Sacred Shield",
                 "period": "Old Kingdom through New Kingdom",
                 "material": "Calcite (Egyptian Alabaster)",
                 "desc": "Egyptians mastered stone carving since pre-dynastic times. Calcite vessels stored sacred aromatic oils and unguents for ritual and funerary ceremonies.",
@@ -1723,7 +1861,7 @@
             },
             "scarab": {
                 "name": "The Scarab",
-                "category": "Symbolic Amulet",
+                "category": "Symbolic Amulet · Unlocks Solar Dash",
                 "period": "Middle Kingdom (c. 2055 BCE) onward",
                 "material": "Glazed Steatite Stone",
                 "desc": "Associated with Khepri, god of the rising sun and renewal; Egyptians saw the beetle rolling mud as an earthly mirror of the solar disc guided across the heavens.",
@@ -1732,7 +1870,7 @@
             },
             "statuette": {
                 "name": "Small Statuette",
-                "category": "Miniature Sculpture",
+                "category": "Miniature Sculpture · Unlocks Ka Stomp",
                 "period": "Inspired by Middle Kingdom Art",
                 "material": "Polychrome Painted Wood",
                 "desc": "Egyptian sculptors crafted statuettes for tomb owners with the left foot forward for stability and vital presence, ensuring eternal life in the underworld.",
@@ -1741,7 +1879,7 @@
             },
             "papyrus": {
                 "name": "Papyrus Fragment",
-                "category": "Inscribed Text",
+                "category": "Inscribed Text · Unlocks Scribe's Chant",
                 "period": "Used since c. 3000 BCE and for millennia thereafter",
                 "material": "Papyrus plant fibers, carbon ink, and red ochre",
                 "desc": "Papyrus sheets were crafted from perpendicular plant strips pressed and dried. Scribes penned administrative, literary, and sacred texts in Hieratic script.",
@@ -1753,12 +1891,12 @@
                 "category": "Final Treasure",
                 "period": "Symbolic treasure inspired by Middle and New Kingdom royal pectorals",
                 "material": "Gold inlaid with lapis lazuli, carnelian, and turquoise",
-                "desc": "When the five relics unite, the Gate of Time awakens to reveal its guardian: a winged golden pectoral cradling the sun disc, protecting Kemet's sacred memory.",
+                "desc": "When all five relics unite across the three acts, the Gate of Time awakens to reveal its guardian: a winged golden pectoral cradling the sun disc, protecting Kemet's sacred memory.",
                 "fact": "Lapis lazuli was imported to ancient Egypt from the distant Badakhshan mountains in modern Afghanistan across trade routes spanning thousands of miles.",
                 "echo": "Wings of Protection — Kemet's everlasting sun"
             }
         },
-        "artifactAdded": "«{name}» added to your collection"
+        "artifactAdded": "«{name}» added & its relic power awakened!"
     },
     "About": {
         "eyebrow": "About the Project",

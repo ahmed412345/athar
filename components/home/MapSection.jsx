@@ -6,6 +6,7 @@ import { Landmark, Images, Loader2 } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 import { useLocale, useTranslations } from "next-intl";
 import { C } from "@/lib/colors";
+import { Link } from "@/i18n/routing";
 
 /* -------------------------------------------------------------------------- */
 /*                                   Helpers                                  */
@@ -74,6 +75,7 @@ const toLatLng = (museum) => {
 
 export function MuseumCard({ museum }) {
     const locale = useLocale();
+    const tr = useTranslations("MapSection");
     const [activeImgIndex, setActiveImgIndex] = useState(0);
     const [mainLoading, setMainLoading] = useState(true);
     const [loadedThumbs, setLoadedThumbs] = useState({});
@@ -250,6 +252,9 @@ export function MuseumCard({ museum }) {
                     </p>
                 )}
             </div>
+            <Link href={`//museums-artifacts/museums/${museum._id}`} className="px-5 py-3 bg-amber-800 rounded-md text-center hover:bg-amber-700 duration-200 active:scale-90">
+                {tr("moreInfo")}
+            </Link>
         </div>
     );
 }
@@ -327,7 +332,6 @@ function LeafletMapContent({
     flyTrigger,
     hasInitialSelected,
 }) {
-    console.log(museums);
     const [leafletModules, setLeafletModules] = useState(null);
 
     useEffect(() => {

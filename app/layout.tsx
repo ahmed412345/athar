@@ -3,6 +3,10 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { MotionConfig } from "framer-motion";
 
+
+/* ---------------- fonts & constants ---------------- */
+
+
 export const metadata: Metadata = {
     title: "Kemet Eye — Digital Heritage",
     description:

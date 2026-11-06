@@ -9,6 +9,7 @@ import { GallerySection } from "@/components/home/GallerySection";
 import { JourneysSection } from "@/components/home/JourneysSection";
 import { QUIZ } from "@/lib/quiz";
 import { C } from "@/lib/colors";
+import { arabic, sans, serif } from "@/lib/fonts";
 import {
     AnimatePresence,
     motion,
@@ -19,11 +20,7 @@ import {
 } from "framer-motion";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Sparkles } from "@react-three/drei";
-import {
-    Cormorant_Garamond,
-    Manrope,
-    Noto_Kufi_Arabic,
-} from "next/font/google";
+
 import {
     Accessibility,
     ArrowRight,
@@ -43,25 +40,6 @@ import {
 import "leaflet/dist/leaflet.css";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-
-/* ---------------- fonts & constants ---------------- */
-
-const serif = Cormorant_Garamond({
-    subsets: ["latin"],
-    weight: ["400", "500", "600"],
-    style: ["normal", "italic"],
-    display: "swap",
-});
-const sans = Manrope({
-    subsets: ["latin"],
-    weight: ["300", "400", "500", "600"],
-    display: "swap",
-});
-const arabic = Noto_Kufi_Arabic({
-    subsets: ["arabic"],
-    weight: ["300", "400", "500", "600"],
-    display: "swap",
-});
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -1219,6 +1197,7 @@ function PodcastPlayer() {
             </div>
             <div
                 className="flex h-16 items-center gap-0.75 cursor-pointer py-2"
+                dir="ltr"
                 onClick={handleSeek}
                 title="Click to seek"
                 aria-label="Audio waveform progress"

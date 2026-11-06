@@ -277,7 +277,7 @@ export function GallerySection({
                                         className="group relative w-65 shrink-0 snap-start md:w-75"
                                     >
                                         <Link
-                                            href={`/${lang}/artifacts/${a._id}`}
+                                            href={`/${lang}/museums-artifacts/artifacts/${a._id}`}
                                         >
                                             <div className="relative h-95 overflow-hidden rounded-2xl shadow-[0_10px_30px_-10px_rgba(0,0,0,0.7)] transition-all duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.85)]">
                                                 <img

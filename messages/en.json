@@ -16,7 +16,7 @@
             "title": "Museum Education"
         },
         {
-            "href": "/artifacts",
+            "href": "/museums-artifacts",
             "title": "Museums & Artifacts"
         },
         {
@@ -70,7 +70,8 @@
         "foreigners": "For Foreigners / Others",
         "collections": "Collections & Holdings",
         "events": "Events & Exhibitions",
-        "noMuseums": "No museums available at the moment"
+        "noMuseums": "No museums available at the moment",
+        "moreInfo": "more information"
     },
     "GallerySection": {
         "eyebrow": "02 — Collections",
@@ -1579,7 +1580,7 @@
         }
     },
     "CultureSection": {
-        "eyebrow": "06 — Immersive Digital Culture",
+        "eyebrow": "05 — Immersive Digital Culture",
         "titlePart1": "Heritage You Can",
         "titleEmphasized": "See, Hear & Enter.",
         "virtualMuseum": {
@@ -1825,5 +1826,30 @@
             "cta": "View My Work"
         },
         "back": "Back to Home"
+    },
+
+    "Museum_Artifact": {
+        "eyebrow": "DIGITAL HERITAGE ARCHIVE",
+        "title": "Egyptian Museums & Artifacts",
+        "subtitle": "Explore a unified collection of Egypt's historic museums and rarest archaeological masterpieces across eras, ranked by relevance.",
+        "search": "Search for a museum, statue, or artifact...",
+        "clearSearch": "Clear search",
+        "resetSearch": "Show all results",
+        "all": "All",
+        "museums": "Museums",
+        "artifacts": "Artifacts",
+        "museum": "Museum",
+        "artifact": "Artifact",
+        "results": "Showing {count} results",
+        "sortBy": "Sort by",
+        "relevant": "Most Relevant",
+        "az": "Alphabetical (A - Z)",
+        "za": "Alphabetical (Z - A)",
+        "match": "{score}% Match",
+        "exploreDetails": "Explore Details",
+        "empty": "No matching records found",
+        "emptyHint": "Try searching with different keywords or switching the category tab.",
+        "load": "Load More Treasures",
+        "end": "End of Archaeological Archive"
     }
 }

@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { routing } from "../../i18n/routing";
 import { Header } from "@/components/home/Header";
 import { Suspense } from "react";
-import  NavigationLoader  from "@/components/navigation-loader";
+import NavigationLoader from "@/components/navigation-loader";
+import { AIChatWidget } from "@/components/ai-chat/ai-chat-widget";
 
 export default async function LocaleLayout({
     children,
@@ -21,6 +22,7 @@ export default async function LocaleLayout({
 
     const messages = await getMessages();
     const dir = locale === "ar" ? "rtl" : "ltr";
+    const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
     return (
         // تم استبدال html و body بـ div يحمل الاتجاه واللغة لتطبيق الـ RTL/LTR بشكل صحيح
@@ -31,6 +33,7 @@ export default async function LocaleLayout({
             <NextIntlClientProvider messages={messages}>
                 <Header />
                 {children}
+                <AIChatWidget apiUrl={API_URL} />
             </NextIntlClientProvider>
         </div>
     );

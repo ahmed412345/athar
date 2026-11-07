@@ -2013,5 +2013,35 @@
         "closeFullscreen": "Close fullscreen",
         "previousImage": "Previous image",
         "nextImage": "Next image"
+    },
+    "AIChat": {
+        "title": "Smart Tour Guide",
+        "subtitle": "Kemet Eye — Egyptian Heritage AI",
+        "online": "Online",
+        "openAria": "Open Smart Tour Guide chat",
+        "closeAria": "Close chat",
+        "expandAria": "Expand window",
+        "collapseAria": "Collapse window",
+        "clearAria": "Start a new conversation",
+        "placeholder": "Ask about museums, artifacts, or trips...",
+        "sendAria": "Send message",
+        "stopAria": "Stop generating",
+        "emptyEyebrow": "AI HERITAGE GUIDE",
+        "emptyTitle": "Welcome to Kemet Eye",
+        "emptyDesc": "I am your intelligent tour guide. Ask me anything about Egyptian museums, rare artifacts, or curated cultural trips.",
+        "suggestionsLabel": "Try asking:",
+        "suggestions": [
+            "Tell me about Tutankhamun's mask",
+            "What are the top museums in Cairo?",
+            "Suggest a cultural trip in Luxor",
+            "What is the story of the Rosetta Stone?"
+        ],
+        "thinking": "Searching the heritage archive...",
+        "errorTitle": "Connection Interrupted",
+        "errorDesc": "Something went wrong while fetching the response. Please try again.",
+        "retry": "Retry",
+        "exploreLink": "Explore Details",
+        "contextMemory": "Remembers last 3 turns for context",
+        "badge": "Ask AI Guide"
     }
 }

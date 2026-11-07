@@ -134,7 +134,7 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                         <House className="size-4 text-[#c5a06a]" />
                     </Link>
                     <Crumb className="size-3" />
-                    <Link href={`/${locale}/artifacts`}>
+                    <Link href={`/${locale}/museums-artifacts`}>
                         {tr("collection")}
                     </Link>
                     <Crumb className="size-3" />

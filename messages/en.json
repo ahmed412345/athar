@@ -140,9 +140,9 @@
     "Closing": {
         "closingA": "Where History Meets",
         "closingB": "Digital Innovation",
-        "description": "MuseMap Egypt connects people with the museums and monuments that hold humanity’s oldest stories — so every visitor, student and researcher can find their way in.",
+        "description": "Kemet Eye connects people with the museums and monuments that hold humanity’s oldest stories — so every visitor, student and researcher can find their way in.",
         "btnPrimary": "Explore Egypt’s Museums",
-        "btnSecondary": "Discover MuseMap",
+        "btnSecondary": "Discover Kemet Eye",
         "imageAlt": "The colossal facade of Abu Simbel illuminated in gold at night"
     },
     "Trips": {
@@ -385,7 +385,7 @@
         "trips": "Trips",
         "education": "Education",
         "menu": "Menu",
-        "collection": "Artifacts",
+        "collection": "Museum & Artifacts",
         "museum": "The Egyptian Museum in Tahrir",
         "location": "Egyptian Museum, Tahrir - Cairo",
         "about": "About the artifact",

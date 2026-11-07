@@ -65,7 +65,7 @@ export function Closing({ Reveal, Eyebrow, GoldButton }) {
                     </p>
                 </Reveal>
                 <Reveal delay={0.4} className="mt-10 flex flex-wrap gap-3">
-                    <Link href={`/artifacts`}>
+                    <Link href={`/museums-artifacts`}>
                         <GoldButton>{t("btnPrimary")}</GoldButton>
                     </Link>
                 </Reveal>

@@ -1,4 +1,4 @@
-// import MuseumPage from "@/components/museum-page";
+import MuseumDetails from "@/components/museum-details";
 import { notFound } from "next/navigation";
 
 export default async function MuseumDetail({
@@ -35,6 +35,5 @@ export default async function MuseumDetail({
     console.log(museum);
 
     // تمرير بيانات المتحف للمكون
-    return null;
-    <MuseumPage museum={museum} />;
+    return <MuseumDetails museum={museum} />;
 }

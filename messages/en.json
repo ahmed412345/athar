@@ -1989,5 +1989,29 @@
         "emptyHint": "Try searching with different keywords or switching the category tab.",
         "load": "Load More Treasures",
         "end": "End of Archaeological Archive"
+    },
+    "Museum": {
+        "back": "Back to collection",
+        "museumArchive": "Museum Archive",
+        "museumIntro": "A closer look at the museum",
+        "details": "At a glance",
+        "owner": "Managed by",
+        "opened": "Opened",
+        "hours": "Visiting hours",
+        "capacity": "Capacity",
+        "tickets": "Tickets",
+        "egyptians": "Egyptians",
+        "foreigners": "Foreigners",
+        "egp": "EGP",
+        "collections": "Collections",
+        "exhibitions": "Events & Exhibitions",
+        "location": "Find the museum",
+        "openMaps": "Open in Google Maps",
+        "locationUnavailable": "Location unavailable",
+        "artifactsIn": "Artifacts in this museum",
+        "viewFullscreen": "View fullscreen",
+        "closeFullscreen": "Close fullscreen",
+        "previousImage": "Previous image",
+        "nextImage": "Next image"
     }
 }

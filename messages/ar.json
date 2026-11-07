@@ -1974,5 +1974,29 @@
         "emptyHint": "جرّب البحث بكلمات مفتاحية أخرى أو تغيير التصنيف المختار.",
         "load": "عرض المزيد من الكنوز",
         "end": "نهاية السجل الأثري"
+    },
+    "Museum":{
+        "back": "العودة للمجموعة",
+        "museumArchive": "أرشيف المتحف",
+        "museumIntro": "نظرة أقرب على المتحف",
+        "details": "في لمحة",
+        "owner": "الجهة المسؤولة",
+        "opened": "افتتح عام",
+        "hours": "مواعيد الزيارة",
+        "capacity": "السعة",
+        "tickets": "التذاكر",
+        "egyptians": "المصريين",
+        "foreigners": "الأجانب",
+        "egp": "ج.م",
+        "collections": "المجموعات",
+        "exhibitions": "الفعاليات والمعارض",
+        "location": "اعثر على المتحف",
+        "openMaps": "فتح في خرائط جوجل",
+        "locationUnavailable": "الموقع غير متاح",
+        "artifactsIn": "القطع الأثرية في هذا المتحف",
+        "viewFullscreen": "عرض بملء الشاشة",
+        "closeFullscreen": "إغلاق العرض",
+        "previousImage": "الصورة السابقة",
+        "nextImage": "الصورة التالية"
     }
 }

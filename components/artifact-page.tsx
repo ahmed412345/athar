@@ -24,7 +24,7 @@ import {
     UserRound,
     X,
 } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 type Locale = "ar" | "en";
 type ViewMode = "3d" | "images";
@@ -130,13 +130,11 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
             <div className="mx-auto max-w-350 px-4 pb-12 pt-4 sm:px-6 sm:pt-5 lg:px-8">
                 {/* Breadcrumb */}
                 <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#9e917e] sm:mb-5">
-                    <Link href={`/${locale}`}>
+                    <Link href={`/`}>
                         <House className="size-4 text-[#c5a06a]" />
                     </Link>
                     <Crumb className="size-3" />
-                    <Link href={`/${locale}/museums-artifacts`}>
-                        {tr("collection")}
-                    </Link>
+                    <Link href={`/museums-artifacts`}>{tr("collection")}</Link>
                     <Crumb className="size-3" />
                     <span className="text-[#d8b577]">{content.name}</span>
                 </div>
@@ -306,10 +304,13 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                                 <h1 className="font-serif text-2xl font-medium leading-tight text-[#ead7bb] sm:text-3xl lg:text-4xl">
                                     {content.name}
                                 </h1>
-                                <div className="mt-3 flex items-center gap-2 text-sm text-[#e8e2d8] sm:mt-4">
+                                <Link
+                                    href={`/museums-artifacts/museums/${artifact?.currentLocation?._id}`}
+                                    className="mt-3 flex items-center hover:text-amber-600 duration-300 gap-2 text-sm text-[#e8e2d8] sm:mt-4"
+                                >
                                     <MapPin className="size-4 shrink-0 text-[#16a6a0]" />
                                     {artifact?.currentLocation?.[locale]?.name}
-                                </div>
+                                </Link>
                             </div>
                         </div>
 

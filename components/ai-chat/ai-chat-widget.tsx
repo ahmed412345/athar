@@ -17,6 +17,7 @@ import {
     AlertCircle,
     Square,
     MessageSquarePlus,
+    BotMessageSquare,
 } from "lucide-react";
 import { C } from "@/lib/colors";
 import { arabic, sans, serif } from "@/lib/fonts";
@@ -100,9 +101,7 @@ export function AIChatWidget({ apiUrl }: AIChatWidgetProps) {
         }
         setIsLoading(false);
         setMessages((prev) =>
-            prev.map((m) =>
-                m.isStreaming ? { ...m, isStreaming: false } : m,
-            ),
+            prev.map((m) => (m.isStreaming ? { ...m, isStreaming: false } : m)),
         );
     }, []);
 
@@ -186,17 +185,13 @@ export function AIChatWidget({ apiUrl }: AIChatWidgetProps) {
                 if (finalAnswer.trim()) {
                     // Always keep only the latest 3 Q&A turns in state
                     setRecentHistory((prev) =>
-                        [
-                            ...prev,
-                            { q: trimmed, a: finalAnswer.trim() },
-                        ].slice(-3),
+                        [...prev, { q: trimmed, a: finalAnswer.trim() }].slice(
+                            -3,
+                        ),
                     );
                 }
             } catch (error: unknown) {
-                if (
-                    error instanceof Error &&
-                    error.name === "AbortError"
-                ) {
+                if (error instanceof Error && error.name === "AbortError") {
                     return;
                 }
 
@@ -344,10 +339,7 @@ export function AIChatWidget({ apiUrl }: AIChatWidgetProps) {
                                     aria-label={tr("closeAria")}
                                     className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/10 text-[#AAA9A3] transition-colors hover:border-[#C5A06A]/50 hover:text-[#E8E2D8]"
                                 >
-                                    <X
-                                        className="h-4 w-4"
-                                        strokeWidth={1.75}
-                                    />
+                                    <X className="h-4 w-4" strokeWidth={1.75} />
                                 </button>
                             </div>
                         </header>
@@ -588,14 +580,24 @@ export function AIChatWidget({ apiUrl }: AIChatWidgetProps) {
                     </section>
                 ) : (
                     /* Clean Icon-Only Floating Button */
+
                     <button
                         type="button"
                         onClick={() => setIsOpen(true)}
                         aria-label={tr("openAria")}
                         title={tr("title")}
-                        className="pointer-events-auto flex h-13 w-13 cursor-pointer items-center justify-center rounded-full border border-[#C5A06A]/50 bg-[#101412] text-[#E0BD86] shadow-lg transition-transform duration-200 hover:scale-105 hover:border-[#E0BD86] active:scale-95"
+                        className="group pointer-events-auto relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border-2 border-[#E8D0A7] bg-[#2D3832] text-[#F5E6CA] shadow-[0_4px_25px_rgba(0,0,0,0.6),0_0_20px_rgba(232,208,167,0.25)] transition-all duration-300 hover:scale-105 hover:bg-[#39473F] hover:text-white hover:shadow-[0_0_30px_rgba(232,208,167,0.45)] active:scale-95"
                     >
-                        <Sparkles className="h-5 w-5" strokeWidth={1.75} />
+                        {/* نقطة تنبيه متوهجة */}
+                        <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F5E6CA] opacity-75"></span>
+                            <span className="relative inline-flex h-3.5 w-3.5 rounded-full bg-[#F5E6CA]"></span>
+                        </span>
+
+                        <Sparkles
+                            className="h-6 w-6 transition-transform duration-300 group-hover:rotate-12"
+                            strokeWidth={1.75}
+                        />
                     </button>
                 )}
             </div>

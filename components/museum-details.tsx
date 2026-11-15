@@ -786,7 +786,7 @@ export default function MuseumDetails({
 
                     {/* العمود الجانبي لمعرض الصور المصغرة (Asymmetric Bento Filmstrip) */}
                     {images.length > 1 && (
-                        <div className="flex flex-row gap-3 overflow-x-auto pb-2 lg:col-span-3 lg:max-h-[620px] lg:flex-col lg:overflow-y-auto lg:pb-0 lg:pe-1">
+                        <div className="flex flex-row gap-3 overflow-x-auto pb-2 lg:col-span-3 lg:max-h-[620px] lg:flex-col lg:overflow-y-auto lg:pb-0 lg:pe-1 custom-sidebar-scroll">
                             {images.map((image, index) => {
                                 const isCurrent = active === index;
                                 return (
@@ -1409,8 +1409,7 @@ export default function MuseumDetails({
 
                         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                             {artifacts.map((artifact) => {
-                                const artifactContent =
-                                    artifact[locale] ??
+                                const artifactContent = artifact[locale] ??
                                     artifact.en ??
                                     artifact.ar ?? { name: "" };
                                 const artifactName =

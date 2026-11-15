@@ -1035,7 +1035,7 @@ export default function MuseumDetails({
                                                         {split.map((part) => (
                                                             <div
                                                                 key={part.title}
-                                                                className="flex flex-col justify-center gap-1.5 bg-[#080B0A] p-3.5 transition-colors duration-300 hover:bg-[#0D1210] sm:p-4"
+                                                                className="flex flex-col justify-center gap-1.5 bg-[#080B0A] p-1.5 transition-colors duration-300 hover:bg-[#0D1210] sm:p-4"
                                                             >
                                                                 <div className="flex items-center gap-2">
                                                                     <span

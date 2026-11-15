@@ -946,7 +946,7 @@ export default function MuseumDetails({
                                                 className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#141A17]/90 via-[#101412]/90 to-[#0B0E0D]/90 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C5A06A]/45 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7)] sm:p-7 ${isWide} ${
                                                     isExpanded
                                                         ? "sm:h-auto"
-                                                        : "sm:h-[268px]"
+                                                        : "sm:h-80"
                                                 }`}
                                             >
                                                 {/* إضاءة خلفية ناعمة عند التمرير */}
@@ -1022,7 +1022,7 @@ export default function MuseumDetails({
 
                                                 {split && split.length > 0 ? (
                                                     <div
-                                                        className={`mt-5 grid flex-1 overflow-hidden p-2 rounded-2xl border border-white/10 bg-[#050707]/55 ${
+                                                        className={`mt-5 grid flex-1 overflow-hidden rounded-2xl border border-white/10 bg-[#050707]/55 ${
                                                             split.length > 2 &&
                                                             spans[idx]
                                                                 ? "grid-cols-2 sm:grid-cols-4 gap-px bg-white/10"

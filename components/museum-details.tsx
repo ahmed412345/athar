@@ -12,6 +12,8 @@ import {
     ArrowUpRight,
     CalendarDays,
     CheckCircle2,
+    ChevronDown,
+    ChevronUp,
     Clock3,
     Compass,
     Gem,
@@ -384,8 +386,18 @@ export default function MuseumDetails({
 
     const [active, setActive] = useState(0);
     const [expanded, setExpanded] = useState(false);
+    const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>(
+        {},
+    );
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const [markerIcon, setMarkerIcon] = useState<any>(null);
+
+    const toggleCardExpand = useCallback((cardKey: string) => {
+        setExpandedCards((prev) => ({
+            ...prev,
+            [cardKey]: !prev[cardKey],
+        }));
+    }, []);
 
     // التأكد إن الـ active index دايماً جوه حدود المصفوفة لو الصور اتغيرت
     useEffect(() => {
@@ -717,34 +729,36 @@ export default function MuseumDetails({
                                     )}
 
                                     {hasText(content.about) && (
-                                        <p className="mt-4 max-w-2xl text-sm font-light leading-7 text-[#E8E2D8]/85 sm:text-base sm:leading-8">
+                                        <p className="mt-4 line-clamp-3 max-w-2xl text-sm font-light leading-7 text-[#E8E2D8]/85 sm:line-clamp-4 sm:text-base sm:leading-8">
                                             {cleanFormattedText(content.about)}
                                         </p>
                                     )}
 
                                     <div className="mt-6 flex flex-wrap items-center gap-3">
                                         {hasText(content.owner) && (
-                                            <div className="inline-flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs text-[#AAA9A3] backdrop-blur-md">
+                                            <div className="inline-flex max-w-full items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs text-[#AAA9A3] backdrop-blur-md">
                                                 <Globe2
                                                     className="h-4 w-4 shrink-0 text-[#C5A06A]"
                                                     strokeWidth={1.75}
                                                 />
-                                                <span>{tr("owner")}:</span>
-                                                <span className="font-semibold text-[#E8E2D8]">
-                                                    {content.owner}
+                                                <span className="shrink-0">{tr("owner")}:</span>
+                                                <span className="truncate font-semibold text-[#E8E2D8]">
+                                                    {cleanFormattedText(content.owner)}
                                                 </span>
                                             </div>
                                         )}
 
                                         {hasText(content.openingDate) && (
-                                            <div className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs text-[#AAA9A3] backdrop-blur-md">
+                                            <div className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs text-[#AAA9A3] backdrop-blur-md sm:max-w-md">
                                                 <CalendarDays
                                                     className="h-4 w-4 shrink-0 text-[#16A6A0]"
                                                     strokeWidth={1.75}
                                                 />
-                                                <span>{tr("opened")}:</span>
-                                                <span className="font-semibold text-[#E8E2D8]">
-                                                    {content.openingDate}
+                                                <span className="shrink-0">{tr("opened")}:</span>
+                                                <span className="truncate font-semibold text-[#E8E2D8]">
+                                                    {cleanFormattedText(content.openingDate)
+                                                        .split(/\r?\n/)[0]
+                                                        ?.trim()}
                                                 </span>
                                             </div>
                                         )}
@@ -867,124 +881,222 @@ export default function MuseumDetails({
                     headingFont={headingFont}
                 />
 
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
                     {/* الجانب الأيسر/الأيمن: شبكة Bento لحقائق المتحف */}
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
                         {facts.length > 0 ? (
-                            facts.map(
-                                (
-                                    {
-                                        id,
-                                        icon: Icon,
-                                        label,
-                                        value,
-                                        accent,
-                                        split,
-                                    },
-                                    idx,
-                                ) => {
-                                    // جعل البطاقة الأخيرة تمتد على عمودين إذا كان العدد فردياً
-                                    const isWide =
-                                        facts.length % 2 === 1 &&
-                                        idx === facts.length - 1
+                            (() => {
+                                // حساب امتداد الأعمدة (col-span) ديناميكياً بحيث لا تبقى أي بطاقة منفردة في صفها أو تتمدد بشكل مشوه
+                                const spans: boolean[] = new Array(
+                                    facts.length,
+                                ).fill(false);
+                                let col = 0;
+                                for (let i = 0; i < facts.length; i++) {
+                                    const isExp = Boolean(
+                                        expandedCards[facts[i].id],
+                                    );
+                                    if (isExp) {
+                                        if (col === 1 && i > 0) {
+                                            spans[i - 1] = true;
+                                        }
+                                        spans[i] = true;
+                                        col = 0;
+                                    } else {
+                                        col = (col + 1) % 2;
+                                    }
+                                }
+                                if (col === 1 && facts.length > 0) {
+                                    spans[facts.length - 1] = true;
+                                }
+
+                                return facts.map(
+                                    (
+                                        {
+                                            id,
+                                            icon: Icon,
+                                            label,
+                                            value,
+                                            accent,
+                                            split,
+                                        },
+                                        idx,
+                                    ) => {
+                                        const isExpanded = Boolean(
+                                            expandedCards[id],
+                                        );
+                                        const isWide = spans[idx]
                                             ? "sm:col-span-2"
                                             : "";
-                                    return (
-                                        <div
-                                            key={id}
-                                            className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#141A17]/90 via-[#101412]/90 to-[#0B0E0D]/90 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C5A06A]/45 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7)] sm:p-7 ${isWide}`}
-                                        >
-                                            {/* إضاءة خلفية ناعمة عند التمرير */}
+                                        const cleanedVal =
+                                            cleanFormattedText(value);
+                                        const lineCount = cleanedVal
+                                            ? cleanedVal
+                                                  .split(/\r?\n/)
+                                                  .filter((l) => l.trim())
+                                                  .length
+                                            : 0;
+                                        const isLongText =
+                                            !split &&
+                                            (lineCount > 2 ||
+                                                cleanedVal.length > 95);
+
+                                        return (
                                             <div
-                                                className="pointer-events-none absolute -top-16 -end-16 h-36 w-36 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
-                                                style={{
-                                                    background: alpha(
-                                                        accent,
-                                                        0.18,
-                                                    ),
-                                                }}
-                                            />
-
-                                            <div className="flex items-center justify-between gap-4">
-                                                <div className="flex items-center gap-3">
-                                                    <div
-                                                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 transition-transform duration-300 ease-out group-hover:scale-105"
-                                                        style={{
-                                                            background: alpha(
-                                                                accent,
-                                                                0.12,
-                                                            ),
-                                                        }}
-                                                    >
-                                                        <Icon
-                                                            className="h-5 w-5 text-[#E0BD86]"
-                                                            style={{
-                                                                color: accent,
-                                                            }}
-                                                            strokeWidth={1.75}
-                                                        />
-                                                    </div>
-                                                    <p className="text-xs font-medium tracking-wider text-[#AAA9A3] uppercase">
-                                                        {label}
-                                                    </p>
-                                                </div>
-                                                <span className="font-mono text-xs text-white/20">
-                                                    0{idx + 1}
-                                                </span>
-                                            </div>
-
-                                            {split && split.length > 0 ? (
+                                                key={id}
+                                                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#141A17]/90 via-[#101412]/90 to-[#0B0E0D]/90 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C5A06A]/45 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7)] sm:p-7 ${isWide} ${
+                                                    isExpanded
+                                                        ? "sm:h-auto"
+                                                        : "sm:h-[268px]"
+                                                }`}
+                                            >
+                                                {/* إضاءة خلفية ناعمة عند التمرير */}
                                                 <div
-                                                    className={`mt-6 grid overflow-hidden rounded-2xl border border-white/10 bg-[#050707]/55 ${
-                                                        split.length > 1
-                                                            ? "grid-cols-2 gap-px bg-white/10"
-                                                            : "grid-cols-1"
-                                                    }`}
-                                                >
-                                                    {split.map((part) => (
+                                                    className="pointer-events-none absolute -top-16 -end-16 h-36 w-36 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
+                                                    style={{
+                                                        background: alpha(
+                                                            accent,
+                                                            0.18,
+                                                        ),
+                                                    }}
+                                                />
+
+                                                <div className="flex shrink-0 items-center justify-between gap-4">
+                                                    <div className="flex items-center gap-3">
                                                         <div
-                                                            key={part.title}
-                                                            className="flex flex-col justify-between bg-[#080B0A] p-3.5 transition-colors duration-300 hover:bg-[#0D1210] sm:p-4"
+                                                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 transition-transform duration-300 ease-out group-hover:scale-105"
+                                                            style={{
+                                                                background:
+                                                                    alpha(
+                                                                        accent,
+                                                                        0.12,
+                                                                    ),
+                                                            }}
                                                         >
-                                                            <div className="flex items-center gap-2">
-                                                                <span
-                                                                    className="h-1.5 w-1.5 shrink-0 rounded-full"
-                                                                    style={{
-                                                                        background:
-                                                                            part.dot,
-                                                                    }}
-                                                                />
-                                                                <span className="text-[11px] font-light text-[#AAA9A3]">
-                                                                    {part.title}
+                                                            <Icon
+                                                                className="h-5 w-5 text-[#E0BD86]"
+                                                                style={{
+                                                                    color: accent,
+                                                                }}
+                                                                strokeWidth={
+                                                                    1.75
+                                                                }
+                                                            />
+                                                        </div>
+                                                        <p className="text-xs font-medium tracking-wider text-[#AAA9A3] uppercase">
+                                                            {label}
+                                                        </p>
+                                                    </div>
+
+                                                    <div className="flex items-center gap-2.5">
+                                                        {isLongText && (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() =>
+                                                                    toggleCardExpand(
+                                                                        id,
+                                                                    )
+                                                                }
+                                                                className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#C5A06A]/35 bg-[#C5A06A]/10 px-2.5 py-1 text-[11px] font-medium text-[#E0BD86] transition-colors hover:border-[#C5A06A] hover:bg-[#C5A06A]/20"
+                                                            >
+                                                                <span>
+                                                                    {isExpanded
+                                                                        ? rtl
+                                                                            ? "عرض أقل"
+                                                                            : "Less"
+                                                                        : rtl
+                                                                          ? "عرض الكل"
+                                                                          : "Full view"}
                                                                 </span>
-                                                            </div>
-                                                            <div className="mt-2 flex items-baseline gap-1.5">
-                                                                <span className="text-base font-extrabold text-[#E8E2D8] sm:text-lg">
-                                                                    {part.val}
-                                                                </span>
-                                                                {part.unit && (
-                                                                    <span className="text-[11px] font-semibold text-[#C5A06A]">
+                                                                {isExpanded ? (
+                                                                    <ChevronUp className="h-3 w-3" />
+                                                                ) : (
+                                                                    <ChevronDown className="h-3 w-3" />
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                        <span className="font-mono text-xs text-white/20">
+                                                            0{idx + 1}
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                {split && split.length > 0 ? (
+                                                    <div
+                                                        className={`mt-5 grid flex-1 overflow-hidden rounded-2xl border border-white/10 bg-[#050707]/55 ${
+                                                            split.length > 2 &&
+                                                            spans[idx]
+                                                                ? "grid-cols-2 sm:grid-cols-4 gap-px bg-white/10"
+                                                                : split.length >
+                                                                    1
+                                                                  ? "grid-cols-2 gap-px bg-white/10"
+                                                                  : "grid-cols-1"
+                                                        }`}
+                                                    >
+                                                        {split.map((part) => (
+                                                            <div
+                                                                key={part.title}
+                                                                className="flex flex-col justify-center gap-1.5 bg-[#080B0A] p-3.5 transition-colors duration-300 hover:bg-[#0D1210] sm:p-4"
+                                                            >
+                                                                <div className="flex items-center gap-2">
+                                                                    <span
+                                                                        className="h-1.5 w-1.5 shrink-0 rounded-full"
+                                                                        style={{
+                                                                            background:
+                                                                                part.dot,
+                                                                        }}
+                                                                    />
+                                                                    <span className="truncate text-[11px] font-light text-[#AAA9A3]">
                                                                         {
-                                                                            part.unit
+                                                                            part.title
                                                                         }
                                                                     </span>
-                                                                )}
+                                                                </div>
+                                                                <div className="flex items-baseline gap-1.5">
+                                                                    <span className="text-base font-extrabold text-[#E8E2D8] sm:text-lg">
+                                                                        {
+                                                                            part.val
+                                                                        }
+                                                                    </span>
+                                                                    {part.unit && (
+                                                                        <span className="text-[11px] font-semibold text-[#C5A06A]">
+                                                                            {
+                                                                                part.unit
+                                                                            }
+                                                                        </span>
+                                                                    )}
+                                                                </div>
                                                             </div>
+                                                        ))}
+                                                    </div>
+                                                ) : (
+                                                    <div
+                                                        className={`relative mt-5 flex flex-1 flex-col rounded-2xl border border-white/10 bg-[#050707]/45 p-4 ${
+                                                            isLongText &&
+                                                            !isExpanded
+                                                                ? "overflow-hidden"
+                                                                : "justify-center"
+                                                        }`}
+                                                    >
+                                                        <div
+                                                            className={
+                                                                isLongText &&
+                                                                !isExpanded
+                                                                    ? "max-h-[126px] overflow-y-auto pe-1.5 custom-sidebar-scroll"
+                                                                    : ""
+                                                            }
+                                                        >
+                                                            <FormattedTextBlock
+                                                                text={value}
+                                                                className="text-sm font-bold leading-relaxed text-[#E8E2D8] sm:text-base"
+                                                            />
                                                         </div>
-                                                    ))}
-                                                </div>
-                                            ) : (
-                                                <div className="mt-6 rounded-2xl border border-white/10 bg-[#050707]/45 p-4">
-                                                    <FormattedTextBlock
-                                                        text={value}
-                                                        className="text-sm font-bold leading-relaxed text-[#E8E2D8] sm:text-base"
-                                                    />
-                                                </div>
-                                            )}
-                                        </div>
-                                    );
-                                },
-                            )
+                                                    </div>
+                                                )}
+                                            </div>
+                                        );
+                                    },
+                                );
+                            })()
                         ) : (
                             <div className="flex min-h-[260px] flex-col items-center justify-center rounded-3xl border border-dashed border-white/10 bg-[#101412]/50 p-8 text-center sm:col-span-2">
                                 <Landmark
@@ -1127,8 +1239,8 @@ export default function MuseumDetails({
                     </div>
 
                     {/* بطاقة الخريطة التفاعلية (Map Bento Card) */}
-                    <div className="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#101412]/90 p-3 backdrop-blur-md lg:col-span-5">
-                        <div className="flex items-center justify-between px-4 py-3">
+                    <div className="flex h-[440px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#101412]/90 p-3 backdrop-blur-md sm:h-[552px] lg:sticky lg:top-28 lg:col-span-5">
+                        <div className="flex shrink-0 items-center justify-between px-4 py-3">
                             <div className="flex items-center gap-2.5">
                                 <MapPin
                                     className="h-5 w-5 text-[#16A6A0]"
@@ -1152,7 +1264,7 @@ export default function MuseumDetails({
                         </div>
 
                         {!hasCoords ? (
-                            <div className="flex min-h-[340px] flex-1 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-white/10 bg-[#050707]/60 p-8 text-center">
+                            <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-white/10 bg-[#050707]/60 p-8 text-center">
                                 <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.03]">
                                     <Compass
                                         className="h-5 w-5 text-[#AAA9A3]"
@@ -1164,7 +1276,7 @@ export default function MuseumDetails({
                                 </p>
                             </div>
                         ) : (
-                            <div className="relative min-h-[380px] flex-1 overflow-hidden rounded-2xl border border-white/10">
+                            <div className="relative flex-1 overflow-hidden rounded-2xl border border-white/10">
                                 {!markerIcon && (
                                     <div className="absolute inset-0 z-10 animate-pulse bg-[#141917]" />
                                 )}
@@ -1173,7 +1285,7 @@ export default function MuseumDetails({
                                     center={[latitude, longitude]}
                                     zoom={14}
                                     scrollWheelZoom={false}
-                                    className="h-full min-h-[380px] w-full"
+                                    className="h-full w-full"
                                     style={{ background: C.charcoal }}
                                 >
                                     <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
@@ -1343,10 +1455,22 @@ export default function MuseumDetails({
                                           : idx % 3 === 1
                                             ? "md:col-span-5"
                                             : "md:col-span-6";
+                                const cardKey = `event-${idx}`;
+                                const isExpanded = Boolean(
+                                    expandedCards[cardKey],
+                                );
+                                const cleanedDesc = cleanFormattedText(
+                                    event.description,
+                                );
+                                const isLongDesc =
+                                    cleanedDesc.split(/\r?\n/).filter(Boolean)
+                                        .length > 3 ||
+                                    cleanedDesc.length > 180;
+
                                 return (
                                     <article
                                         key={`${event.title || "event"}-${idx}`}
-                                        className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 p-7 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C5A06A]/50 hover:shadow-lg sm:p-9 ${spanClass}`}
+                                        className={`group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 p-7 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C5A06A]/50 hover:shadow-lg sm:p-9 ${spanClass}`}
                                         style={{
                                             backgroundImage: `linear-gradient(135deg, ${alpha(
                                                 C.gold,
@@ -1357,21 +1481,49 @@ export default function MuseumDetails({
                                             )} 55%, ${alpha(C.black, 0.95)} 100%)`,
                                         }}
                                     >
-                                        <div className="mb-6 flex items-center justify-between">
+                                        <div className="mb-6 flex shrink-0 items-center justify-between">
                                             <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#C5A06A]/35 bg-[#C5A06A]/10 text-[#E0BD86] transition-transform duration-300 group-hover:scale-105">
                                                 <CalendarDays
                                                     className="h-5 w-5"
                                                     strokeWidth={1.75}
                                                 />
                                             </div>
-                                            <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-[#AAA9A3]">
-                                                {(idx + 1)
-                                                    .toString()
-                                                    .padStart(2, "0")}
-                                            </span>
+                                            <div className="flex items-center gap-2.5">
+                                                {isLongDesc && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            toggleCardExpand(
+                                                                cardKey,
+                                                            )
+                                                        }
+                                                        className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#C5A06A]/35 bg-[#C5A06A]/10 px-2.5 py-1 text-[11px] font-medium text-[#E0BD86] transition-colors hover:border-[#C5A06A] hover:bg-[#C5A06A]/20"
+                                                    >
+                                                        <span>
+                                                            {isExpanded
+                                                                ? rtl
+                                                                    ? "عرض أقل"
+                                                                    : "Less"
+                                                                : rtl
+                                                                  ? "عرض الكل"
+                                                                  : "Full view"}
+                                                        </span>
+                                                        {isExpanded ? (
+                                                            <ChevronUp className="h-3 w-3" />
+                                                        ) : (
+                                                            <ChevronDown className="h-3 w-3" />
+                                                        )}
+                                                    </button>
+                                                )}
+                                                <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-[#AAA9A3]">
+                                                    {(idx + 1)
+                                                        .toString()
+                                                        .padStart(2, "0")}
+                                                </span>
+                                            </div>
                                         </div>
 
-                                        <div>
+                                        <div className="flex flex-1 flex-col">
                                             {hasText(event.title) && (
                                                 <h3
                                                     className={`${headingFont} text-2xl font-bold text-[#E8E2D8] transition-colors group-hover:text-[#E0BD86]`}
@@ -1382,7 +1534,14 @@ export default function MuseumDetails({
                                                 </h3>
                                             )}
                                             {hasText(event.description) && (
-                                                <div className="mt-3">
+                                                <div
+                                                    className={`mt-3 ${
+                                                        isLongDesc &&
+                                                        !isExpanded
+                                                            ? "max-h-[140px] overflow-y-auto pe-1.5 custom-sidebar-scroll"
+                                                            : ""
+                                                    }`}
+                                                >
                                                     <FormattedTextBlock
                                                         text={event.description}
                                                         className="text-sm font-light leading-7 text-[#AAA9A3]"
@@ -1451,7 +1610,7 @@ export default function MuseumDetails({
                                         <div className="flex flex-1 flex-col justify-between px-2 pt-5 pb-2">
                                             <div>
                                                 <h3
-                                                    className={`${headingFont} text-lg font-bold leading-snug text-[#E8E2D8] transition-colors group-hover:text-[#E0BD86]`}
+                                                    className={`${headingFont} line-clamp-1 text-lg font-bold leading-snug text-[#E8E2D8] transition-colors group-hover:text-[#E0BD86]`}
                                                 >
                                                     {artifactName}
                                                 </h3>

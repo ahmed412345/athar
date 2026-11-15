@@ -1022,7 +1022,7 @@ export default function MuseumDetails({
 
                                                 {split && split.length > 0 ? (
                                                     <div
-                                                        className={`mt-5 grid flex-1 overflow-hidden rounded-2xl border border-white/10 bg-[#050707]/55 ${
+                                                        className={`mt-5 grid flex-1 overflow-hidden p-2 rounded-2xl border border-white/10 bg-[#050707]/55 ${
                                                             split.length > 2 &&
                                                             spans[idx]
                                                                 ? "grid-cols-2 sm:grid-cols-4 gap-px bg-white/10"

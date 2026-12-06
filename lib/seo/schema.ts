@@ -261,7 +261,8 @@ export function buildMuseumSchema(
     const prices = museum.ticketsPrice;
     const offerEntries: JsonLdNode[] = [];
     const addTicketOffer = (amount: number | undefined, arLabel: string, enLabel: string) => {
-        if (typeof amount === "number" && Number.isFinite(amount) && amount >= 0) {
+        // Price 0 indicates unavailable ticket pricing in the database
+        if (typeof amount === "number" && Number.isFinite(amount) && amount > 0) {
             offerEntries.push({
                 "@type": "Offer",
                 name: locale === "ar" ? arLabel : enLabel,
@@ -285,11 +286,6 @@ export function buildMuseumSchema(
         "تذكرة دخول للطلاب الأجانب",
         "Foreign Student Ticket",
     );
-
-    const isFree =
-        typeof prices?.egyptian === "number" &&
-        prices.egyptian === 0 &&
-        (prices.foreigner == null || prices.foreigner === 0);
 
     const images = (museum.pics || [])
         .filter((pic) => typeof pic === "string" && pic.trim().length > 0)
@@ -338,7 +334,6 @@ export function buildMuseumSchema(
                       },
                   ]
                 : undefined,
-        isAccessibleForFree: isFree ? true : undefined,
         offers: offerEntries.length > 0 ? offerEntries : undefined,
         amenityFeature: amenities.length > 0 ? amenities : undefined,
         foundingDate: extractYearOrIsoDate(

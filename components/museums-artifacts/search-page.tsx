@@ -1322,8 +1322,8 @@ export default function SearchPage({
                                                                 className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium backdrop-blur-md"
                                                                 style={{
                                                                     borderColor: a(
-                                                                        egPrice === 0
-                                                                            ? C.turquoise
+                                                                        egPrice <= 0
+                                                                            ? C.bronze
                                                                             : C.gold,
                                                                         0.6,
                                                                     ),
@@ -1332,13 +1332,13 @@ export default function SearchPage({
                                                                         0.78,
                                                                     ),
                                                                     color:
-                                                                        egPrice === 0
-                                                                            ? C.turquoise
+                                                                        egPrice <= 0
+                                                                            ? C.gray
                                                                             : C.champagne,
                                                                 }}
                                                             >
-                                                                {egPrice === 0
-                                                                    ? tr("freeEntry")
+                                                                {egPrice <= 0
+                                                                    ? tr("notAvailable")
                                                                     : tr("priceEgp", {
                                                                           price: egPrice,
                                                                       })}

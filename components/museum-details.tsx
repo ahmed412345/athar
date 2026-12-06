@@ -54,6 +54,7 @@ export type SplitPart = {
     val: string;
     unit?: string;
     dot: string;
+    muted?: boolean;
 };
 export type CollectionItem = {
     name?: string;
@@ -469,64 +470,50 @@ export default function MuseumDetails({
                 ? content.capacity.toLocaleString(locale)
                 : cleanFormattedText(content.capacity);
 
-        // بناء قائمة أسعار التذاكر المتوفرة فقط (مصري، طالب مصري، أجنبي، طالب أجنبي)
+        // بناء قائمة أسعار التذاكر (مصري، طالب مصري، أجنبي، طالب أجنبي) — إذا كان السعر 0 يُعرض "غير متوفر"
+        const makeTicketPart = (
+            title: string,
+            raw: number | undefined,
+            dot: string,
+        ): SplitPart[] => {
+            if (raw == null || !Number.isFinite(Number(raw))) return [];
+            const amount = Number(raw);
+            if (amount <= 0) {
+                return [
+                    {
+                        title,
+                        val: tr("notAvailable"),
+                        dot,
+                        muted: true,
+                    },
+                ];
+            }
+            return [
+                {
+                    title,
+                    val: amount.toLocaleString(locale),
+                    unit: tr("egp"),
+                    dot,
+                },
+            ];
+        };
+
         const ticketItems: SplitPart[] = [
-            ...(price?.egyptian != null && Number.isFinite(Number(price.egyptian))
-                ? [
-                      {
-                          title: tr("egyptians"),
-                          val: Number(price.egyptian).toLocaleString(locale),
-                          unit: tr("egp"),
-                          dot: C.turquoise,
-                      },
-                  ]
-                : []),
-            ...(price?.egyptianStudent != null &&
-            Number.isFinite(Number(price.egyptianStudent))
-                ? [
-                      {
-                          title: tr("egyptianStudents"),
-                          val: Number(price.egyptianStudent).toLocaleString(
-                              locale,
-                          ),
-                          unit: tr("egp"),
-                          dot: C.champagne,
-                      },
-                  ]
-                : []),
+            ...makeTicketPart(tr("egyptians"), price?.egyptian, C.turquoise),
+            ...makeTicketPart(
+                tr("egyptianStudents"),
+                price?.egyptianStudent,
+                C.champagne,
+            ),
             ...(price?.foreigner != null &&
             Number.isFinite(Number(price.foreigner))
-                ? [
-                      {
-                          title: tr("foreigners"),
-                          val: Number(price.foreigner).toLocaleString(locale),
-                          unit: tr("egp"),
-                          dot: C.gold,
-                      },
-                  ]
-                : price?.else != null && Number.isFinite(Number(price.else))
-                  ? [
-                        {
-                            title: tr("foreigners"),
-                            val: Number(price.else).toLocaleString(locale),
-                            unit: tr("egp"),
-                            dot: C.gold,
-                        },
-                    ]
-                  : []),
-            ...(price?.foreignerStudent != null &&
-            Number.isFinite(Number(price.foreignerStudent))
-                ? [
-                      {
-                          title: tr("foreignerStudents"),
-                          val: Number(price.foreignerStudent).toLocaleString(
-                              locale,
-                          ),
-                          unit: tr("egp"),
-                          dot: C.bronze,
-                      },
-                  ]
-                : []),
+                ? makeTicketPart(tr("foreigners"), price.foreigner, C.gold)
+                : makeTicketPart(tr("foreigners"), price?.else, C.gold)),
+            ...makeTicketPart(
+                tr("foreignerStudents"),
+                price?.foreignerStudent,
+                C.bronze,
+            ),
         ];
 
         const timeSplits: SplitPart[] = [
@@ -1052,7 +1039,13 @@ export default function MuseumDetails({
                                                                     </span>
                                                                 </div>
                                                                 <div className="flex items-baseline gap-1.5">
-                                                                    <span className="text-base font-extrabold text-[#E8E2D8] sm:text-lg">
+                                                                    <span
+                                                                        className={
+                                                                            part.muted
+                                                                                ? "text-xs font-medium text-[#AAA9A3] sm:text-sm"
+                                                                                : "text-base font-extrabold text-[#E8E2D8] sm:text-lg"
+                                                                        }
+                                                                    >
                                                                         {
                                                                             part.val
                                                                         }

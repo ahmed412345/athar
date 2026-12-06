@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
+    ArrowUpRight,
     Box,
     ChevronLeft,
     ChevronRight,
@@ -37,6 +38,80 @@ type ViewMode = "3d" | "images";
 const ModelViewerTag = "model-viewer" as any;
 
 /* ------------------------------------------------------------------ */
+/*  Related Artifact Card                                              */
+/* ------------------------------------------------------------------ */
+
+function RelatedArtifactCard({
+    item,
+    locale,
+    ctaLabel,
+    isRtl,
+}: {
+    item: any;
+    locale: Locale;
+    ctaLabel: string;
+    isRtl: boolean;
+}) {
+    const [imgFailed, setImgFailed] = useState(false);
+    const localized = item?.[locale] || item?.ar || item?.en || {};
+    const name = localized.name || item?.ar?.name || item?.en?.name || "";
+    const about = localized.about || item?.ar?.about || item?.en?.about || "";
+    const cover = Array.isArray(item?.pics) ? item.pics[0] : "";
+
+    return (
+        <Link
+            href={`/museums-artifacts/artifacts/${item._id}`}
+            className="group flex flex-col overflow-hidden rounded-2xl border border-[#51422f] bg-[#0c100f] transition-all duration-300 hover:-translate-y-1 hover:border-[#e0bd86]/75 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.85)]"
+        >
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#080b0b]">
+                {cover && !imgFailed ? (
+                    <img
+                        src={cover}
+                        alt={name}
+                        loading="lazy"
+                        onError={() => setImgFailed(true)}
+                        className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                ) : (
+                    <div className="flex size-full items-center justify-center bg-[radial-gradient(circle_at_50%_45%,rgba(197,160,106,0.16),transparent_65%)] text-[#c5a06a]/60">
+                        <Gem className="size-9" strokeWidth={1.5} />
+                    </div>
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#0c100f]/80 via-transparent to-transparent" />
+                <div className="absolute top-3 inset-e-3 flex size-8 items-center justify-center rounded-full border border-[#51422f] bg-[#050707]/75 text-[#e0bd86] backdrop-blur transition-colors duration-300 group-hover:border-[#e0bd86] group-hover:bg-[#e0bd86] group-hover:text-[#050707]">
+                    <Gem className="size-3.5" strokeWidth={1.75} />
+                </div>
+            </div>
+
+            <div className="flex flex-1 flex-col justify-between p-4">
+                <div>
+                    <h3 className="line-clamp-1 font-serif text-lg font-medium text-[#ead7bb] transition-colors group-hover:text-[#e0bd86]">
+                        {name}
+                    </h3>
+                    {about && (
+                        <p className="mt-2 line-clamp-2 text-xs leading-6 text-[#9d9b93]">
+                            {about}
+                        </p>
+                    )}
+                </div>
+
+                <div className="mt-4 flex items-center justify-between border-t border-[#51422f]/60 pt-3 text-xs font-medium text-[#16a6a0]">
+                    <span>{ctaLabel}</span>
+                    <ArrowUpRight
+                        className={`size-4 transition-transform duration-300 group-hover:-translate-y-0.5 ${
+                            isRtl
+                                ? "-scale-x-100 group-hover:-translate-x-0.5"
+                                : "group-hover:translate-x-0.5"
+                        }`}
+                        strokeWidth={1.75}
+                    />
+                </div>
+            </div>
+        </Link>
+    );
+}
+
+/* ------------------------------------------------------------------ */
 /*  Page                                                               */
 /* ------------------------------------------------------------------ */
 
@@ -57,7 +132,8 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
         model3DNote,
         model3DQuality,
     } = artifact;
-    const unit = dimensions.unit;
+    const unit = dimensions?.unit || "cm";
+    const unitLabel = tr(`units.${unit}`);
 
     const modelAuthor =
         typeof model3DCredit?.author === "string"
@@ -158,10 +234,25 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
     ].filter((d) => d.value);
 
     const dims = [
-        { label: tr("length"), value: dimensions.length },
-        { label: tr("width"), value: dimensions.width },
-        { label: tr("height"), value: dimensions.height },
-    ].filter((d) => d.value !== undefined);
+        { label: tr("length"), value: dimensions?.length },
+        { label: tr("width"), value: dimensions?.width },
+        { label: tr("height"), value: dimensions?.height },
+    ].map((d) => {
+        const numeric = Number(d.value);
+        const available =
+            d.value !== undefined &&
+            d.value !== null &&
+            Number.isFinite(numeric) &&
+            numeric > 0;
+        return {
+            label: d.label,
+            value: available ? numeric : null,
+            available,
+        };
+    });
+
+    const availableDims = dims.filter((d) => d.available);
+    const hasAllThreeDims = availableDims.length === 3;
 
     return (
         <main
@@ -273,10 +364,25 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                             {/* Dimensions badge */}
                             <div className="pointer-events-none absolute bottom-3 inset-s-3 z-10 flex items-center gap-2 rounded-xl border border-[#6d563a] bg-[#0c100f]/90 px-3 py-1.5 text-xs text-[#e8e2d8] sm:bottom-4 sm:inset-s-4 sm:py-2 sm:text-sm">
                                 <Ruler className="size-4 text-[#e0bd86]" />
-                                <span dir="ltr">
-                                    {dimensions.length} × {dimensions.width} ×{" "}
-                                    {dimensions.height} {tr(`units.${unit}`)}
-                                </span>
+                                {hasAllThreeDims ? (
+                                    <span dir="ltr">
+                                        {dims[0].value} × {dims[1].value} ×{" "}
+                                        {dims[2].value} {unitLabel}
+                                    </span>
+                                ) : availableDims.length > 0 ? (
+                                    <span>
+                                        {availableDims
+                                            .map(
+                                                (d) =>
+                                                    `${d.label}: ${d.value} ${unitLabel}`,
+                                            )
+                                            .join(" · ")}
+                                    </span>
+                                ) : (
+                                    <span className="text-[#9d9b93]">
+                                        {tr("notAvailable")}
+                                    </span>
+                                )}
                             </div>
                         </div>
 
@@ -503,10 +609,16 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                                         <span className="block text-xs text-[#84867f]">
                                             {d.label}
                                         </span>
-                                        <strong className="text-sm font-normal text-[#ead7bb] sm:text-base">
-                                            <span dir="ltr">{d.value}</span>{" "}
-                                            {tr(`units.${unit}`)}
-                                        </strong>
+                                        {d.available ? (
+                                            <strong className="text-sm font-normal text-[#ead7bb] sm:text-base">
+                                                <span dir="ltr">{d.value}</span>{" "}
+                                                {unitLabel}
+                                            </strong>
+                                        ) : (
+                                            <strong className="text-xs font-normal text-[#84867f] sm:text-sm">
+                                                {tr("notAvailable")}
+                                            </strong>
+                                        )}
                                     </div>
                                 ))}
                             </div>
@@ -515,13 +627,40 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                 </div>
 
                 {/* Related artifacts: only when present */}
-                {artifact.relatedArtifacts.length > 0 && (
-                    <section className="mt-8">
-                        <h2 className="font-serif text-2xl text-[#e0bd86]">
-                            {tr("related")}
-                        </h2>
-                    </section>
-                )}
+                {(() => {
+                    const relatedList = Array.isArray(artifact?.relatedArtifacts)
+                        ? artifact.relatedArtifacts.filter(
+                              (item: any) =>
+                                  item &&
+                                  typeof item === "object" &&
+                                  Boolean(item._id),
+                          )
+                        : [];
+
+                    if (relatedList.length === 0) return null;
+
+                    return (
+                        <section className="mt-10 border-t border-[#51422f]/50 pt-8">
+                            <div className="mb-5 flex items-center justify-between gap-4">
+                                <h2 className="font-serif text-2xl text-[#e0bd86]">
+                                    {tr("related")}
+                                </h2>
+                                <span className="h-px flex-1 bg-linear-to-r from-[#51422f]/60 to-transparent" />
+                            </div>
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                                {relatedList.map((rel: any) => (
+                                    <RelatedArtifactCard
+                                        key={rel._id}
+                                        item={rel}
+                                        locale={locale}
+                                        ctaLabel={tr("exploreArtifact")}
+                                        isRtl={isRtl}
+                                    />
+                                ))}
+                            </div>
+                        </section>
+                    );
+                })()}
             </div>
 
             {/* ---------------- Lightbox ---------------- */}

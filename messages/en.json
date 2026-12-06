@@ -2073,10 +2073,11 @@
         "emptyDesc": "I am your intelligent tour guide. Ask me anything about Egyptian museums, rare artifacts, or curated cultural trips.",
         "suggestionsLabel": "Try asking:",
         "suggestions": [
-            "Tell me about Tutankhamun's mask",
-            "What are the top museums in Cairo?",
-            "Suggest a cultural trip in Luxor",
-            "What is the story of the Rosetta Stone?"
+            "Tell me about the Narmer Palette and what's carved on it",
+            "What's the story behind the Egyptian Scribe statue, and which era is it from?",
+            "What are the opening hours and ticket price for the Egyptian Museum in Tahrir?",
+            "What are the must-see pieces at the Grand Egyptian Museum?",
+            "Compare the Luxor Museum of Ancient Egyptian Art with the National Museum of Egyptian Civilization"
         ],
         "thinking": "Searching the heritage archive...",
         "errorTitle": "Connection Interrupted",

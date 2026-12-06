@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import SearchPage from "@/components/museums-artifacts/search-page";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/alternates";
+import { cleanText, getApiBaseUrl, normalizeLocale } from "@/lib/seo/config";
+import { buildBreadcrumbSchema, buildWebPageSchema } from "@/lib/seo/schema";
 import type {
     MixedArchiveItem,
     MuseumArtifactCounts,
@@ -6,29 +12,123 @@ import type {
     PaginationMeta,
 } from "@/types/search";
 
+interface ArchiveSearchParams {
+    text?: string;
+    category?: string;
+    museumType?: string;
+    price?: string;
+    maxPrice?: string;
+    period?: string;
+    objectType?: string;
+    has3D?: string;
+    museumId?: string;
+    sort?: string;
+    page?: string;
+    limit?: string;
+}
+
 interface PageProps {
     params: Promise<{ locale: string }>;
-    searchParams: Promise<{
-        text?: string;
-        category?: string;
-        museumType?: string;
-        price?: string;
-        maxPrice?: string;
-        period?: string;
-        objectType?: string;
-        has3D?: string;
-        museumId?: string;
-        sort?: string;
-        page?: string;
-        limit?: string;
-    }>;
+    searchParams: Promise<ArchiveSearchParams>;
 }
 
 const DEFAULT_LIMIT = 12;
 
+function hasActiveArchiveFilters(sp?: ArchiveSearchParams): boolean {
+    if (!sp) return false;
+    const filterKeys: Array<keyof ArchiveSearchParams> = [
+        "text",
+        "category",
+        "museumType",
+        "price",
+        "maxPrice",
+        "period",
+        "objectType",
+        "has3D",
+        "museumId",
+        "sort",
+        "limit",
+    ];
+    for (const key of filterKeys) {
+        const val = sp[key];
+        if (typeof val === "string" && val.trim().length > 0) {
+            if (key === "category" && val.trim().toLowerCase() === "all") continue;
+            if (key === "sort" && val.trim().toLowerCase() === "relevant") continue;
+            return true;
+        }
+    }
+    const pageNum = parseInt(sp.page || "1", 10);
+    return Number.isFinite(pageNum) && pageNum > 1;
+}
+
+export async function generateMetadata({
+    params,
+    searchParams,
+}: PageProps): Promise<Metadata> {
+    const [{ locale: rawLocale }, resolved] = await Promise.all([
+        params,
+        searchParams,
+    ]);
+    const locale = normalizeLocale(rawLocale);
+    const filtered = hasActiveArchiveFilters(resolved);
+    const queryText = cleanText(resolved?.text);
+
+    const baseTitle =
+        locale === "ar"
+            ? "أرشيف المتاحف والقطع الأثرية المصرية"
+            : "Egyptian Museums & Artifacts Archive";
+
+    const title = queryText
+        ? locale === "ar"
+            ? `نتائج البحث عن "${queryText}" — المتاحف والآثار`
+            : `Search results for "${queryText}" — Museums & Artifacts`
+        : baseTitle;
+
+    const description =
+        locale === "ar"
+            ? "تصفح وابحث في دليل المتاحف المصرية والقطع الأثرية والنماذج ثلاثية الأبعاد مع فلاتر للعصور التاريخية ونوع القطع وأسعار التذاكر."
+            : "Browse and search Egypt’s museums, ancient artifacts, and 3D models by historical era, object type, museum category, and ticket pricing.";
+
+    return buildPageMetadata({
+        locale,
+        pathname: "/museums-artifacts",
+        title,
+        description,
+        noIndex: filtered,
+        keywords:
+            locale === "ar"
+                ? [
+                      "متاحف مصر",
+                      "قطع أثرية مصرية",
+                      "أرشيف الآثار المصرية",
+                      "نماذج ثلاثية الأبعاد للآثار",
+                      "أسعار تذاكر المتاحف المصرية",
+                  ]
+                : [
+                      "Egyptian Museums Directory",
+                      "Ancient Egyptian Artifacts Archive",
+                      "3D Egyptian Artifacts",
+                      "Egypt Museum Tickets",
+                      "Kemet Eye Archive",
+                  ],
+        images: [
+            {
+                url: "/museum-hall.png",
+                alt: baseTitle,
+            },
+        ],
+    });
+}
+
 export default async function Page({ params, searchParams }: PageProps) {
-    const [{ locale }, resolved] = await Promise.all([params, searchParams]);
-    const lang = locale === "en" ? "en" : "ar";
+    const [{ locale: rawLocale }, resolved] = await Promise.all([
+        params,
+        searchParams,
+    ]);
+    const locale = normalizeLocale(rawLocale);
+    setRequestLocale(locale);
+    const lang = locale;
+    const filtered = hasActiveArchiveFilters(resolved);
 
     const apiParams = new URLSearchParams();
     const forwardKeys = [
@@ -54,12 +154,16 @@ export default async function Page({ params, searchParams }: PageProps) {
     }
     apiParams.set("lang", lang);
 
-    const apiBase = process.env.NEXT_PUBLIC_API_URL;
+    const apiBase = getApiBaseUrl();
 
     let items: MixedArchiveItem[] = [];
     let pagination: PaginationMeta = {
         page: Math.max(1, parseInt(resolved?.page || "1", 10) || 1),
-        limit: Math.max(1, parseInt(resolved?.limit || String(DEFAULT_LIMIT), 10) || DEFAULT_LIMIT),
+        limit: Math.max(
+            1,
+            parseInt(resolved?.limit || String(DEFAULT_LIMIT), 10) ||
+                DEFAULT_LIMIT,
+        ),
         total: 0,
         pagesCount: 0,
         hasNextPage: false,
@@ -103,7 +207,8 @@ export default async function Page({ params, searchParams }: PageProps) {
                 if (result.pagination) {
                     pagination = result.pagination;
                 } else {
-                    const pagesCount = Number(result.pagesCount) || (items.length > 0 ? 1 : 0);
+                    const pagesCount =
+                        Number(result.pagesCount) || (items.length > 0 ? 1 : 0);
                     pagination = {
                         ...pagination,
                         total: items.length,
@@ -117,7 +222,9 @@ export default async function Page({ params, searchParams }: PageProps) {
                     counts = result.counts;
                 } else {
                     const mCount = items.filter((i) => i.kind === "museum").length;
-                    const aCount = items.filter((i) => i.kind === "artifact").length;
+                    const aCount = items.filter(
+                        (i) => i.kind === "artifact",
+                    ).length;
                     counts = {
                         all: mCount + aCount,
                         museums: mCount,
@@ -142,13 +249,43 @@ export default async function Page({ params, searchParams }: PageProps) {
         hasError = true;
     }
 
+    const schemas = [
+        buildWebPageSchema({
+            locale,
+            pathname: "/museums-artifacts",
+            type: filtered ? "SearchResultsPage" : "CollectionPage",
+            name:
+                locale === "ar"
+                    ? "أرشيف المتاحف والقطع الأثرية المصرية"
+                    : "Egyptian Museums & Artifacts Archive",
+            description:
+                locale === "ar"
+                    ? "دليل رقمي شامل للمتاحف والقطع الأثرية في مصر."
+                    : "Comprehensive digital archive of Egypt’s museums and ancient artifacts.",
+            image: "/museum-hall.png",
+        }),
+        buildBreadcrumbSchema(locale, [
+            { name: locale === "ar" ? "الرئيسية" : "Home", pathname: "" },
+            {
+                name:
+                    locale === "ar"
+                        ? "المتاحف والآثار"
+                        : "Museums & Artifacts",
+                pathname: "/museums-artifacts",
+            },
+        ]),
+    ];
+
     return (
-        <SearchPage
-            items={items}
-            pagination={pagination}
-            counts={counts}
-            filterOptions={filterOptions}
-            hasError={hasError}
-        />
+        <>
+            <JsonLd data={schemas} />
+            <SearchPage
+                items={items}
+                pagination={pagination}
+                counts={counts}
+                filterOptions={filterOptions}
+                hasError={hasError}
+            />
+        </>
     );
 }

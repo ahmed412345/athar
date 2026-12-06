@@ -27,9 +27,7 @@
         "**/*.ts",
         "**/*.tsx",
         ".next/types/**/*.ts",
-        ".next/dev/types/**/*.ts",
-        "app/[locale]/trips/[tripId]/page.jsx",
-        "app/[locale]/trips/page.jsx"
+        ".next/dev/types/**/*.ts"
     ],
     "exclude": ["node_modules"]
 }

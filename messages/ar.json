@@ -71,7 +71,7 @@
         "collections": "المجموعات والمقتنيات",
         "events": "الفعاليات والمعارض",
         "noMuseums": "لا توجد متاحف متاحة حالياً",
-        "moreInfo":"المزيد من المعلومات"
+        "moreInfo": "المزيد من المعلومات"
     },
     "GallerySection": {
         "eyebrow": "02 — المجموعات",
@@ -220,111 +220,63 @@
         "cities": [
             {
                 "name": "القاهرة",
-                "image": "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=1200&q=85"
+                "image": "https://res.cloudinary.com/g9qbcsa1/image/upload/v1796596718/oqebwwxlgv1wyxq3687v.jpg"
             },
             {
                 "name": "الجيزة",
-                "image": "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85"
+                "image": "https://res.cloudinary.com/g9qbcsa1/image/upload/v1796596731/arvaftwyyebqotiz5sep.jpg"
             },
             {
                 "name": "الإسكندرية",
-                "image": "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "بورسعيد",
-                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+                "image": "https://res.cloudinary.com/g9qbcsa1/image/upload/v1796596575/qymqrzawo8wth7ptjehh.jpg"
             },
             {
                 "name": "السويس",
-                "image": "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "دمياط",
-                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "الدقهلية",
-                "image": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "الشرقية",
-                "image": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85"
+                "image": "https://res.cloudinary.com/g9qbcsa1/image/upload/v1796598246/lbgvvupzotcqtv7eyojc.jpg"
             },
             {
                 "name": "القليوبية",
-                "image": "https://images.unsplash.com/photo-1441974231531-c6227db76e6?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "كفر الشيخ",
-                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "الغربية",
-                "image": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "المنوفية",
-                "image": "https://images.unsplash.com/photo-1441974231531-c6227db76e6?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "البحيرة",
-                "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "الإسماعيلية",
-                "image": "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=85"
+                "image": "https://res.cloudinary.com/g9qbcsa1/image/upload/v1796596568/ibubqj1zzoxecwiehmwr.jpg"
             },
             {
                 "name": "بني سويف",
-                "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
+                "image": "https://res.cloudinary.com/g9qbcsa1/image/upload/v1796598246/ueyxiw585yc7vfoavb9d.jpg"
             },
             {
                 "name": "الفيوم",
-                "image": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85"
+                "image": "https://res.cloudinary.com/g9qbcsa1/image/upload/v1796596557/kpvcywv5dhqiv96dfejr.jpg"
             },
             {
                 "name": "المنيا",
-                "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+                "image": "https://res.cloudinary.com/g9qbcsa1/image/upload/v1796596679/cbiscc41g5qdi6qnzujp.jpg"
             },
             {
                 "name": "أسيوط",
-                "image": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85"
+                "image": "https://res.cloudinary.com/g9qbcsa1/image/upload/v1796596683/sbu1syblnhztyrwt8g1p.jpg"
             },
             {
                 "name": "سوهاج",
-                "image": "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=85"
+                "image": "https://res.cloudinary.com/g9qbcsa1/image/upload/v1796596694/hesgbngcu66cbg3w6l9t.jpg"
             },
             {
                 "name": "قنا",
-                "image": "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85"
+                "image": "https://res.cloudinary.com/g9qbcsa1/image/upload/v1796598247/am82mlzl9ayocrcpi67p.jpg"
             },
             {
                 "name": "الأقصر",
-                "image": "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=85"
+                "image": "https://res.cloudinary.com/g9qbcsa1/image/upload/v1796596571/trmqf3kzpprxqvu77gmo.jpg"
             },
             {
                 "name": "أسوان",
-                "image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "البحر الأحمر",
-                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "الوادي الجديد",
-                "image": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85"
+                "image": "https://res.cloudinary.com/g9qbcsa1/image/upload/v1796596465/wtc2y9jmpmos9t5q48p2.jpg"
             },
             {
                 "name": "مطروح",
-                "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
-            },
-            {
-                "name": "شمال سيناء",
-                "image": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85"
+                "image": "https://res.cloudinary.com/g9qbcsa1/image/upload/v1796596586/bklkbvdhwwlnstrvtjmd.jpg"
             },
             {
                 "name": "جنوب سيناء",
-                "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+                "image": "https://res.cloudinary.com/g9qbcsa1/image/upload/v1796598248/qhkazbk3fqebregi7ixq.jpg"
             }
         ]
     },
@@ -2042,7 +1994,7 @@
         "load": "عرض المزيد من الكنوز",
         "end": "نهاية السجل الأثري"
     },
-    "Museum":{
+    "Museum": {
         "back": "العودة للمجموعة",
         "museumArchive": "أرشيف المتحف",
         "museumIntro": "نظرة أقرب على المتحف",

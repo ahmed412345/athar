@@ -3,13 +3,13 @@
 import { motion } from "framer-motion";
 import { ArrowRight, ExternalLink, GraduationCap } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import Image from "next/image";
+import { useState } from "react";
 import { Link } from "@/i18n/routing";
 import { C } from "@/lib/colors";
 import { CREDIT } from "@/lib/credits";
-import { useState } from "react";
-import Image from "next/image";
 
-const EASE = [0.22, 1, 0.36, 1];
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const fade = (delay = 0) => ({
     initial: { opacity: 0, y: 16 },
@@ -17,7 +17,21 @@ const fade = (delay = 0) => ({
     transition: { duration: 0.6, delay, ease: EASE },
 });
 
-function Avatar({ src, name }) {
+interface TeamMember {
+    id: string;
+    name: string;
+    photo?: string;
+    Marker?: string;
+}
+
+interface Supervisor {
+    id: string;
+    prefix?: string;
+    name: string;
+    role?: string;
+}
+
+function Avatar({ src, name }: { src?: string; name: string }) {
     const [failed, setFailed] = useState(false);
 
     if (!src || failed) {
@@ -38,7 +52,7 @@ function Avatar({ src, name }) {
     return (
         <img
             src={src}
-            alt=""
+            alt={name}
             loading="lazy"
             onError={() => setFailed(true)}
             className="h-11 w-11 shrink-0 rounded-full border object-cover"
@@ -47,21 +61,20 @@ function Avatar({ src, name }) {
     );
 }
 
-export default function AboutPage() {
+export default function AboutPageClient() {
     const t = useTranslations("About");
     const locale = useLocale();
     const isAr = locale === "ar";
 
-    const members = t.raw("members");
-    const supervisors = t.raw("supervisors.list");
-    const skills = t.raw("dev.skills");
+    const members = t.raw("members") as TeamMember[];
+    const supervisors = t.raw("supervisors.list") as Supervisor[];
+    const skills = t.raw("dev.skills") as string[];
 
     return (
         <main
             className="relative isolate min-h-svh overflow-hidden px-5 pb-24 pt-32 md:px-10"
             style={{ background: C.black, color: C.ivory }}
         >
-            {/* glow خفيف في الخلفية */}
             <div
                 className="pointer-events-none absolute inset-0 -z-10"
                 aria-hidden="true"
@@ -72,7 +85,6 @@ export default function AboutPage() {
             />
 
             <div className="mx-auto max-w-4xl">
-                {/* العنوان */}
                 <motion.div {...fade(0)}>
                     <p
                         className={`text-[11px] font-medium uppercase ${
@@ -93,9 +105,8 @@ export default function AboutPage() {
                         {t("intro")}
                     </p>
                 </motion.div>
-                {/* تحت إشراف */}
+
                 <motion.section {...fade(0.1)} className="mt-14">
-                    {/* عنوان بزخرفة */}
                     <div className="flex items-center gap-4">
                         <span
                             className="h-px flex-1"
@@ -144,7 +155,6 @@ export default function AboutPage() {
                                         "linear-gradient(160deg, rgba(197,160,106,0.10), rgba(16,20,18,0.9) 55%)",
                                 }}
                             >
-                                {/* خط ذهبي علوي */}
                                 <span
                                     className="absolute inset-x-10 top-0 h-px"
                                     style={{
@@ -153,7 +163,6 @@ export default function AboutPage() {
                                     aria-hidden="true"
                                 />
 
-                                {/* حرف اللقب */}
                                 <span
                                     className="mm-serif text-sm"
                                     style={{ color: C.gold }}
@@ -165,7 +174,6 @@ export default function AboutPage() {
                                     {s.name}
                                 </h3>
 
-                                {/* فاصل ماسة */}
                                 <div
                                     className="mx-auto mt-4 flex items-center justify-center gap-2"
                                     aria-hidden="true"
@@ -197,7 +205,6 @@ export default function AboutPage() {
                     </ul>
                 </motion.section>
 
-                {/* الفريق */}
                 <motion.section {...fade(0.15)} className="mt-14">
                     <h2
                         className="text-xs font-semibold uppercase tracking-[0.2em]"
@@ -238,7 +245,6 @@ export default function AboutPage() {
                     </ul>
                 </motion.section>
 
-                {/* دعاية المطوّر */}
                 <motion.section
                     {...fade(0.3)}
                     className="mt-14 rounded-3xl border p-7 md:p-9"

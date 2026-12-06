@@ -147,7 +147,10 @@ function HeroSearch({ placeholder }) {
     const local = useLocale();
     const linkRef = useRef(null);
 
-    const searchHref = `/${local}/artifacts?text=${encodeURIComponent(q.trim())}`;
+    const trimmed = q.trim();
+    const searchHref = trimmed
+        ? `/${local}/museums-artifacts?text=${encodeURIComponent(trimmed)}`
+        : `/${local}/museums-artifacts`;
 
     const onKeyDown = (e) => {
         if (e.key === "Enter") {

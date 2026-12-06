@@ -9,6 +9,68 @@ const heroImage = "/egypt-hero.png";
 
 type City = { name: string; image: string };
 
+const CITY_SLUG_MAP: Record<string, string> = {
+    القاهرة: "cairo",
+    cairo: "cairo",
+    الجيزة: "giza",
+    giza: "giza",
+    الإسكندرية: "alexandria",
+    alexandria: "alexandria",
+    بورسعيد: "port_said",
+    "port said": "port_said",
+    السويس: "suez",
+    suez: "suez",
+    دمياط: "damietta",
+    damietta: "damietta",
+    الدقهلية: "dakahlia",
+    dakahlia: "dakahlia",
+    الشرقية: "sharqia",
+    sharqia: "sharqia",
+    القليوبية: "qalyubia",
+    qalyubia: "qalyubia",
+    "كفر الشيخ": "kafr_el_sheikh",
+    "kafr el sheikh": "kafr_el_sheikh",
+    الغربية: "gharbia",
+    gharbia: "gharbia",
+    المنوفية: "monufia",
+    monufia: "monufia",
+    البحيرة: "beheira",
+    beheira: "beheira",
+    الإسماعيلية: "ismailia",
+    ismailia: "ismailia",
+    "بني سويف": "beni_suef",
+    "beni suef": "beni_suef",
+    الفيوم: "fayoum",
+    fayoum: "fayoum",
+    faiyum: "fayoum",
+    المنيا: "minya",
+    minya: "minya",
+    أسيوط: "assiut",
+    assiut: "assiut",
+    asyut: "assiut",
+    سوهاج: "sohag",
+    sohag: "sohag",
+    قنا: "qena",
+    qena: "qena",
+    الأقصر: "luxor",
+    luxor: "luxor",
+    أسوان: "aswan",
+    aswan: "aswan",
+    "البحر الأحمر": "red_sea",
+    "red sea": "red_sea",
+    "الوادي الجديد": "new_valley",
+    "new valley": "new_valley",
+    مطروح: "matrouh",
+    matrouh: "matrouh",
+    "شمال سيناء": "north_sinai",
+    "north sinai": "north_sinai",
+    "جنوب سيناء": "south_sinai",
+    "south sinai": "south_sinai",
+};
+
+const getGovernorateSlug = (name: string) =>
+    CITY_SLUG_MAP[name.trim()] || CITY_SLUG_MAP[name.trim().toLowerCase()] || name.trim();
+
 export default function TripsPage() {
     const tr = useTranslations("Trips");
     const locale = useLocale();
@@ -25,7 +87,10 @@ export default function TripsPage() {
     }, [cities, query]);
 
     // تجهيز رابط البحث ديناميكياً
-    const searchHref = `/${locale}/trips/search?text=${encodeURIComponent(query.trim())}`;
+    const trimmedQuery = query.trim();
+    const searchHref = trimmedQuery
+        ? `/${locale}/trips/search?text=${encodeURIComponent(trimmedQuery)}`
+        : `/${locale}/trips/search`;
 
     const handleSearchSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -106,10 +171,11 @@ export default function TripsPage() {
 
                     <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
                         {filteredCities.map(({ name, image }) => {
+                            const govSlug = getGovernorateSlug(name);
                             return (
                                 <Link
                                     key={name}
-                                    href={`/${locale}/trips/search?text=${encodeURIComponent(name)}`}
+                                    href={`/${locale}/trips/search?governorate=${encodeURIComponent(govSlug)}`}
                                     className="group relative block min-h-40 overflow-hidden rounded-xl border border-white/10 bg-[#101412]/80 text-start transition hover:-translate-y-1 hover:border-[#C5A06A]/70 sm:min-h-44"
                                 >
                                     <div

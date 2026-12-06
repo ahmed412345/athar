@@ -20,11 +20,21 @@ export interface ArtifactLocationRef {
     en?: { name?: string };
 }
 
+export interface ArtifactModel3DCredit {
+    license?: string;
+    author?: string;
+    source?: string;
+    commercial?: boolean;
+}
+
 export interface ArtifactDetailRecord {
     _id: string;
     ar?: ArtifactLocalizedContent;
     en?: ArtifactLocalizedContent;
     model3D?: string;
+    model3DCredit?: ArtifactModel3DCredit;
+    model3DNote?: string;
+    model3DQuality?: string;
     dimensions?: {
         length?: number;
         width?: number;

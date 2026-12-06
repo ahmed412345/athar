@@ -49,8 +49,50 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
     const NextIcon = isRtl ? ChevronLeft : ChevronRight;
 
     const content = artifact[locale];
-    const { dimensions, pics, model3D } = artifact;
+    const {
+        dimensions,
+        pics,
+        model3D,
+        model3DCredit,
+        model3DNote,
+        model3DQuality,
+    } = artifact;
     const unit = dimensions.unit;
+
+    const modelAuthor =
+        typeof model3DCredit?.author === "string"
+            ? model3DCredit.author.trim()
+            : "";
+    const modelLicense =
+        typeof model3DCredit?.license === "string"
+            ? model3DCredit.license.trim()
+            : "";
+    const modelSource =
+        typeof model3DCredit?.source === "string" &&
+        /^https?:\/\//i.test(model3DCredit.source.trim())
+            ? model3DCredit.source.trim()
+            : "";
+    const hasModelCommercial = typeof model3DCredit?.commercial === "boolean";
+    const modelNoteText =
+        typeof model3DNote === "string" ? model3DNote.trim() : "";
+    const rawModelQuality =
+        typeof model3DQuality === "string" ? model3DQuality.trim() : "";
+    const normalizedQualityKey = rawModelQuality.toLowerCase();
+    const modelQualityLabel =
+        normalizedQualityKey === "exact" ||
+        normalizedQualityKey === "similar" ||
+        normalizedQualityKey === "approximate"
+            ? tr(`model3DQualityValues.${normalizedQualityKey}`)
+            : rawModelQuality;
+
+    const hasModelMeta = Boolean(
+        modelAuthor ||
+            modelLicense ||
+            modelSource ||
+            hasModelCommercial ||
+            modelNoteText ||
+            modelQualityLabel,
+    );
 
     const [mode, setMode] = useState<ViewMode>(model3D ? "3d" : "images");
     const [selected, setSelected] = useState(0);
@@ -291,6 +333,66 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                                 </button>
                             )}
                         </div>
+
+                        {hasModelMeta && (
+                            <div className="border-t border-[#51422f]/30 bg-[#070909] px-3 py-2 text-[10px] leading-relaxed text-[#84867f]/45 transition-colors hover:text-[#9d9b93]/80 sm:px-4">
+                                {(modelAuthor ||
+                                    modelLicense ||
+                                    hasModelCommercial ||
+                                    modelQualityLabel ||
+                                    modelSource) && (
+                                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                        {modelAuthor && (
+                                            <span>
+                                                {tr("model3DAuthor")}:{" "}
+                                                <span dir="ltr">
+                                                    {modelAuthor}
+                                                </span>
+                                            </span>
+                                        )}
+                                        {modelLicense && (
+                                            <span>
+                                                {tr("model3DLicense")}:{" "}
+                                                <span dir="ltr">
+                                                    {modelLicense}
+                                                </span>
+                                            </span>
+                                        )}
+                                        {hasModelCommercial && (
+                                            <span>
+                                                {model3DCredit.commercial
+                                                    ? tr("model3DCommercialYes")
+                                                    : tr("model3DCommercialNo")}
+                                            </span>
+                                        )}
+                                        {modelQualityLabel && (
+                                            <span>
+                                                {tr("model3DQuality")}:{" "}
+                                                {modelQualityLabel}
+                                            </span>
+                                        )}
+                                        {modelSource && (
+                                            <a
+                                                href={modelSource}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="underline decoration-[#84867f]/30 underline-offset-2 transition-colors hover:text-[#c5a06a]"
+                                            >
+                                                {tr("model3DSource")}
+                                            </a>
+                                        )}
+                                    </div>
+                                )}
+                                {modelNoteText && (
+                                    <p
+                                        dir="auto"
+                                        className="mt-1 text-[10px] leading-relaxed text-[#84867f]/40"
+                                    >
+                                        {modelNoteText}
+                                    </p>
+                                )}
+                            </div>
+                        )}
                     </section>
 
                     {/* ---------------- Info ---------------- */}

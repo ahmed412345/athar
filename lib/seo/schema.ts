@@ -434,12 +434,23 @@ export function buildArtifactSchema(
         height: toDimension(artifact.dimensions?.height),
         depth: toDimension(artifact.dimensions?.length),
         associatedMedia: artifact.model3D
-            ? {
+            ? compact({
                   "@type": "3DModel",
                   name: cleanText(localized.name),
                   contentUrl: toAbsoluteUrl(artifact.model3D),
                   encodingFormat: "model/gltf-binary",
-              }
+                  description: cleanText(artifact.model3DNote),
+                  license: cleanText(artifact.model3DCredit?.license),
+                  url: artifact.model3DCredit?.source
+                      ? cleanText(artifact.model3DCredit.source)
+                      : undefined,
+                  creator: artifact.model3DCredit?.author
+                      ? {
+                            "@type": "Person",
+                            name: cleanText(artifact.model3DCredit.author),
+                        }
+                      : undefined,
+              })
             : undefined,
         dateModified: artifact.updatedAt,
         datePublished: artifact.createdAt,

@@ -435,6 +435,19 @@ function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
 
     const StartArrow = isRtl ? ArrowLeft : ArrowRight;
 
+    const FALLBACK_HERO = "/images/trips/hero-luxor.png";
+    const firstStopImage =
+        TRIP?.stops?.[0]?.images?.[0] ||
+        TRIP?.stops?.find((s) => s?.images?.[0]?.src)?.images?.[0] ||
+        null;
+    const [failedSrc, setFailedSrc] = useState(null);
+    const useStopImage =
+        Boolean(firstStopImage?.src) && failedSrc !== firstStopImage.src;
+    const heroSrc = useStopImage ? firstStopImage.src : FALLBACK_HERO;
+    const heroAlt = useStopImage
+        ? firstStopImage.alt || TRIP?.stops?.[0]?.name || TRIP?.title || ""
+        : "";
+
     return (
         <section
             aria-labelledby="trip-title"
@@ -446,11 +459,16 @@ function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
                     className="absolute inset-0 scale-[1.08] will-change-transform"
                 >
                     <Image
-                        src="/images/trips/hero-luxor.png"
-                        alt=""
+                        src={heroSrc}
+                        alt={heroAlt}
                         fill
                         priority
                         sizes="100vw"
+                        onError={() => {
+                            if (firstStopImage?.src) {
+                                setFailedSrc(firstStopImage.src);
+                            }
+                        }}
                         className="object-cover object-center"
                     />
                 </div>

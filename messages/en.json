@@ -400,6 +400,17 @@
         "viewImage": "View full-size image",
         "closeImage": "Close image",
         "saveArtifact": "Save artifact",
+        "model3DAuthor": "3D Author",
+        "model3DLicense": "License",
+        "model3DSource": "Source",
+        "model3DCommercialYes": "Commercial use allowed",
+        "model3DCommercialNo": "Non-commercial",
+        "model3DQuality": "Match",
+        "model3DQualityValues": {
+            "exact": "Exact",
+            "similar": "Similar",
+            "approximate": "Approximate"
+        },
         "units": {
             "cm": "cm",
             "m": "m",

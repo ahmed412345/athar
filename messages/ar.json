@@ -399,6 +399,17 @@
         "viewImage": "عرض الصورة بالحجم الكامل",
         "closeImage": "إغلاق الصورة",
         "saveArtifact": "حفظ القطعة",
+        "model3DAuthor": "مصمم النموذج",
+        "model3DLicense": "الترخيص",
+        "model3DSource": "المصدر",
+        "model3DCommercialYes": "يسمح بالاستخدام التجاري",
+        "model3DCommercialNo": "غير تجاري",
+        "model3DQuality": "التطابق",
+        "model3DQualityValues": {
+            "exact": "مطابق",
+            "similar": "مشابه",
+            "approximate": "تقريبي"
+        },
         "units": {
             "cm": "سم",
             "m": "م",

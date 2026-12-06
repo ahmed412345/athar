@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { getSiteUrl, SITE_LOGO_PATH } from "@/lib/seo/config";
 
+const googleVerificationToken =
+    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
     metadataBase: new URL(getSiteUrl()),
     applicationName: "Kemet Eye — Digital Heritage",
@@ -9,6 +12,13 @@ export const metadata: Metadata = {
         shortcut: SITE_LOGO_PATH,
         apple: SITE_LOGO_PATH,
     },
+    ...(googleVerificationToken
+        ? {
+              verification: {
+                  google: googleVerificationToken,
+              },
+          }
+        : {}),
 };
 
 export const viewport: Viewport = {

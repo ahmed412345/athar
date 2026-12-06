@@ -771,9 +771,6 @@ export default function SearchPage({
                                                 {museumTypesList.map((opt) => (
                                                     <option key={opt.value} value={opt.value}>
                                                         {opt[lang]}
-                                                        {opt.count !== undefined
-                                                            ? ` (${opt.count})`
-                                                            : ""}
                                                     </option>
                                                 ))}
                                             </select>
@@ -898,9 +895,6 @@ export default function SearchPage({
                                                 {periodsList.map((opt) => (
                                                     <option key={opt.value} value={opt.value}>
                                                         {opt[lang]}
-                                                        {opt.count !== undefined
-                                                            ? ` (${opt.count})`
-                                                            : ""}
                                                     </option>
                                                 ))}
                                             </select>
@@ -945,9 +939,6 @@ export default function SearchPage({
                                                 {objectTypesList.map((opt) => (
                                                     <option key={opt.value} value={opt.value}>
                                                         {opt[lang]}
-                                                        {opt.count !== undefined
-                                                            ? ` (${opt.count})`
-                                                            : ""}
                                                     </option>
                                                 ))}
                                             </select>
@@ -992,7 +983,7 @@ export default function SearchPage({
                                                     </option>
                                                     {museumsWithArtifacts.map((m) => (
                                                         <option key={m._id} value={m._id}>
-                                                            {m[lang]} ({m.count})
+                                                            {m[lang]}
                                                         </option>
                                                     ))}
                                                 </select>

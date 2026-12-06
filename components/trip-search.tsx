@@ -605,9 +605,6 @@ export default function TripSearch({
                                                     value={gov.value}
                                                 >
                                                     {gov[lang]}
-                                                    {gov.count !== undefined
-                                                        ? ` (${gov.count})`
-                                                        : ""}
                                                 </option>
                                             ))}
                                         </select>
@@ -742,18 +739,6 @@ export default function TripSearch({
                                                     }
                                                 >
                                                     <span>{cat[lang]}</span>
-                                                    {cat.count !== undefined && (
-                                                        <span
-                                                            className="text-[10px]"
-                                                            style={{
-                                                                color: active
-                                                                    ? C.turquoise
-                                                                    : C.bronze,
-                                                            }}
-                                                        >
-                                                            {cat.count}
-                                                        </span>
-                                                    )}
                                                 </button>
                                             );
                                         })}

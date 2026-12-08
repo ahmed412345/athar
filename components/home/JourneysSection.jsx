@@ -6,15 +6,25 @@ import { Link } from "@/i18n/routing";
 import { MapPin, ArrowUpRight } from "lucide-react";
 
 const MAX_STOPS = 3;
+const FALLBACK_TRIP_IMAGE = "/images/ancient-hero.png";
 
 function JourneyCard({ j, i }) {
     const t = useTranslations("Home");
     const locale = useLocale();
     const isAr = locale === "ar";
 
-    const cover = j.stops.find((s) => s.images?.[0]?.src)?.images[0]?.src;
-    const shown = j.stops.slice(0, MAX_STOPS);
-    const extra = j.stops.length - shown.length;
+    const rawCover =
+        (typeof j.coverImage === "string" && j.coverImage.trim()) ||
+        (j.stops || [])
+            .flatMap((s) => (Array.isArray(s?.images) ? s.images : []))
+            .find((img) => typeof img?.src === "string" && img.src.trim())
+            ?.src?.trim() ||
+        FALLBACK_TRIP_IMAGE;
+    const [coverFailed, setCoverFailed] = useState(false);
+    const [failedStops, setFailedStops] = useState({});
+    const cover = coverFailed ? FALLBACK_TRIP_IMAGE : rawCover;
+    const shown = (j.stops || []).slice(0, MAX_STOPS);
+    const extra = (j.stops || []).length - shown.length;
 
     return (
         <Link href={`/trips/${j.id}`}>
@@ -23,21 +33,17 @@ function JourneyCard({ j, i }) {
                 style={{ borderColor: `${C.bronze}66`, background: C.black }}
             >
                 {/* الخلفية */}
-                {cover ? (
-                    <img
-                        src={cover}
-                        alt={j.title}
-                        loading="lazy"
-                        className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-110"
-                    />
-                ) : (
-                    <div
-                        className="absolute inset-0 -z-20"
-                        style={{
-                            background: `linear-gradient(135deg, ${C.bronze}55, ${C.black})`,
-                        }}
-                    />
-                )}
+                <img
+                    src={cover}
+                    alt={j.title}
+                    loading="lazy"
+                    onError={() => {
+                        if (cover !== FALLBACK_TRIP_IMAGE) {
+                            setCoverFailed(true);
+                        }
+                    }}
+                    className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-110"
+                />
                 <div
                     className="absolute inset-0 -z-10"
                     style={{
@@ -135,14 +141,39 @@ function JourneyCard({ j, i }) {
                                             background: C.black,
                                         }}
                                     >
-                                        {s.images?.[0]?.src && (
-                                            <img
-                                                src={s.images[0].src}
-                                                alt={s.images[0].alt || s.name}
-                                                loading="lazy"
-                                                className="h-full w-full object-cover"
-                                            />
-                                        )}
+                                        {(() => {
+                                            const rawStopSrc =
+                                                s.images?.[0]?.src?.trim() ||
+                                                FALLBACK_TRIP_IMAGE;
+                                            const stopSrc = failedStops[s.id]
+                                                ? FALLBACK_TRIP_IMAGE
+                                                : rawStopSrc;
+                                            return (
+                                                <img
+                                                    src={stopSrc}
+                                                    alt={
+                                                        s.images?.[0]?.alt ||
+                                                        s.name ||
+                                                        ""
+                                                    }
+                                                    loading="lazy"
+                                                    onError={() => {
+                                                        if (
+                                                            stopSrc !==
+                                                            FALLBACK_TRIP_IMAGE
+                                                        ) {
+                                                            setFailedStops(
+                                                                (prev) => ({
+                                                                    ...prev,
+                                                                    [s.id]: true,
+                                                                }),
+                                                            );
+                                                        }
+                                                    }}
+                                                    className="h-full w-full object-cover"
+                                                />
+                                            );
+                                        })()}
                                     </span>
                                     <span
                                         className="line-clamp-1 flex-1 text-xs"
@@ -197,17 +228,28 @@ export function JourneysSection({ SectionTitle, Reveal, journeys = [] }) {
         const pick = (obj) => obj?.[locale] ?? obj?.en ?? obj?.ar ?? {};
         return journeys.map((j) => ({
             id: j._id,
+            coverImage: j.coverImage,
             ...pick(j),
-            stops: (j.stops ?? []).map((s) => ({
-                id: s.id,
+            stops: (j.stops ?? []).filter(Boolean).map((s, sIdx) => ({
+                id: s.id || s._id || `${j._id}-stop-${sIdx}`,
                 coords: s.coords,
                 mapURL: s.mapURL,
                 ...pick(s),
-                images: (s.images ?? []).map((img) => ({
-                    id: img._id,
-                    src: img.src,
-                    alt: img.alt?.[locale] ?? img.alt?.en ?? img.alt?.ar ?? "",
-                })),
+                images: (Array.isArray(s.images) ? s.images : [])
+                    .filter(
+                        (img) =>
+                            img &&
+                            typeof img.src === "string" &&
+                            img.src.trim().length > 0,
+                    )
+                    .map((img, imgIdx) => ({
+                        id: img._id || `${s.id || sIdx}-img-${imgIdx}`,
+                        src: img.src.trim(),
+                        alt:
+                            (img.alt && typeof img.alt === "object"
+                                ? img.alt[locale] ?? img.alt.en ?? img.alt.ar
+                                : img.alt) ?? "",
+                    })),
             })),
         }));
     }, [journeys, locale]);

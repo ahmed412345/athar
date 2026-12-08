@@ -181,7 +181,7 @@ export default function TripsPage() {
                                     <div
                                         className="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105"
                                         style={{
-                                            backgroundImage: `url(${image})`,
+                                            backgroundImage: `url(${image || heroImage})`,
                                         }}
                                         aria-hidden="true"
                                     />

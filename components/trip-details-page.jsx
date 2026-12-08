@@ -11,7 +11,11 @@ import {
 import Image from "next/image";
 import { Amiri, IBM_Plex_Sans_Arabic } from "next/font/google";
 
-import { getLocalizedTrip } from "@/lib/getLocalizedTrip";
+import {
+    FALLBACK_HERO_IMAGE,
+    FALLBACK_TRIP_IMAGE,
+    getLocalizedTrip,
+} from "@/lib/getLocalizedTrip";
 import { C } from "@/lib/colors";
 import {
     ArrowLeft,
@@ -88,6 +92,33 @@ function useCategory() {
 
 const pad = (n) => String(n).padStart(2, "0");
 
+function getValidStopImages(images, fallbackAlt = "") {
+    const valid = (Array.isArray(images) ? images : []).filter(
+        (img) => img && typeof img.src === "string" && img.src.trim().length > 0,
+    );
+    if (valid.length > 0) return valid;
+    return [
+        {
+            _id: "fallback",
+            src: FALLBACK_TRIP_IMAGE,
+            alt: fallbackAlt,
+            isFallback: true,
+        },
+    ];
+}
+
+function getStopMapHref(stop) {
+    if (typeof stop?.mapURL === "string" && stop.mapURL.trim()) {
+        return stop.mapURL.trim();
+    }
+    if (Array.isArray(stop?.coords) && stop.coords.length >= 2) {
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+            `${stop.coords[0]},${stop.coords[1]}`,
+        )}`;
+    }
+    return "";
+}
+
 function haversineKm(a, b) {
     const R = 6371;
     const toRad = (d) => (d * Math.PI) / 180;
@@ -106,8 +137,11 @@ function bearingDeg(a, b) {
 }
 
 function routePoint(legs, stops, p) {
-    const totalStops = stops.length;
-    if (!legs || legs.length === 0)
+    const totalStops = stops?.length || 0;
+    if (totalStops === 0 || !Array.isArray(stops[0]?.coords)) {
+        return { lat: 0, lng: 0, heading: 0, seg: 0 };
+    }
+    if (!legs || legs.length === 0 || totalStops < 2)
         return {
             lat: stops[0].coords[0],
             lng: stops[0].coords[1],
@@ -435,18 +469,18 @@ function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
 
     const StartArrow = isRtl ? ArrowLeft : ArrowRight;
 
-    const FALLBACK_HERO = "/images/trips/hero-luxor.png";
     const firstStopImage =
-        TRIP?.stops?.[0]?.images?.[0] ||
-        TRIP?.stops?.find((s) => s?.images?.[0]?.src)?.images?.[0] ||
+        TRIP?.stops
+            ?.flatMap((s) => (Array.isArray(s?.images) ? s.images : []))
+            .find((img) => typeof img?.src === "string" && img.src.trim()) ||
         null;
     const [failedSrc, setFailedSrc] = useState(null);
     const useStopImage =
         Boolean(firstStopImage?.src) && failedSrc !== firstStopImage.src;
-    const heroSrc = useStopImage ? firstStopImage.src : FALLBACK_HERO;
+    const heroSrc = useStopImage ? firstStopImage.src : FALLBACK_HERO_IMAGE;
     const heroAlt = useStopImage
-        ? firstStopImage.alt || TRIP?.stops?.[0]?.name || TRIP?.title || ""
-        : "";
+        ? firstStopImage.alt || TRIP?.title || ""
+        : TRIP?.title || "";
 
     return (
         <section
@@ -618,7 +652,7 @@ function TripProgress({ subscribe, count, selected }) {
         () =>
             subscribe((p) => {
                 if (barRef.current)
-                    barRef.current.style.transform = `scaleX(${p / (count - 1)})`;
+                    barRef.current.style.transform = `scaleX(${count > 1 ? p / (count - 1) : 1})`;
             }),
         [subscribe, count],
     );
@@ -650,7 +684,7 @@ function TripPlaybackControls({ player, count }) {
         () =>
             subscribe((p) => {
                 if (barRef.current)
-                    barRef.current.style.transform = `scaleX(${p / (count - 1)})`;
+                    barRef.current.style.transform = `scaleX(${count > 1 ? p / (count - 1) : 1})`;
             }),
         [subscribe, count],
     );
@@ -1020,6 +1054,7 @@ function InteractiveJourneyMap({
             }
 
             const totalStops = stops.length;
+            if (totalStops < 2) return;
             const normalizedP = Math.max(0, Math.min(totalStops - 1, p));
             const currentSeg = Math.min(
                 Math.floor(normalizedP),
@@ -1186,8 +1221,20 @@ function InteractiveJourneyMap({
 function DestinationDetailsPanel({ stop, index, total, onShowDetails }) {
     const t = useTranslations("TripDetails");
     const getCategory = useCategory();
+    const images = useMemo(
+        () => getValidStopImages(stop?.images, stop?.name || ""),
+        [stop?.images, stop?.name],
+    );
     const [imageIndex, setImageIndex] = useState(0);
-    const image = stop.images[imageIndex];
+    const [failedImages, setFailedImages] = useState({});
+    const safeIndex = Math.min(imageIndex, images.length - 1);
+    const image = images[safeIndex] || images[0];
+    const imageKey = image?._id || image?.src || `img-${safeIndex}`;
+    const resolvedSrc =
+        !image?.src || failedImages[imageKey]
+            ? FALLBACK_TRIP_IMAGE
+            : image.src;
+    const mapHref = getStopMapHref(stop);
     const cat = getCategory(stop.category);
     return (
         <article
@@ -1196,9 +1243,17 @@ function DestinationDetailsPanel({ stop, index, total, onShowDetails }) {
         >
             <div className="group relative aspect-[16/10] overflow-hidden">
                 <img
-                    key={image.src}
-                    src={image.src || "/placeholder.svg"}
-                    alt={image.alt}
+                    key={imageKey}
+                    src={resolvedSrc}
+                    alt={image?.alt || stop.name || ""}
+                    onError={() => {
+                        if (resolvedSrc !== FALLBACK_TRIP_IMAGE) {
+                            setFailedImages((prev) => ({
+                                ...prev,
+                                [imageKey]: true,
+                            }));
+                        }
+                    }}
                     className="mm-fade size-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#101412] via-transparent to-transparent" />
@@ -1214,33 +1269,50 @@ function DestinationDetailsPanel({ stop, index, total, onShowDetails }) {
                 </span>
             </div>
 
-            <div
-                className="flex gap-2 px-5 pt-3"
-                role="tablist"
-                aria-label={t("details.galleryLabel")}
-            >
-                {stop.images.map((img, i) => (
-                    <button
-                        key={img.src}
-                        type="button"
-                        role="tab"
-                        aria-selected={i === imageIndex}
-                        aria-label={img.alt}
-                        onClick={() => setImageIndex(i)}
-                        className={`h-12 w-16 overflow-hidden rounded-sm border transition-all ${
-                            i === imageIndex
-                                ? "border-[#C5A06A]"
-                                : "border-transparent opacity-50 hover:opacity-90"
-                        }`}
-                    >
-                        <img
-                            src={img.src || "/placeholder.svg"}
-                            alt=""
-                            className="size-full object-cover"
-                        />
-                    </button>
-                ))}
-            </div>
+            {images.length > 1 && (
+                <div
+                    className="flex gap-2 px-5 pt-3"
+                    role="tablist"
+                    aria-label={t("details.galleryLabel")}
+                >
+                    {images.map((img, i) => {
+                        const thumbKey = img?._id || `${img?.src || "img"}-${i}`;
+                        const thumbSrc =
+                            !img?.src || failedImages[thumbKey]
+                                ? FALLBACK_TRIP_IMAGE
+                                : img.src;
+                        return (
+                            <button
+                                key={thumbKey}
+                                type="button"
+                                role="tab"
+                                aria-selected={i === safeIndex}
+                                aria-label={img?.alt || stop.name || ""}
+                                onClick={() => setImageIndex(i)}
+                                className={`h-12 w-16 overflow-hidden rounded-sm border transition-all ${
+                                    i === safeIndex
+                                        ? "border-[#C5A06A]"
+                                        : "border-transparent opacity-50 hover:opacity-90"
+                                }`}
+                            >
+                                <img
+                                    src={thumbSrc}
+                                    alt=""
+                                    onError={() => {
+                                        if (thumbSrc !== FALLBACK_TRIP_IMAGE) {
+                                            setFailedImages((prev) => ({
+                                                ...prev,
+                                                [thumbKey]: true,
+                                            }));
+                                        }
+                                    }}
+                                    className="size-full object-cover"
+                                />
+                            </button>
+                        );
+                    })}
+                </div>
+            )}
 
             <div className="flex flex-1 flex-col p-5">
                 <p className="flex items-center gap-2 text-xs text-[#C5A06A]">
@@ -1298,14 +1370,20 @@ function DestinationDetailsPanel({ stop, index, total, onShowDetails }) {
                         {t("details.showDetails")}
                     </GoldButton>
 
-                    <Link
-                        href={stop?.mapURL}
-                        target="_blank"
-                        className={`inline-flex items-center justify-center gap-2 rounded-sm border border-[#705337] px-4 py-2.5 text-sm text-[#E8E2D8] transition-colors duration-300 hover:border-[#C5A06A] hover:text-[#E0BD86] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0BD86]`}
-                    >
-                        <LocateFixed className="size-4" aria-hidden="true" />{" "}
-                        {t("details.openInGoogleMaps")}
-                    </Link>
+                    {mapHref && (
+                        <Link
+                            href={mapHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`inline-flex items-center justify-center gap-2 rounded-sm border border-[#705337] px-4 py-2.5 text-sm text-[#E8E2D8] transition-colors duration-300 hover:border-[#C5A06A] hover:text-[#E0BD86] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0BD86]`}
+                        >
+                            <LocateFixed
+                                className="size-4"
+                                aria-hidden="true"
+                            />{" "}
+                            {t("details.openInGoogleMaps")}
+                        </Link>
+                    )}
                 </div>
             </div>
         </article>
@@ -1327,6 +1405,17 @@ function DestinationCard({ stop, index, active, onSelect, onShowOnMap }) {
     const t = useTranslations("TripDetails");
     const getCategory = useCategory();
     const cat = getCategory(stop.category);
+    const firstImage = getValidStopImages(stop?.images, stop?.name || "")[0];
+    const [imgFailed, setImgFailed] = useState(false);
+
+    useEffect(() => {
+        setImgFailed(false);
+    }, [firstImage?.src]);
+
+    const imgSrc =
+        imgFailed || !firstImage?.src ? FALLBACK_TRIP_IMAGE : firstImage.src;
+    const imgAlt = firstImage?.alt || stop?.name || "";
+
     return (
         <div
             className={`group relative flex h-full flex-col overflow-hidden rounded-sm border bg-[#101412] transition-all duration-500 ${
@@ -1345,9 +1434,14 @@ function DestinationCard({ stop, index, active, onSelect, onShowOnMap }) {
                     className={`relative h-40 w-full overflow-hidden ${CARD_IMAGE_HEIGHTS[index % CARD_IMAGE_HEIGHTS.length]}`}
                 >
                     <img
-                        src={stop.images[0].src || "/placeholder.svg"}
-                        alt={stop.images[0].alt}
+                        src={imgSrc}
+                        alt={imgAlt}
                         loading="lazy"
+                        onError={() => {
+                            if (imgSrc !== FALLBACK_TRIP_IMAGE) {
+                                setImgFailed(true);
+                            }
+                        }}
                         className="size-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#101412] to-transparent opacity-70" />
@@ -1388,7 +1482,7 @@ function DestinationCard({ stop, index, active, onSelect, onShowOnMap }) {
 }
 
 function TripTimeline({ stops, selected, onSelect, onShowOnMap }) {
-    const fill = selected / (stops.length - 1);
+    const fill = stops.length > 1 ? selected / (stops.length - 1) : 1;
     return (
         <div className="relative">
             <div
@@ -1465,8 +1559,19 @@ function TripTimeline({ stops, selected, onSelect, onShowOnMap }) {
 function DepthImageViewer({ stop, reducedMotion }) {
     const t = useTranslations("TripDetails");
     const ref = useRef(null);
+    const images = useMemo(
+        () => getValidStopImages(stop?.images, stop?.name || ""),
+        [stop?.images, stop?.name],
+    );
     const [imageIndex, setImageIndex] = useState(0);
-    const image = stop.images[imageIndex];
+    const [failedImages, setFailedImages] = useState({});
+    const safeIndex = Math.min(imageIndex, images.length - 1);
+    const image = images[safeIndex] || images[0];
+    const imageKey = image?._id || image?.src || `img-${safeIndex}`;
+    const resolvedSrc =
+        !image?.src || failedImages[imageKey]
+            ? FALLBACK_TRIP_IMAGE
+            : image.src;
 
     const handleMove = (e) => {
         if (reducedMotion || !ref.current) return;
@@ -1505,9 +1610,17 @@ function DepthImageViewer({ stop, reducedMotion }) {
                 className="mm-tilt relative aspect-[4/3] overflow-hidden rounded-sm border border-[#705337]/50"
             >
                 <img
-                    key={image.src}
-                    src={image.src || "/placeholder.svg"}
-                    alt={image.alt}
+                    key={imageKey}
+                    src={resolvedSrc}
+                    alt={image?.alt || stop?.name || ""}
+                    onError={() => {
+                        if (resolvedSrc !== FALLBACK_TRIP_IMAGE) {
+                            setFailedImages((prev) => ({
+                                ...prev,
+                                [imageKey]: true,
+                            }));
+                        }
+                    }}
                     className="mm-fade mm-tilt-img absolute inset-0 size-full object-cover"
                 />
                 <div
@@ -1518,23 +1631,25 @@ function DepthImageViewer({ stop, reducedMotion }) {
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050707]/80 via-transparent to-transparent"
                     aria-hidden="true"
                 />
-                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3">
-                    <div className="flex gap-2">
-                        {stop.images.map((img, i) => (
-                            <button
-                                key={img.src}
-                                type="button"
-                                onClick={() => setImageIndex(i)}
-                                aria-label={t("immersion.viewImage", {
-                                    number: i + 1,
-                                    alt: img.alt,
-                                })}
-                                aria-pressed={i === imageIndex}
-                                className={`h-1.5 rounded-full transition-all ${i === imageIndex ? "w-8 bg-[#C5A06A]" : "w-4 bg-[#E8E2D8]/40 hover:bg-[#E8E2D8]/70"}`}
-                            />
-                        ))}
+                {images.length > 1 && (
+                    <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3">
+                        <div className="flex gap-2">
+                            {images.map((img, i) => (
+                                <button
+                                    key={img?._id || `${img?.src || "img"}-${i}`}
+                                    type="button"
+                                    onClick={() => setImageIndex(i)}
+                                    aria-label={t("immersion.viewImage", {
+                                        number: i + 1,
+                                        alt: img?.alt || stop?.name || "",
+                                    })}
+                                    aria-pressed={i === safeIndex}
+                                    className={`h-1.5 rounded-full transition-all ${i === safeIndex ? "w-8 bg-[#C5A06A]" : "w-4 bg-[#E8E2D8]/40 hover:bg-[#E8E2D8]/70"}`}
+                                />
+                            ))}
+                        </div>
                     </div>
-                </div>
+                )}
             </div>
         </div>
     );
@@ -1692,7 +1807,7 @@ function TripInformation({ distanceKm, onSelect, TRIP }) {
                         <ol className="mt-4 space-y-3">
                             {TRIP.stops.map((stop, index) => {
                                 return (
-                                    <li key={stop.name}>
+                                    <li key={stop.id || stop._id || index}>
                                         <button
                                             type="button"
                                             onClick={() => onSelect(index)}
@@ -1724,10 +1839,13 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
     const t = useTranslations("TripDetails");
     const lang = useLocale();
     const isRtl = lang === "ar";
-    const TRIP = useMemo(() => getLocalizedTrip(arEnTrip, lang), [lang]);
+    const TRIP = useMemo(
+        () => getLocalizedTrip(arEnTrip, lang),
+        [arEnTrip, lang],
+    );
 
     const reducedMotion = useReducedMotion();
-    const stops = TRIP.stops;
+    const stops = TRIP?.stops || [];
     const player = useJourneyPlayer(stops.length, reducedMotion);
     const [flashKey, setFlashKey] = useState(0);
     const mapSectionRef = useRef(null);
@@ -1795,113 +1913,133 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
                     }
                 />
 
-                <section
-                    ref={mapSectionRef}
-                    aria-labelledby="map-title"
-                    className="scroll-mt-4 border-t  border-[#705337]/30 py-16 lg:py-20"
-                >
-                    <div className="mx-auto max-w-8xl px-5 lg:px-10">
-                        <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6">
-                            <div>
-                                <SectionLabel>
-                                    {t("page.mapLabel")}
-                                </SectionLabel>
-                                <h2
-                                    id="map-title"
-                                    className="mt-3 text-4xl text-[#E0BD86] md:text-5xl"
-                                    style={{ fontFamily: "var(--mm-display)" }}
-                                >
-                                    {t("page.mapTitle")}
-                                </h2>
-                            </div>
-                            <p className="max-w-md text-sm leading-relaxed text-[#AAA9A3]">
-                                {t("page.mapNote")}
-                            </p>
-                        </Reveal>
+                {stop && (
+                    <>
+                        <section
+                            ref={mapSectionRef}
+                            aria-labelledby="map-title"
+                            className="scroll-mt-4 border-t  border-[#705337]/30 py-16 lg:py-20"
+                        >
+                            <div className="mx-auto max-w-8xl px-5 lg:px-10">
+                                <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6">
+                                    <div>
+                                        <SectionLabel>
+                                            {t("page.mapLabel")}
+                                        </SectionLabel>
+                                        <h2
+                                            id="map-title"
+                                            className="mt-3 text-4xl text-[#E0BD86] md:text-5xl"
+                                            style={{
+                                                fontFamily: "var(--mm-display)",
+                                            }}
+                                        >
+                                            {t("page.mapTitle")}
+                                        </h2>
+                                    </div>
+                                    <p className="max-w-md text-sm leading-relaxed text-[#AAA9A3]">
+                                        {t("page.mapNote")}
+                                    </p>
+                                </Reveal>
 
-                        <div className="grid gap-6 lg:grid-cols-12">
-                            <Reveal delay={100} className="lg:col-span-4">
-                                <DestinationDetailsPanel
-                                    key={stop.id}
-                                    stop={stop}
-                                    index={selected}
-                                    total={stops.length}
-                                    onShowOnMap={() => showOnMap(selected)}
-                                    onShowDetails={() =>
-                                        immersionRef.current?.scrollIntoView({
-                                            behavior: "smooth",
-                                            block: "start",
-                                        })
-                                    }
-                                />
-                            </Reveal>
-                            <Reveal className="lg:col-span-8">
-                                <InteractiveJourneyMap
-                                    player={player}
-                                    stops={stops}
-                                    flashKey={flashKey}
-                                    onSelect={handleSelect}
-                                    routeLatlngs={routeLatlngs}
-                                    legs={legs}
-                                />
-                                <div className="mt-3 md:hidden">
-                                    <MapLegend />
+                                <div className="grid gap-6 lg:grid-cols-12">
+                                    <Reveal
+                                        delay={100}
+                                        className="lg:col-span-4"
+                                    >
+                                        <DestinationDetailsPanel
+                                            key={stop.id}
+                                            stop={stop}
+                                            index={selected}
+                                            total={stops.length}
+                                            onShowOnMap={() =>
+                                                showOnMap(selected)
+                                            }
+                                            onShowDetails={() =>
+                                                immersionRef.current?.scrollIntoView(
+                                                    {
+                                                        behavior: "smooth",
+                                                        block: "start",
+                                                    },
+                                                )
+                                            }
+                                        />
+                                    </Reveal>
+                                    <Reveal className="lg:col-span-8">
+                                        <InteractiveJourneyMap
+                                            player={player}
+                                            stops={stops}
+                                            flashKey={flashKey}
+                                            onSelect={handleSelect}
+                                            routeLatlngs={routeLatlngs}
+                                            legs={legs}
+                                        />
+                                        <div className="mt-3 md:hidden">
+                                            <MapLegend />
+                                        </div>
+                                    </Reveal>
                                 </div>
-                            </Reveal>
-                        </div>
-                    </div>
-                </section>
-
-                <section
-                    ref={timelineRef}
-                    aria-labelledby="timeline-title"
-                    className="scroll-mt-4 border-t border-[#705337]/30 py-16 lg:py-20"
-                >
-                    <div className="mx-auto max-w-8xl px-5 lg:px-10">
-                        <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
-                            <div>
-                                <SectionLabel>
-                                    {t("page.timelineLabel")}
-                                </SectionLabel>
-                                <h2
-                                    id="timeline-title"
-                                    className="mt-3 text-4xl text-[#E0BD86] md:text-5xl"
-                                    style={{ fontFamily: "var(--mm-display)" }}
-                                >
-                                    {t("page.timelineTitle")}
-                                </h2>
                             </div>
-                            <p dir="ltr" className="text-sm text-[#AAA9A3]">
-                                {pad(selected + 1)}{" "}
-                                <span className="text-[#705337]">/</span>{" "}
-                                {pad(stops.length)}
-                            </p>
-                        </Reveal>
-                        <TripTimeline
-                            stops={stops}
-                            selected={selected}
-                            onSelect={(i) => goTo(i)}
-                            onShowOnMap={showOnMap}
-                        />
-                    </div>
-                </section>
+                        </section>
 
-                <section
-                    ref={immersionRef}
-                    aria-label={t("page.immersionAria")}
-                    className="scroll-mt-4 border-t border-[#705337]/30 bg-gradient-to-b from-[#101412] to-[#050707] py-16 lg:py-24"
-                >
-                    <div className="mx-auto max-w-8xl px-5 lg:px-10">
-                        <Reveal>
-                            <DestinationImmersion
-                                stop={stop}
-                                index={selected}
-                                reducedMotion={reducedMotion}
-                                onShowOnMap={() => showOnMap(selected)}
-                            />
-                        </Reveal>
-                    </div>
-                </section>
+                        <section
+                            ref={timelineRef}
+                            aria-labelledby="timeline-title"
+                            className="scroll-mt-4 border-t border-[#705337]/30 py-16 lg:py-20"
+                        >
+                            <div className="mx-auto max-w-8xl px-5 lg:px-10">
+                                <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
+                                    <div>
+                                        <SectionLabel>
+                                            {t("page.timelineLabel")}
+                                        </SectionLabel>
+                                        <h2
+                                            id="timeline-title"
+                                            className="mt-3 text-4xl text-[#E0BD86] md:text-5xl"
+                                            style={{
+                                                fontFamily: "var(--mm-display)",
+                                            }}
+                                        >
+                                            {t("page.timelineTitle")}
+                                        </h2>
+                                    </div>
+                                    <p
+                                        dir="ltr"
+                                        className="text-sm text-[#AAA9A3]"
+                                    >
+                                        {pad(selected + 1)}{" "}
+                                        <span className="text-[#705337]">
+                                            /
+                                        </span>{" "}
+                                        {pad(stops.length)}
+                                    </p>
+                                </Reveal>
+                                <TripTimeline
+                                    stops={stops}
+                                    selected={selected}
+                                    onSelect={(i) => goTo(i)}
+                                    onShowOnMap={showOnMap}
+                                />
+                            </div>
+                        </section>
+
+                        <section
+                            ref={immersionRef}
+                            aria-label={t("page.immersionAria")}
+                            className="scroll-mt-4 border-t border-[#705337]/30 bg-gradient-to-b from-[#101412] to-[#050707] py-16 lg:py-24"
+                        >
+                            <div className="mx-auto max-w-8xl px-5 lg:px-10">
+                                <Reveal>
+                                    <DestinationImmersion
+                                        stop={stop}
+                                        index={selected}
+                                        reducedMotion={reducedMotion}
+                                        onShowOnMap={() => showOnMap(selected)}
+                                    />
+                                </Reveal>
+                            </div>
+                        </section>
+                    </>
+                )}
 
                 <section
                     aria-label={t("page.infoAria")}

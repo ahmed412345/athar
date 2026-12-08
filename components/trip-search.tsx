@@ -46,6 +46,7 @@ type TripSort = "relevant" | "az" | "za" | "stops_desc" | "stops_asc";
 type StopsRange = "" | "short" | "medium" | "long";
 
 const DEBOUNCE_MS = 450;
+const FALLBACK_TRIP_IMAGE = "/images/ancient-hero.png";
 
 const FALLBACK_CATEGORIES: FilterOption[] = [
     { value: "museum", ar: "متاحف", en: "Museums" },
@@ -310,9 +311,19 @@ export default function TripSearch({
                         .filter((c) => c && c !== "other")
                         .slice(0, 3),
                     image:
-                        trip.coverImage ||
-                        firstStop?.images?.[0]?.src ||
-                        "/images/ancient-hero.png",
+                        (typeof trip.coverImage === "string" &&
+                            trip.coverImage.trim()) ||
+                        trip.stops
+                            ?.flatMap((s) =>
+                                Array.isArray(s?.images) ? s.images : [],
+                            )
+                            .find(
+                                (img) =>
+                                    typeof img?.src === "string" &&
+                                    img.src.trim(),
+                            )
+                            ?.src?.trim() ||
+                        FALLBACK_TRIP_IMAGE,
                 };
             }),
         [initialTrips, lang],
@@ -898,7 +909,7 @@ export default function TripSearch({
                         >
                             {trips.map((trip) => {
                                 const imgSrc = failedImages[trip.id]
-                                    ? "/images/ancient-hero.png"
+                                    ? FALLBACK_TRIP_IMAGE
                                     : trip.image;
 
                                 return (

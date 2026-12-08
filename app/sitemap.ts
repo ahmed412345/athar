@@ -17,6 +17,7 @@ const MAX_SITEMAP_URLS = 50_000;
  */
 const STATIC_ROUTES: readonly string[] = [
     "",
+    "/map",
     "/museums-artifacts",
     "/trips",
     "/trips/search",

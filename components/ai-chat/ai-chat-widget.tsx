@@ -42,7 +42,10 @@ const SUGGESTION_ICONS = [Gem, Landmark, Compass, ScrollText];
 export function AIChatWidget({ apiUrl }: AIChatWidgetProps) {
     const pathname = usePathname();
     const hideOnRoute =
-        pathname === "/athari" || pathname?.startsWith("/athari/");
+        pathname === "/athari" ||
+        pathname?.startsWith("/athari/") ||
+        pathname === "/map" ||
+        pathname?.startsWith("/map/");
     const locale = useLocale();
     const tr = useTranslations("AIChat");
     const lang = locale === "ar" ? "ar" : "en";

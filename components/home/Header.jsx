@@ -65,7 +65,9 @@ export function Header() {
     };
 
     const isImmersiveRoute =
-        checkIsActive("/athari") || checkIsActive("/kemet-game");
+        checkIsActive("/athari") ||
+        checkIsActive("/kemet-game") ||
+        checkIsActive("/map");
     const solidHeader = scrolled || open || isImmersiveRoute;
 
     return (

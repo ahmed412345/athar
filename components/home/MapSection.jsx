@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { Landmark, Images, Loader2 } from "lucide-react";
+import { ArrowRight, Landmark, Images, Loader2, Map as MapIcon } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 import { useLocale, useTranslations } from "next-intl";
 import { C } from "@/lib/colors";
@@ -252,7 +252,7 @@ export function MuseumCard({ museum }) {
                     </p>
                 )}
             </div>
-            <Link href={`//museums-artifacts/museums/${museum._id}`} className="px-5 py-3 bg-amber-800 rounded-md text-center hover:bg-amber-700 duration-200 active:scale-90">
+            <Link href={`/museums-artifacts/museums/${museum._id}`} className="px-5 py-3 bg-amber-800 rounded-md text-center hover:bg-amber-700 duration-200 active:scale-90">
                 {tr("moreInfo")}
             </Link>
         </div>
@@ -607,6 +607,22 @@ export function MapSection({
                         gold={tr("gold")}
                         lead={tr("lead")}
                     />
+                    <Link
+                        href="/map"
+                        className="group inline-flex shrink-0 cursor-pointer items-center justify-center gap-3 self-start rounded-full px-6 py-3.5 text-sm font-medium tracking-wide transition-all duration-500 hover:shadow-[0_10px_40px_-10px_rgba(224,189,134,0.6)] focus-visible:outline-2 focus-visible:outline-offset-4 md:self-end"
+                        style={{
+                            background: `linear-gradient(135deg, ${C.champagne}, ${C.gold} 55%, #9c7a48)`,
+                            color: C.black,
+                            outlineColor: C.champagne,
+                        }}
+                    >
+                        <MapIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>{tr("openFullMap")}</span>
+                        <ArrowRight
+                            className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                            aria-hidden="true"
+                        />
+                    </Link>
                 </div>
 
                 {safeMuseums.length === 0 ? (

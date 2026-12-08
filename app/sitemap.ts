@@ -23,6 +23,7 @@ const STATIC_ROUTES: readonly string[] = [
     "/museum-education",
     "/museum-education/one-coin-seven-worlds",
     "/kemet-game",
+    "/athari",
     "/about",
 ] as const;
 

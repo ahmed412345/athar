@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations, useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/routing";
-import { Globe, Menu, X } from "lucide-react";
+import { Box, Globe, Menu, X } from "lucide-react";
 import { C } from "@/lib/colors";
 import Logo from "./logo";
 
@@ -64,6 +64,10 @@ export function Header() {
         return pathname === href || pathname.startsWith(`${href}/`);
     };
 
+    const isImmersiveRoute =
+        checkIsActive("/athari") || checkIsActive("/kemet-game");
+    const solidHeader = scrolled || open || isImmersiveRoute;
+
     return (
         <>
             <div
@@ -73,12 +77,12 @@ export function Header() {
             <header
                 className="fixed inset-x-0 top-0 z-1002 transition-all duration-500"
                 style={{
-                    background:
-                        scrolled || open ? "rgba(5,7,7,0.92)" : "transparent",
-                    backdropFilter: scrolled || open ? "blur(14px)" : "none",
-                    WebkitBackdropFilter:
-                        scrolled || open ? "blur(14px)" : "none",
-                    borderBottom: `1px solid ${scrolled || open ? `${C.bronze}55` : "transparent"}`,
+                    background: solidHeader
+                        ? "rgba(5,7,7,0.92)"
+                        : "transparent",
+                    backdropFilter: solidHeader ? "blur(14px)" : "none",
+                    WebkitBackdropFilter: solidHeader ? "blur(14px)" : "none",
+                    borderBottom: `1px solid ${solidHeader ? `${C.bronze}55` : "transparent"}`,
                 }}
             >
                 <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:gap-4 sm:px-5 md:h-20 md:gap-6 md:px-10">
@@ -89,25 +93,56 @@ export function Header() {
                         aria-label="Primary"
                         className="hidden min-w-0 xl:block"
                     >
-                        <ul className="flex items-center gap-5 2xl:gap-8">
+                        <ul className="flex items-center gap-4 2xl:gap-7">
                             {navItems.map((link) => {
                                 const isActive = checkIsActive(link.href);
+                                const is3DRoute = link.href === "/athari";
                                 return (
                                     <li key={link.href}>
                                         <Link
                                             href={link.href}
-                                            className={`relative whitespace-nowrap py-2 text-[16px] tracking-wide transition-colors duration-300 hover:text-[${C.champagne}]!`}
-                                            style={{
-                                                color: isActive
-                                                    ? C.champagne
-                                                    : C.gray,
-                                            }}
+                                            prefetch={
+                                                is3DRoute ? false : undefined
+                                            }
+                                            className={`relative inline-flex items-center gap-1.5 whitespace-nowrap transition-colors duration-300 hover:text-[${C.champagne}]! ${
+                                                is3DRoute
+                                                    ? "rounded-full border px-3 py-1.5 text-[14px] 2xl:text-[15px]"
+                                                    : "py-2 text-[15px] tracking-wide 2xl:text-[16px]"
+                                            }`}
+                                            style={
+                                                is3DRoute
+                                                    ? {
+                                                          color: isActive
+                                                              ? C.champagne
+                                                              : C.ivory,
+                                                          borderColor: isActive
+                                                              ? C.turquoise
+                                                              : `${C.turquoise}55`,
+                                                          background: isActive
+                                                              ? `${C.turquoise}20`
+                                                              : `${C.turquoise}0d`,
+                                                      }
+                                                    : {
+                                                          color: isActive
+                                                              ? C.champagne
+                                                              : C.gray,
+                                                      }
+                                            }
                                             aria-current={
                                                 isActive ? "page" : undefined
                                             }
                                         >
+                                            {is3DRoute && (
+                                                <Box
+                                                    className="h-3.5 w-3.5 shrink-0"
+                                                    style={{
+                                                        color: C.turquoise,
+                                                    }}
+                                                    aria-hidden="true"
+                                                />
+                                            )}
                                             {link.title}
-                                            {isActive && (
+                                            {isActive && !is3DRoute && (
                                                 <motion.span
                                                     layoutId="nav-underline"
                                                     className="absolute inset-x-0 -bottom-0.5 h-px"
@@ -201,12 +236,18 @@ export function Header() {
                             <ul className="grid gap-1 pt-4">
                                 {navItems.map((link) => {
                                     const isActive = checkIsActive(link.href);
+                                    const is3DRoute = link.href === "/athari";
                                     return (
                                         <li key={link.href}>
                                             <Link
                                                 href={link.href}
+                                                prefetch={
+                                                    is3DRoute
+                                                        ? false
+                                                        : undefined
+                                                }
                                                 onClick={() => setOpen(false)}
-                                                className="mm-serif block py-2.5 text-xl transition-colors hover:text-[#E0BD86] sm:text-2xl"
+                                                className="mm-serif flex items-center gap-2.5 py-2.5 text-xl transition-colors hover:text-[#E0BD86] sm:text-2xl"
                                                 style={{
                                                     color: isActive
                                                         ? C.champagne
@@ -218,7 +259,16 @@ export function Header() {
                                                         : undefined
                                                 }
                                             >
-                                                {link.title}
+                                                {is3DRoute && (
+                                                    <Box
+                                                        className="h-5 w-5 shrink-0"
+                                                        style={{
+                                                            color: C.turquoise,
+                                                        }}
+                                                        aria-hidden="true"
+                                                    />
+                                                )}
+                                                <span>{link.title}</span>
                                             </Link>
                                         </li>
                                     );

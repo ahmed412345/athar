@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { usePathname } from "@/i18n/routing";
 import Image from "next/image";
 import {
     Sparkles,
@@ -39,6 +40,9 @@ interface AIChatWidgetProps {
 const SUGGESTION_ICONS = [Gem, Landmark, Compass, ScrollText];
 
 export function AIChatWidget({ apiUrl }: AIChatWidgetProps) {
+    const pathname = usePathname();
+    const hideOnRoute =
+        pathname === "/athari" || pathname?.startsWith("/athari/");
     const locale = useLocale();
     const tr = useTranslations("AIChat");
     const lang = locale === "ar" ? "ar" : "en";
@@ -234,6 +238,16 @@ export function AIChatWidget({ apiUrl }: AIChatWidgetProps) {
             sendQuestion(input);
         }
     };
+
+    useEffect(() => {
+        if (hideOnRoute && isOpen) {
+            setIsOpen(false);
+        }
+    }, [hideOnRoute, isOpen]);
+
+    if (hideOnRoute) {
+        return null;
+    }
 
     return (
         <div

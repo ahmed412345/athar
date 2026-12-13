@@ -22,7 +22,6 @@
                 {
                     "href": "/museum-education",
                     "title": "اكتشاف القطعة الأثرية",
-                    "badge": "الأساسي",
                     "icon": "compass",
                     "match": [
                         "/museum-education",

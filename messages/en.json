@@ -22,7 +22,6 @@
                 {
                     "href": "/museum-education",
                     "title": "Artifact Discovery",
-                    "badge": "Main",
                     "icon": "compass",
                     "match": [
                         "/museum-education",

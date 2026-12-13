@@ -353,20 +353,7 @@ export function Header() {
                                                                                         }
                                                                                     </span>
                                                                                 </span>
-                                                                                {child.badge ? (
-                                                                                    <span
-                                                                                        className="shrink-0 rounded-full border px-1.5 py-0.5 text-[10px] leading-none"
-                                                                                        style={{
-                                                                                            borderColor: `${C.gold}55`,
-                                                                                            color: C.champagne,
-                                                                                            background: `${C.gold}16`,
-                                                                                        }}
-                                                                                    >
-                                                                                        {
-                                                                                            child.badge
-                                                                                        }
-                                                                                    </span>
-                                                                                ) : childActive ? (
+                                                                                {childActive && (
                                                                                     <span
                                                                                         className="h-1.5 w-1.5 shrink-0 rounded-full"
                                                                                         style={{
@@ -374,7 +361,7 @@ export function Header() {
                                                                                                 C.turquoise,
                                                                                         }}
                                                                                     />
-                                                                                ) : null}
+                                                                                )}
                                                                             </Link>
                                                                         </li>
                                                                     );
@@ -658,20 +645,6 @@ export function Header() {
                                                                                         }
                                                                                     </span>
                                                                                 </span>
-                                                                                {child.badge && (
-                                                                                    <span
-                                                                                        className="rounded-full border px-2 py-0.5 text-[11px] leading-none"
-                                                                                        style={{
-                                                                                            borderColor: `${C.gold}55`,
-                                                                                            color: C.champagne,
-                                                                                            background: `${C.gold}16`,
-                                                                                        }}
-                                                                                    >
-                                                                                        {
-                                                                                            child.badge
-                                                                                        }
-                                                                                    </span>
-                                                                                )}
                                                                             </Link>
                                                                         </li>
                                                                     );

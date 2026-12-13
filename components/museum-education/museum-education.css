@@ -339,7 +339,7 @@
   }
 }
 .me-root [id] {
-  scroll-margin-top: calc(var(--me-site-header) + 76px);
+  scroll-margin-top: calc(var(--me-site-header) + 16px);
 }
 .me-topbar {
   position: sticky;
@@ -511,7 +511,7 @@
 /* ---------- Hero (shared) ---------- */
 .me-hero {
   position: relative;
-  min-height: calc(100svh - var(--me-site-header) - 64px);
+  min-height: calc(100svh - var(--me-site-header));
   display: grid;
   align-items: center;
   padding: clamp(40px, 6vw, 90px) max(5vw, 18px) clamp(60px, 7vw, 100px);

@@ -9,13 +9,10 @@
 .me-root .an-load__stage,
 .me-root .an-workshop__stage {
   position: relative;
-  border-radius: 24px;
+  border-radius: 20px;
   border: 1px solid var(--me-line);
   overflow: hidden;
-  background:
-    radial-gradient(70% 60% at 50% 30%, rgba(197, 160, 106, 0.16), transparent 70%),
-    radial-gradient(60% 40% at 50% 100%, rgba(22, 166, 160, 0.1), transparent 70%),
-    linear-gradient(180deg, #121411, #070908);
+  background: #0B0E0D;
 }
 
 /* ---------- chapter 1 hero: the vitrine ---------- */
@@ -30,10 +27,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0 14%, transparent 14% 28%, rgba(255, 255, 255, 0.03) 28% 31%, transparent 31%),
-    linear-gradient(0deg, rgba(5, 7, 7, 0.7), transparent 24%);
-  box-shadow: inset 0 0 0 1px rgba(224, 189, 134, 0.08), inset 0 0 80px rgba(0, 0, 0, 0.6);
+  background: linear-gradient(0deg, rgba(8, 10, 9, 0.72), transparent 28%);
 }
 .me-root .an-vitrine__chips {
   position: absolute;
@@ -51,23 +45,24 @@
   padding: 4px 16px;
   border-radius: 999px;
   border: 1px solid var(--me-line);
-  background: rgba(5, 7, 7, 0.78);
+  background: rgba(8, 10, 9, 0.88);
   color: var(--me-ivory);
   font: inherit;
   font-size: 15px;
   cursor: pointer;
-  backdrop-filter: blur(6px);
-  transition: all 0.35s var(--me-ease);
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s;
 }
 .me-root .an-vitrine__chips button.is-seen {
-  border-color: rgba(22, 166, 160, 0.6);
+  border-color: rgba(45, 143, 138, 0.55);
 }
 .me-root .an-vitrine__chips button.is-active,
 .me-root .an-spots button.is-active {
-  background: var(--me-gold);
-  border-color: var(--me-champagne);
+  background: var(--me-champagne);
+  border-color: transparent;
   color: var(--me-black);
-  box-shadow: 0 10px 30px -12px rgba(224, 189, 134, 0.9);
 }
 .me-root .an-vitrine__info {
   padding: 22px 24px;
@@ -113,7 +108,7 @@
   height: auto;
 }
 .me-root .an-suitcase-item {
-  animation: an-bob 2.6s ease-in-out infinite;
+  transform: none;
 }
 .me-root .an-venue__meta {
   display: flex;
@@ -132,23 +127,29 @@
 .me-root .an-token {
   min-height: 46px;
   padding: 6px 20px;
-  border-radius: 14px;
-  border: 1px solid var(--me-gold);
-  background: linear-gradient(180deg, rgba(197, 160, 106, 0.16), rgba(197, 160, 106, 0.04));
+  border-radius: 12px;
+  border: 1px solid rgba(194, 158, 104, 0.4);
+  background: var(--me-raised);
   color: var(--me-champagne);
   font-family: var(--me-display);
   font-size: 18px;
   cursor: pointer;
-  transition: all 0.35s var(--me-ease);
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.2s,
+    opacity 0.2s;
 }
 .me-root .an-token:hover:not(:disabled) {
-  transform: translateY(-3px);
+  transform: translateY(-1px);
+  border-color: var(--me-champagne);
 }
 .me-root .an-token.is-picked {
-  background: var(--me-gold);
+  background: var(--me-champagne);
+  border-color: transparent;
   color: var(--me-black);
-  transform: translateY(-4px) scale(1.04);
-  box-shadow: 0 14px 30px -12px rgba(224, 189, 134, 0.9);
+  transform: translateY(-1px);
 }
 .me-root .an-token.is-placed {
   opacity: 0.55;
@@ -167,14 +168,18 @@
   justify-items: center;
   gap: 8px;
   padding: 18px 10px 14px;
-  border-radius: 18px;
+  border-radius: 16px;
   border: 1px dashed var(--me-line);
-  background: rgba(5, 7, 7, 0.5);
+  background: #0C0F0E;
   color: var(--me-ivory);
   font: inherit;
   text-align: center;
   cursor: pointer;
-  transition: all 0.35s var(--me-ease);
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
 }
 .me-root .an-job b {
   font-size: 15px;
@@ -203,11 +208,11 @@
 }
 .me-root .an-job.is-ready {
   border-color: var(--me-champagne);
-  animation: an-pulse 1.6s ease-in-out infinite;
+  background: var(--me-raised);
 }
 .me-root .an-job.is-right {
   border: 1px solid var(--me-turquoise);
-  background: rgba(22, 166, 160, 0.12);
+  background: rgba(45, 143, 138, 0.12);
 }
 .me-root .an-job.is-wrong {
   border: 1px solid #c0533f;
@@ -225,14 +230,17 @@
   align-content: start;
   padding: 0;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 16px;
   border: 1px solid var(--me-line);
-  background: rgba(5, 7, 7, 0.55);
+  background: var(--me-charcoal);
   color: var(--me-ivory);
   font: inherit;
   text-align: start;
   cursor: pointer;
-  transition: all 0.35s var(--me-ease);
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    transform 0.2s;
 }
 .me-root .an-land svg {
   display: block;
@@ -241,7 +249,7 @@
 }
 .me-root .an-land.is-ready {
   border-color: var(--me-champagne);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 .me-root .an-land__body {
   display: grid;
@@ -429,16 +437,20 @@
   padding: 10px 14px;
   border-radius: 14px;
   border: 1px solid var(--me-line);
-  background: rgba(5, 7, 7, 0.5);
+  background: #0C0F0E;
   color: var(--me-ivory);
   font: inherit;
   text-align: start;
   cursor: pointer;
-  transition: all 0.3s var(--me-ease);
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    transform 0.2s;
 }
 .me-root .an-goods button:hover:not(:disabled) {
-  border-color: var(--me-champagne);
-  transform: translateY(-2px);
+  border-color: rgba(217, 188, 142, 0.4);
+  background: var(--me-raised);
+  transform: translateY(-1px);
 }
 .me-root .an-goods b {
   font-size: 16px;
@@ -496,10 +508,6 @@
 }
 .me-root .an-route__camel {
   transition: transform 1.2s var(--me-ease);
-  filter: drop-shadow(0 0 6px rgba(224, 189, 134, 0.7));
-}
-.me-root .an-route__camel > g {
-  animation: an-bob 0.9s ease-in-out infinite;
 }
 .me-root .an-calc {
   display: grid;
@@ -546,12 +554,9 @@
   cursor: pointer;
 }
 .me-root .an-hot circle:first-child {
-  fill: rgba(22, 166, 160, 0.18);
+  fill: rgba(45, 143, 138, 0.2);
   stroke: var(--me-turquoise);
   stroke-width: 1.5;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: an-ring 2s ease-out infinite;
 }
 .me-root .an-hot circle:last-child {
   fill: var(--me-turquoise);
@@ -654,14 +659,14 @@
   text-align: center;
 }
 .me-root .an-word__front {
-  background: linear-gradient(160deg, rgba(197, 160, 106, 0.18), rgba(5, 7, 7, 0.6));
+  background: var(--me-raised);
   font-family: var(--me-display);
   font-size: 32px;
   color: var(--me-champagne);
 }
 .me-root .an-word__back {
-  background: rgba(22, 166, 160, 0.14);
-  border-color: rgba(22, 166, 160, 0.5);
+  background: rgba(45, 143, 138, 0.12);
+  border-color: rgba(45, 143, 138, 0.4);
   font-size: 15px;
   line-height: 1.6;
   transform: rotateY(180deg);
@@ -725,10 +730,10 @@
 }
 .me-root .an-workshop__stage {
   min-height: 440px;
-  transition: box-shadow 0.8s;
+  transition: border-color 0.4s;
 }
 .me-root .an-workshop__stage.is-fired {
-  box-shadow: inset 0 -80px 120px -60px rgba(216, 96, 74, 0.55);
+  border-color: #B5653A;
 }
 .me-root .an-workshop__tag {
   position: absolute;
@@ -761,17 +766,20 @@
   padding: 4px 16px;
   border-radius: 999px;
   border: 1px solid var(--me-line);
-  background: rgba(5, 7, 7, 0.5);
+  background: #0C0F0E;
   color: var(--me-ivory);
   font: inherit;
   font-size: 15px;
   cursor: pointer;
-  transition: all 0.3s var(--me-ease);
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s;
 }
 .me-root .an-pick button.is-on {
-  background: var(--me-gold);
+  background: var(--me-champagne);
   color: var(--me-black);
-  border-color: var(--me-champagne);
+  border-color: transparent;
 }
 .me-root .an-pick .an-swatch {
   width: 40px;
@@ -780,7 +788,8 @@
 }
 .me-root .an-pick .an-swatch.is-on {
   border-color: var(--me-ivory);
-  box-shadow: 0 0 0 3px rgba(224, 189, 134, 0.45);
+  outline: 2px solid var(--me-gold);
+  outline-offset: 2px;
 }
 
 /* ---------- quiz subjects ---------- */
@@ -840,7 +849,9 @@
   color: #8a3a2c;
   transform: rotate(-12deg) scale(0.6);
   opacity: 0.25;
-  transition: all 0.8s var(--me-ease);
+  transition:
+    transform 0.6s var(--me-ease),
+    opacity 0.6s var(--me-ease);
 }
 .me-root .an-cert.is-earned .an-pass__seal {
   transform: rotate(-12deg) scale(1);

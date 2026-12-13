@@ -37,10 +37,11 @@ function Avatar({ src, name }: { src?: string; name: string }) {
     if (!src || failed) {
         return (
             <span
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-base font-semibold"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full border text-sm font-medium"
                 style={{
-                    background: `linear-gradient(135deg, ${C.champagne}, ${C.gold})`,
-                    color: C.black,
+                    background: C.raised,
+                    borderColor: C.hairline,
+                    color: C.champagne,
                 }}
                 aria-hidden="true"
             >
@@ -56,7 +57,7 @@ function Avatar({ src, name }: { src?: string; name: string }) {
             loading="lazy"
             onError={() => setFailed(true)}
             className="h-11 w-11 shrink-0 rounded-full border object-cover"
-            style={{ borderColor: `${C.gold}88` }}
+            style={{ borderColor: C.hairline }}
         />
     );
 }
@@ -72,23 +73,14 @@ export default function AboutPageClient() {
 
     return (
         <main
-            className="relative isolate min-h-svh overflow-hidden px-5 pb-24 pt-32 md:px-10"
+            className="relative isolate min-h-svh overflow-hidden px-5 pb-24 pt-28 md:px-10"
             style={{ background: C.black, color: C.ivory }}
         >
-            <div
-                className="pointer-events-none absolute inset-0 -z-10"
-                aria-hidden="true"
-                style={{
-                    background:
-                        "radial-gradient(50% 50% at 75% 15%, rgba(197,160,106,0.14), transparent 70%), radial-gradient(40% 40% at 10% 90%, rgba(22,166,160,0.08), transparent 70%)",
-                }}
-            />
-
             <div className="mx-auto max-w-4xl">
                 <motion.div {...fade(0)}>
                     <p
                         className={`text-[11px] font-medium uppercase ${
-                            isAr ? "tracking-normal" : "tracking-[0.42em]"
+                            isAr ? "tracking-normal" : "tracking-[0.12em]"
                         }`}
                         style={{ color: C.gold }}
                     >
@@ -111,18 +103,19 @@ export default function AboutPageClient() {
                         <span
                             className="h-px flex-1"
                             style={{
-                                background: `linear-gradient(to ${isAr ? "left" : "right"}, transparent, ${C.gold}99)`,
+                                background: "rgba(234, 228, 218, 0.12)",
                             }}
                             aria-hidden="true"
                         />
                         <h2
-                            className={`flex items-center gap-2 text-xs font-semibold uppercase ${
-                                isAr ? "tracking-normal" : "tracking-[0.3em]"
+                            className={`flex items-center gap-2 text-xs font-medium uppercase ${
+                                isAr ? "tracking-normal" : "tracking-[0.12em]"
                             }`}
                             style={{ color: C.champagne }}
                         >
                             <GraduationCap
                                 className="h-4 w-4"
+                                strokeWidth={1.5}
                                 style={{ color: C.gold }}
                                 aria-hidden="true"
                             />
@@ -131,7 +124,7 @@ export default function AboutPageClient() {
                         <span
                             className="h-px flex-1"
                             style={{
-                                background: `linear-gradient(to ${isAr ? "right" : "left"}, transparent, ${C.gold}99)`,
+                                background: "rgba(234, 228, 218, 0.12)",
                             }}
                             aria-hidden="true"
                         />
@@ -148,21 +141,12 @@ export default function AboutPageClient() {
                                     delay: 0.25 + i * 0.12,
                                     ease: EASE,
                                 }}
-                                className="group relative overflow-hidden rounded-3xl border p-6 text-center transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(224,189,134,0.45)]"
+                                className="rounded-2xl border p-6 text-center transition-colors duration-200 hover:border-[#C29E68]/40"
                                 style={{
-                                    borderColor: `${C.gold}55`,
-                                    background:
-                                        "linear-gradient(160deg, rgba(197,160,106,0.10), rgba(16,20,18,0.9) 55%)",
+                                    borderColor: C.hairline,
+                                    background: C.charcoal,
                                 }}
                             >
-                                <span
-                                    className="absolute inset-x-10 top-0 h-px"
-                                    style={{
-                                        background: `linear-gradient(90deg, transparent, ${C.champagne}, transparent)`,
-                                    }}
-                                    aria-hidden="true"
-                                />
-
                                 <span
                                     className="mm-serif text-sm"
                                     style={{ color: C.gold }}
@@ -180,7 +164,10 @@ export default function AboutPageClient() {
                                 >
                                     <span
                                         className="h-px w-8"
-                                        style={{ background: `${C.gold}88` }}
+                                        style={{
+                                            background:
+                                                "rgba(234, 228, 218, 0.12)",
+                                        }}
                                     />
                                     <span
                                         className="h-1.5 w-1.5 rotate-45"
@@ -188,7 +175,10 @@ export default function AboutPageClient() {
                                     />
                                     <span
                                         className="h-px w-8"
-                                        style={{ background: `${C.gold}88` }}
+                                        style={{
+                                            background:
+                                                "rgba(234, 228, 218, 0.12)",
+                                        }}
                                     />
                                 </div>
 
@@ -207,7 +197,9 @@ export default function AboutPageClient() {
 
                 <motion.section {...fade(0.15)} className="mt-14">
                     <h2
-                        className="text-xs font-semibold uppercase tracking-[0.2em]"
+                        className={`text-xs font-medium uppercase ${
+                            isAr ? "tracking-normal" : "tracking-[0.12em]"
+                        }`}
                         style={{ color: C.champagne }}
                     >
                         {t("teamTitle")}
@@ -223,9 +215,9 @@ export default function AboutPageClient() {
                                     delay: 0.5 + i * 0.06,
                                     ease: EASE,
                                 }}
-                                className="flex items-center gap-3 rounded-2xl border p-3 pe-5 transition-colors duration-300 hover:border-[#C5A06A]"
+                                className="flex items-center gap-3 rounded-2xl border p-3 pe-5 transition-colors duration-200 hover:border-[#C29E68]/40"
                                 style={{
-                                    borderColor: `${C.bronze}66`,
+                                    borderColor: C.hairline,
                                     background: C.charcoal,
                                 }}
                             >
@@ -247,19 +239,20 @@ export default function AboutPageClient() {
 
                 <motion.section
                     {...fade(0.3)}
-                    className="mt-14 rounded-3xl border p-7 md:p-9"
+                    className="mt-14 rounded-2xl border p-6 md:p-8"
                     style={{
-                        borderColor: `${C.gold}55`,
-                        background:
-                            "linear-gradient(160deg, rgba(16,20,18,0.9), rgba(5,7,7,0.6))",
+                        borderColor: C.hairline,
+                        background: C.charcoal,
                     }}
                 >
                     <p
-                        className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em]"
+                        className={`flex items-center gap-2 text-[11px] font-medium uppercase ${
+                            isAr ? "tracking-normal" : "tracking-[0.12em]"
+                        }`}
                         style={{ color: C.turquoise }}
                     >
                         <span
-                            className="h-1.5 w-1.5 animate-pulse rounded-full"
+                            className="h-1.5 w-1.5 rounded-full"
                             style={{ background: C.turquoise }}
                         />
                         {t("dev.label")}
@@ -280,9 +273,10 @@ export default function AboutPageClient() {
                         {skills.map((s) => (
                             <li
                                 key={s}
-                                className="rounded-full border px-3 py-1 text-xs"
+                                className="rounded-lg border px-3 py-1 text-xs"
                                 style={{
-                                    borderColor: `${C.bronze}88`,
+                                    borderColor: C.hairline,
+                                    background: C.raised,
                                     color: C.ivory,
                                 }}
                             >
@@ -295,25 +289,26 @@ export default function AboutPageClient() {
                         href={CREDIT.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group mt-7 inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-sm font-medium transition-all duration-500 hover:shadow-[0_10px_40px_-10px_rgba(224,189,134,0.6)]"
-                        style={{
-                            background: `linear-gradient(135deg, ${C.champagne}, ${C.gold} 55%, #9c7a48)`,
-                            color: C.black,
-                        }}
+                        className="mt-7 inline-flex items-center gap-3 rounded-lg bg-[#D9BC8E] px-6 py-3 text-sm font-medium text-[#080A09] transition-colors duration-200 hover:bg-[#C29E68] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9BC8E]"
                     >
                         {t("dev.cta")}
-                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                        <ExternalLink
+                            className="h-4 w-4"
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                        />
                     </a>
                 </motion.section>
 
                 <motion.div {...fade(0.4)} className="mt-10">
                     <Link
                         href="/"
-                        className="group inline-flex items-center gap-2 text-sm transition-colors hover:text-[#E0BD86]"
+                        className="group inline-flex items-center gap-2 text-sm transition-colors duration-200 hover:text-[#D9BC8E]"
                         style={{ color: C.gray }}
                     >
                         <ArrowRight
-                            className="h-4 w-4 rotate-180 transition-transform group-hover:-translate-x-1 rtl:rotate-0 rtl:group-hover:translate-x-1"
+                            className="h-4 w-4 rotate-180 transition-transform duration-200 group-hover:-translate-x-1 rtl:rotate-0 rtl:group-hover:translate-x-1"
+                            strokeWidth={1.5}
                             aria-hidden="true"
                         />
                         {t("back")}

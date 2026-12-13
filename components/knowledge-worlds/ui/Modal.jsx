@@ -40,24 +40,24 @@ export function Modal({ open, onClose, title, subtitle, children }) {
                         role="dialog"
                         aria-modal="true"
                         aria-label={title}
-                        className="relative max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-t-3xl border border-[#C5A06A]/25 bg-[#0b0e0d] shadow-2xl sm:rounded-3xl"
-                        initial={{ y: 60, opacity: 0, scale: 0.97 }}
+                        className="relative max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-t-3xl border border-[rgba(234,228,218,0.12)] bg-[#111412] shadow-2xl sm:rounded-3xl"
+                        initial={{ y: 40, opacity: 0, scale: 0.98 }}
                         animate={{ y: 0, opacity: 1, scale: 1 }}
-                        exit={{ y: 40, opacity: 0, scale: 0.98 }}
+                        exit={{ y: 24, opacity: 0, scale: 0.98 }}
                         transition={{
-                            duration: 0.45,
+                            duration: 0.35,
                             ease: [0.22, 1, 0.36, 1],
                         }}
                     >
-                        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-white/5 bg-[#0b0e0d]/95 px-6 py-5 backdrop-blur">
+                        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[rgba(234,228,218,0.09)] bg-[#111412]/95 px-6 py-5 backdrop-blur">
                             <div>
                                 <p
-                                    className="text-[11px] tracking-[0.3em] text-[#16A6A0]"
+                                    className="text-xs tracking-[0.12em] text-[#2D8F8A]"
                                     dir="ltr"
                                 >
                                     {subtitle}
                                 </p>
-                                <h3 className="mt-1 font-display text-2xl text-[#E0BD86]">
+                                <h3 className="mt-1 font-display text-2xl font-semibold text-[#D9BC8E]">
                                     {title}
                                 </h3>
                             </div>
@@ -66,7 +66,7 @@ export function Modal({ open, onClose, title, subtitle, children }) {
                                 type="button"
                                 onClick={onClose}
                                 aria-label={t("closeAria")}
-                                className="rounded-full border border-white/10 p-2 text-[#E8E2D8] transition hover:border-[#16A6A0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A6A0]"
+                                className="rounded-full border border-[rgba(234,228,218,0.12)] p-2 text-[#EAE4DA] transition-colors duration-200 hover:border-[#2D8F8A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D8F8A]"
                             >
                                 <X className="h-5 w-5" />
                             </button>

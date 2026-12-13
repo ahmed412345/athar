@@ -8,14 +8,14 @@ import {
     ChevronLeft,
     ChevronRight,
     Coins,
+    Compass,
     Hand,
-    Sparkles,
 } from "lucide-react";
 import { C } from "@/lib/colors";
 
 import { GhostButton } from "@/components/artifact-discovery/ui/GhostButton";
 
-const STEP_ICONS = [Hand, Coins, BookOpen, Sparkles];
+const STEP_ICONS = [Hand, Coins, BookOpen, Compass];
 
 export function TimePortal() {
     const t = useTranslations("ArtifactDiscovery.portals.time");

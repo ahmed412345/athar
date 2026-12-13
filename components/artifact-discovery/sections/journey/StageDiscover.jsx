@@ -41,7 +41,7 @@ export function StageDiscover({
                         <div className="mm-panel flex flex-col gap-4 rounded-3xl p-6">
                             <DemoBadge className="self-start" />
                             <p
-                                className="text-xs font-semibold tracking-[0.15em]"
+                                className="text-xs font-semibold tracking-[0.12em]"
                                 style={{ color: C.turquoise }}
                             >
                                 {t("discover.sampleTag")}
@@ -141,13 +141,6 @@ export function StageDiscover({
                     transition={{ duration: 0.8, ease: EASE }}
                     className="mm-panel relative overflow-hidden rounded-[2rem] px-6 py-14 text-center sm:px-12"
                 >
-                    <div
-                        aria-hidden="true"
-                        className="absolute inset-0"
-                        style={{
-                            background: `radial-gradient(circle at 50% 30%, ${C.gold}22, transparent 60%)`,
-                        }}
-                    />
                     <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-6">
                         <div className="relative size-40">
                             <svg
@@ -184,7 +177,7 @@ export function StageDiscover({
                             />
                         </div>
                         <p
-                            className="text-xs tracking-[0.22em]"
+                            className="text-xs tracking-[0.12em]"
                             style={{ color: C.turquoise }}
                         >
                             {t("discover.completedTag", {

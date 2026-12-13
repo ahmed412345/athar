@@ -124,7 +124,7 @@ function Eyebrow({ children, tone = "gold" }) {
     const col = tone === "gold" ? C.gold : C.turquoise;
     return (
         <p
-            className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.32em]"
+            className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.14em] rtl:tracking-normal"
             style={{ color: col }}
         >
             <span
@@ -175,12 +175,9 @@ function SectionTitle({ eyebrow, title, gold, lead, align = "start", id }) {
                 >
                     {title}{" "}
                     {gold && (
-                        <em
-                            className="not-italic"
-                            style={{ color: C.champagne }}
-                        >
+                        <span style={{ color: C.champagne }}>
                             {gold}
-                        </em>
+                        </span>
                     )}
                 </h2>
             </Reveal>
@@ -201,8 +198,8 @@ function SectionTitle({ eyebrow, title, gold, lead, align = "start", id }) {
 function PrototypeTag({ children = "Illustrative prototype content" }) {
     return (
         <span
-            className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-[0.18em]"
-            style={{ borderColor: `${C.bronze}aa`, color: C.gray }}
+            className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] rtl:tracking-normal"
+            style={{ borderColor: C.hairline, color: C.gray }}
         >
             <Info className="h-3 w-3" aria-hidden="true" />
             {children}
@@ -224,16 +221,20 @@ function GoldButton({
             href={href}
             onClick={onClick}
             type={href ? undefined : "button"}
-            className={`group inline-flex cursor-pointer items-center justify-center gap-3 rounded-full px-6 py-3.5 text-sm font-medium tracking-wide transition-all duration-500 hover:shadow-[0_10px_40px_-10px_rgba(224,189,134,0.6)] focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}
+            className={`group inline-flex cursor-pointer items-center justify-center gap-3 rounded-full px-6 py-3.5 text-sm font-medium tracking-wide transition-[opacity,background-color,border-color,color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 active:scale-[0.98] ${
+                solid
+                    ? "hover:opacity-90"
+                    : "border border-[rgba(234,228,218,0.16)] hover:border-[#C29E68] hover:bg-[#181C1A]"
+            } ${className}`}
             style={
                 solid
                     ? {
-                          background: `linear-gradient(135deg, ${C.champagne}, ${C.gold} 55%, #9c7a48)`,
+                          background: C.champagne,
                           color: C.black,
+                          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.22)",
                           outlineColor: C.champagne,
                       }
                     : {
-                          border: `1px solid ${C.gold}88`,
                           color: C.ivory,
                           outlineColor: C.champagne,
                       }
@@ -241,7 +242,7 @@ function GoldButton({
         >
             {children}
             <ArrowRight
-                className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
                 aria-hidden="true"
             />
         </Comp>
@@ -409,26 +410,25 @@ function Quiz() {
             className="scroll-mt-28 rounded-[26px] border p-6 md:p-8"
             dir={isAr ? "rtl" : "ltr"}
             style={{
-                borderColor: `${C.turquoise}55`,
-                background:
-                    "linear-gradient(160deg, rgba(22,166,160,0.08), rgba(16,20,18,0.9))",
+                borderColor: C.hairline,
+                background: C.charcoal,
             }}
         >
             <div className="flex items-center justify-between">
                 <p
-                    className="flex items-center gap-2 text-[10px] uppercase tracking-[0.26em]"
+                    className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.14em] rtl:tracking-normal"
                     style={{ color: C.turquoise }}
                 >
                     <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />{" "}
                     {t("quizPreview")}
                 </p>
-                <p className="text-xs" style={{ color: C.gray }}>
+                <p className="text-xs tabular-nums" style={{ color: C.gray }}>
                     {done ? t("complete") : `${step + 1} / ${QUIZ.length}`}
                 </p>
             </div>
             <div
                 className="mt-3 h-px w-full"
-                style={{ background: `${C.bronze}55` }}
+                style={{ background: C.hairline }}
             >
                 <motion.div
                     className="h-px"
@@ -447,7 +447,7 @@ function Quiz() {
                         className="py-8 text-center"
                     >
                         <p
-                            className="mm-serif text-5xl"
+                            className="mm-serif text-5xl tabular-nums"
                             style={{ color: C.champagne }}
                         >
                             {score}/{QUIZ.length}
@@ -458,8 +458,8 @@ function Quiz() {
                         <button
                             type="button"
                             onClick={restart}
-                            className="mt-5 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs"
-                            style={{ borderColor: C.gold, color: C.ivory }}
+                            className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[rgba(234,228,218,0.16)] px-4 py-2 text-xs transition-colors duration-200 hover:border-[#C29E68] hover:bg-[#181C1A]"
+                            style={{ color: C.ivory }}
                         >
                             <RotateCcw
                                 className="h-3.5 w-3.5"
@@ -497,16 +497,16 @@ function Quiz() {
                                         type="button"
                                         onClick={() => choose(i)}
                                         disabled={picked !== null}
-                                        className="flex items-center justify-between rounded-xl border px-4 py-3 text-start text-sm transition-colors enabled:hover:border-[#C5A06A]"
+                                        className="flex cursor-pointer items-center justify-between rounded-xl border border-[rgba(234,228,218,0.09)] bg-transparent px-4 py-3 text-start text-sm transition-colors duration-200 enabled:hover:border-[#C29E68] enabled:hover:bg-[#181C1A] disabled:cursor-default"
                                         style={{
                                             borderColor: isRight
                                                 ? C.turquoise
                                                 : isWrong
                                                   ? "#a0533f"
-                                                  : `${C.bronze}88`,
+                                                  : undefined,
                                             background: isRight
-                                                ? "rgba(22,166,160,0.12)"
-                                                : "transparent",
+                                                ? "rgba(45,143,138,0.12)"
+                                                : undefined,
                                             color: C.ivory,
                                         }}
                                     >
@@ -545,10 +545,12 @@ function Quiz() {
                                 <button
                                     type="button"
                                     onClick={next}
-                                    className="shrink-0 rounded-full px-4 py-2 text-xs font-medium"
+                                    className="shrink-0 cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-opacity duration-200 hover:opacity-90 active:scale-[0.98]"
                                     style={{
-                                        background: C.gold,
+                                        background: C.champagne,
                                         color: C.black,
+                                        boxShadow:
+                                            "inset 0 1px 0 rgba(255,255,255,0.22)",
                                     }}
                                 >
                                     {step === QUIZ.length - 1
@@ -588,7 +590,7 @@ export function EducationSection() {
                         <Reveal className="h-full">
                             <div
                                 className="relative h-120 overflow-hidden rounded-[28px] border lg:sticky lg:top-28 lg:h-180"
-                                style={{ borderColor: `${C.bronze}66` }}
+                                style={{ borderColor: C.hairline }}
                             >
                                 <motion.img
                                     style={{ y: imgY }}
@@ -600,7 +602,7 @@ export function EducationSection() {
                                     className="absolute inset-0"
                                     style={{
                                         background:
-                                            "linear-gradient(to top, rgba(5,7,7,0.95) 5%, transparent 55%), linear-gradient(to right, rgba(5,7,7,0.5), transparent 50%)",
+                                            "linear-gradient(to top, rgba(8,10,9,0.95) 5%, transparent 55%), linear-gradient(to right, rgba(8,10,9,0.5), transparent 50%)",
                                     }}
                                 />
                                 <div className="absolute inset-x-0 bottom-0 p-7 md:p-12">
@@ -613,9 +615,9 @@ export function EducationSection() {
                                         style={{ color: C.ivory }}
                                     >
                                         {tr("titlePart1")}{" "}
-                                        <em style={{ color: C.champagne }}>
+                                        <span style={{ color: C.champagne }}>
                                             {tr("titleEmphasized")}
-                                        </em>
+                                        </span>
                                     </h2>
                                     <div className="mt-8">
                                         <Link href="/museum-education">
@@ -635,12 +637,12 @@ export function EducationSection() {
                             <div
                                 className="relative overflow-hidden rounded-[26px] border p-7"
                                 style={{
-                                    borderColor: `${C.gold}55`,
+                                    borderColor: C.hairline,
                                     background: C.charcoal,
                                 }}
                             >
                                 <p
-                                    className="text-[10px] uppercase tracking-[0.26em]"
+                                    className="text-[10px] font-medium uppercase tracking-[0.14em] rtl:tracking-normal"
                                     style={{ color: C.gold }}
                                 >
                                     A
@@ -667,12 +669,11 @@ export function EducationSection() {
                                     aria-hidden="true"
                                 >
                                     {["𓂀", "𓋹", "𓆣", "𓇳", "𓃭"].map((g, i) => (
-                                        <motion.span
+                                        <span
                                             key={g}
-                                            whileHover={{ y: -6, rotate: -6 }}
-                                            className="grid h-12 w-12 place-items-center rounded-xl border text-2xl"
+                                            className="grid h-12 w-12 place-items-center rounded-xl border border-[rgba(234,228,218,0.09)] text-2xl transition-colors duration-200 hover:border-[#C29E68]"
                                             style={{
-                                                borderColor: `${C.bronze}88`,
+                                                background: C.raised,
                                                 color:
                                                     i % 2
                                                         ? C.turquoise
@@ -680,7 +681,7 @@ export function EducationSection() {
                                             }}
                                         >
                                             {g}
-                                        </motion.span>
+                                        </span>
                                     ))}
                                 </div>
                             </div>
@@ -691,10 +692,13 @@ export function EducationSection() {
                             <Reveal delay={0.2}>
                                 <div
                                     className="h-full rounded-[26px] border p-6"
-                                    style={{ borderColor: `${C.bronze}66` }}
+                                    style={{
+                                        borderColor: C.hairline,
+                                        background: C.charcoal,
+                                    }}
                                 >
                                     <p
-                                        className="text-[10px] uppercase tracking-[0.26em]"
+                                        className="text-[10px] font-medium uppercase tracking-[0.14em] rtl:tracking-normal"
                                         style={{ color: C.gold }}
                                     >
                                         B
@@ -724,11 +728,13 @@ export function EducationSection() {
                                 <div
                                     className="h-full rounded-[26px] p-6"
                                     style={{
-                                        background: `linear-gradient(160deg, ${C.champagne}, ${C.gold} 60%, #8a6b40)`,
+                                        background: C.champagne,
+                                        boxShadow:
+                                            "inset 0 1px 0 rgba(255,255,255,0.22)",
                                     }}
                                 >
                                     <p
-                                        className="text-[10px] uppercase tracking-[0.26em]"
+                                        className="text-[10px] font-medium uppercase tracking-[0.14em] rtl:tracking-normal"
                                         style={{ color: "#3a2b18" }}
                                     >
                                         C
@@ -773,7 +779,7 @@ function VirtualMuseum() {
     return (
         <div
             className="relative h-140 overflow-hidden rounded-[28px] border md:h-170"
-            style={{ borderColor: `${C.bronze}66` }}
+            style={{ borderColor: C.hairline }}
         >
             <motion.img
                 src="/musemap/corridor.png"
@@ -791,7 +797,7 @@ function VirtualMuseum() {
                 className="absolute inset-0"
                 style={{
                     background:
-                        "radial-gradient(ellipse at center, transparent 30%, rgba(5,7,7,0.85) 85%)",
+                        "radial-gradient(ellipse at center, transparent 30%, rgba(8,10,9,0.85) 85%)",
                 }}
             />
             <AnimatePresence mode="wait">
@@ -805,7 +811,7 @@ function VirtualMuseum() {
                     >
                         <div>
                             <p
-                                className="flex items-center gap-2 text-[11px] uppercase tracking-[0.3em]"
+                                className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] rtl:tracking-normal"
                                 style={{ color: C.turquoise }}
                             >
                                 <Layers
@@ -819,9 +825,9 @@ function VirtualMuseum() {
                                 style={{ color: C.ivory }}
                             >
                                 {t("titlePart1")}{" "}
-                                <em style={{ color: C.champagne }}>
+                                <span style={{ color: C.champagne }}>
                                     {t("titleEmphasized")}
-                                </em>{" "}
+                                </span>{" "}
                                 {t("titlePart2")}
                             </h3>
                         </div>
@@ -851,12 +857,8 @@ function VirtualMuseum() {
                             <button
                                 type="button"
                                 onClick={() => setInside(false)}
-                                className="flex items-center gap-2 rounded-full border px-4 py-2 text-xs transition-colors hover:bg-white/10"
-                                style={{
-                                    borderColor: C.gold,
-                                    color: C.ivory,
-                                    background: "rgba(5,7,7,0.6)",
-                                }}
+                                className="flex cursor-pointer items-center gap-2 rounded-full border border-[rgba(234,228,218,0.16)] bg-[#080A09]/72 px-4 py-2 text-xs transition-colors duration-200 hover:border-[#C29E68] hover:bg-[#181C1A]"
+                                style={{ color: C.ivory }}
                             >
                                 <X className="h-3.5 w-3.5" aria-hidden="true" />{" "}
                                 {t("exitGallery")}
@@ -923,11 +925,11 @@ function VideoGallery() {
     return (
         <div
             className="flex h-full flex-col gap-4 rounded-[28px] border p-5"
-            style={{ borderColor: `${C.bronze}66`, background: C.charcoal }}
+            style={{ borderColor: C.hairline, background: C.charcoal }}
         >
             <div className="flex items-center justify-between">
                 <p
-                    className="flex items-center gap-2 text-[11px] uppercase tracking-[0.3em]"
+                    className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] rtl:tracking-normal"
                     style={{ color: C.gold }}
                 >
                     <Video className="h-3.5 w-3.5" aria-hidden="true" />{" "}
@@ -935,7 +937,7 @@ function VideoGallery() {
                 </p>
                 <PrototypeTag>{t("badge")}</PrototypeTag>
             </div>
-            <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
+            <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#080A09]">
                 {isPlaying ? (
                     <div className="relative h-full w-full">
                         <iframe
@@ -948,12 +950,8 @@ function VideoGallery() {
                         <button
                             type="button"
                             onClick={() => setIsPlaying(false)}
-                            className="absolute top-3 end-3 z-20 flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs backdrop-blur-md transition-colors hover:bg-black/80"
-                            style={{
-                                borderColor: C.gold,
-                                color: C.ivory,
-                                background: "rgba(5,7,7,0.75)",
-                            }}
+                            className="absolute top-3 end-3 z-20 flex cursor-pointer items-center gap-1.5 rounded-full border border-[rgba(234,228,218,0.18)] bg-[#080A09]/80 px-3 py-1.5 text-xs backdrop-blur-md transition-colors duration-200 hover:border-[#C29E68] hover:bg-[#181C1A]"
+                            style={{ color: C.ivory }}
                             aria-label={t("closeVideo")}
                         >
                             <X className="h-3.5 w-3.5" />
@@ -967,10 +965,10 @@ function VideoGallery() {
                                 key={cur.id}
                                 src={cur.img}
                                 alt={`Thumbnail for ${getTitle(cur)}`}
-                                initial={{ opacity: 0, scale: 1.05 }}
+                                initial={{ opacity: 0, scale: 1.02 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0 }}
-                                transition={{ duration: 0.6 }}
+                                transition={{ duration: 0.45 }}
                                 className="absolute inset-0 h-full w-full object-cover"
                             />
                         </AnimatePresence>
@@ -978,18 +976,14 @@ function VideoGallery() {
                             className="absolute inset-0"
                             style={{
                                 background:
-                                    "linear-gradient(to top, rgba(5,7,7,0.92), transparent 60%)",
+                                    "linear-gradient(to top, rgba(8,10,9,0.92), transparent 60%)",
                             }}
                         />
                         <div className="absolute inset-0 grid place-items-center">
                             <button
                                 type="button"
                                 onClick={() => setIsPlaying(true)}
-                                className="grid h-16 w-16 place-items-center rounded-full border backdrop-blur transition-transform hover:scale-110 active:scale-95"
-                                style={{
-                                    borderColor: C.champagne,
-                                    background: "rgba(5,7,7,0.45)",
-                                }}
+                                className="grid h-16 w-16 cursor-pointer place-items-center rounded-full border border-[#D9BC8E]/65 bg-[#080A09]/55 backdrop-blur transition-[transform,background-color,border-color] duration-200 hover:scale-[1.03] hover:border-[#D9BC8E] hover:bg-[#080A09]/75 active:scale-[0.98]"
                                 aria-label={`${t("watchNow")} - ${getTitle(cur)}`}
                             >
                                 <Play
@@ -1007,13 +1001,16 @@ function VideoGallery() {
                                     {getTitle(cur)}
                                 </p>
                                 {cur.desc && (
-                                    <p className="mt-1 text-xs text-stone-300 line-clamp-1">
+                                    <p
+                                        className="mt-1 text-xs line-clamp-1"
+                                        style={{ color: C.gray }}
+                                    >
                                         {getDesc(cur)}
                                     </p>
                                 )}
                             </div>
                             <span
-                                className="shrink-0 text-xs font-mono"
+                                className="shrink-0 text-xs font-mono tabular-nums"
                                 style={{ color: C.gray }}
                             >
                                 {cur.len}
@@ -1035,10 +1032,13 @@ function VideoGallery() {
                             }}
                             aria-pressed={active}
                             aria-label={getTitle(v)}
-                            className="relative aspect-4/3 overflow-hidden rounded-xl border-2 transition-all hover:opacity-100"
+                            className={`relative aspect-4/3 cursor-pointer overflow-hidden rounded-xl border transition-[opacity,border-color] duration-200 ${
+                                active
+                                    ? "opacity-100"
+                                    : "opacity-55 hover:opacity-100"
+                            }`}
                             style={{
-                                borderColor: active ? C.gold : "transparent",
-                                opacity: active ? 1 : 0.55,
+                                borderColor: active ? C.gold : C.hairline,
                             }}
                         >
                             <img
@@ -1128,8 +1128,8 @@ function PodcastPlayer() {
     };
 
     const shellStyle = {
-        borderColor: `${C.gold}44`,
-        background: `radial-gradient(80% 80% at 100% 0%, rgba(22,166,160,0.1), transparent), ${C.black}`,
+        borderColor: C.hairline,
+        background: C.charcoal,
     };
 
     if (!isMounted) {
@@ -1160,7 +1160,7 @@ function PodcastPlayer() {
             />
 
             <p
-                className="flex items-center gap-2 text-[11px] uppercase tracking-[0.3em]"
+                className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] rtl:tracking-normal"
                 style={{ color: C.gold }}
             >
                 <Headphones className="h-3.5 w-3.5" aria-hidden="true" />{" "}
@@ -1168,8 +1168,11 @@ function PodcastPlayer() {
             </p>
             <div className="flex items-center gap-5">
                 <div
-                    className="relative h-24 w-24 shrink-0 overflow-hidden transition-[border-radius] duration-700 shadow-md"
-                    style={{ borderRadius: playing ? "9999px" : "1rem" }}
+                    className="relative h-24 w-24 shrink-0 overflow-hidden border transition-[border-radius] duration-500"
+                    style={{
+                        borderRadius: playing ? "9999px" : "1rem",
+                        borderColor: C.hairline,
+                    }}
                 >
                     <img
                         src="/musemap/scarab.png"
@@ -1179,7 +1182,7 @@ function PodcastPlayer() {
                 </div>
                 <div>
                     <p
-                        className="text-[10px] uppercase tracking-[0.24em]"
+                        className="text-[10px] font-medium uppercase tracking-[0.14em] rtl:tracking-normal"
                         style={{ color: C.turquoise }}
                     >
                         {t("episode")}
@@ -1211,7 +1214,7 @@ function PodcastPlayer() {
                             background:
                                 i / bars.length <= progress
                                     ? C.champagne
-                                    : `${C.bronze}aa`,
+                                    : "rgba(234, 228, 218, 0.16)",
                             animationDelay: `${(i % 12) * 0.08}s`,
                         }}
                     />
@@ -1221,9 +1224,10 @@ function PodcastPlayer() {
                 <button
                     type="button"
                     onClick={toggle}
-                    className="grid h-12 w-12 shrink-0 place-items-center rounded-full transition-transform hover:scale-105 active:scale-95"
+                    className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full transition-opacity duration-200 hover:opacity-90 active:scale-[0.97]"
                     style={{
-                        background: `linear-gradient(135deg, ${C.champagne}, ${C.gold})`,
+                        background: C.champagne,
+                        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.22)",
                     }}
                     aria-label={playing ? t("pause") : t("play")}
                 >
@@ -1237,7 +1241,10 @@ function PodcastPlayer() {
                     )}
                 </button>
                 <div className="flex-1">
-                    <p className="text-xs font-mono" style={{ color: C.ivory }}>
+                    <p
+                        className="text-xs font-mono tabular-nums"
+                        style={{ color: C.ivory }}
+                    >
                         {formatTime(currentTime)}{" "}
                         <span style={{ color: C.gray }}>
                             / {formatTime(duration)}
@@ -1307,7 +1314,7 @@ export default function MuseMapEgypt({ museums, artifacts, homeTrip }) {
     return (
         <div
             dir={isAr ? "rtl" : "ltr"}
-            className={`${sans.className} relative min-h-screen overflow-x-clip antialiased selection:bg-[#C5A06A]/30`}
+            className={`${sans.className} relative min-h-screen overflow-x-clip antialiased selection:bg-[#C29E68]/30`}
             style={{
                 background: C.black,
                 color: C.ivory,
@@ -1318,50 +1325,36 @@ export default function MuseMapEgypt({ museums, artifacts, homeTrip }) {
             <style>{`
                 html { scroll-behavior: smooth; background: ${C.black}; }
                 .mm-serif { font-family: var(--mm-serif); font-weight: 400; letter-spacing: -0.01em; }
-                .mm-float { animation: mmFloat 7s ease-in-out infinite; }
-                @keyframes mmFloat { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
                 .mm-spin-slow { animation: mmSpin 90s linear infinite; }
-                .mm-spin-origin { transform-origin: 400px 260px; animation: mmSpin 40s linear infinite; }
                 @keyframes mmSpin { to { transform: rotate(360deg) } }
-                .mm-pulse { transform-box: fill-box; transform-origin: center; animation: mmPulse 2.6s ease-out infinite; }
-                @keyframes mmPulse { 0% { transform: scale(.6); opacity: .5 } 100% { transform: scale(2.4); opacity: 0 } }
-                .mm-dash { stroke-dasharray: 6 10; animation: mmDash 6s linear infinite; }
-                .mm-dash-fast { animation: mmDash 1.6s linear infinite; }
-                @keyframes mmDash { to { stroke-dashoffset: -64 } }
-                .mm-scroll { animation: mmScroll 2.2s cubic-bezier(.22,1,.36,1) infinite; }
-                @keyframes mmScroll { 0% { transform: translateY(-100%) } 100% { transform: translateY(320%) } }
-                .mm-beam { background: linear-gradient(180deg, rgba(224,189,134,0.22), rgba(224,189,134,0) 80%); filter: blur(18px); animation: mmBeam 8s ease-in-out infinite; }
-                @keyframes mmBeam { 0%,100% { opacity: .5 } 50% { opacity: 1 } }
-                .mm-bounce { animation: mmBounce 1s ease-in-out infinite; }
-                @keyframes mmBounce { 0%,100% { transform: translateY(0); opacity: .4 } 50% { transform: translateY(-4px); opacity: 1 } }
                 .mm-wave { transform-origin: center; animation: mmWave 1.1s ease-in-out infinite; }
                 .mm-wave-paused { animation-play-state: paused; }
                 @keyframes mmWave { 0%,100% { transform: scaleY(.55) } 50% { transform: scaleY(1) } }
                 .mm-scrollbar::-webkit-scrollbar { height: 4px; width: 4px }
-                .mm-scrollbar::-webkit-scrollbar-thumb { background: ${C.bronze}; border-radius: 4px }
+                .mm-scrollbar::-webkit-scrollbar-thumb { background: rgba(234,228,218,0.18); border-radius: 4px }
                 .mm-leaflet { background: ${C.black}; }
                 .mm-leaflet .leaflet-tile-pane { filter: sepia(.45) saturate(.7) hue-rotate(-8deg) brightness(.95) contrast(1.05); }
-                .mm-leaflet .leaflet-control-zoom a { background: ${C.charcoal}; color: ${C.champagne}; border-color: ${C.bronze}; }
-                .mm-leaflet .leaflet-control-attribution { background: rgba(5,7,7,.75); color: ${C.gray}; font-size: 10px; }
+                .mm-leaflet .leaflet-control-zoom a { background: ${C.charcoal}; color: ${C.champagne}; border-color: ${C.hairline}; }
+                .mm-leaflet .leaflet-control-attribution { background: rgba(8,10,9,.78); color: ${C.gray}; font-size: 10px; }
                 .mm-leaflet .leaflet-control-attribution a { color: ${C.gold}; }
                 .mm-marker { position: relative; display: grid; place-items: center; width: 30px; height: 30px; }
-                .mm-marker i { width: 10px; height: 10px; border-radius: 9999px; background: ${C.champagne}; box-shadow: 0 0 0 4px rgba(224,189,134,.18), 0 0 18px ${C.champagne}; transition: transform .3s; }
-                .mm-marker.is-site i { background: ${C.turquoise}; box-shadow: 0 0 0 4px rgba(22,166,160,.2), 0 0 18px ${C.turquoise}; }
-                .mm-marker::after { content: ''; position: absolute; inset: 4px; border-radius: 9999px; border: 1px solid ${C.gold}; opacity: 0; transform: scale(.6); transition: all .35s; }
-                .mm-marker:hover i, .mm-marker.is-active i { transform: scale(1.35); }
-                .mm-marker.is-active::after { opacity: 1; transform: scale(1.3); }
-                .mm-tip { background: ${C.charcoal}; color: ${C.ivory}; border: 1px solid ${C.bronze}; border-radius: 9999px; padding: 4px 12px; font-size: 11px; box-shadow: none; }
+                .mm-marker i { width: 10px; height: 10px; border-radius: 9999px; background: ${C.champagne}; box-shadow: 0 0 0 3px rgba(217,188,142,.2); transition: transform .25s; }
+                .mm-marker.is-site i { background: ${C.turquoise}; box-shadow: 0 0 0 3px rgba(45,143,138,.22); }
+                .mm-marker::after { content: ''; position: absolute; inset: 4px; border-radius: 9999px; border: 1px solid ${C.gold}; opacity: 0; transform: scale(.6); transition: transform .25s, opacity .25s; }
+                .mm-marker:hover i, .mm-marker.is-active i { transform: scale(1.2); }
+                .mm-marker.is-active::after { opacity: 1; transform: scale(1.2); }
+                .mm-tip { background: ${C.charcoal}; color: ${C.ivory}; border: 1px solid ${C.hairline}; border-radius: 9999px; padding: 4px 12px; font-size: 11px; box-shadow: none; }
                 .mm-tip::before { display: none; }
                 @media (prefers-reduced-motion: reduce) {
                   html { scroll-behavior: auto; }
-                  .mm-float, .mm-spin-slow, .mm-spin-origin, .mm-pulse, .mm-dash, .mm-dash-fast, .mm-scroll, .mm-beam, .mm-bounce, .mm-wave { animation: none !important; }
+                  .mm-spin-slow, .mm-wave { animation: none !important; }
                 }
             `}</style>
 
             <a
                 href="#map"
                 className="sr-only focus:not-sr-only focus:fixed focus:inset-s-4 focus:top-4 focus:z-60 focus:rounded-full focus:px-4 focus:py-2"
-                style={{ background: C.gold, color: C.black }}
+                style={{ background: C.champagne, color: C.black }}
             >
                 Skip to content
             </a>

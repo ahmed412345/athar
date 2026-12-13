@@ -24,7 +24,6 @@ import {
   Plus,
   RotateCcw,
   RotateCw,
-  Sparkles as SparklesIcon,
   Trophy,
   Volume2,
   VolumeX,
@@ -43,14 +42,14 @@ const display = Amiri({ subsets: ['arabic', 'latin'], weight: ['400', '700'] })
 const ui = Noto_Kufi_Arabic({ subsets: ['arabic', 'latin'], weight: ['400', '500', '600', '700'] })
 
 const C = {
-  black: '#050707',
-  charcoal: '#101412',
-  gold: '#C5A06A',
-  champagne: '#E0BD86',
-  turquoise: '#16A6A0',
-  ivory: '#E8E2D8',
-  gray: '#AAA9A3',
-  bronze: '#705337',
+  black: '#080A09',
+  charcoal: '#111412',
+  gold: '#C29E68',
+  champagne: '#D9BC8E',
+  turquoise: '#2D8F8A',
+  ivory: '#EAE4DA',
+  gray: '#9E9B94',
+  bronze: '#4E4337',
 }
 
 /* ───────────────────────── DATA ───────────────────────── */
@@ -692,70 +691,70 @@ function InspectOverlay({ artifact, mode, onAdd, onClose, audio, muted, stageRef
   const reset = () => { const k = ctrlRef.current; k.yaw = k.home.yaw; k.pitch = k.home.pitch; k.zoom = 1; k.idle = 0 }
   const toggleAuto = () => { const k = ctrlRef.current; k.auto = !k.auto; k.idle = 0; setAuto(k.auto) }
   const pct = audio.state.duration ? Math.min(100, (audio.state.current / audio.state.duration) * 100) : 0
-  const ctl = 'flex size-9 cursor-pointer items-center justify-center rounded-full border border-[#E8E2D8]/15 bg-[#050707]/65 text-[#E8E2D8] backdrop-blur-sm transition hover:border-[#E0BD86] hover:text-[#E0BD86]'
+  const ctl = 'flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/[0.12] bg-[#080A09]/75 text-[#EAE4DA] backdrop-blur-sm transition-colors hover:border-[#C29E68]/60 hover:text-[#D9BC8E]'
 
   return (
     <div role="dialog" aria-modal="true" aria-label={artifact.name} className="absolute inset-0 z-40 flex items-center justify-center p-2 sm:p-4 md:p-6" style={{ animation: 'athari-in .35s ease-out' }}>
       {/* الخلفية شفافة: مشهد العرض ثلاثي الأبعاد مرسوم في Canvas اللعبة خلف النافذة */}
-      <div className="absolute inset-0 bg-[#050707]/35" onClick={onClose} />
-      <div className="relative flex h-full max-h-[min(660px,calc(100%-8px))] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#C5A06A]/30 shadow-2xl md:flex-row">
+      <div className="absolute inset-0 bg-[#080A09]/45" onClick={onClose} />
+      <div className="relative flex h-full max-h-[min(660px,calc(100%-8px))] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/[0.1] shadow-[0_24px_60px_rgba(0,0,0,0.65)] md:flex-row">
         {/* مساحة العرض ثلاثي الأبعاد: اسحب للتدوير، العجلة أو القرص للتكبير */}
         <div ref={stageRef} className="relative min-h-[210px] flex-1 cursor-grab touch-none active:cursor-grabbing" aria-label={`نموذج ثلاثي الأبعاد: ${artifact.name}`}>
-          <p className="pointer-events-none absolute inset-x-0 top-3 text-center text-[11px] text-[#AAA9A3]/85">اسحب للتدوير • مرّر أو استخدم إصبعين للتكبير</p>
+          <p className="pointer-events-none absolute inset-x-0 top-3 text-center text-[11px] text-[#9E9B94]">اسحب للتدوير • مرّر أو استخدم إصبعين للتكبير</p>
           <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2" onPointerDown={(e) => e.stopPropagation()}>
             <button type="button" onClick={() => zoom(1 / 1.25)} title="تصغير" aria-label="تصغير" className={ctl}><Minus className="size-4" /></button>
-            <button type="button" onClick={toggleAuto} title={auto ? 'إيقاف الدوران التلقائي' : 'تشغيل الدوران التلقائي'} aria-label={auto ? 'إيقاف الدوران التلقائي' : 'تشغيل الدوران التلقائي'} className={`${ctl} ${auto ? 'border-[#16A6A0]/60 text-[#16A6A0]' : ''}`}>{auto ? <Pause className="size-4" /> : <RotateCw className="size-4" />}</button>
+            <button type="button" onClick={toggleAuto} title={auto ? 'إيقاف الدوران التلقائي' : 'تشغيل الدوران التلقائي'} aria-label={auto ? 'إيقاف الدوران التلقائي' : 'تشغيل الدوران التلقائي'} className={`${ctl} ${auto ? 'border-[#2D8F8A]/60 text-[#2D8F8A]' : ''}`}>{auto ? <Pause className="size-4" /> : <RotateCw className="size-4" />}</button>
             <button type="button" onClick={reset} title="إعادة ضبط الزاوية" aria-label="إعادة ضبط العرض" className={ctl}><RotateCcw className="size-4" /></button>
             <button type="button" onClick={() => zoom(1.25)} title="تكبير" aria-label="تكبير" className={ctl}><Plus className="size-4" /></button>
           </div>
           {adding && (
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div className="size-40 rounded-full border-2 border-[#E0BD86]" style={{ animation: 'athari-ring .9s ease-out forwards' }} />
-              <div className="absolute size-40 rounded-full border border-[#16A6A0]" style={{ animation: 'athari-ring .9s .15s ease-out forwards' }} />
-              <p className={`${display.className} absolute text-3xl text-[#E0BD86]`} style={{ animation: 'athari-in .3s ease-out' }}>اكتشاف جديد</p>
+              <div className="size-40 rounded-full border-2 border-[#D9BC8E]" style={{ animation: 'athari-ring .9s ease-out forwards' }} />
+              <div className="absolute size-40 rounded-full border border-[#2D8F8A]" style={{ animation: 'athari-ring .9s .15s ease-out forwards' }} />
+              <p className={`${display.className} absolute text-3xl text-[#D9BC8E]`} style={{ animation: 'athari-in .3s ease-out' }}>اكتشاف جديد</p>
             </div>
           )}
         </div>
 
-        <div className="flex max-h-[50%] w-full shrink-0 flex-col gap-3 overflow-y-auto border-t border-[#E8E2D8]/10 bg-[#0b0e0d]/95 p-4 backdrop-blur-md sm:p-5 md:max-h-none md:w-84 md:overflow-hidden md:border-r md:border-t-0">
+        <div className="flex max-h-[50%] w-full shrink-0 flex-col gap-3 overflow-y-auto border-t border-white/[0.09] bg-[#111412]/94 p-4 backdrop-blur-md sm:p-5 md:max-h-none md:w-84 md:overflow-hidden md:border-r md:border-t-0">
           <div className="flex items-center justify-between">
-            <span className="rounded-full border border-[#16A6A0]/40 bg-[#16A6A0]/10 px-2.5 py-0.5 text-[11px] text-[#16A6A0]">{WORLDS[artifact.world].name}</span>
-            <button type="button" onClick={onClose} title="إغلاق (Esc)" aria-label="إغلاق" className="cursor-pointer rounded-full p-1.5 text-[#AAA9A3] transition hover:bg-[#E8E2D8]/10 hover:text-[#E8E2D8]">
+            <span className="rounded-full border border-[#2D8F8A]/35 bg-[#2D8F8A]/10 px-2.5 py-0.5 text-[11px] text-[#8AC8C4]">{WORLDS[artifact.world].name}</span>
+            <button type="button" onClick={onClose} title="إغلاق (Esc)" aria-label="إغلاق" className="cursor-pointer rounded-full p-1.5 text-[#9E9B94] transition-colors hover:bg-white/[0.08] hover:text-[#EAE4DA]">
               <X className="size-4" />
             </button>
           </div>
           <div>
-            <p className="text-[11px] text-[#C5A06A]">{artifact.type}</p>
-            <h2 className={`${display.className} mt-1 text-2xl leading-snug text-[#E8E2D8] md:text-3xl`}>{artifact.name}</h2>
+            <p className="text-[11px] text-[#C29E68]">{artifact.type}</p>
+            <h2 className={`${display.className} mt-1 text-2xl leading-snug text-[#EAE4DA] md:text-3xl`}>{artifact.name}</h2>
           </div>
           <div className="shrink-0 space-y-3 md:min-h-0 md:shrink md:flex-1 md:overflow-y-auto md:pe-1">
-            <p className="whitespace-pre-line text-[13px] leading-relaxed text-[#AAA9A3]">{artifact.story}</p>
+            <p className="whitespace-pre-line text-[13px] leading-relaxed text-[#9E9B94]">{artifact.story}</p>
             <dl className="grid grid-cols-2 gap-2 text-[11px]">
-              <div className="rounded-lg bg-[#E8E2D8]/5 p-2"><dt className="text-[#AAA9A3]">الحقبة</dt><dd className="mt-0.5 text-[#E8E2D8]">{artifact.period}</dd></div>
-              <div className="rounded-lg bg-[#E8E2D8]/5 p-2"><dt className="text-[#AAA9A3]">المادة</dt><dd className="mt-0.5 text-[#E8E2D8]">{artifact.material}</dd></div>
+              <div className="rounded-lg border border-white/[0.06] bg-[#181C1A]/80 p-2"><dt className="text-[#9E9B94]">الحقبة</dt><dd className="mt-0.5 text-[#EAE4DA]">{artifact.period}</dd></div>
+              <div className="rounded-lg border border-white/[0.06] bg-[#181C1A]/80 p-2"><dt className="text-[#9E9B94]">المادة</dt><dd className="mt-0.5 text-[#EAE4DA]">{artifact.material}</dd></div>
               {artifact.dims && (
-                <div className="col-span-2 rounded-lg bg-[#E8E2D8]/5 p-2"><dt className="text-[#AAA9A3]">الأبعاد</dt><dd className="mt-0.5 text-[#E8E2D8]">{artifact.dims}</dd></div>
+                <div className="col-span-2 rounded-lg border border-white/[0.06] bg-[#181C1A]/80 p-2"><dt className="text-[#9E9B94]">الأبعاد</dt><dd className="mt-0.5 text-[#EAE4DA]">{artifact.dims}</dd></div>
               )}
-              <div className="col-span-2 rounded-lg bg-[#E8E2D8]/5 p-2"><dt className="text-[#AAA9A3]">مكان العرض</dt><dd className="mt-0.5 text-[#E8E2D8]">{artifact.location}</dd></div>
+              <div className="col-span-2 rounded-lg border border-white/[0.06] bg-[#181C1A]/80 p-2"><dt className="text-[#9E9B94]">مكان العرض</dt><dd className="mt-0.5 text-[#EAE4DA]">{artifact.location}</dd></div>
             </dl>
           </div>
 
-          <div className="shrink-0 rounded-xl border border-[#16A6A0]/25 bg-[#16A6A0]/8 p-3">
+          <div className="shrink-0 rounded-xl border border-white/[0.09] bg-[#181C1A]/80 p-3">
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={audio.onToggle}
                 aria-label={audio.state.playing ? 'إيقاف السرد مؤقتًا' : 'تشغيل السرد'}
                 title={audio.state.playing ? 'إيقاف مؤقت (Space)' : 'تشغيل السرد (Space)'}
-                className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#16A6A0] text-[#050707] transition hover:bg-[#19b8b0]"
+                className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#2D8F8A] text-[#080A09] transition-colors hover:bg-[#38A39D]"
               >
                 {audio.state.playing ? <Pause className="size-4" /> : <Play className="size-4" />}
               </button>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="truncate text-[11px] text-[#E8E2D8]/80">السرد الصوتي — قصة القطعة</p>
+                  <p className="truncate text-[11px] text-[#EAE4DA]/85">السرد الصوتي — قصة القطعة</p>
                   {muted && !audio.state.playing && (
-                    <span className="shrink-0 text-[10px] text-[#E0BD86]">مكتوم</span>
+                    <span className="shrink-0 text-[10px] text-[#D9BC8E]">مكتوم</span>
                   )}
                 </div>
                 <div
@@ -766,22 +765,22 @@ function InspectOverlay({ artifact, mode, onAdd, onClose, audio, muted, stageRef
                   aria-valuemin={0}
                   aria-valuemax={Math.round(audio.state.duration || 0)}
                   aria-valuenow={Math.round(audio.state.current || 0)}
-                  className="mt-1.5 h-2 cursor-pointer overflow-hidden rounded-full bg-[#E8E2D8]/12"
+                  className="mt-1.5 h-2 cursor-pointer overflow-hidden rounded-full bg-white/[0.1]"
                   onClick={(e) => {
                     const r = e.currentTarget.getBoundingClientRect()
                     audio.onSeek((e.clientX - r.left) / r.width)
                   }}
                 >
-                  <div className="h-full rounded-full bg-[#16A6A0] transition-[width] duration-150" style={{ width: `${pct}%` }} />
+                  <div className="h-full rounded-full bg-[#2D8F8A] transition-[width] duration-150" style={{ width: `${pct}%` }} />
                 </div>
-                <div className="mt-1 flex items-center justify-between text-[10px] tabular-nums text-[#AAA9A3]">
+                <div className="mt-1 flex items-center justify-between text-[10px] tabular-nums text-[#9E9B94]">
                   <span>{fmtTime(audio.state.current)} / {fmtTime(audio.state.duration)}</span>
                   <button
                     type="button"
                     onClick={audio.onReplay}
                     title="إعادة تشغيل السرد"
                     aria-label="إعادة تشغيل السرد"
-                    className="inline-flex cursor-pointer items-center gap-1 text-[#AAA9A3] transition hover:text-[#E0BD86]"
+                    className="inline-flex cursor-pointer items-center gap-1 text-[#9E9B94] transition-colors hover:text-[#D9BC8E]"
                   >
                     <RotateCcw className="size-3" />
                     إعادة
@@ -793,11 +792,11 @@ function InspectOverlay({ artifact, mode, onAdd, onClose, audio, muted, stageRef
 
           <div className="shrink-0 pt-1">
             {mode === 'discover' ? (
-              <button type="button" onClick={add} disabled={adding} className="w-full cursor-pointer rounded-xl bg-[#C5A06A] py-3 text-sm font-semibold text-[#050707] transition hover:bg-[#E0BD86] disabled:cursor-not-allowed disabled:opacity-70">
+              <button type="button" onClick={add} disabled={adding} className="w-full cursor-pointer rounded-xl bg-[#D9BC8E] py-3 text-sm font-semibold text-[#080A09] transition-colors hover:bg-[#C29E68] disabled:cursor-not-allowed disabled:opacity-65">
                 أضف إلى مجموعتي
               </button>
             ) : (
-              <button type="button" onClick={onClose} className="w-full cursor-pointer rounded-xl border border-[#E8E2D8]/15 py-3 text-sm text-[#E8E2D8] transition hover:bg-[#E8E2D8]/10">
+              <button type="button" onClick={onClose} className="w-full cursor-pointer rounded-xl border border-white/[0.12] py-3 text-sm text-[#EAE4DA] transition-colors hover:bg-white/[0.06]">
                 العودة إلى المجموعة
               </button>
             )}
@@ -884,7 +883,7 @@ function AthariLogo() {
         <path d="M12 3 L21 20 H3 Z" fill="none" stroke={C.gold} strokeWidth="1.6" strokeLinejoin="round" />
         <circle cx="12" cy="14" r="2.2" fill={C.turquoise} />
       </svg>
-      <span className={`${display.className} hidden text-lg leading-none text-[#E8E2D8] sm:inline`}>أثري</span>
+      <span className={`${display.className} hidden text-lg leading-none text-[#EAE4DA] sm:inline`}>أثري</span>
     </div>
   )
 }
@@ -904,40 +903,40 @@ function TopBar({
   onCollection,
   onPause,
 }) {
-  const iconBtn = 'flex size-8 cursor-pointer items-center justify-center rounded-full text-[#E8E2D8] transition hover:bg-[#E8E2D8]/12 hover:text-[#E0BD86]'
+  const iconBtn = 'flex size-8 cursor-pointer items-center justify-center rounded-full text-[#EAE4DA] transition-colors hover:bg-white/[0.08] hover:text-[#D9BC8E]'
   return (
     <div className="pointer-events-none absolute inset-x-0 top-3 z-30 flex justify-center px-2">
-      <div className="pointer-events-auto flex h-11 max-w-[calc(100vw-16px)] items-center gap-1 rounded-full border border-[#C5A06A]/25 bg-[#050707]/75 py-1 pe-1.5 ps-3 shadow-xl backdrop-blur-md">
+      <div className="pointer-events-auto flex h-11 max-w-[calc(100vw-16px)] items-center gap-1 rounded-full border border-white/[0.1] bg-[#111412]/90 py-1 pe-1.5 ps-3 shadow-[0_10px_28px_rgba(0,0,0,0.45)] backdrop-blur-md">
         <AthariLogo />
-        <span className="mx-1.5 hidden h-4 w-px bg-[#E8E2D8]/15 sm:block" />
-        <span className="flex min-w-0 items-center gap-1.5 text-xs text-[#AAA9A3]">
-          <MapPin className="size-3.5 shrink-0 text-[#16A6A0]" />
-          <span className="max-w-28 truncate text-[#E8E2D8] sm:max-w-44">{worldName}</span>
+        <span className="mx-1.5 hidden h-4 w-px bg-white/[0.1] sm:block" />
+        <span className="flex min-w-0 items-center gap-1.5 text-xs text-[#9E9B94]">
+          <MapPin className="size-3.5 shrink-0 text-[#2D8F8A]" />
+          <span className="max-w-28 truncate text-[#EAE4DA] sm:max-w-44">{worldName}</span>
         </span>
-        <span className="mx-1.5 h-4 w-px bg-[#E8E2D8]/15" />
+        <span className="mx-1.5 h-4 w-px bg-white/[0.1]" />
         <button
           type="button"
           onClick={onCollection}
           ref={counterRef}
           key={pulse}
           title="مجموعتي الأثرية (C)"
-          className="flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-xs tabular-nums text-[#E8E2D8] transition hover:bg-[#E8E2D8]/10"
+          className="flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-xs tabular-nums text-[#EAE4DA] transition-colors hover:bg-white/[0.07]"
           style={pulse ? { animation: 'athari-pulse .7s ease-out' } : undefined}
           aria-label={`القطع المكتشفة ${count} من ${total}`}
         >
-          <Gem className="size-3.5 text-[#C5A06A]" />
+          <Gem className="size-3.5 text-[#C29E68]" />
           <span>{count}</span>
-          <span className="text-[#AAA9A3]">/{total}</span>
+          <span className="text-[#9E9B94]">/{total}</span>
         </button>
-        <span className="mx-0.5 h-4 w-px bg-[#E8E2D8]/15" />
+        <span className="mx-0.5 h-4 w-px bg-white/[0.1]" />
         <button
           type="button"
           onClick={onCollection}
           title="مجموعتي (C)"
           aria-label="مجموعتي"
-          className="flex size-8 cursor-pointer items-center justify-center rounded-full text-[#E0BD86] transition hover:bg-[#E8E2D8]/12"
+          className="flex size-8 cursor-pointer items-center justify-center rounded-full text-[#D9BC8E] transition-colors hover:bg-white/[0.08]"
         >
-          <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
             <path d="M4 20V10a8 8 0 0 1 16 0v10" /><path d="M4 20h16" /><path d="M12 8v6" /><path d="M9.5 11h5" />
           </svg>
         </button>
@@ -946,7 +945,7 @@ function TopBar({
           onClick={onToggleMute}
           title={muted ? 'تشغيل الصوت' : 'كتم الصوت'}
           aria-label={muted ? 'تشغيل الصوت' : 'كتم الصوت'}
-          className={`${iconBtn} ${muted ? 'text-[#AAA9A3]' : ''}`}
+          className={`${iconBtn} ${muted ? 'text-[#9E9B94]' : ''}`}
         >
           {muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
         </button>
@@ -988,11 +987,11 @@ function Toasts({ items }) {
   return (
     <div className="pointer-events-none absolute inset-x-0 top-16 z-50 flex flex-col items-center gap-2 px-3" aria-live="polite">
       {items.map((t) => (
-        <div key={t.id} className="flex max-w-sm items-center gap-3 rounded-xl border bg-[#050707]/85 px-4 py-2.5 shadow-lg backdrop-blur-md" style={{ animation: 'athari-in .3s ease-out', borderColor: t.tone === 'turq' ? `${C.turquoise}66` : `${C.gold}66` }}>
-          {t.tone === 'ach' ? <Trophy className="size-4 shrink-0 text-[#E0BD86]" /> : <span className="size-2 shrink-0 rounded-full" style={{ background: t.tone === 'turq' ? C.turquoise : C.champagne }} />}
+        <div key={t.id} className="flex max-w-sm items-center gap-3 rounded-xl border border-white/[0.1] bg-[#111412]/94 px-4 py-2.5 shadow-[0_12px_30px_rgba(0,0,0,0.5)] backdrop-blur-md" style={{ animation: 'athari-in .3s ease-out' }}>
+          {t.tone === 'ach' ? <Trophy className="size-4 shrink-0 text-[#D9BC8E]" /> : <span className="size-2 shrink-0 rounded-full" style={{ background: t.tone === 'turq' ? C.turquoise : C.champagne }} />}
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-[#E8E2D8]">{t.title}</p>
-            {t.sub && <p className="truncate text-[11px] text-[#AAA9A3]">{t.sub}</p>}
+            <p className="text-xs font-medium text-[#EAE4DA]">{t.title}</p>
+            {t.sub && <p className="truncate text-[11px] text-[#9E9B94]">{t.sub}</p>}
           </div>
         </div>
       ))}
@@ -1015,7 +1014,7 @@ function Joystick({ joyRef }) {
   const up = () => { st.current = null; setKnob({ x: 0, y: 0 }); joyRef.current = { x: 0, y: 0 } }
   return (
     <div
-      className="absolute bottom-6 left-6 z-20 flex size-28 touch-none items-center justify-center rounded-full border border-[#E8E2D8]/20 bg-[#050707]/40 backdrop-blur-sm"
+      className="absolute bottom-6 left-6 z-20 flex size-28 touch-none items-center justify-center rounded-full border border-white/[0.15] bg-[#111412]/65 backdrop-blur-sm"
       onPointerDown={(e) => {
         e.stopPropagation()
         e.currentTarget.setPointerCapture(e.pointerId)
@@ -1028,7 +1027,7 @@ function Joystick({ joyRef }) {
       onPointerCancel={up}
       aria-hidden="true"
     >
-      <div className="size-12 rounded-full border border-[#C5A06A]/60 bg-[#C5A06A]/30" style={{ transform: `translate(${knob.x}px, ${knob.y}px)` }} />
+      <div className="size-12 rounded-full border border-[#C29E68]/50 bg-[#C29E68]/25" style={{ transform: `translate(${knob.x}px, ${knob.y}px)` }} />
     </div>
   )
 }
@@ -1042,34 +1041,34 @@ function CollectionPanel({ save, thumbs, onClose, onInspect }) {
   const worldColor = (w) => (w === 'palace' ? C.gold : C.turquoise)
   return (
     <>
-      <div className="absolute inset-0 z-30 bg-[#050707]/40 backdrop-blur-[2px]" onClick={onClose} />
-      <aside role="dialog" aria-label="مجموعتي الأثرية" className="absolute bottom-3 right-3 top-16 z-40 flex w-[min(390px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-[#C5A06A]/25 bg-[#080a09]/92 shadow-2xl backdrop-blur-xl" style={{ animation: 'athari-panel .3s ease-out' }}>
-        <div className="flex items-center justify-between border-b border-[#E8E2D8]/10 px-4 py-3">
-          <h2 className={`${display.className} text-xl text-[#E8E2D8]`}>مجموعتي الأثرية</h2>
-          <button type="button" onClick={onClose} aria-label="إغلاق" className="cursor-pointer rounded-full p-1.5 text-[#AAA9A3] transition hover:bg-[#E8E2D8]/10 hover:text-[#E8E2D8]"><X className="size-4" /></button>
+      <div className="absolute inset-0 z-30 bg-[#080A09]/50 backdrop-blur-[2px]" onClick={onClose} />
+      <aside role="dialog" aria-label="مجموعتي الأثرية" className="absolute bottom-3 right-3 top-16 z-40 flex w-[min(390px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-white/[0.1] bg-[#111412]/94 shadow-[0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-xl" style={{ animation: 'athari-panel .3s ease-out' }}>
+        <div className="flex items-center justify-between border-b border-white/[0.09] px-4 py-3">
+          <h2 className={`${display.className} text-xl text-[#EAE4DA]`}>مجموعتي الأثرية</h2>
+          <button type="button" onClick={onClose} aria-label="إغلاق" className="cursor-pointer rounded-full p-1.5 text-[#9E9B94] transition-colors hover:bg-white/[0.08] hover:text-[#EAE4DA]"><X className="size-4" /></button>
         </div>
         <div className="flex items-center gap-3 px-4 pt-3">
-          <span className="text-2xl font-semibold tabular-nums text-[#E0BD86]">{pct}%</span>
+          <span className="text-2xl font-semibold tabular-nums text-[#D9BC8E]">{pct}%</span>
           <div className="flex-1">
-            <div className="h-1.5 overflow-hidden rounded-full bg-[#E8E2D8]/10">
-              <div className="h-full rounded-full bg-gradient-to-l from-[#E0BD86] to-[#C5A06A] transition-all" style={{ width: `${pct}%` }} />
+            <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.09]">
+              <div className="h-full rounded-full bg-[#C29E68] transition-[width] duration-300" style={{ width: `${pct}%` }} />
             </div>
-            <div className="mt-1 flex items-center justify-between text-[11px] text-[#AAA9A3]">
+            <div className="mt-1 flex items-center justify-between text-[11px] text-[#9E9B94]">
               <span>{set.size} من {ARTIFACTS.length} قطعة</span>
-              <span className="text-[#C5A06A]">الخراطيش السرية: {save.secrets.length}/{CARTOUCHES.length}</span>
+              <span className="text-[#C29E68]">الخراطيش السرية: {save.secrets.length}/{CARTOUCHES.length}</span>
             </div>
           </div>
         </div>
         {recent.length > 0 && (
           <div className="px-4 pt-3">
-            <p className="mb-1.5 text-[11px] text-[#AAA9A3]">آخر الاكتشافات</p>
+            <p className="mb-1.5 text-[11px] text-[#9E9B94]">آخر الاكتشافات</p>
             <div className="flex gap-2">
               {recent.map((c) => (
-                <button type="button" key={c.id} onClick={() => onInspect(c.id)} title={ART[c.id].name} aria-label={ART[c.id].name} className="size-12 cursor-pointer overflow-hidden rounded-lg border border-[#C5A06A]/30 bg-[#E8E2D8]/5 transition hover:border-[#E0BD86]">
+                <button type="button" key={c.id} onClick={() => onInspect(c.id)} title={ART[c.id].name} aria-label={ART[c.id].name} className="size-12 cursor-pointer overflow-hidden rounded-lg border border-white/[0.1] bg-[#181C1A] transition-colors hover:border-[#C29E68]/60">
                   {thumbs[c.id] ? (
                     <img src={thumbs[c.id]} alt="" className="size-full object-contain" />
                   ) : (
-                    <span className="flex size-full items-center justify-center text-xs text-[#E0BD86]">
+                    <span className="flex size-full items-center justify-center text-xs text-[#D9BC8E]">
                       <Gem className="size-4" />
                     </span>
                   )}
@@ -1080,7 +1079,7 @@ function CollectionPanel({ save, thumbs, onClose, onInspect }) {
         )}
         <div className="flex gap-1.5 overflow-x-auto px-4 py-3 [scrollbar-width:none]">
           {[{ id: 'all', name: 'الكل' }, ...WORLD_ORDER.map((w) => ({ id: w, name: WORLDS[w].name }))].map((c) => (
-            <button type="button" key={c.id} onClick={() => setFilter(c.id)} className={`shrink-0 cursor-pointer rounded-full border px-2.5 py-1 text-[11px] transition ${filter === c.id ? 'border-[#C5A06A] bg-[#C5A06A] font-medium text-[#050707]' : 'border-[#E8E2D8]/10 text-[#AAA9A3] hover:text-[#E8E2D8]'}`}>
+            <button type="button" key={c.id} onClick={() => setFilter(c.id)} className={`shrink-0 cursor-pointer rounded-full border px-2.5 py-1 text-[11px] transition-colors ${filter === c.id ? 'border-[#D9BC8E] bg-[#D9BC8E] font-medium text-[#080A09]' : 'border-white/[0.09] text-[#9E9B94] hover:text-[#EAE4DA]'}`}>
               {c.name}
             </button>
           ))}
@@ -1095,18 +1094,18 @@ function CollectionPanel({ save, thumbs, onClose, onInspect }) {
                 key={a.id}
                 disabled={!has}
                 onClick={() => onInspect(a.id)}
-                className="group flex flex-col items-center gap-1 rounded-xl p-1 text-center transition enabled:cursor-pointer enabled:hover:bg-[#E8E2D8]/5"
+                className="group flex flex-col items-center gap-1 rounded-xl p-1 text-center transition-colors enabled:cursor-pointer enabled:hover:bg-white/[0.04]"
                 aria-label={has ? a.name : 'قطعة غير مكتشفة'}
               >
-                <div className="relative flex aspect-[3/4] w-full items-end justify-center overflow-hidden rounded-t-full border border-[#E8E2D8]/10 bg-gradient-to-b from-[#1a1610] to-[#0b0d0c]" style={has ? { borderColor: `${wc}55` } : undefined}>
+                <div className="relative flex aspect-[3/4] w-full items-end justify-center overflow-hidden rounded-t-full border border-white/[0.09] bg-[#181C1A]" style={has ? { borderColor: `${wc}45` } : undefined}>
                   {thumbs[a.id] ? (
-                    <img src={thumbs[a.id]} alt="" className="size-full object-contain transition group-enabled:group-hover:scale-105" style={has ? undefined : { filter: 'brightness(0)', opacity: 0.45 }} />
+                    <img src={thumbs[a.id]} alt="" className="size-full object-contain" style={has ? undefined : { filter: 'brightness(0)', opacity: 0.45 }} />
                   ) : (
-                    <span className="mb-6 text-lg text-[#AAA9A3]/40">؟</span>
+                    <span className="mb-6 text-lg text-[#76736C]">؟</span>
                   )}
                   {has && <span className="absolute left-1.5 top-3 size-1.5 rounded-full" style={{ background: wc }} />}
                 </div>
-                <span className={`line-clamp-1 text-[10px] ${has ? 'text-[#E8E2D8]' : 'text-[#AAA9A3]/60'}`}>{has ? a.name : WORLDS[a.world].name}</span>
+                <span className={`line-clamp-1 text-[10px] ${has ? 'text-[#EAE4DA]' : 'text-[#76736C]'}`}>{has ? a.name : WORLDS[a.world].name}</span>
               </button>
             )
           })}
@@ -1140,15 +1139,15 @@ function PauseMenu({ save, unlocked, worldId, initialTab = 'map', isTouch, onRes
 
   return (
     <div role="dialog" aria-modal="true" aria-label="القائمة" className="absolute inset-0 z-40 flex items-center justify-center p-3" style={{ animation: 'athari-in .25s ease-out' }}>
-      <div className="absolute inset-0 bg-[#050707]/70 backdrop-blur-md" onClick={onResume} />
-      <div className="relative w-full max-w-lg rounded-2xl border border-[#C5A06A]/25 bg-[#0a0c0b]/95 p-4 shadow-2xl sm:p-5">
+      <div className="absolute inset-0 bg-[#080A09]/70 backdrop-blur-md" onClick={onResume} />
+      <div className="relative w-full max-w-lg rounded-2xl border border-white/[0.1] bg-[#111412]/95 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.65)] sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex gap-1 rounded-full bg-[#E8E2D8]/5 p-1">
+          <div className="flex gap-1 rounded-full bg-white/[0.05] p-1">
             {[['map', 'الخريطة'], ['ach', 'الإنجازات'], ['help', 'التحكم']].map(([id, label]) => (
-              <button type="button" key={id} onClick={() => setTab(id)} className={`cursor-pointer rounded-full px-3 py-1 text-xs transition ${tab === id ? 'bg-[#C5A06A] font-medium text-[#050707]' : 'text-[#AAA9A3] hover:text-[#E8E2D8]'}`}>{label}</button>
+              <button type="button" key={id} onClick={() => setTab(id)} className={`cursor-pointer rounded-full px-3 py-1 text-xs transition-colors ${tab === id ? 'bg-[#D9BC8E] font-medium text-[#080A09]' : 'text-[#9E9B94] hover:text-[#EAE4DA]'}`}>{label}</button>
             ))}
           </div>
-          <button type="button" onClick={onResume} className="flex cursor-pointer items-center gap-1.5 rounded-full bg-[#E8E2D8] px-3.5 py-1.5 text-xs font-semibold text-[#050707] transition hover:bg-white">
+          <button type="button" onClick={onResume} className="flex cursor-pointer items-center gap-1.5 rounded-full bg-[#EAE4DA] px-3.5 py-1.5 text-xs font-medium text-[#080A09] transition-colors hover:bg-white">
             <Play className="size-3.5" /> استئناف
           </button>
         </div>
@@ -1162,22 +1161,22 @@ function PauseMenu({ save, unlocked, worldId, initialTab = 'map', isTouch, onRes
               const pct = Math.round((got / total) * 100)
               const here = w === worldId
               return (
-                <div key={w} className={`flex flex-col gap-2 rounded-xl border p-3.5 ${here ? 'border-[#16A6A0]/60 bg-[#16A6A0]/8' : 'border-[#E8E2D8]/10 bg-[#E8E2D8]/[0.02]'}`}>
+                <div key={w} className={`flex flex-col gap-2 rounded-xl border p-3.5 ${here ? 'border-[#2D8F8A]/45 bg-[#2D8F8A]/[0.07]' : 'border-white/[0.09] bg-[#181C1A]/60'}`}>
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] tabular-nums text-[#AAA9A3]">0{i + 1}</span>
-                    <span className="text-[11px] tabular-nums text-[#C5A06A]">{got}/{total}</span>
+                    <span className="text-[10px] tabular-nums text-[#9E9B94]">0{i + 1}</span>
+                    <span className="text-[11px] tabular-nums text-[#C29E68]">{got}/{total}</span>
                   </div>
-                  <span className={`${display.className} text-lg leading-tight text-[#E8E2D8]`}>{W.name}</span>
-                  <div className="h-1 overflow-hidden rounded-full bg-[#E8E2D8]/10">
-                    <div className="h-full rounded-full bg-gradient-to-l from-[#E0BD86] to-[#16A6A0]" style={{ width: `${pct}%` }} />
+                  <span className={`${display.className} text-lg leading-tight text-[#EAE4DA]`}>{W.name}</span>
+                  <div className="h-1 overflow-hidden rounded-full bg-white/[0.09]">
+                    <div className="h-full rounded-full bg-[#C29E68]" style={{ width: `${pct}%` }} />
                   </div>
                   {unlocked[w] ? (
-                    <button type="button" disabled={here} onClick={() => onTravel(w)} className="mt-1 rounded-lg border border-[#E8E2D8]/15 py-1.5 text-[11px] text-[#E8E2D8] transition enabled:cursor-pointer enabled:hover:border-[#C5A06A]/60 enabled:hover:bg-[#E8E2D8]/10 disabled:border-transparent disabled:text-[#16A6A0]">
+                    <button type="button" disabled={here} onClick={() => onTravel(w)} className="mt-1 rounded-lg border border-white/[0.12] py-1.5 text-[11px] text-[#EAE4DA] transition-colors enabled:cursor-pointer enabled:hover:border-[#C29E68]/50 enabled:hover:bg-white/[0.06] disabled:border-transparent disabled:text-[#2D8F8A]">
                       {here ? 'أنت هنا الآن' : 'انتقل إلى هذا العالم'}
                     </button>
                   ) : (
-                    <span className="mt-1 flex items-center gap-1.5 text-[10px] leading-tight text-[#AAA9A3]">
-                      <Lock className="size-3 shrink-0 text-[#C5A06A]" /> اكتشف {W.unlock.count} قطع في {WORLDS[W.unlock.world].name}
+                    <span className="mt-1 flex items-center gap-1.5 text-[10px] leading-tight text-[#9E9B94]">
+                      <Lock className="size-3 shrink-0 text-[#C29E68]" /> اكتشف {W.unlock.count} قطع في {WORLDS[W.unlock.world].name}
                     </span>
                   )}
                 </div>
@@ -1191,11 +1190,11 @@ function PauseMenu({ save, unlocked, worldId, initialTab = 'map', isTouch, onRes
             {ACHIEVEMENTS.map((a) => {
               const has = save.achievements.includes(a.id)
               return (
-                <li key={a.id} className={`flex items-center gap-2.5 rounded-xl border p-2.5 ${has ? 'border-[#C5A06A]/45 bg-[#C5A06A]/5' : 'border-[#E8E2D8]/10 opacity-60'}`}>
-                  <Trophy className={`size-4 shrink-0 ${has ? 'text-[#E0BD86]' : 'text-[#AAA9A3]'}`} />
+                <li key={a.id} className={`flex items-center gap-2.5 rounded-xl border p-2.5 ${has ? 'border-[#C29E68]/35 bg-[#C29E68]/[0.05]' : 'border-white/[0.09] opacity-60'}`}>
+                  <Trophy className={`size-4 shrink-0 ${has ? 'text-[#D9BC8E]' : 'text-[#76736C]'}`} />
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-[#E8E2D8]">{a.name}</p>
-                    <p className="text-[10px] text-[#AAA9A3]">{a.desc}</p>
+                    <p className="text-xs font-medium text-[#EAE4DA]">{a.name}</p>
+                    <p className="text-[10px] text-[#9E9B94]">{a.desc}</p>
                   </div>
                 </li>
               )
@@ -1206,26 +1205,26 @@ function PauseMenu({ save, unlocked, worldId, initialTab = 'map', isTouch, onRes
         {tab === 'help' && (
           <dl className="mt-4 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
             {controlsList.map(([k, v]) => (
-              <div key={k} className="flex items-center justify-between gap-2 rounded-lg bg-[#E8E2D8]/5 px-3 py-2">
-                <dt className="text-[#AAA9A3]">{v}</dt>
-                <dd><kbd className="rounded border border-[#E8E2D8]/15 bg-[#050707]/60 px-1.5 py-0.5 font-mono text-[10px] text-[#E8E2D8]">{k}</kbd></dd>
+              <div key={k} className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-[#181C1A]/80 px-3 py-2">
+                <dt className="text-[#9E9B94]">{v}</dt>
+                <dd><kbd className="rounded border border-white/[0.12] bg-[#080A09] px-1.5 py-0.5 font-mono text-[10px] text-[#EAE4DA]">{k}</kbd></dd>
               </div>
             ))}
           </dl>
         )}
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E8E2D8]/10 pt-3">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.09] pt-3">
           <button
             type="button"
             onClick={() => { if (confirm) { onReset(); setConfirm(false) } else setConfirm(true) }}
-            className="flex cursor-pointer items-center gap-1.5 text-[11px] text-[#AAA9A3] transition hover:text-[#E8E2D8]"
+            className="flex cursor-pointer items-center gap-1.5 text-[11px] text-[#9E9B94] transition-colors hover:text-[#EAE4DA]"
           >
             <RotateCcw className="size-3" /> {confirm ? 'اضغط مجدداً لتأكيد إعادة التقدم' : 'إعادة التقدم'}
           </button>
 
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-[11px] text-[#C5A06A] transition hover:text-[#E0BD86]"
+            className="inline-flex items-center gap-1.5 text-[11px] text-[#C29E68] transition-colors hover:text-[#D9BC8E]"
           >
             <Home className="size-3.5" />
             العودة إلى الرئيسية
@@ -1673,24 +1672,24 @@ export default function AthariExperience({ locale = 'ar' }) {
 
   const webglFallback = (
     <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center">
-      <div className="flex size-14 items-center justify-center rounded-full border border-[#C5A06A]/40 bg-[#C5A06A]/10 text-[#E0BD86]">
+      <div className="flex size-14 items-center justify-center rounded-full border border-white/[0.1] bg-[#111412] text-[#D9BC8E]">
         <AlertTriangle className="size-7" />
       </div>
-      <h2 className={`${display.className} text-3xl text-[#E8E2D8]`}>تعذّر تشغيل العرض ثلاثي الأبعاد</h2>
-      <p className="max-w-md text-sm leading-relaxed text-[#AAA9A3]">
+      <h2 className={`${display.className} text-3xl text-[#EAE4DA]`}>تعذّر تشغيل العرض ثلاثي الأبعاد</h2>
+      <p className="max-w-md text-sm leading-relaxed text-[#9E9B94]">
         يبدو أن المتصفح أو الجهاز الحالي لا يدعم WebGL أو تم إيقاف التسريع الرسومي. جرّب تحديث الصفحة أو استخدام متصفح حديث مثل Chrome أو Edge.
       </p>
       <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="cursor-pointer rounded-full bg-[#C5A06A] px-6 py-2.5 text-xs font-semibold text-[#050707] transition hover:bg-[#E0BD86]"
+          className="cursor-pointer rounded-full bg-[#D9BC8E] px-6 py-2.5 text-xs font-semibold text-[#080A09] transition-colors hover:bg-[#C29E68]"
         >
           إعادة المحاولة
         </button>
         <Link
           href="/"
-          className="rounded-full border border-[#705337] px-6 py-2.5 text-xs text-[#E8E2D8] transition hover:border-[#C5A06A] hover:text-[#E0BD86]"
+          className="rounded-full border border-white/[0.14] px-6 py-2.5 text-xs text-[#EAE4DA] transition-colors hover:border-[#C29E68]/60 hover:text-[#D9BC8E]"
         >
           العودة للرئيسية
         </Link>
@@ -1699,20 +1698,19 @@ export default function AthariExperience({ locale = 'ar' }) {
   )
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#050707] pt-16 md:pt-20">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#080A09] pt-16 md:pt-20">
       <main
         ref={stageContainerRef}
         dir="rtl"
-        className={`${ui.className} relative min-h-0 flex-1 w-full select-none overflow-hidden bg-[#050707] text-[#E8E2D8]`}
+        className={`${ui.className} relative min-h-0 flex-1 w-full select-none overflow-hidden bg-[#080A09] text-[#EAE4DA]`}
       >
         <style>{`
           @keyframes athari-in { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
           @keyframes athari-panel { from { opacity: 0; transform: translateX(24px) } to { opacity: 1; transform: none } }
           @keyframes athari-ring { from { transform: scale(.3); opacity: .9 } to { transform: scale(2.6); opacity: 0 } }
-          @keyframes athari-pulse { 0% { transform: scale(1) } 40% { transform: scale(1.3); color: #E0BD86 } 100% { transform: scale(1) } }
+          @keyframes athari-pulse { 0% { transform: scale(1) } 40% { transform: scale(1.2); color: #D9BC8E } 100% { transform: scale(1) } }
           @keyframes athari-fly { 0% { transform: translate(-50%,-50%) scale(1); opacity: 1 } 85% { opacity: 1 } 100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(.12); opacity: .2 } }
           @keyframes athari-fade { 0% { opacity: 0 } 35% { opacity: 1 } 65% { opacity: 1 } 100% { opacity: 0 } }
-          @keyframes athari-breathe { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
         `}</style>
 
         {!webglSupported || contextLost ? (
@@ -1780,36 +1778,36 @@ export default function AthariExperience({ locale = 'ar' }) {
           </SceneErrorBoundary>
         )}
 
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(5,7,7,0.68)_100%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(8,10,9,0.68)_100%)]" />
 
         {phase === 'intro' && webglSupported && !contextLost && (
-          <div className="absolute inset-0 z-30 flex flex-col items-center justify-end bg-gradient-to-t from-[#050707] via-[#050707]/55 to-transparent px-4 pb-[7vh] text-center sm:pb-[10vh]" style={{ animation: 'athari-in .75s ease-out' }}>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#16A6A0]/35 bg-[#050707]/70 px-3.5 py-1 text-[11px] text-[#7fd6d1] backdrop-blur-md">
-              <SparklesIcon className="size-3.5 text-[#16A6A0]" />
+          <div className="absolute inset-0 z-30 flex flex-col items-center justify-end bg-gradient-to-t from-[#080A09] via-[#080A09]/55 to-transparent px-4 pb-[7vh] text-center sm:pb-[10vh]" style={{ animation: 'athari-in .75s ease-out' }}>
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-[#111412]/88 px-3.5 py-1 text-[11px] text-[#EAE4DA] backdrop-blur-md">
+              <Compass className="size-3.5 text-[#2D8F8A]" strokeWidth={1.6} />
               <span>تجربة متحفية تفاعلية ثلاثية الأبعاد</span>
             </div>
 
-            <h1 className={`${display.className} mt-1 text-5xl leading-none text-[#E8E2D8] sm:text-6xl md:text-8xl`}>أثري</h1>
-            <p className={`${display.className} mt-2.5 text-xl text-[#E0BD86] md:text-2xl`}>الكنوز المفقودة</p>
-            <p className="mt-3 max-w-md text-xs leading-relaxed text-[#AAA9A3] sm:text-[13px]">
+            <h1 className={`${display.className} mt-1 text-5xl leading-none text-[#EAE4DA] sm:text-6xl md:text-8xl`}>أثري</h1>
+            <p className={`${display.className} mt-2.5 text-xl text-[#D9BC8E] md:text-2xl`}>الكنوز المفقودة</p>
+            <p className="mt-3 max-w-md text-xs leading-relaxed text-[#9E9B94] sm:text-[13px]">
               جولة ثلاثية الأبعاد في قصر الأمير محمد علي والمتحف المصري بالتحرير… تجوّل بين القاعات، اكتشف الكنوز الأثرية واستمع إلى قصصها.
             </p>
 
             {locale === 'en' && (
-              <p dir="ltr" className="mt-2 rounded-full border border-[#C5A06A]/25 bg-[#050707]/60 px-3 py-1 text-[11px] text-[#E0BD86]/90">
+              <p dir="ltr" className="mt-2 rounded-full border border-white/[0.1] bg-[#111412]/80 px-3 py-1 text-[11px] text-[#D9BC8E]/90">
                 Interactive 3D Heritage Tour · Arabic Interface & Audio Narration
               </p>
             )}
 
             {hasProgress && (
-              <div className="mt-4 inline-flex items-center gap-3 rounded-full border border-[#C5A06A]/35 bg-[#0a0d0c]/80 px-4 py-1.5 text-xs text-[#E8E2D8] backdrop-blur-md">
-                <span className="flex items-center gap-1.5 text-[#E0BD86]">
+              <div className="mt-4 inline-flex items-center gap-3 rounded-full border border-white/[0.1] bg-[#111412]/90 px-4 py-1.5 text-xs text-[#EAE4DA] backdrop-blur-md">
+                <span className="flex items-center gap-1.5 text-[#D9BC8E]">
                   <Gem className="size-3.5" />
                   {save.collected.length} / {ARTIFACTS.length} قطعة
                 </span>
-                <span className="h-3 w-px bg-[#E8E2D8]/15" />
-                <span className="flex items-center gap-1 text-[#AAA9A3]">
-                  <Compass className="size-3.5 text-[#16A6A0]" />
+                <span className="h-3 w-px bg-white/[0.12]" />
+                <span className="flex items-center gap-1 text-[#9E9B94]">
+                  <Compass className="size-3.5 text-[#2D8F8A]" />
                   {W.name}
                 </span>
               </div>
@@ -1819,19 +1817,19 @@ export default function AthariExperience({ locale = 'ar' }) {
               type="button"
               onClick={start}
               disabled={!mounted}
-              className="mt-6 inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#C5A06A] px-9 py-3.5 text-sm font-semibold text-[#050707] shadow-[0_0_40px_rgba(197,160,106,0.38)] transition hover:scale-[1.02] hover:bg-[#E0BD86] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+              className="mt-6 inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#D9BC8E] px-9 py-3.5 text-sm font-semibold text-[#080A09] shadow-[0_12px_30px_rgba(0,0,0,0.45)] transition-[background-color,transform] duration-200 hover:bg-[#C29E68] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Play className="size-4 fill-current" />
               <span>{hasProgress ? 'استكمل المغامرة' : 'ابدأ المغامرة'}</span>
             </button>
 
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-[#AAA9A3]">
-              <span className="inline-flex items-center gap-1.5 text-[#E8E2D8]/80">
-                <Headphones className="size-3.5 text-[#16A6A0]" />
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-[#9E9B94]">
+              <span className="inline-flex items-center gap-1.5 text-[#EAE4DA]/80">
+                <Headphones className="size-3.5 text-[#2D8F8A]" />
                 يُفضَّل اللعب بسماعات لسماع السرد الصوتي
               </span>
-              <span className="hidden text-[#705337] sm:inline">•</span>
-              <span className="text-[#AAA9A3]">
+              <span className="hidden text-[#4E4337] sm:inline">•</span>
+              <span className="text-[#9E9B94]">
                 {isTouch ? 'عصا التحكم للتحرك · السحب للنظر' : 'WASD للتحرك · اسحب بالماوس للنظر · E للاكتشاف'}
               </span>
             </div>
@@ -1856,29 +1854,29 @@ export default function AthariExperience({ locale = 'ar' }) {
               onPause={() => openPause('map')}
             />
 
-            {playing && <div className="pointer-events-none absolute left-1/2 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E8E2D8]/55 ring-2 ring-[#050707]/40" />}
+            {playing && <div className="pointer-events-none absolute left-1/2 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#EAE4DA]/55 ring-2 ring-[#080A09]/40" />}
 
             {playing && near && (
               <div className="pointer-events-none absolute inset-x-0 bottom-[16%] z-20 flex justify-center px-3 sm:bottom-[13%]" style={{ animation: 'athari-in .25s ease-out' }}>
                 {nearArtifact && (
-                  <button type="button" onClick={() => interact()} className="pointer-events-auto flex cursor-pointer items-center gap-3 rounded-full border border-[#E0BD86]/50 bg-[#050707]/80 py-2 pe-2.5 ps-5 shadow-xl backdrop-blur-md transition hover:scale-[1.02] hover:border-[#E0BD86]">
+                  <button type="button" onClick={() => interact()} className="pointer-events-auto flex cursor-pointer items-center gap-3 rounded-full border border-white/[0.12] bg-[#111412]/90 py-2 pe-2.5 ps-5 shadow-[0_12px_30px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors hover:border-[#C29E68]/60">
                     <span className="flex flex-col items-start">
-                      <span className="text-sm font-semibold text-[#E0BD86]">اكتشف الأثر</span>
-                      <span className="text-[10px] text-[#AAA9A3]">شيء ما يلمع هنا…</span>
+                      <span className="text-sm font-medium text-[#D9BC8E]">اكتشف الأثر</span>
+                      <span className="text-[10px] text-[#9E9B94]">شيء ما يلمع هنا…</span>
                     </span>
-                    {!isTouch && <kbd className="flex size-8 items-center justify-center rounded-full bg-[#C5A06A] font-mono text-xs font-semibold text-[#050707]">E</kbd>}
+                    {!isTouch && <kbd className="flex size-8 items-center justify-center rounded-full bg-[#D9BC8E] font-mono text-xs font-semibold text-[#080A09]">E</kbd>}
                   </button>
                 )}
                 {near === 'gate' && (
                   unlocked[W.gate.to] ? (
-                    <button type="button" onClick={() => interact()} className="pointer-events-auto flex cursor-pointer items-center gap-3 rounded-full border border-[#16A6A0]/60 bg-[#050707]/80 py-2 pe-2.5 ps-5 shadow-xl backdrop-blur-md transition hover:scale-[1.02] hover:border-[#16A6A0]">
-                      <ArrowLeftRight className="size-4 text-[#16A6A0]" />
-                      <span className="text-sm text-[#E8E2D8]">انتقل إلى {nextWorld.name}</span>
-                      {!isTouch && <kbd className="flex size-8 items-center justify-center rounded-full bg-[#16A6A0] font-mono text-xs font-semibold text-[#050707]">E</kbd>}
+                    <button type="button" onClick={() => interact()} className="pointer-events-auto flex cursor-pointer items-center gap-3 rounded-full border border-white/[0.12] bg-[#111412]/90 py-2 pe-2.5 ps-5 shadow-[0_12px_30px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors hover:border-[#2D8F8A]/60">
+                      <ArrowLeftRight className="size-4 text-[#2D8F8A]" />
+                      <span className="text-sm text-[#EAE4DA]">انتقل إلى {nextWorld.name}</span>
+                      {!isTouch && <kbd className="flex size-8 items-center justify-center rounded-full bg-[#2D8F8A] font-mono text-xs font-semibold text-[#080A09]">E</kbd>}
                     </button>
                   ) : (
-                    <div className="flex items-center gap-2 rounded-full border border-[#E8E2D8]/15 bg-[#050707]/80 px-4 py-2 text-xs text-[#AAA9A3] backdrop-blur-md">
-                      <Lock className="size-3.5 text-[#C5A06A]" />
+                    <div className="flex items-center gap-2 rounded-full border border-white/[0.1] bg-[#111412]/90 px-4 py-2 text-xs text-[#9E9B94] backdrop-blur-md">
+                      <Lock className="size-3.5 text-[#C29E68]" />
                       مغلقة · اكتشف {nextWorld.unlock.count} قطع في {WORLDS[nextWorld.unlock.world].name}
                     </div>
                   )
@@ -1888,7 +1886,7 @@ export default function AthariExperience({ locale = 'ar' }) {
 
             {playing && hint && (
               <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20 flex justify-center px-3" style={{ animation: 'athari-in .5s ease-out' }}>
-                <p className="rounded-full border border-[#E8E2D8]/10 bg-[#050707]/65 px-4 py-1.5 text-[11px] text-[#AAA9A3] backdrop-blur-md">
+                <p className="rounded-full border border-white/[0.09] bg-[#111412]/80 px-4 py-1.5 text-[11px] text-[#9E9B94] backdrop-blur-md">
                   {isTouch ? 'اسحب للنظر · استخدم عصا التحكم للتحرك · اضغط على القطع للاكتشاف' : 'اسحب بالماوس للنظر · W A S D للتحرك · E للاكتشاف · C مجموعتي · F ملء الشاشة · Esc للقائمة'}
                 </p>
               </div>
@@ -1939,26 +1937,26 @@ export default function AthariExperience({ locale = 'ar' }) {
         {flyer && (
           <div key={flyer.key} className="pointer-events-none fixed left-1/2 top-1/2 z-[60] size-28" style={{ '--tx': `${flyer.tx}px`, '--ty': `${flyer.ty}px`, animation: 'athari-fly .9s cubic-bezier(.6,0,.4,1) forwards' }}>
             {thumbs[flyer.id] ? (
-              <img src={thumbs[flyer.id]} alt="" className="size-full object-contain drop-shadow-[0_0_20px_rgba(224,189,134,0.8)]" />
+              <img src={thumbs[flyer.id]} alt="" className="size-full object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.6)]" />
             ) : (
-              <div className="size-full rounded-full bg-[radial-gradient(circle,#E0BD86,transparent_70%)]" />
+              <div className="size-full rounded-full border border-[#D9BC8E]/40 bg-[#111412]/85" />
             )}
           </div>
         )}
 
         {fade && (
-          <div className="absolute inset-0 z-50 flex items-center justify-center bg-[#050707]" style={{ animation: 'athari-fade 1.8s ease-in-out forwards' }}>
+          <div className="absolute inset-0 z-50 flex items-center justify-center bg-[#080A09]" style={{ animation: 'athari-fade 1.8s ease-in-out forwards' }}>
             <div className="text-center">
-              <p className="text-[10px] tracking-[0.4em] text-[#C5A06A]">الوجهة</p>
-              <p className={`${display.className} mt-2 text-4xl text-[#E8E2D8]`} style={{ animation: 'athari-breathe 1.8s ease-in-out' }}>{fade}</p>
+              <p className="text-[11px] text-[#C29E68]">الوجهة</p>
+              <p className={`${display.className} mt-2 text-4xl text-[#EAE4DA]`}>{fade}</p>
             </div>
           </div>
         )}
 
         {!mounted && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-            <span className={`${display.className} text-4xl text-[#C5A06A]`} style={{ animation: 'athari-breathe 1.6s ease-in-out infinite' }}>أثري</span>
-            <p className="text-xs text-[#AAA9A3]">جاري تجهيز الجولة ثلاثية الأبعاد…</p>
+            <span className={`${display.className} text-4xl text-[#C29E68]`}>أثري</span>
+            <p className="text-xs text-[#9E9B94]">جاري تجهيز الجولة ثلاثية الأبعاد…</p>
           </div>
         )}
       </main>

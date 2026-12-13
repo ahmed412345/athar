@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Scale, CheckCircle2, AlertCircle, X, Sparkles } from 'lucide-react'
+import { Scale, CheckCircle2, AlertCircle, X, Compass } from 'lucide-react'
 import { sfx } from '../engine/audio'
 
 export function GateQuizModal({ levelId, onPass, onClose, t, isAr = true }) {
@@ -25,34 +25,34 @@ export function GateQuizModal({ levelId, onPass, onClose, t, isAr = true }) {
 
   return (
     <div
-      className="kemet-fade-in absolute inset-0 z-50 flex items-center justify-center bg-[#050707]/85 p-4"
+      className="kemet-fade-in absolute inset-0 z-50 flex items-center justify-center bg-[#080A09]/85 p-4"
       dir={isAr ? 'rtl' : 'ltr'}
     >
       <div
         role="dialog"
         aria-modal="true"
-        className="kemet-panel-in w-full max-w-xl rounded-2xl border border-[#C5A06A]/40 bg-[#101412]/95 p-6 shadow-[0_25px_70px_rgba(0,0,0,0.75)]"
+        className="kemet-panel-in w-full max-w-xl rounded-2xl border border-white/[0.1] bg-[#111412] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.7)]"
       >
-        <div className="flex items-start justify-between gap-3 border-b border-[#C5A06A]/15 pb-4">
+        <div className="flex items-start justify-between gap-3 border-b border-white/[0.09] pb-4">
           <div className="flex items-center gap-2.5">
-            <span className="flex size-10 items-center justify-center rounded-full border border-[#C5A06A]/40 bg-[#C5A06A]/10 text-[#E0BD86]">
-              <Scale className="size-5" />
+            <span className="flex size-10 items-center justify-center rounded-full border border-white/[0.1] bg-[#181C1A] text-[#D9BC8E]">
+              <Scale className="size-5" strokeWidth={1.6} />
             </span>
             <div>
-              <h2 className="text-lg font-bold text-[#E0BD86] md:text-xl">{t('quiz.title')}</h2>
-              <p className="text-xs text-[#AAA9A3]">{t('quiz.subtitle')}</p>
+              <h2 className="text-lg font-bold text-[#D9BC8E] md:text-xl">{t('quiz.title')}</h2>
+              <p className="text-xs text-[#9E9B94]">{t('quiz.subtitle')}</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="rounded-full p-1.5 text-[#AAA9A3] hover:bg-[#E8E2D8]/10 hover:text-[#E8E2D8]"
+            className="rounded-full p-1.5 text-[#9E9B94] transition-colors hover:bg-white/[0.08] hover:text-[#EAE4DA]"
             aria-label={t('close')}
           >
-            <X className="size-5" />
+            <X className="size-5" strokeWidth={1.6} />
           </button>
         </div>
 
-        <p className="mt-4 text-base font-semibold leading-relaxed text-[#E8E2D8]">{question}</p>
+        <p className="mt-4 text-base font-medium leading-relaxed text-[#EAE4DA]">{question}</p>
 
         <div className="mt-4 grid gap-2.5">
           {options.map((opt, idx) => {
@@ -68,35 +68,35 @@ export function GateQuizModal({ levelId, onPass, onClose, t, isAr = true }) {
                   setSelected(idx)
                   if (status === 'wrong') setStatus('idle')
                 }}
-                className={`flex items-center justify-between rounded-xl border px-4 py-3 text-start text-sm transition ${
+                className={`flex items-center justify-between rounded-xl border px-4 py-3 text-start text-sm transition-colors ${
                   isCorrectOpt
-                    ? 'border-[#16A6A0] bg-[#16A6A0]/20 text-[#E8E2D8]'
+                    ? 'border-[#2D8F8A]/60 bg-[#2D8F8A]/15 text-[#EAE4DA]'
                     : isWrongOpt
-                      ? 'border-[#D45A4A] bg-[#D45A4A]/15 text-[#E8E2D8]'
+                      ? 'border-[#C96455]/60 bg-[#C96455]/12 text-[#EAE4DA]'
                       : isSel
-                        ? 'border-[#C5A06A] bg-[#C5A06A]/20 text-[#E0BD86]'
-                        : 'border-[#E8E2D8]/15 bg-[#050707]/60 text-[#E8E2D8]/85 hover:border-[#C5A06A]/45'
+                        ? 'border-[#C29E68]/60 bg-[#C29E68]/15 text-[#D9BC8E]'
+                        : 'border-white/[0.1] bg-[#080A09]/70 text-[#EAE4DA]/85 hover:border-[#C29E68]/40 hover:bg-[#181C1A]'
                 }`}
               >
                 <span>{opt}</span>
-                {isCorrectOpt && <CheckCircle2 className="size-5 shrink-0 text-[#16A6A0]" />}
-                {isWrongOpt && <AlertCircle className="size-5 shrink-0 text-[#D45A4A]" />}
+                {isCorrectOpt && <CheckCircle2 className="size-5 shrink-0 text-[#2D8F8A]" strokeWidth={1.6} />}
+                {isWrongOpt && <AlertCircle className="size-5 shrink-0 text-[#C96455]" strokeWidth={1.6} />}
               </button>
             )
           })}
         </div>
 
         {status === 'wrong' && (
-          <div className="mt-4 rounded-xl border border-[#D45A4A]/40 bg-[#D45A4A]/10 p-3 text-xs text-[#E8E2D8]">
-            <p className="font-semibold text-[#f39c8f]">{t('quiz.wrong')}</p>
-            <p className="mt-1 flex items-center gap-1 text-[#AAA9A3]">
-              <Sparkles className="size-3.5 text-[#E0BD86]" /> {hint}
+          <div className="mt-4 rounded-xl border border-[#C96455]/35 bg-[#C96455]/10 p-3 text-xs text-[#EAE4DA]">
+            <p className="font-medium text-[#E69A8E]">{t('quiz.wrong')}</p>
+            <p className="mt-1 flex items-center gap-1.5 text-[#9E9B94]">
+              <Compass className="size-3.5 shrink-0 text-[#D9BC8E]" strokeWidth={1.6} /> {hint}
             </p>
           </div>
         )}
 
         {status === 'correct' && (
-          <div className="mt-4 rounded-xl border border-[#16A6A0]/40 bg-[#16A6A0]/15 p-3 text-xs font-semibold text-[#7fd6d1]">
+          <div className="mt-4 rounded-xl border border-[#2D8F8A]/35 bg-[#2D8F8A]/12 p-3 text-xs font-medium text-[#8AC8C4]">
             {t('quiz.correct')}
           </div>
         )}
@@ -107,7 +107,7 @@ export function GateQuizModal({ levelId, onPass, onClose, t, isAr = true }) {
               type="button"
               onClick={onPass}
               autoFocus
-              className="w-full rounded-xl bg-[#16A6A0] px-6 py-3 font-bold text-[#050707] shadow-[0_0_25px_rgba(22,166,160,0.4)] transition hover:bg-[#7fd6d1]"
+              className="w-full rounded-xl bg-[#2D8F8A] px-6 py-3 font-semibold text-[#080A09] transition-colors hover:bg-[#38A39D]"
             >
               {t('quiz.unlockGateBtn')}
             </button>
@@ -116,7 +116,7 @@ export function GateQuizModal({ levelId, onPass, onClose, t, isAr = true }) {
               type="button"
               disabled={selected === null}
               onClick={handleConfirm}
-              className="w-full rounded-xl bg-[#C5A06A] px-6 py-3 font-bold text-[#050707] transition hover:bg-[#E0BD86] disabled:opacity-40"
+              className="w-full rounded-xl bg-[#D9BC8E] px-6 py-3 font-semibold text-[#080A09] transition-colors hover:bg-[#C29E68] disabled:opacity-40"
             >
               {t('quiz.confirmAnswer')}
             </button>

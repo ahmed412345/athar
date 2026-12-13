@@ -9,8 +9,6 @@ import {
     useTransform,
 } from "framer-motion";
 
-import { useRouter } from "next/navigation";
-
 import { C } from "@/lib/colors";
 
 import { Canvas, useFrame } from "@react-three/fiber";
@@ -19,7 +17,6 @@ import * as THREE from "three";
 import {
     ArrowRight,
     ArrowUpRight,
-    ExternalLink,
     MapPin,
     Search,
 } from "lucide-react";
@@ -40,16 +37,20 @@ function GoldButton({
             href={href}
             onClick={onClick}
             type={href ? undefined : "button"}
-            className={`group inline-flex cursor-pointer items-center justify-center gap-3 rounded-full px-6 py-3.5 text-sm font-medium tracking-wide transition-all duration-500 hover:shadow-[0_10px_40px_-10px_rgba(224,189,134,0.6)] focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}
+            className={`group inline-flex cursor-pointer items-center justify-center gap-3 rounded-full px-6 py-3.5 text-sm font-medium tracking-wide transition-[opacity,background-color,border-color,color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 active:scale-[0.98] ${
+                solid
+                    ? "hover:opacity-90"
+                    : "border border-[rgba(234,228,218,0.16)] hover:border-[#C29E68] hover:bg-[#181C1A]"
+            } ${className}`}
             style={
                 solid
                     ? {
-                          background: `linear-gradient(135deg, ${C.champagne}, ${C.gold} 55%, #9c7a48)`,
+                          background: C.champagne,
                           color: C.black,
+                          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.22)",
                           outlineColor: C.champagne,
                       }
                     : {
-                          border: `1px solid ${C.gold}88`,
                           color: C.ivory,
                           outlineColor: C.champagne,
                       }
@@ -57,7 +58,7 @@ function GoldButton({
         >
             {children}
             <ArrowRight
-                className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
                 aria-hidden="true"
             />
         </Comp>
@@ -162,16 +163,15 @@ function HeroSearch({ placeholder }) {
     return (
         <div className="relative w-full max-w-xl">
             <div
-                className="flex items-center gap-3 rounded-full border py-2 ps-5 pe-2 transition-all duration-500 focus-within:shadow-[0_0_0_4px_rgba(197,160,106,0.12)]"
+                className="flex items-center gap-3 rounded-full border border-[rgba(234,228,218,0.14)] py-2 ps-5 pe-2 transition-colors duration-200 focus-within:border-[#C29E68]"
                 style={{
-                    borderColor: `${C.gold}88`,
-                    background: "rgba(16,20,18,0.72)",
+                    background: "rgba(17,20,18,0.82)",
                     backdropFilter: "blur(10px)",
                 }}
             >
                 <Search
                     className="h-4 w-4 shrink-0"
-                    style={{ color: C.gold }}
+                    style={{ color: C.muted }}
                     aria-hidden="true"
                 />
                 <input
@@ -181,15 +181,16 @@ function HeroSearch({ placeholder }) {
                     onChange={(e) => setQ(e.target.value)}
                     onKeyDown={onKeyDown}
                     placeholder={placeholder}
-                    className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-[#AAA9A3]/70"
+                    className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-[#76736C]"
                     style={{ color: C.ivory }}
                 />
                 <Link
                     ref={linkRef}
                     href={searchHref}
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full transition-transform hover:scale-105"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full transition-opacity duration-200 hover:opacity-90 active:scale-[0.97]"
                     style={{
-                        background: `linear-gradient(135deg, ${C.champagne}, ${C.gold})`,
+                        background: C.champagne,
+                        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.22)",
                     }}
                     aria-label="Search"
                 >
@@ -237,18 +238,6 @@ function HeroMap() {
             aria-hidden="true"
         >
             <defs>
-                <radialGradient id="hubGlow">
-                    <stop
-                        offset="0%"
-                        stopColor={C.champagne}
-                        stopOpacity="0.9"
-                    />
-                    <stop
-                        offset="100%"
-                        stopColor={C.champagne}
-                        stopOpacity="0"
-                    />
-                </radialGradient>
                 <pattern
                     id="mapGrid"
                     width="12"
@@ -259,7 +248,7 @@ function HeroMap() {
                         d="M12 0H0V12"
                         fill="none"
                         stroke={C.gold}
-                        strokeOpacity="0.12"
+                        strokeOpacity="0.1"
                         strokeWidth="0.4"
                     />
                 </pattern>
@@ -270,8 +259,8 @@ function HeroMap() {
                 d={toPath(EGYPT_OUTLINE, true, W, H)}
                 fill="url(#mapGrid)"
                 stroke={C.gold}
-                strokeWidth="1"
-                strokeOpacity="0.85"
+                strokeWidth="0.9"
+                strokeOpacity="0.65"
             />
 
             {/* خط النيل: ظهور مباشر بدون PathLength طويل */}
@@ -279,7 +268,7 @@ function HeroMap() {
                 d={`${toPath(NILE, false, W, H)} ${toPath(DELTA, false, W, H)}`}
                 fill="none"
                 stroke={C.turquoise}
-                strokeWidth="1.4"
+                strokeWidth="1.2"
                 strokeLinecap="round"
             />
 
@@ -292,7 +281,7 @@ function HeroMap() {
                     x2={d.p[0]}
                     y2={d.p[1]}
                     stroke={C.gold}
-                    strokeOpacity="0.45"
+                    strokeOpacity="0.35"
                     strokeWidth="0.6"
                     strokeDasharray="2 3"
                 />
@@ -301,32 +290,32 @@ function HeroMap() {
             <circle
                 cx={hub[0]}
                 cy={hub[1]}
-                r="26"
-                fill="url(#hubGlow)"
-                opacity="0.6"
+                r="6"
+                fill="none"
+                stroke={C.champagne}
+                strokeOpacity="0.45"
+                strokeWidth="0.7"
             />
+            <circle cx={hub[0]} cy={hub[1]} r="2.2" fill={C.champagne} />
 
             {/* الدبابيس (Pins): ظهور سريع وبسيط بدون Stagger معقد */}
             {pins.map((d) => (
-                <g
-                    key={d.id}
-                    style={{
-                        transformBox: "fill-box",
-                        transformOrigin: "center",
-                    }}
-                >
+                <g key={d.id}>
                     <circle
                         cx={d.p[0]}
                         cy={d.p[1]}
-                        r="6"
-                        fill={C.champagne}
-                        opacity="0.18"
-                        className="mm-pulse"
+                        r="4.5"
+                        fill="none"
+                        stroke={
+                            d.category === "Museum" ? C.champagne : C.turquoise
+                        }
+                        strokeOpacity="0.35"
+                        strokeWidth="0.7"
                     />
                     <circle
                         cx={d.p[0]}
                         cy={d.p[1]}
-                        r="2.4"
+                        r="2.2"
                         fill={
                             d.category === "Museum" ? C.champagne : C.turquoise
                         }
@@ -346,12 +335,11 @@ function FloatingPanel({ img, title, meta, sub, className, x, y, delay }) {
                 transition={{ duration: 0.5, delay, ease: EASE }}
             >
                 <div
-                    className="mm-float flex items-center gap-3 rounded-2xl border p-2 pe-4 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]"
+                    className="flex items-center gap-3 rounded-2xl border p-2 pe-4 shadow-[0_16px_40px_-16px_rgba(0,0,0,0.75)]"
                     style={{
-                        background: "rgba(10,13,12,0.72)",
-                        borderColor: `${C.gold}66`,
+                        background: "rgba(17,20,18,0.86)",
+                        borderColor: "rgba(234, 228, 218, 0.12)",
                         backdropFilter: "blur(12px)",
-                        animationDelay: `${delay}s`,
                     }}
                 >
                     <img
@@ -361,7 +349,7 @@ function FloatingPanel({ img, title, meta, sub, className, x, y, delay }) {
                     />
                     <div>
                         <p
-                            className="text-[11px] font-semibold uppercase tracking-[0.18em]"
+                            className="text-[11px] font-semibold uppercase tracking-[0.12em] rtl:tracking-normal"
                             style={{ color: C.champagne }}
                         >
                             {title}
@@ -378,11 +366,11 @@ function FloatingPanel({ img, title, meta, sub, className, x, y, delay }) {
                     </div>
                     <span
                         className="ms-1 grid h-6 w-6 place-items-center rounded-full border"
-                        style={{ borderColor: C.turquoise }}
+                        style={{ borderColor: C.hairline }}
                     >
                         <ArrowUpRight
                             className="h-3 w-3"
-                            style={{ color: C.turquoise }}
+                            style={{ color: C.gold }}
                             aria-hidden="true"
                         />
                     </span>
@@ -396,7 +384,7 @@ function GlyphRing() {
     return (
         <svg
             viewBox="0 0 400 400"
-            className="spin-slow h-full w-full"
+            className="h-full w-full"
             aria-hidden="true"
             dir="ltr" // هذا سيمنع انعكاس الـ SVG عند التحويل للعربية
             style={{ direction: "ltr" }}
@@ -413,7 +401,7 @@ function GlyphRing() {
                 r="185"
                 fill="none"
                 stroke={C.gold}
-                strokeOpacity="0.25"
+                strokeOpacity="0.18"
                 strokeWidth="0.6"
             />
             <circle
@@ -422,13 +410,13 @@ function GlyphRing() {
                 r="155"
                 fill="none"
                 stroke={C.gold}
-                strokeOpacity="0.18"
+                strokeOpacity="0.12"
                 strokeWidth="0.6"
                 strokeDasharray="1 6"
             />
             <text
                 fill={C.gold}
-                fillOpacity="0.45"
+                fillOpacity="0.32"
                 fontSize="15"
                 letterSpacing="6"
             >
@@ -550,30 +538,6 @@ export function Hero() {
             className="relative isolate min-h-svh overflow-hidden pt-20"
             aria-labelledby="hero-title"
         >
-            <div
-                className="pointer-events-none absolute inset-0 -z-10"
-                aria-hidden="true"
-            >
-                <div
-                    className="absolute inset-0"
-                    style={{
-                        background:
-                            "radial-gradient(60% 70% at 72% 40%, rgba(197,160,106,0.16), transparent 70%), radial-gradient(40% 40% at 20% 90%, rgba(22,166,160,0.08), transparent 70%)",
-                    }}
-                />
-                <div
-                    className="absolute inset-0 opacity-[0.07]"
-                    style={{
-                        backgroundImage: `linear-gradient(${C.gold} 1px, transparent 1px), linear-gradient(90deg, ${C.gold} 1px, transparent 1px)`,
-                        backgroundSize: "80px 80px",
-                        maskImage:
-                            "radial-gradient(ellipse at 70% 50%, black, transparent 70%)",
-                        WebkitMaskImage:
-                            "radial-gradient(ellipse at 70% 50%, black, transparent 70%)",
-                    }}
-                />
-            </div>
-
             <LazyCanvas
                 className="pointer-events-none absolute inset-0 z-[-5]"
                 camera={{ position: [0, 0, 6], fov: 55 }}
@@ -593,7 +557,7 @@ export function Hero() {
                     >
                         <p
                             className={`flex flex-wrap items-center gap-3 text-[11px] font-medium uppercase ${
-                                isAr ? "tracking-normal" : "tracking-[0.42em]"
+                                isAr ? "tracking-normal" : "tracking-[0.14em]"
                             }`}
                             style={{ color: C.gold }}
                         >
@@ -627,7 +591,7 @@ export function Hero() {
                                 reduce={false}
                             />
                         </span>
-                        <span className={`block ${isAr ? "" : "italic"}`}>
+                        <span className="block">
                             <Words
                                 list={h1b}
                                 start={h1a.length}
@@ -662,8 +626,8 @@ export function Hero() {
                         <GoldButton href="#museums">{t("cta1")}</GoldButton>
                         <a
                             href="#map"
-                            className="group inline-flex items-center gap-3 rounded-full border px-6 py-3.5 text-sm tracking-wide transition-colors hover:border-[#16A6A0]"
-                            style={{ borderColor: C.bronze, color: C.ivory }}
+                            className="group inline-flex items-center gap-3 rounded-full border border-[rgba(234,228,218,0.16)] px-6 py-3.5 text-sm tracking-wide transition-colors duration-200 hover:border-[#C29E68] hover:bg-[#181C1A]"
+                            style={{ color: C.ivory }}
                         >
                             <MapPin
                                 className="h-4 w-4"
@@ -708,10 +672,6 @@ export function Hero() {
                                 }}
                             />
                         </motion.div>
-                        <div
-                            className="mm-beam pointer-events-none absolute -top-20 right-[18%] h-[120%] w-40 rotate-18"
-                            aria-hidden="true"
-                        />
                     </motion.div>
 
                     <motion.svg
@@ -725,16 +685,16 @@ export function Hero() {
                             d="M-20 470 C 120 420, 200 520, 330 430 S 520 330, 640 380"
                             fill="none"
                             stroke={C.turquoise}
-                            strokeWidth="1.2"
-                            strokeOpacity="0.7"
-                            className="mm-dash"
+                            strokeWidth="1"
+                            strokeOpacity="0.4"
+                            strokeDasharray="6 10"
                         />
                         <path
                             d="M-20 500 C 140 460, 220 560, 350 470 S 530 380, 640 420"
                             fill="none"
                             stroke={C.turquoise}
                             strokeWidth="0.6"
-                            strokeOpacity="0.35"
+                            strokeOpacity="0.22"
                         />
                     </motion.svg>
 
@@ -748,14 +708,13 @@ export function Hero() {
                         <div
                             className="rounded-3xl border p-4"
                             style={{
-                                borderColor: `${C.gold}44`,
-                                background:
-                                    "linear-gradient(160deg, rgba(16,20,18,0.7), rgba(5,7,7,0.35))",
-                                backdropFilter: "blur(6px)",
+                                borderColor: "rgba(234, 228, 218, 0.12)",
+                                background: "rgba(17,20,18,0.84)",
+                                backdropFilter: "blur(8px)",
                             }}
                         >
                             <div
-                                className="mb-2 flex items-center justify-between text-[9px] uppercase tracking-[0.24em]"
+                                className="mb-2 flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.12em] rtl:tracking-normal"
                                 style={{ color: C.gold }}
                             >
                                 <span>Heritage map</span>
@@ -764,7 +723,7 @@ export function Hero() {
                                     style={{ color: C.turquoise }}
                                 >
                                     <span
-                                        className="h-1.5 w-1.5 animate-pulse rounded-full"
+                                        className="h-1.5 w-1.5 rounded-full"
                                         style={{ background: C.turquoise }}
                                     />
                                     sites

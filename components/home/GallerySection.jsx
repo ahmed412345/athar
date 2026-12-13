@@ -2,31 +2,13 @@
 import { MapPin } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { AnimatePresence, motion, useSpring } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
 import { C } from "@/lib/colors";
 import Link from "next/link";
 
 function TiltCard({ children, className = "" }) {
-    const rx = useSpring(0, { stiffness: 120, damping: 14 });
-    const ry = useSpring(0, { stiffness: 120, damping: 14 });
-    return (
-        <motion.div
-            className={className}
-            style={{ rotateX: rx, rotateY: ry, transformPerspective: 1200 }}
-            onMouseMove={(e) => {
-                const r = e.currentTarget.getBoundingClientRect();
-                ry.set(((e.clientX - r.left) / r.width - 0.5) * 6);
-                rx.set(-((e.clientY - r.top) / r.height - 0.5) * 6);
-            }}
-            onMouseLeave={() => {
-                rx.set(0);
-                ry.set(0);
-            }}
-        >
-            {children}
-        </motion.div>
-    );
+    return <div className={className}>{children}</div>;
 }
 
 export function GallerySection({
@@ -100,22 +82,19 @@ export function GallerySection({
                                         e.currentTarget.src =
                                             "/placeholder.svg";
                                     }}
-                                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[2s] group-hover:scale-105"
+                                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                                 />
                                 <div
                                     className="absolute inset-0"
                                     style={{
                                         background:
-                                            "linear-gradient(to top, rgba(5,7,7,0.97) 8%, rgba(5,7,7,0.3) 55%, rgba(5,7,7,0.1))",
+                                            "linear-gradient(to top, rgba(8,10,9,0.96) 8%, rgba(8,10,9,0.32) 55%, rgba(8,10,9,0.1))",
                                     }}
                                 />
-                                <div
-                                    className="absolute inset-0 rounded-[28px] border"
-                                    style={{ borderColor: `${C.bronze}66` }}
-                                />
+                                <div className="pointer-events-none absolute inset-0 rounded-[28px] border border-[rgba(234,228,218,0.09)] transition-colors duration-300 group-hover:border-[rgba(217,188,142,0.28)]" />
                                 <div className="absolute inset-x-0 bottom-0 p-7 md:p-12">
                                     <p
-                                        className="text-[11px] uppercase tracking-[0.3em]"
+                                        className="text-[11px] font-medium uppercase tracking-[0.14em] rtl:tracking-normal"
                                         style={{ color: C.turquoise }}
                                     >
                                         {featuredInfo.type}
@@ -126,13 +105,13 @@ export function GallerySection({
                                     >
                                         {titleRest}{" "}
                                         {titleLast && (
-                                            <em style={{ color: C.champagne }}>
+                                            <span style={{ color: C.champagne }}>
                                                 {titleLast}
-                                            </em>
+                                            </span>
                                         )}
                                     </h3>
                                     <p
-                                        className="mt-5 line-clamp-3 max-w-lg text-sm leading-relaxed opacity-80 transition-opacity duration-700 group-hover:opacity-100"
+                                        className="mt-5 line-clamp-3 max-w-lg text-sm leading-relaxed opacity-85 transition-opacity duration-300 group-hover:opacity-100"
                                         style={{ color: C.gray }}
                                     >
                                         {featuredInfo.about}
@@ -177,30 +156,27 @@ export function GallerySection({
                                                     e.currentTarget.src =
                                                         "/placeholder.svg";
                                                 }}
-                                                className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.6s] group-hover:scale-110"
+                                                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                                             />
                                             <div
                                                 className="absolute inset-0"
                                                 style={{
                                                     background:
-                                                        "linear-gradient(to top, rgba(5,7,7,0.95), transparent 65%)",
+                                                        "linear-gradient(to top, rgba(8,10,9,0.95), transparent 65%)",
                                                 }}
                                             />
-                                            <div
-                                                className="absolute inset-0 rounded-[28px] border"
-                                                style={{
-                                                    borderColor: `${C.bronze}66`,
-                                                }}
-                                            />
+                                            <div className="pointer-events-none absolute inset-0 rounded-[28px] border border-[rgba(234,228,218,0.09)] transition-colors duration-300 group-hover:border-[rgba(217,188,142,0.28)]" />
                                             <span
-                                                className="mm-serif absolute inset-e-6 top-5 text-5xl"
-                                                style={{ color: `${C.gold}66` }}
+                                                className="mm-serif absolute inset-e-6 top-5 text-5xl tabular-nums"
+                                                style={{
+                                                    color: "rgba(234, 228, 218, 0.22)",
+                                                }}
                                             >
                                                 {String(i + 2).padStart(2, "0")}
                                             </span>
                                             <div className="absolute inset-x-0 bottom-0 p-6">
                                                 <p
-                                                    className="text-[10px] uppercase tracking-[0.28em]"
+                                                    className="text-[10px] font-medium uppercase tracking-[0.14em] rtl:tracking-normal"
                                                     style={{ color: C.gold }}
                                                 >
                                                     {info.type}
@@ -212,7 +188,7 @@ export function GallerySection({
                                                     {info.name}
                                                 </h3>
                                                 <p
-                                                    className="mt-2 max-h-0 overflow-hidden text-xs leading-relaxed opacity-0 transition-all duration-700 group-hover:max-h-24 group-hover:opacity-100"
+                                                    className="mt-2 max-h-0 overflow-hidden text-xs leading-relaxed opacity-0 transition-[max-height,opacity] duration-300 group-hover:max-h-24 group-hover:opacity-100"
                                                     style={{ color: C.gray }}
                                                 >
                                                     {info.about}
@@ -220,13 +196,16 @@ export function GallerySection({
 
                                                 {/* زر الاكتشاف الجديد */}
                                                 <button
+                                                    type="button"
                                                     onClick={() =>
                                                         onDiscover(museum._id)
                                                     }
-                                                    className="mt-4 cursor-pointer rounded-xl px-4 py-2 text-xs font-medium transition-all duration-300"
+                                                    className="mt-4 cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-opacity duration-200 hover:opacity-90 active:scale-[0.98]"
                                                     style={{
-                                                        backgroundColor: C.gold,
-                                                        color: "#050707",
+                                                        background: C.champagne,
+                                                        color: C.black,
+                                                        boxShadow:
+                                                            "inset 0 1px 0 rgba(255,255,255,0.22)",
                                                     }}
                                                 >
                                                     {tr("buttonText")}
@@ -279,7 +258,12 @@ export function GallerySection({
                                         <Link
                                             href={`/${lang}/museums-artifacts/artifacts/${a._id}`}
                                         >
-                                            <div className="relative h-95 overflow-hidden rounded-2xl shadow-[0_10px_30px_-10px_rgba(0,0,0,0.7)] transition-all duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.85)]">
+                                            <div
+                                                className="relative h-95 overflow-hidden rounded-2xl border border-[rgba(234,228,218,0.09)] transition-colors duration-300 group-hover:border-[rgba(217,188,142,0.3)]"
+                                                style={{
+                                                    background: C.charcoal,
+                                                }}
+                                            >
                                                 <img
                                                     src={img}
                                                     alt={info.name}
@@ -288,7 +272,7 @@ export function GallerySection({
                                                         e.currentTarget.src =
                                                             "/placeholder.svg";
                                                     }}
-                                                    className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105"
+                                                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                                                 />
 
                                                 {/* تدرج ناعم من تحت عشان النص يتقرا */}
@@ -296,11 +280,11 @@ export function GallerySection({
                                                     className="absolute inset-0"
                                                     style={{
                                                         background:
-                                                            "linear-gradient(to top, rgba(5,7,7,0.92) 0%, rgba(5,7,7,0.45) 35%, transparent 65%)",
+                                                            "linear-gradient(to top, rgba(8,10,9,0.92) 0%, rgba(8,10,9,0.45) 35%, transparent 65%)",
                                                     }}
                                                 />
                                                 {/* تعتيم أكتر عند الـ hover عشان الوصف يبان */}
-                                                <div className="absolute inset-0 bg-[#050707]/50 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                                                <div className="absolute inset-0 bg-[#080A09]/45 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
                                                 {/* زر الخريطة */}
                                                 {destination && (
@@ -314,7 +298,11 @@ export function GallerySection({
                                                                 destination._id,
                                                             );
                                                         }}
-                                                        className="absolute inset-e-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-black/35 backdrop-blur-md transition-all hover:scale-110 hover:bg-[#C5A06A]/30 focus-visible:outline-2 focus-visible:outline-offset-2"
+                                                        className="absolute inset-e-4 top-4 grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-[rgba(234,228,218,0.09)] bg-[#080A09]/65 backdrop-blur-md transition-colors duration-200 hover:border-[#C29E68] hover:bg-[#181C1A]/90 focus-visible:outline-2 focus-visible:outline-offset-2"
+                                                        style={{
+                                                            outlineColor:
+                                                                C.champagne,
+                                                        }}
                                                         aria-label={tr(
                                                             "locateOnMap",
                                                             {
@@ -336,7 +324,7 @@ export function GallerySection({
                                                 <div className="absolute inset-x-0 bottom-0 p-6">
                                                     {info.objectType && (
                                                         <p
-                                                            className="mb-2 text-[10px] uppercase tracking-[0.28em]"
+                                                            className="mb-2 text-[10px] font-medium uppercase tracking-[0.14em] rtl:tracking-normal"
                                                             style={{
                                                                 color: C.gold,
                                                             }}
@@ -353,13 +341,13 @@ export function GallerySection({
                                                         {info.name}
                                                     </h4>
                                                     <div
-                                                        className="mt-3 h-0.5 w-8 rounded-full transition-all duration-500 group-hover:w-14"
+                                                        className="mt-3 h-px w-8"
                                                         style={{
                                                             background: C.gold,
                                                         }}
                                                     />
                                                     <p
-                                                        className="mt-3 line-clamp-3 max-h-0 text-xs leading-relaxed opacity-0 transition-all duration-500 group-hover:max-h-24 group-hover:opacity-100"
+                                                        className="mt-3 line-clamp-3 max-h-0 text-xs leading-relaxed opacity-0 transition-[max-height,opacity] duration-300 group-hover:max-h-24 group-hover:opacity-100"
                                                         style={{
                                                             color: C.gray,
                                                         }}

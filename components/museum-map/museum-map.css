@@ -1,12 +1,16 @@
 .atlas-page {
-    --atlas-black: #050707;
-    --atlas-charcoal: #101412;
-    --atlas-gold: #c5a06a;
-    --atlas-champagne: #e0bd86;
-    --atlas-turquoise: #16a6a0;
-    --atlas-ivory: #e8e2d8;
-    --atlas-gray: #aaa9a3;
-    --atlas-bronze: #705337;
+    --atlas-black: #080a09;
+    --atlas-charcoal: #111412;
+    --atlas-raised: #181c1a;
+    --atlas-gold: #c29e68;
+    --atlas-champagne: #d9bc8e;
+    --atlas-turquoise: #2d8f8a;
+    --atlas-ivory: #eae4da;
+    --atlas-gray: #9e9b94;
+    --atlas-muted: #76736c;
+    --atlas-bronze: #4e4337;
+    --atlas-hairline: rgba(234, 228, 218, 0.09);
+    --atlas-hairline-strong: rgba(234, 228, 218, 0.16);
     --atlas-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     padding-top: 64px;
     min-height: 100svh;
@@ -68,7 +72,7 @@
 
 .atlas-page .map-skeleton {
     min-height: calc(100svh - 64px);
-    background: linear-gradient(145deg, #101412, #050707);
+    background: var(--atlas-black);
 }
 
 @media (min-width: 768px) {
@@ -81,17 +85,17 @@
     position: absolute;
     inset: 0;
     overflow: hidden;
-    background: #101412;
+    background: var(--atlas-charcoal);
 }
 
 .atlas-app .leaflet-map {
-    background: #101412;
+    background: var(--atlas-charcoal);
 }
 
 .atlas-app .leaflet-container {
     width: 100%;
     height: 100%;
-    background: #101412;
+    background: var(--atlas-charcoal);
     color: var(--atlas-ivory);
     font-family: inherit;
     transition: transform 750ms cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -117,14 +121,7 @@
 }
 
 .atlas-app .map-grain {
-    pointer-events: none;
-    position: absolute;
-    inset: 0;
-    z-index: 400;
-    opacity: 0.2;
-    background-image: radial-gradient(#e8e2d8 0.45px, transparent 0.45px);
-    background-size: 5px 5px;
-    mix-blend-mode: soft-light;
+    display: none;
 }
 
 .atlas-app .map-coordinate {
@@ -133,11 +130,11 @@
     left: 50%;
     bottom: 30px;
     transform: translateX(-50%);
-    color: #e8e2d8;
-    opacity: 0.6;
+    color: var(--atlas-ivory);
+    opacity: 0.72;
     font: 9px/1.4 var(--atlas-mono);
-    letter-spacing: 0.2em;
-    text-shadow: 0 1px 5px #050707;
+    letter-spacing: 0.12em;
+    text-shadow: 0 1px 4px rgba(8, 10, 9, 0.9);
     pointer-events: none;
 }
 
@@ -148,41 +145,44 @@
     width: 26px;
     height: 26px;
     margin: 3px;
-    border: 1px solid color-mix(in srgb, var(--marker-color), transparent 16%);
+    border: 1.5px solid var(--marker-color);
     border-radius: 50%;
-    background: color-mix(in srgb, var(--marker-color), transparent 75%);
-    box-shadow:
-        0 0 0 4px color-mix(in srgb, var(--marker-color), transparent 89%),
-        0 2px 10px #050707;
+    background: rgba(8, 10, 9, 0.9);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
     transition:
         transform 0.2s ease,
-        box-shadow 0.2s ease;
+        background-color 0.2s ease,
+        border-color 0.2s ease;
 }
 
 .atlas-app .museum-marker::before {
     content: "";
     position: absolute;
     inset: 5px;
-    border: 1px solid color-mix(in srgb, var(--marker-color), transparent 38%);
+    border: 1px solid color-mix(in srgb, var(--marker-color), transparent 58%);
     border-radius: 50%;
 }
 
 .atlas-app .museum-marker i {
     position: relative;
     display: block;
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: var(--marker-color);
-    box-shadow: 0 0 9px var(--marker-color);
 }
 
 .atlas-app .museum-marker.is-active {
-    transform: scale(1.3);
+    transform: scale(1.24);
     background: var(--marker-color);
+    border-color: var(--atlas-ivory);
     box-shadow:
-        0 0 0 6px color-mix(in srgb, var(--marker-color), transparent 75%),
-        0 0 18px var(--marker-color);
+        0 0 0 2px rgba(8, 10, 9, 0.92),
+        0 3px 10px rgba(0, 0, 0, 0.75);
+}
+
+.atlas-app .museum-marker.is-active::before {
+    border-color: rgba(8, 10, 9, 0.35);
 }
 
 .atlas-app .museum-marker.is-active i {
@@ -204,12 +204,12 @@
 .atlas-app .rail-group {
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 2px;
     padding: 4px;
-    border: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 28%);
+    border: 1px solid var(--atlas-hairline-strong);
     border-radius: 13px;
-    background: rgb(5 7 7 / 88%);
-    backdrop-filter: blur(18px);
+    background: rgba(8, 10, 9, 0.92);
+    backdrop-filter: blur(16px);
 }
 
 .atlas-app .rail-button {
@@ -218,9 +218,9 @@
     gap: 10px;
     min-height: 39px;
     padding: 0 12px;
-    border: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 55%);
-    border-radius: 11px;
-    background: rgb(16 20 18 / 92%);
+    border: 1px solid var(--atlas-hairline);
+    border-radius: 10px;
+    background: rgba(17, 20, 18, 0.94);
     color: var(--atlas-ivory);
     font-size: 11px;
     text-align: start;
@@ -228,15 +228,15 @@
     transition:
         border-color 0.2s,
         color 0.2s,
-        background 0.2s;
-    backdrop-filter: blur(15px);
+        background-color 0.2s;
+    backdrop-filter: blur(14px);
 }
 
 .atlas-app .rail-button:hover,
 .atlas-app .rail-button.active {
     color: var(--atlas-champagne);
-    border-color: var(--atlas-gold);
-    background: rgb(112 83 55 / 32%);
+    border-color: color-mix(in srgb, var(--atlas-gold), transparent 45%);
+    background: var(--atlas-raised);
 }
 
 .atlas-app .rail-button svg {
@@ -274,9 +274,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    border: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 30%);
+    border: 1px solid var(--atlas-hairline-strong);
     border-radius: 12px;
-    background: rgb(5 7 7 / 88%);
+    background: rgba(8, 10, 9, 0.92);
     color: var(--atlas-champagne);
     backdrop-filter: blur(12px);
 }
@@ -290,16 +290,18 @@
     background: transparent;
     color: var(--atlas-ivory);
     cursor: pointer;
+    transition: color 0.2s;
 }
 
 .atlas-app .zoom-rail button:hover {
-    color: var(--atlas-gold);
+    color: var(--atlas-champagne);
 }
 
 .atlas-app .zoom-rail span {
     padding: 1px 0 3px;
     color: var(--atlas-gray);
     font: 8px var(--atlas-mono);
+    font-variant-numeric: tabular-nums;
 }
 
 .atlas-app .filter-panel {
@@ -312,13 +314,11 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 15%);
-    border-radius: 18px;
-    background: rgb(5 7 7 / 94%);
-    box-shadow:
-        0 22px 70px rgb(0 0 0 / 45%),
-        inset 0 1px 0 rgb(224 189 134 / 10%);
-    backdrop-filter: blur(22px);
+    border: 1px solid var(--atlas-hairline-strong);
+    border-radius: 16px;
+    background: rgba(8, 10, 9, 0.95);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px);
     transition:
         width 0.25s ease,
         transform 0.25s ease;
@@ -328,7 +328,7 @@
     bottom: auto;
     width: 52px;
     height: 52px;
-    border-radius: 15px;
+    border-radius: 14px;
 }
 
 .atlas-app .panel-heading {
@@ -338,7 +338,7 @@
     justify-content: space-between;
     gap: 12px;
     padding: 20px 20px 15px;
-    border-bottom: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 52%);
+    border-bottom: 1px solid var(--atlas-hairline);
 }
 
 .atlas-app .panel-title-wrap {
@@ -351,7 +351,7 @@
     color: var(--atlas-turquoise);
     font-size: 10px;
     line-height: 1.3;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
 }
 
 .atlas-app .panel-title-wrap h1 {
@@ -377,20 +377,22 @@
     place-items: center;
     width: 34px;
     height: 34px;
-    border: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 35%);
+    border: 1px solid var(--atlas-hairline-strong);
     border-radius: 10px;
-    background: rgb(16 20 18 / 84%);
+    background: var(--atlas-charcoal);
     color: var(--atlas-ivory);
     cursor: pointer;
     transition:
         border-color 0.2s,
-        color 0.2s;
+        color 0.2s,
+        background-color 0.2s;
 }
 
 .atlas-app .atlas-icon-button:hover,
 .atlas-detail-backdrop .atlas-icon-button:hover {
     color: var(--atlas-champagne);
-    border-color: var(--atlas-gold);
+    border-color: color-mix(in srgb, var(--atlas-gold), transparent 45%);
+    background: var(--atlas-raised);
 }
 
 .atlas-app .panel-collapsed .panel-heading {
@@ -408,7 +410,7 @@
     flex-direction: column;
     gap: 11px;
     padding: 14px 16px 13px;
-    border-bottom: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 55%);
+    border-bottom: 1px solid var(--atlas-hairline);
 }
 
 .atlas-app .search-field {
@@ -417,15 +419,15 @@
     gap: 9px;
     min-height: 42px;
     padding: 0 12px;
-    border: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 28%);
-    border-radius: 11px;
-    background: rgb(16 20 18 / 84%);
-    color: var(--atlas-turquoise);
+    border: 1px solid var(--atlas-hairline-strong);
+    border-radius: 10px;
+    background: var(--atlas-charcoal);
+    color: var(--atlas-gold);
+    transition: border-color 0.2s;
 }
 
 .atlas-app .search-field:focus-within {
-    border-color: var(--atlas-gold);
-    box-shadow: 0 0 0 2px rgb(197 160 106 / 10%);
+    border-color: color-mix(in srgb, var(--atlas-gold), transparent 35%);
 }
 
 .atlas-app .search-field input {
@@ -470,15 +472,16 @@
     width: 100%;
     height: 39px;
     padding: 0 30px 0 11px;
-    border: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 33%);
+    border: 1px solid var(--atlas-hairline-strong);
     border-radius: 10px;
     outline: 0;
-    background: rgb(16 20 18 / 92%);
+    background: var(--atlas-charcoal);
     color: var(--atlas-ivory);
     font-size: 10px;
     line-height: 37px;
     text-overflow: ellipsis;
     cursor: pointer;
+    transition: border-color 0.2s;
 }
 
 .atlas-app.atlas-rtl .select-wrap select {
@@ -486,7 +489,7 @@
 }
 
 .atlas-app .select-wrap select:focus {
-    border-color: var(--atlas-gold);
+    border-color: color-mix(in srgb, var(--atlas-gold), transparent 35%);
 }
 
 .atlas-app .select-wrap svg {
@@ -530,7 +533,7 @@
     place-items: center;
     width: 16px;
     height: 16px;
-    border: 1px solid var(--atlas-bronze);
+    border: 1px solid var(--atlas-hairline-strong);
     border-radius: 4px;
     color: var(--atlas-black);
 }
@@ -564,6 +567,7 @@
     font-size: 10px;
     cursor: pointer;
     white-space: nowrap;
+    transition: color 0.2s;
 }
 
 .atlas-app .reset-button:hover {
@@ -577,9 +581,10 @@
     justify-content: space-between;
     gap: 8px;
     padding: 11px 19px;
-    border-bottom: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 62%);
+    border-bottom: 1px solid var(--atlas-hairline);
     color: var(--atlas-gray);
     font-size: 9px;
+    font-variant-numeric: tabular-nums;
 }
 
 .atlas-app .result-strip > div {
@@ -591,6 +596,7 @@
 .atlas-app .result-strip strong {
     color: var(--atlas-champagne);
     font: 600 22px/1 var(--atlas-mono);
+    font-variant-numeric: tabular-nums;
 }
 
 .atlas-app .result-strip > span {
@@ -614,30 +620,30 @@
     min-height: 58px;
     padding: 9px 10px;
     border: 1px solid transparent;
-    border-radius: 11px;
+    border-radius: 10px;
     background: transparent;
     text-align: start;
     cursor: pointer;
     transition:
-        background 0.2s,
+        background-color 0.2s,
         border-color 0.2s;
 }
 
 .atlas-app .museum-row:hover,
 .atlas-app .museum-row.row-selected {
-    border-color: color-mix(in srgb, var(--atlas-gold), transparent 53%);
-    background: rgb(112 83 55 / 20%);
+    border-color: color-mix(in srgb, var(--atlas-gold), transparent 55%);
+    background: var(--atlas-raised);
 }
 
 .atlas-app .row-dot {
     display: grid;
     place-items: center;
     flex: 0 0 auto;
-    width: 25px;
-    height: 25px;
-    border: 1px solid color-mix(in srgb, var(--dot-color), transparent 55%);
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--atlas-hairline-strong);
     border-radius: 50%;
-    background: color-mix(in srgb, var(--dot-color), transparent 88%);
+    background: var(--atlas-charcoal);
 }
 
 .atlas-app .row-dot span {
@@ -645,7 +651,6 @@
     height: 7px;
     border-radius: 50%;
     background: var(--dot-color);
-    box-shadow: 0 0 7px var(--dot-color);
 }
 
 .atlas-app .row-copy {
@@ -710,18 +715,19 @@
     gap: 9px;
     min-height: 48px;
     padding: 0 14px;
-    border: 1px solid var(--atlas-bronze);
+    border: 1px solid var(--atlas-hairline-strong);
     border-radius: 14px;
-    background: rgb(5 7 7 / 92%);
+    background: rgba(8, 10, 9, 0.94);
     color: var(--atlas-champagne);
     font-size: 11px;
     cursor: pointer;
-    backdrop-filter: blur(20px);
+    backdrop-filter: blur(18px);
 }
 
 .atlas-app .panel-reopen span {
     color: var(--atlas-turquoise);
     font: 11px var(--atlas-mono);
+    font-variant-numeric: tabular-nums;
 }
 
 .atlas-app .map-legend {
@@ -731,10 +737,10 @@
     inset-inline-start: 19px;
     width: min(485px, calc(100vw - 425px));
     padding: 12px 15px 13px;
-    border: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 20%);
+    border: 1px solid var(--atlas-hairline-strong);
     border-radius: 13px;
-    background: rgb(5 7 7 / 91%);
-    box-shadow: 0 12px 36px rgb(0 0 0 / 35%);
+    background: rgba(8, 10, 9, 0.94);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     backdrop-filter: blur(16px);
 }
 
@@ -753,7 +759,7 @@
     display: block;
     width: 22px;
     height: 1px;
-    background: var(--atlas-bronze);
+    background: var(--atlas-hairline-strong);
 }
 
 .atlas-app .legend-items {
@@ -775,14 +781,14 @@
     font-size: 9px;
     cursor: pointer;
     transition:
-        background 0.2s,
+        background-color 0.2s,
         border-color 0.2s;
 }
 
 .atlas-app .legend-item:hover,
 .atlas-app .legend-active {
     border-color: color-mix(in srgb, var(--atlas-gold), transparent 55%);
-    background: rgb(112 83 55 / 24%);
+    background: var(--atlas-raised);
 }
 
 .atlas-app .legend-swatch {
@@ -797,6 +803,7 @@
 .atlas-app .legend-item small {
     color: var(--atlas-gray);
     font: 9px var(--atlas-mono);
+    font-variant-numeric: tabular-nums;
 }
 
 .atlas-app .map-attribution {
@@ -827,11 +834,12 @@
     align-items: center;
     gap: 7px;
     padding: 8px 11px;
-    border: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 27%);
+    border: 1px solid var(--atlas-hairline-strong);
     border-radius: 9px;
-    background: rgb(5 7 7 / 86%);
+    background: rgba(8, 10, 9, 0.92);
     color: var(--atlas-champagne);
     font-size: 10px;
+    font-variant-numeric: tabular-nums;
     backdrop-filter: blur(12px);
 }
 
@@ -841,7 +849,7 @@
 }
 
 .atlas-app .map-count-chip b {
-    color: var(--atlas-bronze);
+    color: var(--atlas-muted);
     font-weight: 400;
 }
 
@@ -852,7 +860,6 @@
     height: 6px;
     border-radius: 50%;
     background: var(--atlas-turquoise);
-    box-shadow: 0 0 7px var(--atlas-turquoise);
 }
 
 .atlas-app .tour-caption {
@@ -866,10 +873,10 @@
     min-width: 205px;
     max-width: min(320px, 42vw);
     padding: 10px 13px;
-    border: 1px solid color-mix(in srgb, var(--atlas-gold), transparent 44%);
+    border: 1px solid color-mix(in srgb, var(--atlas-gold), transparent 50%);
     border-radius: 11px;
-    background: rgb(5 7 7 / 88%);
-    backdrop-filter: blur(15px);
+    background: rgba(8, 10, 9, 0.94);
+    backdrop-filter: blur(14px);
 }
 
 .atlas-app .tour-caption div {
@@ -896,6 +903,7 @@
 .atlas-app .tour-caption > span:last-child {
     color: var(--atlas-gray);
     font: 9px var(--atlas-mono);
+    font-variant-numeric: tabular-nums;
 }
 
 .atlas-app .location-toast {
@@ -908,9 +916,9 @@
     gap: 9px;
     max-width: min(310px, 50vw);
     padding: 12px 14px;
-    border: 1px solid var(--atlas-bronze);
+    border: 1px solid var(--atlas-hairline-strong);
     border-radius: 10px;
-    background: rgb(5 7 7 / 95%);
+    background: rgba(8, 10, 9, 0.96);
     color: var(--atlas-ivory);
     font-size: 10px;
 }
@@ -933,14 +941,18 @@
 /* ---------------- Detail Modal (Stage 2 On-Demand) ---------------- */
 
 .atlas-detail-backdrop {
-    --atlas-black: #050707;
-    --atlas-charcoal: #101412;
-    --atlas-gold: #c5a06a;
-    --atlas-champagne: #e0bd86;
-    --atlas-turquoise: #16a6a0;
-    --atlas-ivory: #e8e2d8;
-    --atlas-gray: #aaa9a3;
-    --atlas-bronze: #705337;
+    --atlas-black: #080a09;
+    --atlas-charcoal: #111412;
+    --atlas-raised: #181c1a;
+    --atlas-gold: #c29e68;
+    --atlas-champagne: #d9bc8e;
+    --atlas-turquoise: #2d8f8a;
+    --atlas-ivory: #eae4da;
+    --atlas-gray: #9e9b94;
+    --atlas-muted: #76736c;
+    --atlas-bronze: #4e4337;
+    --atlas-hairline: rgba(234, 228, 218, 0.09);
+    --atlas-hairline-strong: rgba(234, 228, 218, 0.16);
     --atlas-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     position: fixed;
     z-index: 1100;
@@ -948,7 +960,7 @@
     display: grid;
     place-items: center;
     padding: 22px;
-    background: rgb(5 7 7 / 74%);
+    background: rgba(8, 10, 9, 0.78);
     backdrop-filter: blur(7px);
     animation: atlas-fade-in 0.18s ease;
     color: var(--atlas-ivory);
@@ -961,10 +973,10 @@
     width: min(830px, 100%);
     max-height: min(690px, 92svh);
     overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--atlas-gold), transparent 44%);
-    border-radius: 20px;
+    border: 1px solid var(--atlas-hairline-strong);
+    border-radius: 16px;
     background: var(--atlas-black);
-    box-shadow: 0 24px 100px rgb(0 0 0 / 60%);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
     animation: atlas-detail-in 0.25s ease;
 }
 
@@ -973,7 +985,7 @@
     z-index: 2;
     top: 13px;
     inset-inline-end: 13px;
-    background: rgb(5 7 7 / 75%);
+    background: rgba(8, 10, 9, 0.85);
 }
 
 .atlas-detail-backdrop .detail-photo {
@@ -994,7 +1006,7 @@
 .atlas-detail-backdrop .detail-photo::after {
     position: absolute;
     inset: 35% 0 0;
-    background: linear-gradient(transparent, rgb(5 7 7 / 78%));
+    background: linear-gradient(transparent, rgba(8, 10, 9, 0.82));
     content: "";
     pointer-events: none;
 }
@@ -1067,7 +1079,7 @@
 .atlas-detail-backdrop .detail-kicker {
     color: var(--atlas-turquoise);
     font: 9px var(--atlas-mono);
-    letter-spacing: 0.15em;
+    letter-spacing: 0.12em;
 }
 
 .atlas-detail-backdrop .detail-content h2 {
@@ -1092,8 +1104,8 @@
     gap: 8px;
     margin-top: 18px;
     padding: 13px 0;
-    border-top: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 53%);
-    border-bottom: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 53%);
+    border-top: 1px solid var(--atlas-hairline);
+    border-bottom: 1px solid var(--atlas-hairline);
 }
 
 .atlas-detail-backdrop .detail-facts div {
@@ -1146,7 +1158,7 @@
     flex-direction: column;
     gap: 4px;
     padding: 8px;
-    border: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 54%);
+    border: 1px solid var(--atlas-hairline);
     border-radius: 8px;
     background: var(--atlas-charcoal);
 }
@@ -1154,6 +1166,7 @@
 .atlas-detail-backdrop .price-grid strong {
     color: var(--atlas-champagne);
     font: 11px var(--atlas-mono);
+    font-variant-numeric: tabular-nums;
 }
 
 .atlas-detail-backdrop .price-grid small {
@@ -1169,9 +1182,9 @@
 
 .atlas-detail-backdrop .detail-badge {
     padding: 5px 8px;
-    border: 1px solid color-mix(in srgb, var(--atlas-turquoise), transparent 56%);
+    border: 1px solid var(--atlas-hairline-strong);
     border-radius: 7px;
-    background: rgb(22 166 160 / 10%);
+    background: var(--atlas-charcoal);
     color: var(--atlas-ivory);
     font-size: 10px;
     line-height: 1.5;
@@ -1183,18 +1196,18 @@
     justify-content: space-between;
     margin-top: 22px;
     padding: 12px 14px;
-    border: 1px solid var(--atlas-gold);
+    border: 1px solid transparent;
     border-radius: 10px;
-    background: rgb(112 83 55 / 25%);
-    color: var(--atlas-champagne);
-    font-size: 11px;
+    background: var(--atlas-champagne);
+    color: var(--atlas-black);
+    font-size: 12px;
     font-weight: 500;
     text-decoration: none;
-    transition: background 0.2s;
+    transition: background-color 0.2s;
 }
 
 .atlas-detail-backdrop .museum-link:hover {
-    background: rgb(112 83 55 / 45%);
+    background: var(--atlas-gold);
 }
 
 /* Loading & error states for Stage 2 detail fetch */
@@ -1204,7 +1217,7 @@
     gap: 12px;
     margin-top: 18px;
     padding-top: 14px;
-    border-top: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 55%);
+    border-top: 1px solid var(--atlas-hairline);
 }
 
 .atlas-detail-backdrop .detail-loading-pill {
@@ -1220,9 +1233,9 @@
     border-radius: 6px;
     background: linear-gradient(
         90deg,
-        rgb(16 20 18 / 90%) 25%,
-        rgb(197 160 106 / 16%) 50%,
-        rgb(16 20 18 / 90%) 75%
+        var(--atlas-charcoal) 25%,
+        var(--atlas-raised) 50%,
+        var(--atlas-charcoal) 75%
     );
     background-size: 200% 100%;
     animation: atlas-shimmer 1.4s ease-in-out infinite;
@@ -1238,7 +1251,7 @@
 .atlas-detail-backdrop .detail-shimmer-card {
     height: 48px;
     border-radius: 8px;
-    border: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 65%);
+    border: 1px solid var(--atlas-hairline);
 }
 
 .atlas-detail-backdrop .detail-error-box {
@@ -1248,9 +1261,9 @@
     gap: 10px;
     margin-top: 18px;
     padding: 14px;
-    border: 1px solid color-mix(in srgb, var(--atlas-bronze), transparent 20%);
+    border: 1px solid var(--atlas-hairline-strong);
     border-radius: 12px;
-    background: rgb(16 20 18 / 85%);
+    background: var(--atlas-charcoal);
 }
 
 .atlas-detail-backdrop .detail-error-box p {
@@ -1265,17 +1278,19 @@
     align-items: center;
     gap: 6px;
     padding: 7px 12px;
-    border: 1px solid var(--atlas-gold);
+    border: 1px solid var(--atlas-hairline-strong);
     border-radius: 8px;
-    background: rgb(112 83 55 / 26%);
+    background: var(--atlas-raised);
     color: var(--atlas-champagne);
     font-size: 11px;
     cursor: pointer;
-    transition: background 0.2s;
+    transition:
+        border-color 0.2s,
+        background-color 0.2s;
 }
 
 .atlas-detail-backdrop .detail-retry-btn:hover {
-    background: rgb(112 83 55 / 45%);
+    border-color: color-mix(in srgb, var(--atlas-gold), transparent 45%);
 }
 
 /* Error & page loading states */
@@ -1298,7 +1313,7 @@
     place-items: center;
     width: 52px;
     height: 52px;
-    border: 1px solid var(--atlas-gold);
+    border: 1px solid var(--atlas-hairline-strong);
     border-radius: 50%;
     color: var(--atlas-champagne);
     font: 23px Georgia, serif;
@@ -1311,12 +1326,17 @@
 
 .atlas-page .hud-button {
     padding: 10px 16px;
-    border: 1px solid var(--atlas-gold);
+    border: 1px solid var(--atlas-hairline-strong);
     border-radius: 9px;
     background: var(--atlas-charcoal);
     color: var(--atlas-champagne);
     text-decoration: none;
     font-size: 12px;
+    transition: border-color 0.2s;
+}
+
+.atlas-page .hud-button:hover {
+    border-color: color-mix(in srgb, var(--atlas-gold), transparent 45%);
 }
 
 .atlas-page .map-loading {
@@ -1334,7 +1354,7 @@
 .atlas-page .map-loading i {
     width: 18px;
     height: 18px;
-    border: 1px solid var(--atlas-bronze);
+    border: 1px solid var(--atlas-hairline-strong);
     border-top-color: var(--atlas-gold);
     border-radius: 50%;
     animation: atlas-spin 0.9s linear infinite;

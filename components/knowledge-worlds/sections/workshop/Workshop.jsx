@@ -51,26 +51,22 @@ export function Workshop() {
             id="workshop"
             className="relative scroll-mt-24 overflow-hidden px-5 py-28 sm:px-8"
         >
-            <div
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(22,166,160,0.08),transparent_60%)]"
-                aria-hidden="true"
-            />
             <div className="relative mx-auto max-w-7xl">
                 <Reveal className="flex flex-col items-center text-center">
                     <Eyebrow>{t("eyebrow")}</Eyebrow>
-                    <h2 className="mt-4 font-display text-5xl text-[#E0BD86] sm:text-6xl">
+                    <h2 className="mt-4 font-display text-5xl font-semibold text-[#D9BC8E] sm:text-6xl">
                         {t("title")}
                     </h2>
-                    <p className="mt-4 text-lg text-[#AAA9A3]">{t("lead")}</p>
+                    <p className="mt-4 text-lg text-[#9E9B94]">{t("lead")}</p>
                     <div
-                        className="mt-8 flex items-center gap-4 rounded-full border border-[#C5A06A]/30 bg-[#101412] px-6 py-3"
+                        className="mt-8 flex items-center gap-4 rounded-full border border-[rgba(234,228,218,0.09)] bg-[#111412] px-6 py-3"
                         role="status"
                         aria-live="polite"
                     >
-                        <span className="text-sm text-[#E8E2D8]">
+                        <span className="text-sm text-[#EAE4DA]">
                             {t("completedCountLabel")}
                             <span
-                                className="font-display text-lg text-[#E0BD86]"
+                                className="font-display text-lg text-[#D9BC8E]"
                                 dir="ltr"
                             >{`${done.length}/3`}</span>
                         </span>
@@ -102,33 +98,32 @@ export function Workshop() {
                                 <motion.button
                                     type="button"
                                     onClick={() => setOpen(w.id)}
-                                    whileHover={{ y: -8 }}
+                                    whileHover={{ y: -2 }}
                                     transition={{
-                                        type: "spring",
-                                        stiffness: 260,
-                                        damping: 22,
+                                        duration: 0.2,
+                                        ease: [0.22, 1, 0.36, 1],
                                     }}
                                     className={cx(
-                                        "group relative flex h-full w-full flex-col overflow-hidden rounded-[2rem] border bg-[#0b0e0d] text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A6A0] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050707]",
+                                        "group relative flex h-full w-full flex-col overflow-hidden rounded-[1.5rem] border bg-[#111412] text-start transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D8F8A] focus-visible:ring-offset-4 focus-visible:ring-offset-[#080A09]",
                                         isDone
-                                            ? "border-[#16A6A0]/60"
-                                            : "border-[#C5A06A]/20 hover:border-[#C5A06A]/60",
+                                            ? "border-[#2D8F8A]/60"
+                                            : "border-[rgba(234,228,218,0.09)] hover:border-[#C29E68]/45",
                                     )}
                                 >
                                     <div className="relative aspect-[4/3] overflow-hidden">
                                         {w.img2 ? (
-                                            <div className="grid h-full grid-cols-2 bg-[#050707]">
+                                            <div className="grid h-full grid-cols-2 bg-[#080A09]">
                                                 <img
                                                     src={w.img}
                                                     alt=""
                                                     loading="lazy"
-                                                    className="h-full w-full object-cover transition duration-1000 group-hover:scale-110"
+                                                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                                                 />
                                                 <img
                                                     src={w.img2}
                                                     alt=""
                                                     loading="lazy"
-                                                    className="h-full w-full object-cover transition duration-1000 group-hover:scale-110"
+                                                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                                                 />
                                             </div>
                                         ) : (
@@ -136,15 +131,15 @@ export function Workshop() {
                                                 src={w.img}
                                                 alt=""
                                                 loading="lazy"
-                                                className="h-full w-full object-cover transition duration-1000 group-hover:scale-110"
+                                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                                             />
                                         )}
-                                        <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e0d] via-[#0b0e0d]/20 to-transparent" />
-                                        <span className="absolute inset-s-5 top-5 font-display text-5xl text-[#E0BD86]/90 drop-shadow-lg">
+                                        <div className="absolute inset-0 bg-gradient-to-t from-[#111412] via-[#111412]/20 to-transparent" />
+                                        <span className="absolute inset-s-5 top-5 font-display text-5xl font-semibold text-[#D9BC8E]/90">
                                             {w.n}
                                         </span>
                                         {isDone && (
-                                            <span className="absolute inset-e-5 top-5 flex items-center gap-1.5 rounded-full bg-[#16A6A0] px-3 py-1 text-xs font-medium text-[#050707]">
+                                            <span className="absolute inset-e-5 top-5 flex items-center gap-1.5 rounded-full bg-[#2D8F8A] px-3 py-1 text-xs font-medium text-[#080A09]">
                                                 <Check className="h-3.5 w-3.5" />{" "}
                                                 {t("completedBadge")}
                                             </span>
@@ -152,18 +147,18 @@ export function Workshop() {
                                     </div>
                                     <div className="flex flex-1 flex-col p-6 pt-2">
                                         <p
-                                            className="text-[11px] tracking-[0.3em] text-[#16A6A0]"
+                                            className="text-xs tracking-[0.12em] text-[#2D8F8A]"
                                             dir="ltr"
                                         >
-                                            {en.toUpperCase()}
+                                            {en}
                                         </p>
-                                        <h3 className="mt-2 font-display text-3xl text-[#E8E2D8]">
+                                        <h3 className="mt-2 font-display text-3xl font-semibold text-[#EAE4DA]">
                                             {title}
                                         </h3>
-                                        <p className="mt-3 flex-1 leading-relaxed text-[#AAA9A3]">
+                                        <p className="mt-3 flex-1 leading-relaxed text-[#9E9B94]">
                                             {desc}
                                         </p>
-                                        <span className="mt-6 inline-flex items-center gap-2 text-sm text-[#E0BD86] transition-all group-hover:gap-3">
+                                        <span className="mt-6 inline-flex items-center gap-2 text-sm text-[#D9BC8E] transition-colors duration-200 group-hover:text-[#EAE4DA]">
                                             {isDone
                                                 ? t("retryBtn")
                                                 : t("startBtn")}
@@ -185,7 +180,7 @@ export function Workshop() {
                     act
                         ? t("activitySubtitle", {
                               n: act.n,
-                              en: t(`items.${act.id}.en`).toUpperCase(),
+                              en: t(`items.${act.id}.en`),
                           })
                         : ""
                 }

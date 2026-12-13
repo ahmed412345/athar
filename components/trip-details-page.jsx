@@ -58,18 +58,18 @@ const bodyFont = IBM_Plex_Sans_Arabic({
 /* ------------------------------------------------------------------ */
 
 const categoryColors = {
-    museum: "#D4AF37",
-    landmark: "#CD7F32",
-    restaurant: "#FF6B6B",
-    cafe: "#A0522D",
-    park: "#2E8B57",
-    beach: "#00CED1",
-    sweets: "#FF69B4",
-    rest_stop: "#4682B4",
-    supermarket: "#3CB371",
-    mall: "#9370DB",
-    hotel: "#FF8C00",
-    other: "#808080",
+    museum: "#C29E68",
+    landmark: "#B0825B",
+    restaurant: "#B86E5C",
+    cafe: "#9A7456",
+    park: "#6B9277",
+    beach: "#2D8F8A",
+    sweets: "#A87886",
+    rest_stop: "#5F7E99",
+    supermarket: "#799168",
+    mall: "#847299",
+    hotel: "#B88C54",
+    other: "#8B8880",
 };
 
 const CATEGORY_KEYS = Object.keys(categoryColors);
@@ -371,9 +371,14 @@ function Reveal({
 }
 
 function SectionLabel({ children }) {
+    const isRtl = useLocale() === "ar";
     return (
-        <p className="flex items-center gap-3 text-xs tracking-[0.2em] text-[#C5A06A]">
-            <span className="h-px w-8 bg-[#C5A06A]/60" aria-hidden="true" />
+        <p
+            className={`flex items-center gap-3 text-xs text-[#C29E68] ${
+                isRtl ? "tracking-normal" : "tracking-[0.12em]"
+            }`}
+        >
+            <span className="h-px w-8 bg-[#C29E68]/45" aria-hidden="true" />
             {children}
         </p>
     );
@@ -383,10 +388,9 @@ function GoldButton({ children, className = "", ...props }) {
     return (
         <button
             type="button"
-            className={`group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-sm bg-[#C5A06A] px-6 py-3 text-sm font-medium text-[#050707] transition-all duration-300 hover:bg-[#E0BD86] hover:shadow-[0_8px_30px_-8px_rgba(197,160,106,0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0BD86] ${className}`}
+            className={`group relative inline-flex items-center justify-center gap-2 rounded-sm bg-[#D9BC8E] px-6 py-3 text-sm font-medium text-[#080A09] transition-colors duration-200 hover:bg-[#C29E68] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9BC8E] ${className}`}
             {...props}
         >
-            <span className="mm-sheen" aria-hidden="true" />
             {children}
         </button>
     );
@@ -396,7 +400,7 @@ function GhostButton({ children, className = "", ...props }) {
     return (
         <button
             type="button"
-            className={`inline-flex items-center justify-center gap-2 rounded-sm border border-[#705337] px-4 py-2.5 text-sm text-[#E8E2D8] transition-colors duration-300 hover:border-[#C5A06A] hover:text-[#E0BD86] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0BD86] ${className}`}
+            className={`inline-flex items-center justify-center gap-2 rounded-sm border border-[#EAE4DA]/15 bg-[#111412]/70 px-4 py-2.5 text-sm text-[#EAE4DA] transition-colors duration-200 hover:border-[#C29E68]/55 hover:text-[#D9BC8E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9BC8E] ${className}`}
             {...props}
         >
             {children}
@@ -507,43 +511,45 @@ function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
                     />
                 </div>
                 {isRtl ? (
-                    <div className="absolute inset-0 bg-linear-to-l from-[#050707] via-[#050707]/75 to-[#050707]/10" />
+                    <div className="absolute inset-0 bg-linear-to-l from-[#080A09] via-[#080A09]/75 to-[#080A09]/10" />
                 ) : (
-                    <div className="absolute inset-0 bg-linear-to-r from-[#050707] via-[#050707]/75 to-[#050707]/10" />
+                    <div className="absolute inset-0 bg-linear-to-r from-[#080A09] via-[#080A09]/75 to-[#080A09]/10" />
                 )}
-                <div className="absolute inset-0 bg-linear-to-t from-[#050707] via-transparent to-[#050707]/50" />
+                <div className="absolute inset-0 bg-linear-to-t from-[#080A09] via-transparent to-[#080A09]/50" />
             </div>
 
             <div className="mx-auto flex min-h-[48vh] max-w-8xl flex-col justify-center px-5 py-14 lg:min-h-[52vh] lg:px-10">
                 <nav
                     aria-label={t("hero.breadcrumbLabel")}
-                    className="mm-rise mb-6 text-xs text-[#AAA9A3]"
+                    className="mm-rise mb-6 text-xs text-[#9E9B94]"
                     style={{ animationDelay: "0ms" }}
                 >
                     <Link
                         href={`/${local}/trips`}
-                        className="hover:text-[#E0BD86]"
+                        className="transition-colors duration-200 hover:text-[#D9BC8E]"
                     >
                         {t("hero.trips")}
                     </Link>
-                    <span className="mx-2 text-[#705337]">/</span>
-                    <span className="text-[#E8E2D8]">{TRIP.subtitle}</span>
+                    <span className="mx-2 text-[#76736C]">/</span>
+                    <span className="text-[#EAE4DA]">{TRIP.subtitle}</span>
                 </nav>
 
                 <p
-                    className="mm-rise text-xs tracking-[0.3em] text-[#C5A06A]"
+                    className={`mm-rise text-xs text-[#C29E68] ${
+                        isRtl ? "tracking-normal" : "tracking-[0.12em]"
+                    }`}
                     style={{ animationDelay: "80ms" }}
                 >
                     {t("hero.badge")}
-                    <span className="mx-2 text-[#705337]">·</span>
-                    <span dir="ltr" className="tracking-[0.35em]">
+                    <span className="mx-2 text-[#76736C]">·</span>
+                    <span dir="ltr" className="tracking-[0.12em]">
                         {t("hero.eyebrow")}
                     </span>
                 </p>
 
                 <h1
                     id="trip-title"
-                    className="mm-rise mt-4 max-w-5xl text-balance text-5xl leading-tight text-[#E0BD86] md:text-6xl lg:text-7xl"
+                    className="mm-rise mt-4 max-w-5xl text-balance text-5xl leading-tight text-[#D9BC8E] md:text-6xl lg:text-7xl"
                     style={{
                         fontFamily: "var(--mm-display)",
                         animationDelay: "160ms",
@@ -552,12 +558,12 @@ function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
                     {TRIP.title}
                 </h1>
                 <span
-                    className="mm-line mt-4 block h-px w-40 bg-gradient-to-l from-[#C5A06A] to-transparent"
+                    className="mm-line mt-4 block h-px w-28 bg-[#EAE4DA]/15"
                     aria-hidden="true"
                 />
 
                 <p
-                    className="mm-rise mt-6 max-w-3xl text-pretty text-base leading-relaxed text-[#E8E2D8]/85 md:text-lg"
+                    className="mm-rise mt-6 max-w-3xl text-pretty text-base leading-relaxed text-[#EAE4DA]/80 md:text-lg"
                     style={{ animationDelay: "320ms" }}
                 >
                     {TRIP.description}
@@ -571,15 +577,15 @@ function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
                             style={{ animationDelay: `${420 + i * 90}ms` }}
                         >
                             <s.icon
-                                className="size-5 text-[#C5A06A]"
-                                strokeWidth={1.4}
+                                className="size-5 text-[#C29E68]"
+                                strokeWidth={1.5}
                                 aria-hidden="true"
                             />
                             <div>
-                                <dt className="text-[11px] text-[#AAA9A3]">
+                                <dt className="text-[11px] text-[#9E9B94]">
                                     {s.label}
                                 </dt>
-                                <dd className="text-sm text-[#E8E2D8]">
+                                <dd className="text-sm text-[#EAE4DA] tabular-nums">
                                     {s.value}
                                 </dd>
                             </div>
@@ -594,20 +600,21 @@ function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
                     <GoldButton onClick={onStart}>
                         {t("hero.start")}
                         <StartArrow
-                            className={`size-4 transition-transform duration-300 ${
+                            className={`size-4 transition-transform duration-200 ${
                                 isRtl
-                                    ? "group-hover:-translate-x-1"
-                                    : "group-hover:translate-x-1"
+                                    ? "group-hover:-translate-x-0.5"
+                                    : "group-hover:translate-x-0.5"
                             }`}
+                            strokeWidth={1.5}
                             aria-hidden="true"
                         />
                     </GoldButton>
                     <button
                         type="button"
                         onClick={onExplore}
-                        className="group inline-flex items-center gap-2 text-sm text-[#E8E2D8] transition-colors hover:text-[#E0BD86] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E0BD86]"
+                        className="group inline-flex items-center gap-2 text-sm text-[#EAE4DA] transition-colors duration-200 hover:text-[#D9BC8E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D9BC8E]"
                     >
-                        <span className="border-b border-[#705337] pb-0.5 transition-colors group-hover:border-[#C5A06A]">
+                        <span className="border-b border-[#EAE4DA]/20 pb-0.5 transition-colors duration-200 group-hover:border-[#C29E68]">
                             {t("hero.explore")}
                         </span>
                     </button>
@@ -621,19 +628,19 @@ function TripHero({ distanceKm, onStart, onExplore, reducedMotion, TRIP }) {
 
 const VEHICLE_SVG = `
 <svg width="20" height="34" viewBox="0 0 20 34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <rect x="3" y="30" width="14" height="3" rx="1.5" fill="#101412"/>
+  <rect x="3" y="30" width="14" height="3" rx="1.5" fill="${C.charcoal}"/>
   <rect x="1.5" y="4" width="17" height="26" rx="4" fill="${C.bronze}"/>
   <rect x="2.5" y="5" width="15" height="24" rx="3.5" fill="${C.gold}"/>
-  <rect x="4" y="8" width="12" height="6" rx="1.5" fill="#101412"/>
+  <rect x="4" y="8" width="12" height="6" rx="1.5" fill="${C.charcoal}"/>
   <rect x="4.5" y="16" width="11" height="10" rx="1" fill="${C.champagne}" opacity=".55"/>
   <path d="M5 18h10M5 20.5h10M5 23h10" stroke="${C.bronze}" stroke-width=".8"/>
-  <circle cx="10" cy="31.5" r="2.4" fill="#101412" stroke="${C.bronze}" stroke-width=".8"/>
+  <circle cx="10" cy="31.5" r="2.4" fill="${C.charcoal}" stroke="${C.bronze}" stroke-width=".8"/>
   <rect x="4" y="2.5" width="3" height="2.2" rx=".8" fill="${C.ivory}"/>
   <rect x="13" y="2.5" width="3" height="2.2" rx=".8" fill="${C.ivory}"/>
-  <rect x="0" y="7" width="2" height="5" rx="1" fill="#101412"/>
-  <rect x="18" y="7" width="2" height="5" rx="1" fill="#101412"/>
-  <rect x="0" y="22" width="2" height="5" rx="1" fill="#101412"/>
-  <rect x="18" y="22" width="2" height="5" rx="1" fill="#101412"/>
+  <rect x="0" y="7" width="2" height="5" rx="1" fill="${C.charcoal}"/>
+  <rect x="18" y="7" width="2" height="5" rx="1" fill="${C.charcoal}"/>
+  <rect x="0" y="22" width="2" height="5" rx="1" fill="${C.charcoal}"/>
+  <rect x="18" y="22" width="2" height="5" rx="1" fill="${C.charcoal}"/>
 </svg>`;
 
 function pinHtml(stop, index, active, flash) {
@@ -657,17 +664,17 @@ function TripProgress({ subscribe, count, selected }) {
         [subscribe, count],
     );
     return (
-        <div className="pointer-events-auto rounded-sm border border-[#705337]/60 bg-[#050707]/85 px-4 py-3 backdrop-blur-md">
+        <div className="pointer-events-auto rounded-sm border border-[#EAE4DA]/[0.09] bg-[#080A09]/90 px-4 py-3 backdrop-blur-md">
             <div className="flex items-center justify-between gap-6 text-xs">
-                <span className="text-[#AAA9A3]">{t("progress.label")}</span>
-                <span className="text-[#E0BD86]" aria-live="polite">
+                <span className="text-[#9E9B94]">{t("progress.label")}</span>
+                <span className="text-[#D9BC8E] tabular-nums" aria-live="polite">
                     {t("stationOf", { current: selected + 1, total: count })}
                 </span>
             </div>
-            <div className="mt-2 h-0.5 w-48 overflow-hidden bg-[#E8E2D8]/10">
+            <div className="mt-2 h-0.5 w-48 overflow-hidden bg-[#EAE4DA]/10">
                 <div
                     ref={barRef}
-                    className="h-full origin-right bg-[#16A6A0]"
+                    className="h-full ltr:origin-left rtl:origin-right bg-[#2D8F8A]"
                     style={{ transform: "scaleX(0)" }}
                 />
             </div>
@@ -691,12 +698,12 @@ function TripPlaybackControls({ player, count }) {
     const PrevIcon = isRtl ? ChevronRight : ChevronLeft;
     const NextIcon = isRtl ? ChevronLeft : ChevronRight;
     const iconBtn =
-        "grid size-10 place-items-center rounded-full border border-[#705337] text-[#E8E2D8] transition-colors hover:border-[#C5A06A] hover:text-[#E0BD86] disabled:opacity-30 disabled:hover:border-[#705337] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0BD86]";
+        "grid size-10 place-items-center rounded-full border border-[#EAE4DA]/[0.14] bg-[#111412]/85 text-[#EAE4DA] transition-colors duration-200 hover:border-[#C29E68]/55 hover:text-[#D9BC8E] disabled:opacity-30 disabled:hover:border-[#EAE4DA]/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9BC8E]";
     return (
         <div
             role="group"
             aria-label={t("controls.groupLabel")}
-            className="pointer-events-auto w-full max-w-md rounded-sm border border-[#705337]/60 bg-[#050707]/90 p-3 shadow-2xl backdrop-blur-md"
+            className="pointer-events-auto w-full max-w-md rounded-sm border border-[#EAE4DA]/[0.09] bg-[#080A09]/92 p-3 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md"
         >
             <div className="flex items-center justify-between gap-3">
                 <button
@@ -707,21 +714,21 @@ function TripPlaybackControls({ player, count }) {
                     aria-label={t("controls.prev")}
                     title={t("controls.prev")}
                 >
-                    <PrevIcon className="size-4" aria-hidden="true" />
+                    <PrevIcon className="size-4" strokeWidth={1.5} aria-hidden="true" />
                 </button>
                 <button
                     type="button"
                     onClick={playing ? pause : play}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#C5A06A] px-4 py-2.5 text-sm font-medium text-[#050707] transition-colors hover:bg-[#E0BD86] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0BD86]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#D9BC8E] px-4 py-2.5 text-sm font-medium text-[#080A09] transition-colors duration-200 hover:bg-[#C29E68] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9BC8E]"
                 >
                     {playing ? (
                         <>
-                            <Pause className="size-4" aria-hidden="true" />{" "}
+                            <Pause className="size-4" strokeWidth={1.5} aria-hidden="true" />{" "}
                             {t("controls.pause")}
                         </>
                     ) : (
                         <>
-                            <Play className="size-4" aria-hidden="true" />{" "}
+                            <Play className="size-4" strokeWidth={1.5} aria-hidden="true" />{" "}
                             {t("controls.play")}
                         </>
                     )}
@@ -734,16 +741,16 @@ function TripPlaybackControls({ player, count }) {
                     aria-label={t("controls.next")}
                     title={t("controls.next")}
                 >
-                    <NextIcon className="size-4" aria-hidden="true" />
+                    <NextIcon className="size-4" strokeWidth={1.5} aria-hidden="true" />
                 </button>
             </div>
             <div
-                className="mt-3 h-1 overflow-hidden rounded-full bg-[#E8E2D8]/10"
+                className="mt-3 h-1 overflow-hidden rounded-full bg-[#EAE4DA]/10"
                 aria-hidden="true"
             >
                 <div
                     ref={barRef}
-                    className="h-full origin-right rounded-full bg-gradient-to-l from-[#16A6A0] to-[#C5A06A]"
+                    className="h-full ltr:origin-left rtl:origin-right rounded-full bg-[#2D8F8A]"
                     style={{ transform: "scaleX(0)" }}
                 />
             </div>
@@ -754,13 +761,13 @@ function TripPlaybackControls({ player, count }) {
 function MapLegend() {
     const t = useTranslations("TripDetails");
     return (
-        <div className="pointer-events-auto rounded-sm border border-[#705337]/60 bg-[#050707]/85 p-3 text-xs backdrop-blur-md">
-            <p className="mb-2 text-[#AAA9A3]">{t("legend.title")}</p>
+        <div className="pointer-events-auto rounded-sm border border-[#EAE4DA]/[0.09] bg-[#080A09]/90 p-3 text-xs backdrop-blur-md">
+            <p className="mb-2 text-[#9E9B94]">{t("legend.title")}</p>
             <ul className="space-y-1.5">
                 {CATEGORY_KEYS.map((key) => (
                     <li
                         key={key}
-                        className="flex items-center gap-2 text-[#E8E2D8]"
+                        className="flex items-center gap-2 text-[#EAE4DA]"
                     >
                         <span
                             className="size-2.5 rounded-full"
@@ -770,9 +777,9 @@ function MapLegend() {
                         {t(`categories.${key}`)}
                     </li>
                 ))}
-                <li className="flex items-center gap-2 text-[#E8E2D8]">
+                <li className="flex items-center gap-2 text-[#EAE4DA]">
                     <span
-                        className="h-0.5 w-4 bg-[#16A6A0]"
+                        className="h-0.5 w-4 bg-[#2D8F8A]"
                         aria-hidden="true"
                     />
                     {t("legend.route")}
@@ -1122,10 +1129,10 @@ function InteractiveJourneyMap({
         });
 
     const ctrlBtn =
-        "grid size-9 place-items-center text-[#E8E2D8] transition-colors hover:bg-[#C5A06A]/15 hover:text-[#E0BD86] focus-visible:outline-2 focus-visible:outline-[#E0BD86]";
+        "grid size-9 place-items-center text-[#EAE4DA] transition-colors duration-200 hover:bg-[#181C1A] hover:text-[#D9BC8E] focus-visible:outline-2 focus-visible:outline-[#D9BC8E]";
 
     return (
-        <div className="mm-map relative h-[460px] overflow-hidden rounded-sm border border-[#705337]/50 bg-[#101412] md:h-[560px] lg:h-[660px]">
+        <div className="mm-map relative h-[460px] overflow-hidden rounded-sm border border-[#EAE4DA]/[0.09] bg-[#111412] md:h-[560px] lg:h-[660px]">
             {status === "error" ? (
                 <FallbackRouteMap
                     stops={stops}
@@ -1143,10 +1150,11 @@ function InteractiveJourneyMap({
             )}
 
             {status === "loading" && (
-                <div className="absolute inset-0 z-[1000] grid place-items-center bg-[#101412]">
-                    <div className="flex items-center gap-3 text-sm text-[#AAA9A3]">
+                <div className="absolute inset-0 z-[1000] grid place-items-center bg-[#111412]">
+                    <div className="flex items-center gap-3 text-sm text-[#9E9B94]">
                         <Compass
-                            className="size-5 animate-spin text-[#C5A06A] [animation-duration:3s]"
+                            className="size-5 animate-spin text-[#C29E68] [animation-duration:3s]"
+                            strokeWidth={1.5}
                             aria-hidden="true"
                         />
                         {t("map.loading")}
@@ -1166,7 +1174,7 @@ function InteractiveJourneyMap({
             </div>
 
             {(tilesFailed || status === "error") && (
-                <p className="absolute inset-x-3 top-20 z-[1000] mx-auto w-fit rounded-sm border border-[#705337] bg-[#050707]/90 px-3 py-2 text-xs text-[#E0BD86]">
+                <p className="absolute inset-x-3 top-20 z-[1000] mx-auto w-fit rounded-sm border border-[#EAE4DA]/[0.14] bg-[#080A09]/92 px-3 py-2 text-xs text-[#D9BC8E]">
                     <Info className="me-1 inline size-3.5" aria-hidden="true" />
                     {status === "error"
                         ? t("map.errorFallback")
@@ -1175,7 +1183,7 @@ function InteractiveJourneyMap({
             )}
 
             {status === "ready" && (
-                <div className="absolute end-3 top-1/2 z-[1000] flex -translate-y-1/2 flex-col divide-y divide-[#705337]/60 overflow-hidden rounded-sm border border-[#705337]/60 bg-[#050707]/85 backdrop-blur-md">
+                <div className="absolute end-3 top-1/2 z-[1000] flex -translate-y-1/2 flex-col divide-y divide-[#EAE4DA]/[0.09] overflow-hidden rounded-sm border border-[#EAE4DA]/[0.09] bg-[#080A09]/90 backdrop-blur-md">
                     <button
                         type="button"
                         className={ctrlBtn}
@@ -1238,10 +1246,10 @@ function DestinationDetailsPanel({ stop, index, total, onShowDetails }) {
     const cat = getCategory(stop.category);
     return (
         <article
-            className="mm-fade flex h-full flex-col overflow-hidden rounded-sm border border-[#705337]/50 bg-[#101412]"
+            className="mm-fade flex h-full flex-col overflow-hidden rounded-sm border border-[#EAE4DA]/[0.09] bg-[#111412]"
             aria-live="polite"
         >
-            <div className="group relative aspect-[16/10] overflow-hidden">
+            <div className="relative aspect-[16/10] overflow-hidden">
                 <img
                     key={imageKey}
                     src={resolvedSrc}
@@ -1254,17 +1262,17 @@ function DestinationDetailsPanel({ stop, index, total, onShowDetails }) {
                             }));
                         }
                     }}
-                    className="mm-fade size-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105"
+                    className="mm-fade size-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#101412] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#111412] via-transparent to-transparent" />
                 <span
-                    className="absolute start-4 top-4 rounded-sm border px-2 py-1 text-[11px] backdrop-blur-sm"
-                    style={{
-                        borderColor: cat.color,
-                        color: cat.color,
-                        background: "rgba(5,7,7,.6)",
-                    }}
+                    className="absolute start-4 top-4 inline-flex items-center gap-1.5 rounded-sm border border-[#EAE4DA]/15 bg-[#080A09]/85 px-2.5 py-1 text-[11px] text-[#EAE4DA] backdrop-blur-sm"
                 >
+                    <span
+                        className="size-2 shrink-0 rounded-full"
+                        style={{ background: cat.color }}
+                        aria-hidden="true"
+                    />
                     {cat.label}
                 </span>
             </div>
@@ -1289,9 +1297,9 @@ function DestinationDetailsPanel({ stop, index, total, onShowDetails }) {
                                 aria-selected={i === safeIndex}
                                 aria-label={img?.alt || stop.name || ""}
                                 onClick={() => setImageIndex(i)}
-                                className={`h-12 w-16 overflow-hidden rounded-sm border transition-all ${
+                                className={`h-12 w-16 overflow-hidden rounded-sm border transition-[opacity,border-color] duration-200 ${
                                     i === safeIndex
-                                        ? "border-[#C5A06A]"
+                                        ? "border-[#C29E68]"
                                         : "border-transparent opacity-50 hover:opacity-90"
                                 }`}
                             >
@@ -1315,47 +1323,49 @@ function DestinationDetailsPanel({ stop, index, total, onShowDetails }) {
             )}
 
             <div className="flex flex-1 flex-col p-5">
-                <p className="flex items-center gap-2 text-xs text-[#C5A06A]">
-                    <span className="text-[#E0BD86]">{pad(index + 1)}</span>
+                <p className="flex items-center gap-2 text-xs text-[#C29E68] tabular-nums">
+                    <span className="text-[#D9BC8E]">{pad(index + 1)}</span>
                     <span
-                        className="h-px w-6 bg-[#705337]"
+                        className="h-px w-6 bg-[#EAE4DA]/15"
                         aria-hidden="true"
                     />
                     {t("stationOf", { current: index + 1, total })}
                 </p>
                 <h3
-                    className="mt-2 text-3xl text-[#E0BD86]"
+                    className="mt-2 text-3xl text-[#D9BC8E]"
                     style={{ fontFamily: "var(--mm-display)" }}
                 >
                     {stop.name}
                 </h3>
-                <p className="mt-1 flex items-center gap-1.5 text-xs text-[#AAA9A3]">
-                    <MapPin className="size-3.5" aria-hidden="true" />{" "}
+                <p className="mt-1 flex items-center gap-1.5 text-xs text-[#9E9B94]">
+                    <MapPin className="size-3.5" strokeWidth={1.5} aria-hidden="true" />{" "}
                     {stop.governorate}
                 </p>
-                <p className="mt-4 text-sm leading-relaxed text-[#E8E2D8]/85">
+                <p className="mt-4 text-sm leading-relaxed text-[#EAE4DA]/80">
                     {stop.description}
                 </p>
                 {stop.period && (
-                    <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-[#705337]/40 pt-4 text-xs">
+                    <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-[#EAE4DA]/[0.09] pt-4 text-xs">
                         <div>
-                            <dt className="flex items-center gap-1.5 text-[#AAA9A3]">
+                            <dt className="flex items-center gap-1.5 text-[#9E9B94]">
                                 <Landmark
                                     className="size-3.5"
+                                    strokeWidth={1.5}
                                     aria-hidden="true"
                                 />{" "}
                                 {t("details.period")}
                             </dt>
-                            <dd className="mt-1 leading-relaxed text-[#E8E2D8]">
+                            <dd className="mt-1 leading-relaxed text-[#EAE4DA]">
                                 {stop.period}
                             </dd>
                         </div>
                     </dl>
                 )}
                 {stop.tip && (
-                    <p className="mt-4 flex gap-2 rounded-sm bg-[#16A6A0]/10 p-3 text-xs leading-relaxed text-[#E8E2D8]/90">
+                    <p className="mt-4 flex gap-2 rounded-sm border border-[#2D8F8A]/25 bg-[#2D8F8A]/10 p-3 text-xs leading-relaxed text-[#EAE4DA]/90">
                         <Info
-                            className="mt-0.5 size-3.5 shrink-0 text-[#16A6A0]"
+                            className="mt-0.5 size-3.5 shrink-0 text-[#2D8F8A]"
+                            strokeWidth={1.5}
                             aria-hidden="true"
                         />
                         {stop.tip}
@@ -1375,10 +1385,11 @@ function DestinationDetailsPanel({ stop, index, total, onShowDetails }) {
                             href={mapHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`inline-flex items-center justify-center gap-2 rounded-sm border border-[#705337] px-4 py-2.5 text-sm text-[#E8E2D8] transition-colors duration-300 hover:border-[#C5A06A] hover:text-[#E0BD86] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0BD86]`}
+                            className="inline-flex items-center justify-center gap-2 rounded-sm border border-[#EAE4DA]/15 bg-[#181C1A]/60 px-4 py-2.5 text-sm text-[#EAE4DA] transition-colors duration-200 hover:border-[#C29E68]/55 hover:text-[#D9BC8E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9BC8E]"
                         >
                             <LocateFixed
                                 className="size-4"
+                                strokeWidth={1.5}
                                 aria-hidden="true"
                             />{" "}
                             {t("details.openInGoogleMaps")}
@@ -1418,17 +1429,17 @@ function DestinationCard({ stop, index, active, onSelect, onShowOnMap }) {
 
     return (
         <div
-            className={`group relative flex h-full flex-col overflow-hidden rounded-sm border bg-[#101412] transition-all duration-500 ${
+            className={`group relative flex h-full flex-col overflow-hidden rounded-sm border transition-[border-color,background-color] duration-200 ${
                 active
-                    ? "border-[#C5A06A] shadow-[0_20px_50px_-20px_rgba(197,160,106,0.45)] lg:-translate-y-2"
-                    : "border-[#705337]/40 hover:border-[#705337]"
+                    ? "border-[#C29E68]/65 bg-[#181C1A]"
+                    : "border-[#EAE4DA]/[0.09] bg-[#111412] hover:border-[#EAE4DA]/20"
             }`}
         >
             <button
                 type="button"
                 onClick={onSelect}
                 aria-pressed={active}
-                className="flex flex-1 flex-col text-start focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#E0BD86]"
+                className="flex flex-1 flex-col text-start focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#D9BC8E]"
             >
                 <div
                     className={`relative h-40 w-full overflow-hidden ${CARD_IMAGE_HEIGHTS[index % CARD_IMAGE_HEIGHTS.length]}`}
@@ -1442,29 +1453,31 @@ function DestinationCard({ stop, index, active, onSelect, onShowOnMap }) {
                                 setImgFailed(true);
                             }
                         }}
-                        className="size-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
+                        className="size-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#101412] to-transparent opacity-70" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#111412] to-transparent opacity-70" />
                 </div>
                 <div className="flex flex-1 flex-col p-4">
                     <div className="flex items-center justify-between gap-2">
                         <span
-                            className={`text-lg ${active ? "text-[#E0BD86]" : "text-[#C5A06A]/80"}`}
+                            className={`text-lg tabular-nums ${active ? "text-[#D9BC8E]" : "text-[#C29E68]/80"}`}
                             style={{ fontFamily: "var(--mm-display)" }}
                         >
                             {pad(index + 1)}
                         </span>
-                        <span
-                            className="text-[10px]"
-                            style={{ color: cat.color }}
-                        >
+                        <span className="inline-flex items-center gap-1.5 text-[11px] text-[#9E9B94]">
+                            <span
+                                className="size-1.5 shrink-0 rounded-full"
+                                style={{ background: cat.color }}
+                                aria-hidden="true"
+                            />
                             {cat.label}
                         </span>
                     </div>
-                    <h3 className="mt-1 text-base font-medium text-[#E8E2D8]">
+                    <h3 className="mt-1 text-base font-medium text-[#EAE4DA]">
                         {stop.name}
                     </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#AAA9A3]">
+                    <p className="mt-2 text-xs leading-relaxed text-[#9E9B94]">
                         {stop.short}
                     </p>
                 </div>
@@ -1472,9 +1485,9 @@ function DestinationCard({ stop, index, active, onSelect, onShowOnMap }) {
             <button
                 type="button"
                 onClick={onShowOnMap}
-                className="flex items-center justify-center gap-2 border-t border-[#705337]/40 py-2.5 text-xs text-[#E0BD86] transition-colors hover:bg-[#C5A06A]/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#E0BD86]"
+                className="flex items-center justify-center gap-2 border-t border-[#EAE4DA]/[0.09] py-2.5 text-xs text-[#D9BC8E] transition-colors duration-200 hover:bg-[#181C1A] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#D9BC8E]"
             >
-                <LocateFixed className="size-3.5" aria-hidden="true" />{" "}
+                <LocateFixed className="size-3.5" strokeWidth={1.5} aria-hidden="true" />{" "}
                 {t("showOnMap")}
             </button>
         </div>
@@ -1486,12 +1499,12 @@ function TripTimeline({ stops, selected, onSelect, onShowOnMap }) {
     return (
         <div className="relative">
             <div
-                className="absolute bottom-0 start-[11px] top-0 w-px bg-[#705337]/40 lg:hidden"
+                className="absolute bottom-0 start-[11px] top-0 w-px bg-[#EAE4DA]/[0.09] lg:hidden"
                 aria-hidden="true"
             >
                 <div
-                    className="w-full bg-[#C5A06A] transition-[height] duration-700"
-                    style={{ height: `${fill * 100}%` }}
+                    className="w-full origin-top bg-[#C29E68] transition-transform duration-500"
+                    style={{ height: "100%", transform: `scaleY(${fill})` }}
                 />
             </div>
 
@@ -1504,10 +1517,10 @@ function TripTimeline({ stops, selected, onSelect, onShowOnMap }) {
                         className="relative lg:flex-1"
                     >
                         <span
-                            className={`absolute -start-[34px] top-6 size-3 rounded-full border-2 transition-colors lg:hidden ${
+                            className={`absolute -start-[34px] top-6 size-3 rounded-full border-2 transition-colors duration-200 lg:hidden ${
                                 i <= selected
-                                    ? "border-[#C5A06A] bg-[#C5A06A]"
-                                    : "border-[#705337] bg-[#050707]"
+                                    ? "border-[#C29E68] bg-[#C29E68]"
+                                    : "border-[#EAE4DA]/25 bg-[#080A09]"
                             }`}
                             aria-hidden="true"
                         />
@@ -1523,10 +1536,10 @@ function TripTimeline({ stops, selected, onSelect, onShowOnMap }) {
             </ol>
 
             <div className="relative mt-8 hidden lg:block" aria-hidden="true">
-                <div className="absolute inset-x-[8.333%] top-1/2 h-px -translate-y-1/2 bg-[#705337]/40">
+                <div className="absolute inset-x-[8.333%] top-1/2 h-px -translate-y-1/2 bg-[#EAE4DA]/[0.09]">
                     <div
-                        className="absolute inset-y-0 start-0 bg-gradient-to-l from-[#C5A06A] to-[#16A6A0] transition-[width] duration-700"
-                        style={{ width: `${fill * 100}%` }}
+                        className="absolute inset-0 ltr:origin-left rtl:origin-right bg-[#C29E68] transition-transform duration-500"
+                        style={{ transform: `scaleX(${fill})` }}
                     />
                 </div>
                 <div
@@ -1538,12 +1551,12 @@ function TripTimeline({ stops, selected, onSelect, onShowOnMap }) {
                     {stops.map((s, i) => (
                         <span key={s.id} className="flex justify-center">
                             <span
-                                className={`size-3 rounded-full border-2 transition-all duration-500 ${
+                                className={`size-3 rounded-full border-2 transition-[transform,background-color,border-color] duration-200 ${
                                     i === selected
-                                        ? "scale-150 border-[#E0BD86] bg-[#C5A06A] shadow-[0_0_0_6px_rgba(197,160,106,0.15)]"
+                                        ? "scale-125 border-[#D9BC8E] bg-[#D9BC8E]"
                                         : i < selected
-                                          ? "border-[#C5A06A] bg-[#C5A06A]"
-                                          : "border-[#705337] bg-[#050707]"
+                                          ? "border-[#C29E68] bg-[#C29E68]"
+                                          : "border-[#EAE4DA]/25 bg-[#080A09]"
                                 }`}
                             />
                         </span>
@@ -1607,7 +1620,7 @@ function DepthImageViewer({ stop, reducedMotion }) {
                 ref={ref}
                 onPointerMove={handleMove}
                 onPointerLeave={handleLeave}
-                className="mm-tilt relative aspect-[4/3] overflow-hidden rounded-sm border border-[#705337]/50"
+                className="mm-tilt relative aspect-[4/3] overflow-hidden rounded-sm border border-[#EAE4DA]/[0.09]"
             >
                 <img
                     key={imageKey}
@@ -1628,7 +1641,7 @@ function DepthImageViewer({ stop, reducedMotion }) {
                     aria-hidden="true"
                 />
                 <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050707]/80 via-transparent to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080A09]/80 via-transparent to-transparent"
                     aria-hidden="true"
                 />
                 {images.length > 1 && (
@@ -1644,7 +1657,7 @@ function DepthImageViewer({ stop, reducedMotion }) {
                                         alt: img?.alt || stop?.name || "",
                                     })}
                                     aria-pressed={i === safeIndex}
-                                    className={`h-1.5 rounded-full transition-all ${i === safeIndex ? "w-8 bg-[#C5A06A]" : "w-4 bg-[#E8E2D8]/40 hover:bg-[#E8E2D8]/70"}`}
+                                    className={`h-1.5 w-6 rounded-full transition-colors duration-200 ${i === safeIndex ? "bg-[#D9BC8E]" : "bg-[#EAE4DA]/30 hover:bg-[#EAE4DA]/60"}`}
                                 />
                             ))}
                         </div>
@@ -1682,29 +1695,29 @@ function DestinationImmersion({ stop, index, reducedMotion, onShowOnMap }) {
                     {t("immersion.sectionLabel", { number: pad(index + 1) })}
                 </SectionLabel>
                 <h2
-                    className="mt-4 text-4xl text-[#E0BD86] md:text-5xl"
+                    className="mt-4 text-4xl text-[#D9BC8E] md:text-5xl"
                     style={{ fontFamily: "var(--mm-display)" }}
                 >
                     {stop.name}
                 </h2>
-                <p className="mt-5 text-pretty leading-relaxed text-[#E8E2D8]/85">
+                <p className="mt-5 text-pretty leading-relaxed text-[#EAE4DA]/80">
                     {stop.description}
                 </p>
-                <dl className="mt-8 divide-y divide-[#705337]/40 border-y border-[#705337]/40">
+                <dl className="mt-8 divide-y divide-[#EAE4DA]/[0.09] border-y border-[#EAE4DA]/[0.09]">
                     {facts.map((f) => (
                         <div
                             key={f.label}
                             className="grid grid-cols-3 gap-4 py-3 text-sm"
                         >
-                            <dt className="text-[#AAA9A3]">{f.label}</dt>
-                            <dd className="col-span-2 text-[#E8E2D8]">
+                            <dt className="text-[#9E9B94]">{f.label}</dt>
+                            <dd className="col-span-2 text-[#EAE4DA]">
                                 {f.value}
                             </dd>
                         </div>
                     ))}
                 </dl>
                 <GhostButton onClick={onShowOnMap} className="mt-8">
-                    <LocateFixed className="size-4" aria-hidden="true" />{" "}
+                    <LocateFixed className="size-4" strokeWidth={1.5} aria-hidden="true" />{" "}
                     {t("showOnMap")}
                 </GhostButton>
             </div>
@@ -1733,31 +1746,31 @@ function TripInformation({ distanceKm, onSelect, TRIP }) {
             <Reveal className="lg:col-span-5">
                 <SectionLabel>{t("info.label")}</SectionLabel>
                 <h2
-                    className="mt-4 text-4xl text-[#E0BD86]"
+                    className="mt-4 text-4xl text-[#D9BC8E]"
                     style={{ fontFamily: "var(--mm-display)" }}
                 >
                     {t("info.title")}
                 </h2>
-                <dl className="mt-8 divide-y divide-[#705337]/40 border-y border-[#705337]/40">
+                <dl className="mt-8 divide-y divide-[#EAE4DA]/[0.09] border-y border-[#EAE4DA]/[0.09]">
                     {rows.map((r) => (
                         <div
                             key={r.label}
                             className="flex items-start gap-4 py-4"
                         >
                             <r.icon
-                                className="mt-0.5 size-5 shrink-0 text-[#C5A06A]"
-                                strokeWidth={1.4}
+                                className="mt-0.5 size-5 shrink-0 text-[#C29E68]"
+                                strokeWidth={1.5}
                                 aria-hidden="true"
                             />
                             <div>
-                                <dt className="text-xs text-[#AAA9A3]">
+                                <dt className="text-xs text-[#9E9B94]">
                                     {r.label}
                                 </dt>
-                                <dd className="mt-1 text-[#E8E2D8]">
+                                <dd className="mt-1 text-[#EAE4DA] tabular-nums">
                                     {r.value}
                                 </dd>
                                 {r.note && (
-                                    <dd className="mt-0.5 text-[11px] text-[#705337]">
+                                    <dd className="mt-0.5 text-[11px] text-[#76736C]">
                                         {r.note}
                                     </dd>
                                 )}
@@ -1781,10 +1794,11 @@ function TripInformation({ distanceKm, onSelect, TRIP }) {
                                 href={l.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 text-sm text-[#E0BD86] underline-offset-4 hover:underline"
+                                className="inline-flex items-center gap-2 text-sm text-[#D9BC8E] underline-offset-4 transition-colors duration-200 hover:underline"
                             >
                                 <ExternalLink
                                     className="size-3.5"
+                                    strokeWidth={1.5}
                                     aria-hidden="true"
                                 />
                                 {l.label}
@@ -1795,15 +1809,16 @@ function TripInformation({ distanceKm, onSelect, TRIP }) {
             </Reveal>
 
             <Reveal delay={120} className="lg:col-span-7">
-                <p className="flex items-center gap-2 text-sm text-[#AAA9A3]">
+                <p className="flex items-center gap-2 text-sm text-[#9E9B94]">
                     <ScrollText
-                        className="size-4 text-[#C5A06A]"
+                        className="size-4 text-[#C29E68]"
+                        strokeWidth={1.5}
                         aria-hidden="true"
                     />
                     {t("info.visitOrder")}
                 </p>
                 <div className="mt-6 grid gap-6 sm:grid-cols-2">
-                    <div className="border-t border-[#C5A06A]/60 pt-4">
+                    <div className="border-t border-[#EAE4DA]/[0.12] pt-4">
                         <ol className="mt-4 space-y-3">
                             {TRIP.stops.map((stop, index) => {
                                 return (
@@ -1811,13 +1826,13 @@ function TripInformation({ distanceKm, onSelect, TRIP }) {
                                         <button
                                             type="button"
                                             onClick={() => onSelect(index)}
-                                            className="group flex w-full items-center justify-between gap-3 text-start text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0BD86]"
+                                            className="group flex w-full items-center justify-between gap-3 text-start text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9BC8E]"
                                         >
                                             <span className="flex items-center gap-3">
-                                                <span className="grid size-6 place-items-center rounded-full border border-[#705337] text-[11px] text-[#E0BD86] transition-colors group-hover:border-[#C5A06A]">
+                                                <span className="grid size-6 place-items-center rounded-full border border-[#EAE4DA]/15 text-[11px] text-[#D9BC8E] tabular-nums transition-colors duration-200 group-hover:border-[#C29E68]">
                                                     {index + 1}
                                                 </span>
-                                                <span className="text-[#E8E2D8] transition-colors group-hover:text-[#E0BD86]">
+                                                <span className="text-[#EAE4DA] transition-colors duration-200 group-hover:text-[#D9BC8E]">
                                                     {stop.name}
                                                 </span>
                                             </span>
@@ -1896,7 +1911,7 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
         <div
             dir={isRtl ? "rtl" : "ltr"}
             lang={lang}
-            className={`${displayFont.variable} ${bodyFont.variable} mm-root min-h-screen bg-[#050707] text-[#E8E2D8]`}
+            className={`${displayFont.variable} ${bodyFont.variable} mm-root min-h-screen bg-[#080A09] text-[#EAE4DA]`}
         >
             <style>{CSS}</style>
             <main>
@@ -1918,7 +1933,7 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
                         <section
                             ref={mapSectionRef}
                             aria-labelledby="map-title"
-                            className="scroll-mt-4 border-t  border-[#705337]/30 py-16 lg:py-20"
+                            className="scroll-mt-4 border-t border-[#EAE4DA]/[0.09] py-16 lg:py-20"
                         >
                             <div className="mx-auto max-w-8xl px-5 lg:px-10">
                                 <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6">
@@ -1928,7 +1943,7 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
                                         </SectionLabel>
                                         <h2
                                             id="map-title"
-                                            className="mt-3 text-4xl text-[#E0BD86] md:text-5xl"
+                                            className="mt-3 text-4xl text-[#D9BC8E] md:text-5xl"
                                             style={{
                                                 fontFamily: "var(--mm-display)",
                                             }}
@@ -1936,7 +1951,7 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
                                             {t("page.mapTitle")}
                                         </h2>
                                     </div>
-                                    <p className="max-w-md text-sm leading-relaxed text-[#AAA9A3]">
+                                    <p className="max-w-md text-sm leading-relaxed text-[#9E9B94]">
                                         {t("page.mapNote")}
                                     </p>
                                 </Reveal>
@@ -1984,7 +1999,7 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
                         <section
                             ref={timelineRef}
                             aria-labelledby="timeline-title"
-                            className="scroll-mt-4 border-t border-[#705337]/30 py-16 lg:py-20"
+                            className="scroll-mt-4 border-t border-[#EAE4DA]/[0.09] py-16 lg:py-20"
                         >
                             <div className="mx-auto max-w-8xl px-5 lg:px-10">
                                 <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
@@ -1994,7 +2009,7 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
                                         </SectionLabel>
                                         <h2
                                             id="timeline-title"
-                                            className="mt-3 text-4xl text-[#E0BD86] md:text-5xl"
+                                            className="mt-3 text-4xl text-[#D9BC8E] md:text-5xl"
                                             style={{
                                                 fontFamily: "var(--mm-display)",
                                             }}
@@ -2004,10 +2019,10 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
                                     </div>
                                     <p
                                         dir="ltr"
-                                        className="text-sm text-[#AAA9A3]"
+                                        className="text-sm text-[#9E9B94] tabular-nums"
                                     >
                                         {pad(selected + 1)}{" "}
-                                        <span className="text-[#705337]">
+                                        <span className="text-[#76736C]">
                                             /
                                         </span>{" "}
                                         {pad(stops.length)}
@@ -2025,7 +2040,7 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
                         <section
                             ref={immersionRef}
                             aria-label={t("page.immersionAria")}
-                            className="scroll-mt-4 border-t border-[#705337]/30 bg-gradient-to-b from-[#101412] to-[#050707] py-16 lg:py-24"
+                            className="scroll-mt-4 border-t border-[#EAE4DA]/[0.09] bg-[#111412] py-16 lg:py-24"
                         >
                             <div className="mx-auto max-w-8xl px-5 lg:px-10">
                                 <Reveal>
@@ -2043,7 +2058,7 @@ export default function TripDetailsPage({ arEnTrip, routeLatlngs, legs }) {
 
                 <section
                     aria-label={t("page.infoAria")}
-                    className="border-t border-[#705337]/30 py-16 lg:py-24"
+                    className="border-t border-[#EAE4DA]/[0.09] py-16 lg:py-24"
                 >
                     <div className="mx-auto max-w-7xl px-5 lg:px-10">
                         <TripInformation
@@ -2067,52 +2082,44 @@ const CSS = `
 @keyframes mm-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes mm-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes mm-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes mm-pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.4); opacity: 0; } }
-@keyframes mm-flash { 0%,100% { box-shadow: 0 0 0 0 rgba(22,166,160,0); } 30% { box-shadow: 0 0 0 14px rgba(22,166,160,.35); } }
-@keyframes mm-sheen { from { transform: translateX(120%) skewX(-20deg); } to { transform: translateX(-220%) skewX(-20deg); } }
 
-.mm-rise { opacity: 0; animation: mm-rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
-.mm-line { transform-origin: right; transform: scaleX(0); animation: mm-line 1.2s .5s cubic-bezier(.2,.7,.2,1) forwards; }
-.mm-fade { animation: mm-fade .6s ease both; }
+.mm-rise { opacity: 0; animation: mm-rise .7s cubic-bezier(.22,1,.36,1) forwards; }
+.mm-line { transform-origin: right; transform: scaleX(0); animation: mm-line .9s .35s cubic-bezier(.22,1,.36,1) forwards; }
+.mm-fade { animation: mm-fade .45s ease both; }
 
-.mm-reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.mm-reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
 .mm-reveal.is-in { opacity: 1; transform: none; }
 
-.mm-sheen { position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform: translateX(120%) skewX(-20deg); }
-.group:hover > .mm-sheen { animation: mm-sheen .9s ease; }
-
 .mm-map .leaflet-container { background: ${C.charcoal}; font-family: inherit; }
-.mm-map .leaflet-tile-pane { filter: saturate(.55) sepia(.3) brightness(.62) contrast(1.08); }
-.mm-map .leaflet-control-attribution { background: rgba(5,7,7,.75) !important; color: ${C.gray} !important; font-size: 10px; }
+.mm-map .leaflet-tile-pane { filter: saturate(.55) sepia(.28) brightness(.64) contrast(1.06); }
+.mm-map .leaflet-control-attribution { background: rgba(8,10,9,.82) !important; color: ${C.gray} !important; font-size: 10px; }
 .mm-map .leaflet-control-attribution a { color: ${C.gold} !important; }
-.mm-map .mm-trail { filter: drop-shadow(0 0 6px rgba(22,166,160,.8)); }
 .mm-icon { background: none; border: 0; }
 
 .mm-pin { position: relative; width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer; }
 .mm-pin-body { position: relative; z-index: 1; width: 28px; height: 28px; border-radius: 9999px; display: grid; place-items: center;
-  background: ${C.black}; color: ${C.ivory}; border: 2px solid var(--pin); font-size: 12px; font-weight: 600;
-  box-shadow: 0 4px 14px rgba(0,0,0,.6); transition: transform .35s cubic-bezier(.2,.7,.2,1), background .35s, color .35s; }
-.mm-pin:hover .mm-pin-body { transform: scale(1.12); }
-.mm-pin.is-active .mm-pin-body { background: var(--pin); color: ${C.black}; transform: scale(1.25); }
-.mm-pin-ring { position: absolute; inset: 4px; border-radius: 9999px; border: 2px solid var(--pin); opacity: 0; }
-.mm-pin.is-active .mm-pin-ring { animation: mm-pulse 1.8s ease-out infinite; }
-.mm-pin.is-flash .mm-pin-body { animation: mm-flash 1.1s ease-out 2; }
+  background: ${C.black}; color: ${C.ivory}; border: 2px solid var(--pin); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 8px rgba(0,0,0,.6); transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+.mm-pin:hover .mm-pin-body { transform: scale(1.1); }
+.mm-pin.is-active .mm-pin-body { background: var(--pin); color: ${C.black}; border-color: ${C.ivory}; transform: scale(1.18); }
+.mm-pin-ring { position: absolute; inset: 0; border-radius: 9999px; border: 1px solid var(--pin); opacity: 0; transition: opacity .2s ease; }
+.mm-pin.is-active .mm-pin-ring { opacity: .55; }
+.mm-pin.is-flash .mm-pin-body { outline: 2px solid ${C.ivory}; outline-offset: 2px; }
 .mm-pin-label { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translate(-50%, 4px); white-space: nowrap;
-  background: rgba(5,7,7,.92); color: ${C.champagne}; border: 1px solid ${C.bronze}; padding: 3px 8px; border-radius: 2px;
-  font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+  background: rgba(8,10,9,.94); color: ${C.ivory}; border: 1px solid rgba(234,228,218,.14); padding: 3px 8px; border-radius: 4px;
+  font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
 .mm-pin:hover .mm-pin-label, .mm-pin.is-active .mm-pin-label { opacity: 1; transform: translate(-50%, 0); }
 
-.mm-car { width: 20px; height: 34px; filter: drop-shadow(0 5px 4px rgba(0,0,0,.7)); transition: transform .5s ease; transform-origin: 50% 50%; }
+.mm-car { width: 20px; height: 34px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.65)); transition: transform .5s ease; transform-origin: 50% 50%; }
 
 .mm-tilt { --rx: 0deg; --ry: 0deg; --tx: 0px; --ty: 0px; --gx: 50%; --gy: 50%;
-  transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
-.mm-tilt-img { transform: translate3d(var(--tx), var(--ty), 0) scale(1.1); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-.mm-tilt-glare { background: radial-gradient(circle at var(--gx) var(--gy), rgba(224,189,134,.22), transparent 55%); mix-blend-mode: soft-light; }
+  transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s cubic-bezier(.22,1,.36,1); transform-style: preserve-3d; }
+.mm-tilt-img { transform: translate3d(var(--tx), var(--ty), 0) scale(1.06); transition: transform .5s cubic-bezier(.22,1,.36,1); }
+.mm-tilt-glare { background: radial-gradient(circle at var(--gx) var(--gy), rgba(234,228,218,.06), transparent 55%); mix-blend-mode: soft-light; }
 
 @media (prefers-reduced-motion: reduce) {
   .mm-rise, .mm-line, .mm-fade { animation: none; opacity: 1; transform: none; }
   .mm-reveal { opacity: 1; transform: none; transition: none; }
-  .mm-pin.is-active .mm-pin-ring, .mm-pin.is-flash .mm-pin-body { animation: none; }
   .mm-car, .mm-tilt, .mm-tilt-img { transition: none; }
 }
 `;

@@ -21,13 +21,13 @@ export default function Logo() {
             />
             <span className="min-w-0 leading-tight">
                 <span
-                    className="mm-serif block truncate text-base tracking-[0.12em] sm:text-lg sm:tracking-[0.2em]"
+                    className="mm-serif block truncate text-base tracking-[0.06em] sm:text-lg sm:tracking-[0.08em] rtl:tracking-normal"
                     style={{ color: C.champagne }}
                 >
                     Kemet Eye
                 </span>
                 <span
-                    className="hidden text-[9px] uppercase tracking-[0.42em] sm:block"
+                    className="hidden text-[10px] uppercase tracking-[0.14em] rtl:tracking-normal sm:block"
                     style={{ color: C.gray }}
                 >
                     {t("heritage")}

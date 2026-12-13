@@ -29,8 +29,8 @@ function JourneyCard({ j, i }) {
     return (
         <Link href={`/trips/${j.id}`}>
             <article
-                className="group relative isolate flex h-128 w-full flex-col justify-between overflow-hidden rounded-[28px] border lg:h-[min(34rem,calc(100svh-17rem))] lg:min-h-104"
-                style={{ borderColor: `${C.bronze}66`, background: C.black }}
+                className="group relative isolate flex h-128 w-full flex-col justify-between overflow-hidden rounded-[28px] border border-[rgba(234,228,218,0.09)] transition-colors duration-300 group-hover:border-[rgba(217,188,142,0.28)] lg:h-[min(34rem,calc(100svh-17rem))] lg:min-h-104"
+                style={{ background: C.charcoal }}
             >
                 {/* الخلفية */}
                 <img
@@ -42,40 +42,33 @@ function JourneyCard({ j, i }) {
                             setCoverFailed(true);
                         }
                     }}
-                    className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-110"
+                    className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                 />
                 <div
                     className="absolute inset-0 -z-10"
                     style={{
                         background:
-                            "linear-gradient(to top, rgba(5,7,7,0.97) 8%, rgba(5,7,7,0.6) 50%, rgba(5,7,7,0.15) 100%)",
-                    }}
-                />
-                {/* خط ذهبي علوي */}
-                <span
-                    className="absolute inset-x-0 top-0 h-px"
-                    style={{
-                        background: `linear-gradient(90deg, transparent, ${C.gold}, transparent)`,
+                            "linear-gradient(to top, rgba(8,10,9,0.97) 8%, rgba(8,10,9,0.58) 50%, rgba(8,10,9,0.16) 100%)",
                     }}
                 />
 
                 {/* الصف العلوي: الرقم + عدد المحطات */}
                 <div className="flex items-start justify-between p-5">
                     <span
-                        className="mm-serif text-6xl leading-none"
+                        className="mm-serif text-6xl leading-none tabular-nums"
                         style={{
                             color: "transparent",
-                            WebkitTextStroke: `1px ${C.gold}`,
+                            WebkitTextStroke: "1px rgba(217, 188, 142, 0.55)",
                         }}
                     >
                         0{i + 1}
                     </span>
                     <span
-                        className="flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] backdrop-blur-md"
+                        className="flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] tabular-nums backdrop-blur-md"
                         style={{
                             color: C.ivory,
-                            borderColor: `${C.gold}55`,
-                            background: "rgba(5,7,7,0.45)",
+                            borderColor: "rgba(234, 228, 218, 0.14)",
+                            background: "rgba(8,10,9,0.65)",
                         }}
                     >
                         <MapPin
@@ -91,17 +84,14 @@ function JourneyCard({ j, i }) {
                 <div className="flex flex-col gap-4 p-5 pt-0">
                     <div>
                         <p
-                            className={`line-clamp-1 text-[10px] ${
-                                isAr ? "" : "uppercase tracking-[0.26em]"
+                            className={`line-clamp-1 text-[10px] font-medium ${
+                                isAr ? "" : "uppercase tracking-[0.14em]"
                             }`}
                             style={{ color: C.turquoise }}
                         >
                             {j.eyebrow}
                         </p>
-                        <h3
-                            className="mm-serif mt-2 line-clamp-2 text-2xl leading-snug transition-colors duration-500 group-hover:text-(--gold) md:text-[1.7rem]"
-                            style={{ color: C.ivory, "--gold": C.gold }}
-                        >
+                        <h3 className="mm-serif mt-2 line-clamp-2 text-2xl leading-snug text-[#EAE4DA] transition-colors duration-300 group-hover:text-[#D9BC8E] md:text-[1.7rem]">
                             {j.title}
                         </h3>
                         <p
@@ -116,8 +106,8 @@ function JourneyCard({ j, i }) {
                     <div
                         className="rounded-2xl border p-3 backdrop-blur-md"
                         style={{
-                            borderColor: `${C.gold}33`,
-                            background: "rgba(5,7,7,0.55)",
+                            borderColor: C.hairline,
+                            background: "rgba(17,20,18,0.78)",
                         }}
                     >
                         <ol className="relative space-y-2.5">
@@ -125,7 +115,7 @@ function JourneyCard({ j, i }) {
                             <span
                                 className="absolute inset-y-4 start-4.25 w-px"
                                 style={{
-                                    background: `linear-gradient(to bottom, ${C.gold}, ${C.turquoise}55)`,
+                                    background: "rgba(234, 228, 218, 0.16)",
                                 }}
                                 aria-hidden="true"
                             />
@@ -135,9 +125,10 @@ function JourneyCard({ j, i }) {
                                     className="relative flex items-center gap-3"
                                 >
                                     <span
-                                        className="relative z-10 h-9 w-9 shrink-0 overflow-hidden rounded-full border-2"
+                                        className="relative z-10 h-9 w-9 shrink-0 overflow-hidden rounded-full border"
                                         style={{
-                                            borderColor: C.gold,
+                                            borderColor:
+                                                "rgba(234, 228, 218, 0.18)",
                                             background: C.black,
                                         }}
                                     >
@@ -188,8 +179,8 @@ function JourneyCard({ j, i }) {
                         <div className="mt-3 flex items-center justify-between">
                             {extra > 0 ? (
                                 <span
-                                    className="text-[11px]"
-                                    style={{ color: C.turquoise }}
+                                    className="text-[11px] tabular-nums"
+                                    style={{ color: C.gold }}
                                 >
                                     +{extra}
                                 </span>
@@ -197,12 +188,7 @@ function JourneyCard({ j, i }) {
                                 <span />
                             )}
                             <span
-                                className="flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-500  group-hover:text-black"
-                                style={{
-                                    borderColor: C.gold,
-                                    color: C.gold,
-                                    "--gold": C.gold,
-                                }}
+                                className="flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(234,228,218,0.18)] text-[#D9BC8E] transition-colors duration-200 group-hover:border-[#D9BC8E] group-hover:bg-[#D9BC8E] group-hover:text-[#080A09]"
                                 aria-hidden="true"
                             >
                                 <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
@@ -313,7 +299,7 @@ export function JourneysSection({ SectionTitle, Reveal, journeys = [] }) {
                                 </p>
                                 <div
                                     className="mt-5 h-px w-full"
-                                    style={{ background: `${C.bronze}66` }}
+                                    style={{ background: C.hairline }}
                                 >
                                     <motion.div
                                         className="h-px"
@@ -350,7 +336,7 @@ export function JourneysSection({ SectionTitle, Reveal, journeys = [] }) {
                 />
                 <ol
                     className="relative mt-14 space-y-14 border-s ps-8"
-                    style={{ borderColor: `${C.gold}55` }}
+                    style={{ borderColor: C.hairline }}
                 >
                     {JOURNEYS.map((j, i) => (
                         <li key={j.id} className="relative">

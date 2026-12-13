@@ -1,19 +1,18 @@
 "use client";
 import { useScroll, useTransform, motion } from "framer-motion";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import { C } from "@/lib/colors";
 import { Link } from "@/i18n/routing";
 
 export function Closing({ Reveal, Eyebrow, GoldButton }) {
     const t = useTranslations("Closing");
-    const lang = useLocale();
     const ref = useRef(null);
     const { scrollYProgress } = useScroll({
         target: ref,
         offset: ["start end", "end end"],
     });
-    const scale = useTransform(scrollYProgress, [0, 1], [1.25, 1]);
+    const scale = useTransform(scrollYProgress, [0, 1], [1.08, 1]);
     const op = useTransform(scrollYProgress, [0, 0.6], [0.25, 1]);
 
     return (
@@ -31,7 +30,7 @@ export function Closing({ Reveal, Eyebrow, GoldButton }) {
             <div
                 className="absolute inset-0 -z-10"
                 style={{
-                    background: `linear-gradient(to bottom, ${C.black} 0%, transparent 25%, rgba(5,7,7,0.4) 55%, ${C.black} 92%)`,
+                    background: `linear-gradient(to bottom, ${C.black} 0%, transparent 25%, rgba(8,10,9,0.42) 55%, ${C.black} 92%)`,
                 }}
             />
             <div className="mx-auto w-full max-w-360 px-5 pb-24 md:px-10 md:pb-32">
@@ -49,7 +48,7 @@ export function Closing({ Reveal, Eyebrow, GoldButton }) {
                     </Reveal>
                     <Reveal delay={0.2}>
                         <span
-                            className={`block ${lang === "en" ? "italic" : ""}`}
+                            className="block"
                             style={{ color: C.champagne }}
                         >
                             {t("closingB")}

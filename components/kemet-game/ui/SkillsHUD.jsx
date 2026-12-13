@@ -30,23 +30,23 @@ export function SkillsHUD({ collected, skillHudState, onTriggerSkill, t, isAr = 
             type="button"
             onClick={() => canClick && onTriggerSkill?.(a.id)}
             title={`${t(`skills.${a.id}.name`)} (${t(`skills.${a.id}.key`)})`}
-            className={`relative flex items-center gap-1.5 overflow-hidden rounded-xl border px-2.5 py-1.5 text-xs transition backdrop-blur-sm ${
+            className={`relative flex items-center gap-1.5 overflow-hidden rounded-xl border px-2.5 py-1.5 text-xs transition-colors backdrop-blur-sm ${
               st.active
-                ? 'border-[#16A6A0] bg-[#16A6A0]/25 text-[#E8E2D8] shadow-[0_0_15px_rgba(22,166,160,0.45)]'
+                ? 'border-[#2D8F8A]/70 bg-[#2D8F8A]/20 text-[#EAE4DA]'
                 : st.ready
-                  ? 'border-[#C5A06A]/45 bg-[#101412]/85 text-[#E0BD86] hover:border-[#C5A06A]'
-                  : 'border-[#705337]/40 bg-[#050707]/80 text-[#AAA9A3]/60'
+                  ? 'border-white/[0.1] bg-[#111412]/88 text-[#D9BC8E] hover:border-[#C29E68]/50'
+                  : 'border-white/[0.06] bg-[#080A09]/80 text-[#76736C]'
             }`}
           >
             {st.cdRatio > 0 && (
               <span
-                className="pointer-events-none absolute inset-y-0 left-0 bg-[#C5A06A]/15 transition-all"
+                className="pointer-events-none absolute inset-y-0 left-0 bg-[#C29E68]/15 transition-[width] duration-150"
                 style={{ width: `${Math.round((1 - st.cdRatio) * 100)}%` }}
               />
             )}
-            <Icon className={`size-4 shrink-0 ${st.active ? 'text-[#7fd6d1] animate-pulse' : 'text-[#C5A06A]'}`} />
-            <span className="hidden font-semibold sm:inline">{t(`skills.${a.id}.name`)}</span>
-            <span className="rounded bg-[#050707]/80 px-1.5 py-0.5 font-mono text-[10px] text-[#AAA9A3]">
+            <Icon className={`size-4 shrink-0 ${st.active ? 'text-[#8AC8C4]' : 'text-[#C29E68]'}`} strokeWidth={1.6} />
+            <span className="hidden font-medium sm:inline">{t(`skills.${a.id}.name`)}</span>
+            <span className="rounded border border-white/[0.08] bg-[#080A09]/85 px-1.5 py-0.5 font-mono text-[10px] text-[#9E9B94]">
               {t(`skills.${a.id}.key`)}
             </span>
           </button>

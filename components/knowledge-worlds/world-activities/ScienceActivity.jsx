@@ -32,16 +32,16 @@ export function ScienceActivity({ onDone }) {
     const f = FEATURES.find((x) => x.id === active);
     return (
         <div className="space-y-4">
-            <p className="text-sm text-[#AAA9A3]">{t("prompt")}</p>
+            <p className="text-sm text-[#9E9B94]">{t("prompt")}</p>
             <div className="grid items-center gap-5 sm:grid-cols-[1fr_1.1fr]">
-                <div className="relative mx-auto aspect-square w-full max-w-[300px] overflow-hidden rounded-full border border-[#16A6A0]/30 bg-[#050707]">
+                <div className="relative mx-auto aspect-square w-full max-w-[300px] overflow-hidden rounded-full border border-[#2D8F8A]/35 bg-[#080A09]">
                     <motion.div
                         className="absolute inset-0"
                         animate={{ scale: f ? 2.1 : 1 }}
                         style={{
                             transformOrigin: f ? `${f.x}% ${f.y}%` : "50% 50%",
                         }}
-                        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                     >
                         <Coin
                             spin={false}
@@ -53,17 +53,17 @@ export function ScienceActivity({ onDone }) {
                         FEATURES.map((ft) => (
                             <span
                                 key={ft.id}
-                                className="absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#16A6A0] bg-[#16A6A0]/40"
+                                className="absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#2D8F8A] bg-[#2D8F8A]/40"
                                 style={{ left: `${ft.x}%`, top: `${ft.y}%` }}
                                 aria-hidden="true"
                             />
                         ))}
                     <div
-                        className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_40px_10px_rgba(5,7,7,0.9)]"
+                        className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_40px_10px_rgba(8,10,9,0.9)]"
                         aria-hidden="true"
                     />
                     {f && (
-                        <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#050707]/85 px-3 py-1 text-[11px] text-[#16A6A0]">
+                        <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#080A09]/85 px-3 py-1 text-[11px] text-[#2D8F8A]">
                             {t("zoomBadge", {
                                 name: t(`features.${f.id}.name`),
                             })}
@@ -79,16 +79,16 @@ export function ScienceActivity({ onDone }) {
                                 onClick={() => pick(ft.id)}
                                 aria-pressed={active === ft.id}
                                 className={cx(
-                                    "flex items-center justify-between rounded-xl border px-3 py-2.5 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A6A0]",
+                                    "flex items-center justify-between rounded-xl border px-3 py-2.5 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D8F8A]",
                                     active === ft.id
-                                        ? "border-[#16A6A0] bg-[#16A6A0]/10 text-[#E8E2D8]"
-                                        : "border-white/10 text-[#AAA9A3] hover:text-[#E8E2D8]",
+                                        ? "border-[#2D8F8A] bg-[#2D8F8A]/10 text-[#EAE4DA]"
+                                        : "border-[rgba(234,228,218,0.09)] text-[#9E9B94] hover:text-[#EAE4DA]",
                                 )}
                             >
                                 {t(`features.${ft.id}.name`)}
                                 {seen.includes(ft.id) && (
                                     <Check
-                                        className="h-3.5 w-3.5 text-[#16A6A0]"
+                                        className="h-3.5 w-3.5 text-[#2D8F8A]"
                                         aria-label={t("inspectedAria")}
                                     />
                                 )}
@@ -102,7 +102,7 @@ export function ScienceActivity({ onDone }) {
                                 initial={{ opacity: 0, y: 8 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0 }}
-                                className="rounded-xl border border-white/10 bg-[#101412] p-3 text-sm leading-relaxed text-[#E8E2D8]"
+                                className="rounded-xl border border-[rgba(234,228,218,0.09)] bg-[#111412] p-3 text-sm leading-relaxed text-[#EAE4DA]"
                             >
                                 {t(`features.${f.id}.text`)}
                             </motion.p>
@@ -111,7 +111,7 @@ export function ScienceActivity({ onDone }) {
                     {active && (
                         <button
                             type="button"
-                            className="text-xs text-[#16A6A0] hover:underline"
+                            className="text-xs text-[#2D8F8A] hover:underline"
                             onClick={() => setActive(null)}
                         >
                             {t("showFullCoin")}

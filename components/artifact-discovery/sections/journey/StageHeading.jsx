@@ -8,7 +8,7 @@ export function StageHeading({ num, title, prompt, children }) {
     return (
         <div className="flex flex-col gap-3">
             <p
-                className="text-xs tracking-[0.22em]"
+                className="text-xs tracking-[0.12em]"
                 style={{ color: C.turquoise }}
             >
                 {t("stageLabel")} {num}

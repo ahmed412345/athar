@@ -38,10 +38,6 @@ export function RadialDiagram({ active, onSelect, done }) {
         <>
             <div className="relative mx-auto hidden aspect-square w-full max-w-[640px] md:block">
                 <div
-                    className="absolute inset-[14%] rounded-full bg-[radial-gradient(circle,rgba(197,160,106,0.18),transparent_65%)]"
-                    aria-hidden="true"
-                />
-                <div
                     className="absolute inset-[30%] top-[62%] h-[10%] rounded-[50%] bg-black/70 blur-2xl"
                     aria-hidden="true"
                 />
@@ -55,7 +51,7 @@ export function RadialDiagram({ active, onSelect, done }) {
                         cy="50"
                         r="41"
                         fill="none"
-                        stroke="#C5A06A"
+                        stroke="#C29E68"
                         strokeOpacity="0.18"
                         strokeWidth="0.2"
                     />
@@ -64,7 +60,7 @@ export function RadialDiagram({ active, onSelect, done }) {
                         cy="50"
                         r="47"
                         fill="none"
-                        stroke="#C5A06A"
+                        stroke="#C29E68"
                         strokeOpacity="0.1"
                         strokeWidth="0.15"
                         strokeDasharray="0.5 1.5"
@@ -75,7 +71,7 @@ export function RadialDiagram({ active, onSelect, done }) {
                         cy="50"
                         r="30"
                         fill="none"
-                        stroke="#16A6A0"
+                        stroke="#2D8F8A"
                         strokeOpacity="0.15"
                         strokeWidth="0.15"
                     />
@@ -88,11 +84,11 @@ export function RadialDiagram({ active, onSelect, done }) {
                                 y1="50"
                                 x2={n.x}
                                 y2={n.y}
-                                stroke={on ? "#16A6A0" : "#C5A06A"}
+                                stroke={on ? "#2D8F8A" : "#C29E68"}
                                 strokeOpacity={on ? 0.9 : 0.25}
                                 strokeWidth={on ? 0.35 : 0.18}
                                 strokeDasharray="1 0.8"
-                                className="mm-dash transition-all duration-500"
+                                className="mm-dash transition-[stroke,stroke-opacity] duration-300"
                             />
                         );
                     })}
@@ -125,16 +121,16 @@ export function RadialDiagram({ active, onSelect, done }) {
                                     onMouseLeave={() => setHover(null)}
                                     onFocus={() => setHover(n.id)}
                                     onBlur={() => setHover(null)}
-                                    whileHover={{ scale: 1.1 }}
-                                    whileTap={{ scale: 0.95 }}
+                                    whileHover={{ scale: 1.04 }}
+                                    whileTap={{ scale: 0.97 }}
                                     className="group relative flex flex-col items-center focus-visible:outline-none"
                                 >
                                     <span
                                         className={cx(
-                                            "relative flex h-16 w-16 items-center justify-center rounded-full border backdrop-blur transition-all duration-500 group-focus-visible:ring-2 group-focus-visible:ring-[#16A6A0] group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-[#050707] lg:h-[72px] lg:w-[72px]",
+                                            "relative flex h-16 w-16 items-center justify-center rounded-full border transition-[border-color,background-color,color] duration-200 group-focus-visible:ring-2 group-focus-visible:ring-[#2D8F8A] group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-[#080A09] lg:h-[72px] lg:w-[72px]",
                                             on
-                                                ? "border-[#E0BD86] bg-gradient-to-br from-[#16A6A0]/40 to-[#C5A06A]/30 text-[#E8E2D8] shadow-[0_0_40px_rgba(22,166,160,0.55)]"
-                                                : "border-[#C5A06A]/35 bg-[#101412]/90 text-[#C5A06A] hover:border-[#E0BD86]",
+                                                ? "border-[#D9BC8E] bg-[#181C1A] text-[#EAE4DA]"
+                                                : "border-[rgba(234,228,218,0.14)] bg-[#111412] text-[#C29E68] hover:border-[#D9BC8E]/60",
                                         )}
                                     >
                                         <n.Icon
@@ -142,7 +138,7 @@ export function RadialDiagram({ active, onSelect, done }) {
                                             aria-hidden="true"
                                         />
                                         {done.includes(n.id) && (
-                                            <span className="absolute -inset-s-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#16A6A0] text-[#050707]">
+                                            <span className="absolute -inset-s-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#2D8F8A] text-[#080A09]">
                                                 <Check
                                                     className="h-3 w-3"
                                                     aria-label={t("radial.completedAria")}
@@ -152,10 +148,10 @@ export function RadialDiagram({ active, onSelect, done }) {
                                     </span>
                                     <span
                                         className={cx(
-                                            "mt-2 whitespace-nowrap rounded-full bg-[#050707]/80 px-2.5 py-0.5 text-sm font-medium transition-colors",
+                                            "mt-2 whitespace-nowrap rounded-full bg-[#080A09]/90 px-2.5 py-0.5 text-sm font-medium transition-colors",
                                             on
-                                                ? "text-[#E0BD86]"
-                                                : "text-[#E8E2D8]/80",
+                                                ? "text-[#D9BC8E]"
+                                                : "text-[#EAE4DA]/80",
                                         )}
                                     >
                                         {n.name}
@@ -166,7 +162,7 @@ export function RadialDiagram({ active, onSelect, done }) {
                                                 initial={{ opacity: 0, y: -4 }}
                                                 animate={{ opacity: 1, y: 0 }}
                                                 exit={{ opacity: 0 }}
-                                                className="pointer-events-none absolute top-full mt-8 whitespace-nowrap rounded-full border border-[#16A6A0]/40 bg-[#050707]/95 px-3 py-1 text-[11px] text-[#16A6A0]"
+                                                className="pointer-events-none absolute top-full mt-8 whitespace-nowrap rounded-full border border-[#2D8F8A]/40 bg-[#080A09]/95 px-3 py-1 text-[11px] text-[#2D8F8A]"
                                             >
                                                 {n.tagline}
                                             </motion.span>
@@ -200,25 +196,25 @@ export function RadialDiagram({ active, onSelect, done }) {
                                 type="button"
                                 onClick={() => onSelect(w.id)}
                                 className={cx(
-                                    "flex shrink-0 snap-start items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A6A0]",
+                                    "flex shrink-0 snap-start items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D8F8A]",
                                     on
-                                        ? "border-[#E0BD86] bg-[#16A6A0]/20 text-[#E8E2D8]"
-                                        : "border-[#C5A06A]/30 bg-[#101412] text-[#AAA9A3]",
+                                        ? "border-[#D9BC8E] bg-[#181C1A] text-[#EAE4DA]"
+                                        : "border-[rgba(234,228,218,0.09)] bg-[#111412] text-[#9E9B94]",
                                 )}
                             >
                                 <w.Icon
                                     className={cx(
                                         "h-4 w-4",
                                         on
-                                            ? "text-[#E0BD86]"
-                                            : "text-[#C5A06A]",
+                                            ? "text-[#D9BC8E]"
+                                            : "text-[#C29E68]",
                                     )}
                                     aria-hidden="true"
                                 />
                                 {name}
                                 {done.includes(w.id) && (
                                     <Check
-                                        className="h-3.5 w-3.5 text-[#16A6A0]"
+                                        className="h-3.5 w-3.5 text-[#2D8F8A]"
                                         aria-label={t("radial.completedAria")}
                                     />
                                 )}

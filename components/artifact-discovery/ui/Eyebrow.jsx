@@ -5,7 +5,7 @@ import { C } from "@/lib/colors";
 export function Eyebrow({ children, color = C.turquoise }) {
     return (
         <p
-            className="flex items-center gap-3 text-xs font-medium tracking-[0.2em]"
+            className="flex items-center gap-3 text-xs font-medium tracking-[0.12em]"
             style={{ color }}
         >
             <span

@@ -86,7 +86,6 @@ export function OrbitalDiagram() {
                             className="mm-pulse-dot size-2 rounded-full"
                             style={{
                                 background: m.color,
-                                boxShadow: `0 0 12px ${m.color}`,
                             }}
                         />
                         <span

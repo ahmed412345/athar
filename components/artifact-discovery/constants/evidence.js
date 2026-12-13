@@ -1,4 +1,4 @@
-import { BookOpen, Coins, Landmark, Sparkles } from "lucide-react";
+import { BookOpen, Coins, Gem, Landmark } from "lucide-react";
 
 import { ASSETS } from "@/components/artifact-discovery/constants/assets";
 
@@ -10,7 +10,7 @@ export const EVIDENCE = [
     },
     {
         id: "symbols",
-        icon: Sparkles,
+        icon: Gem,
         image: ASSETS.portrait,
     },
     {

@@ -388,11 +388,11 @@ export default function TripSearch({
                     "--turquoise": C.turquoise,
                 } as React.CSSProperties
             }
-            className="min-h-screen bg-[#050707] text-[#E8E2D8]"
+            className="min-h-screen bg-[#080A09] text-[#EAE4DA]"
         >
             <div className="mx-auto w-full max-w-500 px-5 pb-20 sm:px-8 lg:px-12">
                 {/* Hero */}
-                <section className="relative isolate flex min-h-120 items-end overflow-hidden rounded-[28px] bg-[#101412] px-6 pb-8 pt-24 shadow-2xl shadow-black/30 sm:min-h-107.5 sm:px-12 sm:pb-12">
+                <section className="relative isolate flex min-h-120 items-end overflow-hidden rounded-2xl border border-[#EAE4DA]/[0.09] bg-[#111412] px-6 pb-8 pt-24 sm:min-h-107.5 sm:px-12 sm:pb-12">
                     <Image
                         src="/images/ancient-hero.png"
                         alt={tr("heroImageAlt")}
@@ -402,23 +402,27 @@ export default function TripSearch({
                         className="-z-20 object-cover"
                     />
                     <div
-                        className={`absolute inset-0 -z-10 from-[#050707]/95 via-[#050707]/60 to-[#050707]/15 ${
+                        className={`absolute inset-0 -z-10 from-[#080A09]/95 via-[#080A09]/60 to-[#080A09]/15 ${
                             isRtl ? "bg-linear-to-l" : "bg-linear-to-r"
                         }`}
                     />
-                    <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#050707]/75 via-transparent to-transparent" />
+                    <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#080A09]/80 via-transparent to-transparent" />
                     <div className="max-w-xl">
-                        <p className="mb-4 text-[11px] font-medium tracking-[0.28em] text-[#16A6A0]">
+                        <p
+                            className={`mb-4 text-[11px] font-medium text-[#2D8F8A] ${
+                                isRtl ? "tracking-normal" : "tracking-[0.12em]"
+                            }`}
+                        >
                             {tr("heroEyebrow")}
                         </p>
-                        <h1 className="font-serif text-4xl font-medium leading-[1.2] text-[#E8E2D8] sm:text-6xl">
+                        <h1 className="font-serif text-4xl font-medium leading-[1.2] text-[#EAE4DA] sm:text-6xl">
                             {tr("heroTitleLine1")}
                             <br />
-                            <span className="text-[#E0BD86]">
+                            <span className="text-[#D9BC8E]">
                                 {tr("heroTitleHighlight")}
                             </span>
                         </h1>
-                        <p className="mt-5 max-w-md text-sm leading-7 text-[#E8E2D8]/75">
+                        <p className="mt-5 max-w-md text-sm leading-7 text-[#EAE4DA]/75">
                             {tr("heroSubtitle")}
                         </p>
                     </div>
@@ -428,16 +432,16 @@ export default function TripSearch({
                 <section className="relative z-10 mx-auto -mt-7 max-w-3xl">
                     <form
                         onSubmit={handleSearchSubmit}
-                        className="flex items-center gap-3 rounded-2xl border bg-[#101412]/95 px-4 py-3.5 shadow-2xl shadow-black/40 backdrop-blur-md transition-all duration-300"
+                        className="flex items-center gap-3 rounded-2xl border bg-[#111412]/95 px-4 py-3.5 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md transition-colors duration-200 focus-within:border-[#C29E68]/60"
                         style={{
                             borderColor: isPending
                                 ? C.turquoise
-                                : a(C.gold, 0.4),
+                                : C.hairline,
                         }}
                     >
                         <Search
                             className={`h-5 w-5 shrink-0 ${isPending ? "animate-pulse" : ""}`}
-                            strokeWidth={1.75}
+                            strokeWidth={1.5}
                             style={{ color: isPending ? C.turquoise : C.gold }}
                         />
                         <input
@@ -446,16 +450,16 @@ export default function TripSearch({
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder={tr("searchPlaceholder")}
                             autoComplete="off"
-                            className="w-full bg-transparent text-sm text-[#E8E2D8] outline-none placeholder:text-[#AAA9A3]/60"
+                            className="w-full bg-transparent text-sm text-[#EAE4DA] outline-none placeholder:text-[#9E9B94]/70"
                         />
                         {query && (
                             <button
                                 type="button"
                                 onClick={handleClearSearch}
                                 aria-label={tr("clearSearch")}
-                                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#AAA9A3] transition hover:bg-white/10 hover:text-[#E8E2D8] cursor-pointer"
+                                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#9E9B94] transition-colors duration-200 hover:bg-[#181C1A] hover:text-[#EAE4DA] cursor-pointer"
                             >
-                                <X className="h-4 w-4" strokeWidth={1.75} />
+                                <X className="h-4 w-4" strokeWidth={1.5} />
                             </button>
                         )}
                     </form>
@@ -467,7 +471,7 @@ export default function TripSearch({
                     className="mt-8 scroll-mt-24 space-y-5"
                 >
                     <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-                        <p className="text-sm font-medium text-[#E8E2D8]">
+                        <p className="text-sm font-medium text-[#EAE4DA] tabular-nums">
                             {tr("resultsCount", { count: pagination.total })}
                         </p>
 
@@ -475,28 +479,28 @@ export default function TripSearch({
                             type="button"
                             onClick={() => setFiltersOpen((v) => !v)}
                             aria-expanded={filtersOpen}
-                            className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+                            className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors duration-200 cursor-pointer"
                             style={{
                                 borderColor:
                                     filtersOpen || activeFilterCount > 0
-                                        ? C.gold
-                                        : a(C.bronze, 0.7),
+                                        ? a(C.gold, 0.55)
+                                        : C.hairline,
                                 backgroundColor:
                                     filtersOpen || activeFilterCount > 0
-                                        ? a(C.gold, 0.14)
+                                        ? C.raised
                                         : C.charcoal,
                                 color: C.ivory,
                             }}
                         >
                             <SlidersHorizontal
                                 className="h-3.5 w-3.5"
-                                strokeWidth={1.75}
+                                strokeWidth={1.5}
                                 style={{ color: C.gold }}
                             />
                             <span>{tr("filters")}</span>
                             {activeFilterCount > 0 && (
                                 <span
-                                    className="flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold"
+                                    className="flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-semibold tabular-nums"
                                     style={{
                                         backgroundColor: C.turquoise,
                                         color: C.black,
@@ -509,12 +513,7 @@ export default function TripSearch({
 
                         <span
                             className="hidden h-px flex-1 md:block"
-                            style={{
-                                background: `linear-gradient(90deg, transparent, ${a(
-                                    C.gold,
-                                    0.4,
-                                )}, transparent)`,
-                            }}
+                            style={{ backgroundColor: C.hairline }}
                         />
 
                         <div className="relative ms-auto flex items-center md:ms-0">
@@ -525,9 +524,9 @@ export default function TripSearch({
                                 onChange={(e) =>
                                     updateUrl({ sort: e.target.value as TripSort })
                                 }
-                                className="appearance-none rounded-full border py-2.5 pe-10 ps-5 text-xs outline-none transition cursor-pointer"
+                                className="appearance-none rounded-full border py-2.5 pe-10 ps-5 text-xs outline-none transition-colors duration-200 hover:border-[#C29E68]/45 focus:border-[#C29E68]/60 cursor-pointer"
                                 style={{
-                                    borderColor: a(C.bronze, 0.8),
+                                    borderColor: C.hairline,
                                     backgroundColor: C.charcoal,
                                     color: C.ivory,
                                 }}
@@ -550,8 +549,8 @@ export default function TripSearch({
                             </select>
                             <ChevronDown
                                 className="pointer-events-none absolute end-4 h-4 w-4"
-                                strokeWidth={1.75}
-                                style={{ color: C.gold }}
+                                strokeWidth={1.5}
+                                style={{ color: C.gray }}
                             />
                         </div>
                     </div>
@@ -559,10 +558,10 @@ export default function TripSearch({
                     {/* Filter Panel */}
                     {filtersOpen && (
                         <div
-                            className="rounded-2xl border p-5 backdrop-blur-md sm:p-6"
+                            className="rounded-2xl border p-5 sm:p-6"
                             style={{
-                                borderColor: a(C.bronze, 0.5),
-                                backgroundColor: a(C.charcoal, 0.85),
+                                borderColor: C.hairline,
+                                backgroundColor: C.charcoal,
                             }}
                         >
                             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -571,11 +570,12 @@ export default function TripSearch({
                                     <label
                                         htmlFor="trip-governorate-filter"
                                         className="mb-2 flex items-center gap-2 text-xs font-medium"
-                                        style={{ color: C.champagne }}
+                                        style={{ color: C.ivory }}
                                     >
                                         <MapPin
                                             className="h-3.5 w-3.5"
-                                            strokeWidth={1.75}
+                                            strokeWidth={1.5}
+                                            style={{ color: C.gold }}
                                         />
                                         {tr("governorateLabel")}
                                     </label>
@@ -590,11 +590,11 @@ export default function TripSearch({
                                                         e.target.value || null,
                                                 })
                                             }
-                                            className="w-full appearance-none rounded-xl border py-2.5 pe-9 ps-4 text-xs outline-none transition cursor-pointer"
+                                            className="w-full appearance-none rounded-xl border py-2.5 pe-9 ps-4 text-xs outline-none transition-colors duration-200 focus:border-[#C29E68]/60 cursor-pointer"
                                             style={{
                                                 borderColor: governorate
-                                                    ? C.gold
-                                                    : a(C.bronze, 0.65),
+                                                    ? a(C.gold, 0.55)
+                                                    : C.hairline,
                                                 backgroundColor: C.black,
                                                 color: C.ivory,
                                             }}
@@ -621,8 +621,8 @@ export default function TripSearch({
                                         </select>
                                         <ChevronDown
                                             className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2"
-                                            strokeWidth={1.75}
-                                            style={{ color: C.gold }}
+                                            strokeWidth={1.5}
+                                            style={{ color: C.gray }}
                                         />
                                     </div>
                                 </div>
@@ -631,18 +631,19 @@ export default function TripSearch({
                                 <div className="lg:col-span-8">
                                     <span
                                         className="mb-2 flex items-center gap-2 text-xs font-medium"
-                                        style={{ color: C.champagne }}
+                                        style={{ color: C.ivory }}
                                     >
                                         <Layers
                                             className="h-3.5 w-3.5"
-                                            strokeWidth={1.75}
+                                            strokeWidth={1.5}
+                                            style={{ color: C.gold }}
                                         />
                                         {tr("stopsLengthLabel")}
                                     </span>
                                     <div
                                         className="grid grid-cols-2 gap-1.5 rounded-xl border p-1 sm:grid-cols-4"
                                         style={{
-                                            borderColor: a(C.bronze, 0.65),
+                                            borderColor: C.hairline,
                                             backgroundColor: C.black,
                                         }}
                                     >
@@ -674,16 +675,14 @@ export default function TripSearch({
                                                             stops: opt.val || null,
                                                         })
                                                     }
-                                                    className="rounded-lg px-3 py-2 text-xs font-medium transition-all duration-200 cursor-pointer"
+                                                    className="rounded-lg px-3 py-2 text-xs font-medium transition-colors duration-200 cursor-pointer"
                                                     style={
                                                         active
                                                             ? {
-                                                                  backgroundColor: a(
-                                                                      C.gold,
-                                                                      0.22,
-                                                                  ),
+                                                                  backgroundColor:
+                                                                      C.raised,
                                                                   color: C.champagne,
-                                                                  border: `1px solid ${a(C.gold, 0.7)}`,
+                                                                  border: `1px solid ${a(C.gold, 0.45)}`,
                                                               }
                                                             : {
                                                                   color: C.gray,
@@ -702,11 +701,12 @@ export default function TripSearch({
                                 <div className="lg:col-span-12">
                                     <span
                                         className="mb-2.5 flex items-center gap-2 text-xs font-medium"
-                                        style={{ color: C.turquoise }}
+                                        style={{ color: C.ivory }}
                                     >
                                         <Compass
                                             className="h-3.5 w-3.5"
-                                            strokeWidth={1.75}
+                                            strokeWidth={1.5}
+                                            style={{ color: C.turquoise }}
                                         />
                                         {tr("stopCategoryLabel")}
                                     </span>
@@ -726,23 +726,23 @@ export default function TripSearch({
                                                             cat.value,
                                                         )
                                                     }
-                                                    className="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+                                                    className="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 cursor-pointer"
                                                     style={
                                                         active
                                                             ? {
-                                                                  borderColor:
+                                                                  borderColor: a(
                                                                       C.turquoise,
+                                                                      0.65,
+                                                                  ),
                                                                   backgroundColor: a(
                                                                       C.turquoise,
-                                                                      0.2,
+                                                                      0.15,
                                                                   ),
                                                                   color: C.ivory,
                                                               }
                                                             : {
-                                                                  borderColor: a(
-                                                                      C.bronze,
-                                                                      0.55,
-                                                                  ),
+                                                                  borderColor:
+                                                                      C.hairline,
                                                                   backgroundColor:
                                                                       C.black,
                                                                   color: C.gray,
@@ -766,8 +766,8 @@ export default function TripSearch({
                                 <span
                                     className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs"
                                     style={{
-                                        borderColor: a(C.gold, 0.65),
-                                        backgroundColor: a(C.gold, 0.12),
+                                        borderColor: a(C.gold, 0.45),
+                                        backgroundColor: C.raised,
                                         color: C.champagne,
                                     }}
                                 >
@@ -778,9 +778,9 @@ export default function TripSearch({
                                         type="button"
                                         onClick={handleClearSearch}
                                         aria-label={tr("clearSearch")}
-                                        className="rounded-full p-0.5 hover:bg-white/10 cursor-pointer"
+                                        className="rounded-full p-0.5 transition-colors duration-200 hover:bg-[#EAE4DA]/10 cursor-pointer"
                                     >
-                                        <X className="h-3.5 w-3.5" strokeWidth={1.75} />
+                                        <X className="h-3.5 w-3.5" strokeWidth={1.5} />
                                     </button>
                                 </span>
                             )}
@@ -790,7 +790,7 @@ export default function TripSearch({
                                     key={chip.key}
                                     className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs"
                                     style={{
-                                        borderColor: a(C.turquoise, 0.6),
+                                        borderColor: a(C.turquoise, 0.45),
                                         backgroundColor: a(C.turquoise, 0.12),
                                         color: C.ivory,
                                     }}
@@ -800,9 +800,9 @@ export default function TripSearch({
                                         type="button"
                                         onClick={chip.onRemove}
                                         aria-label={chip.label}
-                                        className="rounded-full p-0.5 hover:bg-white/10 cursor-pointer"
+                                        className="rounded-full p-0.5 transition-colors duration-200 hover:bg-[#EAE4DA]/10 cursor-pointer"
                                     >
-                                        <X className="h-3.5 w-3.5" strokeWidth={1.75} />
+                                        <X className="h-3.5 w-3.5" strokeWidth={1.5} />
                                     </button>
                                 </span>
                             ))}
@@ -810,9 +810,9 @@ export default function TripSearch({
                             <button
                                 type="button"
                                 onClick={handleResetAll}
-                                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-[#AAA9A3] transition hover:bg-white/5 hover:text-[#E8E2D8] cursor-pointer"
+                                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-[#9E9B94] transition-colors duration-200 hover:bg-[#181C1A] hover:text-[#EAE4DA] cursor-pointer"
                             >
-                                <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
+                                <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
                                 {tr("clearFilters")}
                             </button>
                         </div>
@@ -824,30 +824,30 @@ export default function TripSearch({
                     <div
                         className="my-12 flex min-h-[280px] flex-col items-center justify-center rounded-2xl border p-8 text-center"
                         style={{
-                            borderColor: a(C.bronze, 0.55),
-                            backgroundColor: a(C.charcoal, 0.7),
+                            borderColor: C.hairline,
+                            backgroundColor: C.charcoal,
                         }}
                     >
                         <AlertCircle
                             className="mb-4 h-10 w-10"
-                            strokeWidth={1.75}
-                            style={{ color: C.champagne }}
+                            strokeWidth={1.5}
+                            style={{ color: C.gold }}
                         />
                         <h2
-                            className="text-xl font-semibold"
-                            style={{ color: C.champagne }}
+                            className="text-xl font-medium"
+                            style={{ color: C.ivory }}
                         >
                             {tr("errorTitle")}
                         </h2>
-                        <p className="mt-2 max-w-md text-sm text-[#AAA9A3]">
+                        <p className="mt-2 max-w-md text-sm text-[#9E9B94]">
                             {tr("errorHint")}
                         </p>
                         <button
                             type="button"
                             onClick={() => router.refresh()}
-                            className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#C5A06A] px-6 py-2.5 text-xs font-medium text-[#E0BD86] transition hover:bg-white/5 cursor-pointer"
+                            className="mt-6 inline-flex items-center gap-2 rounded-lg border border-[#EAE4DA]/15 bg-[#181C1A] px-6 py-2.5 text-xs font-medium text-[#D9BC8E] transition-colors duration-200 hover:border-[#C29E68]/55 cursor-pointer"
                         >
-                            <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
+                            <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
                             {tr("retry")}
                         </button>
                     </div>
@@ -856,13 +856,13 @@ export default function TripSearch({
                         {Array.from({ length: 6 }).map((_, idx) => (
                             <div
                                 key={idx}
-                                className="animate-pulse overflow-hidden rounded-2xl border border-white/10 bg-[#101412]"
+                                className="animate-pulse overflow-hidden rounded-2xl border border-[#EAE4DA]/[0.09] bg-[#111412]"
                             >
-                                <div className="aspect-[1.35] w-full bg-white/5" />
+                                <div className="aspect-[1.35] w-full bg-[#181C1A]" />
                                 <div className="space-y-3 p-5">
-                                    <div className="h-4 w-1/3 rounded bg-white/5" />
-                                    <div className="h-5 w-3/4 rounded bg-white/10" />
-                                    <div className="h-10 w-full rounded bg-white/5" />
+                                    <div className="h-4 w-1/3 rounded bg-[#181C1A]" />
+                                    <div className="h-5 w-3/4 rounded bg-[#181C1A]" />
+                                    <div className="h-10 w-full rounded bg-[#181C1A]" />
                                 </div>
                             </div>
                         ))}
@@ -871,28 +871,28 @@ export default function TripSearch({
                     <div
                         className="my-12 flex min-h-[280px] flex-col items-center justify-center rounded-2xl border border-dashed p-8 text-center"
                         style={{
-                            borderColor: a(C.bronze, 0.5),
-                            backgroundColor: a(C.charcoal, 0.5),
+                            borderColor: C.hairline,
+                            backgroundColor: C.charcoal,
                         }}
                     >
                         <Compass
                             className="mb-4 h-10 w-10"
                             strokeWidth={1.5}
-                            style={{ color: a(C.gold, 0.8) }}
+                            style={{ color: C.gold }}
                         />
-                        <h2 className="text-xl font-semibold text-[#E0BD86]">
+                        <h2 className="text-xl font-medium text-[#EAE4DA]">
                             {tr("noResults")}
                         </h2>
-                        <p className="mt-2 max-w-md text-sm text-[#AAA9A3]">
+                        <p className="mt-2 max-w-md text-sm text-[#9E9B94]">
                             {tr("noResultsHint")}
                         </p>
                         {(urlText || activeFilterCount > 0) && (
                             <button
                                 type="button"
                                 onClick={handleResetAll}
-                                className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#C5A06A] px-6 py-2.5 text-xs font-medium text-[#E0BD86] transition hover:bg-white/5 cursor-pointer"
+                                className="mt-6 inline-flex items-center gap-2 rounded-lg border border-[#EAE4DA]/15 bg-[#181C1A] px-6 py-2.5 text-xs font-medium text-[#D9BC8E] transition-colors duration-200 hover:border-[#C29E68]/55 cursor-pointer"
                             >
-                                <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
+                                <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
                                 {tr("clearFilters")}
                             </button>
                         )}
@@ -916,19 +916,16 @@ export default function TripSearch({
                                     <Link
                                         href={`/${locale}/trips/${trip.id}`}
                                         key={trip.id}
-                                        className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101412] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#C5A06A]/60 hover:shadow-xl hover:shadow-black/50"
+                                        className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#EAE4DA]/[0.09] bg-[#111412] transition-colors duration-200 hover:border-[#C29E68]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9BC8E]"
                                     >
-                                        {/* Soft golden hover glow */}
-                                        <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-48 -translate-x-1/2 rounded-full bg-[#C5A06A]/0 blur-3xl transition duration-500 group-hover:bg-[#C5A06A]/15" />
-
-                                        <div className="relative aspect-[1.35] w-full overflow-hidden bg-[#050707]">
+                                        <div className="relative aspect-[1.35] w-full overflow-hidden bg-[#080A09]">
                                             <Image
                                                 src={imgSrc}
                                                 alt={trip.title}
                                                 fill
                                                 unoptimized
                                                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                                className="object-cover transition duration-700 group-hover:scale-105"
+                                                className="object-cover"
                                                 onError={() =>
                                                     setFailedImages((prev) => ({
                                                         ...prev,
@@ -936,43 +933,49 @@ export default function TripSearch({
                                                     }))
                                                 }
                                             />
-                                            <div className="absolute inset-0 bg-linear-to-t from-[#050707]/85 via-transparent to-transparent" />
+                                            <div className="absolute inset-0 bg-linear-to-t from-[#080A09]/85 via-transparent to-transparent" />
 
-                                            <div className="absolute inset-s-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#050707]/70 px-3 py-1.5 text-[11px] text-[#E8E2D8] backdrop-blur-md">
+                                            <div className="absolute inset-s-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-[#EAE4DA]/15 bg-[#080A09]/80 px-3 py-1.5 text-[11px] text-[#EAE4DA] tabular-nums backdrop-blur-md">
                                                 <MapPin
-                                                    className="h-3.5 w-3.5 text-[#16A6A0]"
-                                                    strokeWidth={1.75}
+                                                    className="h-3.5 w-3.5 text-[#2D8F8A]"
+                                                    strokeWidth={1.5}
                                                 />
                                                 {tr("stopsBadge", {
                                                     count: trip.stopsCount,
                                                 })}
                                             </div>
 
-                                            <div className="absolute inset-e-4 top-4 rounded-full border border-white/15 bg-[#050707]/65 px-3 py-1.5 text-[10px] text-[#E0BD86] backdrop-blur-md">
+                                            <div className="absolute inset-e-4 top-4 rounded-full border border-[#EAE4DA]/15 bg-[#080A09]/80 px-3 py-1.5 text-[10px] text-[#D9BC8E] backdrop-blur-md">
                                                 {tr("featuredBadge")}
                                             </div>
                                         </div>
 
                                         <div className="relative flex flex-1 flex-col p-5">
                                             <div className="mb-3 flex items-center justify-between gap-3">
-                                                <p className="line-clamp-1 text-[10px] tracking-[0.13em] text-[#16A6A0]">
+                                                <p
+                                                    className={`line-clamp-1 text-[11px] text-[#2D8F8A] ${
+                                                        isRtl
+                                                            ? "tracking-normal"
+                                                            : "tracking-[0.1em]"
+                                                    }`}
+                                                >
                                                     {trip.eyebrow}
                                                 </p>
                                                 {trip.governorate && (
-                                                    <span className="shrink-0 rounded-full border border-[#C5A06A]/35 px-3 py-1 text-[10px] text-[#E0BD86]">
+                                                    <span className="shrink-0 rounded-md border border-[#EAE4DA]/[0.12] bg-[#181C1A] px-2.5 py-1 text-[10px] text-[#D9BC8E]">
                                                         {trip.governorate}
                                                     </span>
                                                 )}
                                             </div>
 
-                                            <h2 className="text-lg font-medium leading-7 text-[#E8E2D8] transition group-hover:text-[#E0BD86]">
+                                            <h2 className="text-lg font-medium leading-7 text-[#EAE4DA] transition-colors duration-200 group-hover:text-[#D9BC8E]">
                                                 {trip.title}
                                             </h2>
 
-                                            <div className="mt-3 h-px w-8 bg-linear-to-r from-[#C5A06A] to-transparent transition-all duration-500 group-hover:w-20" />
+                                            <div className="mt-3 h-px w-10 bg-[#EAE4DA]/[0.12]" />
 
                                             {trip.subtitle && (
-                                                <p className="mt-3 line-clamp-2 text-[13px] leading-[22px] text-[#E8E2D8]/60 transition group-hover:text-[#E8E2D8]/80">
+                                                <p className="mt-3 line-clamp-2 text-[13px] leading-[22px] text-[#9E9B94]">
                                                     {trip.subtitle}
                                                 </p>
                                             )}
@@ -982,7 +985,7 @@ export default function TripSearch({
                                                     {trip.categories.map((cat) => (
                                                         <span
                                                             key={cat}
-                                                            className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-[10px] text-[#AAA9A3]"
+                                                            className="rounded-md border border-[#EAE4DA]/[0.09] bg-[#181C1A] px-2.5 py-0.5 text-[10px] text-[#9E9B94]"
                                                         >
                                                             {getCategoryLabel(cat)}
                                                         </span>
@@ -991,12 +994,12 @@ export default function TripSearch({
                                             )}
 
                                             <div className="mt-auto pt-5">
-                                                <div className="flex justify-end border-t border-white/[0.07] pt-4">
-                                                    <span className="flex items-center gap-2 rounded-full bg-[#E0BD86] px-4 py-2 text-xs font-semibold text-[#050707] transition group-hover:bg-[#C5A06A]">
+                                                <div className="flex justify-end border-t border-[#EAE4DA]/[0.09] pt-4">
+                                                    <span className="flex items-center gap-2 rounded-lg bg-[#D9BC8E] px-4 py-2 text-xs font-medium text-[#080A09] transition-colors duration-200 group-hover:bg-[#C29E68]">
                                                         {tr("explore")}
                                                         <ExploreArrow
-                                                            className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
-                                                            strokeWidth={1.75}
+                                                            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
+                                                            strokeWidth={1.5}
                                                         />
                                                     </span>
                                                 </div>

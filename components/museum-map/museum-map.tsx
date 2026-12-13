@@ -18,6 +18,7 @@ import {
     Check,
     ChevronDown,
     Compass,
+    Landmark,
     Loader2,
     LocateFixed,
     Map as MapIcon,
@@ -28,7 +29,6 @@ import {
     RotateCw,
     Search,
     SlidersHorizontal,
-    Sparkles,
     X,
     ZoomIn,
     ZoomOut,
@@ -1010,7 +1010,7 @@ export default function MuseumMap({
                                     })
                                 ) : (
                                     <div className="atlas-empty-state">
-                                        <Sparkles size={19} />
+                                        <Landmark size={19} strokeWidth={1.5} />
                                         <p>{t("noResults")}</p>
                                     </div>
                                 )}

@@ -188,7 +188,7 @@ export function CoinDesigner({ onProgress }) {
                             ref={svgRef}
                             viewBox="0 0 200 200"
                             xmlns="http://www.w3.org/2000/svg"
-                            className="w-full cursor-crosshair drop-shadow-[0_20px_40px_rgba(197,160,106,0.35)]"
+                            className="w-full cursor-crosshair drop-shadow-[0_16px_28px_rgba(0,0,0,0.55)]"
                             onClick={placeStamp}
                             role="img"
                             aria-label={t("previewAria", {
@@ -258,7 +258,7 @@ export function CoinDesigner({ onProgress }) {
                         </svg>
                     </div>
                 </div>
-                <p className="rounded-full border border-[#C5A06A]/30 px-3 py-1 text-[11px] text-[#E0BD86]">
+                <p className="rounded-full border border-[rgba(234,228,218,0.12)] px-3 py-1 text-[11px] text-[#D9BC8E]">
                     {t("badge")}
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
@@ -333,7 +333,7 @@ export function CoinDesigner({ onProgress }) {
                     )}
                 />
                 <fieldset>
-                    <legend className="mb-2 text-xs text-[#AAA9A3]">
+                    <legend className="mb-2 text-xs text-[#9E9B94]">
                         {t("stampsLegend")}
                     </legend>
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -344,10 +344,10 @@ export function CoinDesigner({ onProgress }) {
                                 onClick={() => setStampMode(k)}
                                 aria-pressed={stampMode === k}
                                 className={cx(
-                                    "rounded-full border px-3 py-1.5 text-xs transition",
+                                    "rounded-full border px-3 py-1.5 text-xs transition-colors duration-200",
                                     stampMode === k
-                                        ? "border-[#E0BD86] bg-[#C5A06A]/15 text-[#E0BD86]"
-                                        : "border-white/10 text-[#AAA9A3]",
+                                        ? "border-[#D9BC8E] bg-[#181C1A] text-[#D9BC8E]"
+                                        : "border-[rgba(234,228,218,0.09)] text-[#9E9B94] hover:text-[#EAE4DA]",
                                 )}
                             >
                                 {t(`stamps.${k}`)}
@@ -356,7 +356,7 @@ export function CoinDesigner({ onProgress }) {
                         {design.stamps.length > 0 && (
                             <button
                                 type="button"
-                                className="text-xs text-[#16A6A0] hover:underline"
+                                className="text-xs text-[#2D8F8A] hover:underline"
                                 onClick={() => commit({ stamps: [] })}
                             >
                                 {t("clearStamps", {
@@ -369,7 +369,7 @@ export function CoinDesigner({ onProgress }) {
                 <div>
                     <label
                         htmlFor={`txt-${gid}`}
-                        className="mb-2 block text-xs text-[#AAA9A3]"
+                        className="mb-2 block text-xs text-[#9E9B94]"
                     >
                         {t("textLabel")}
                     </label>
@@ -384,7 +384,7 @@ export function CoinDesigner({ onProgress }) {
                             e.target.value && commit({ text: e.target.value })
                         }
                         placeholder={t("textPlaceholder")}
-                        className="w-full rounded-full border border-white/15 bg-[#050707] px-4 py-2 text-sm text-[#E8E2D8] placeholder:text-[#AAA9A3]/50 focus:border-[#16A6A0] focus:outline-none"
+                        className="w-full rounded-full border border-[rgba(234,228,218,0.14)] bg-[#080A09] px-4 py-2 text-sm text-[#EAE4DA] placeholder:text-[#9E9B94]/50 focus:border-[#2D8F8A] focus:outline-none"
                     />
                 </div>
             </div>

@@ -26,13 +26,13 @@
 }
 
 .custom-sidebar-scroll::-webkit-scrollbar-thumb {
-    background: rgba(197, 160, 106, 0.3); /* لون ذهبي شفّاف */
+    background: rgba(194, 158, 104, 0.25); /* لون نحاسي هادئ */
     border-radius: 10px;
-    transition: background 0.3s ease;
+    transition: background 0.2s ease;
 }
 
 .custom-sidebar-scroll::-webkit-scrollbar-thumb:hover {
-    background: #16a6a0; /* يتحول للون التورواز عند التمرير عليه */
+    background: #2d8f8a;
 }
 
 .mm-pin .mm-pin-body {

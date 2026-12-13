@@ -14,27 +14,27 @@ export const metadata: Metadata = {
 export default function RootNotFound() {
     return (
         <html lang="ar" dir="rtl">
-            <body className="antialiased bg-[#050707] text-[#E8E2D8]">
+            <body className="antialiased bg-[#080A09] text-[#EAE4DA]">
                 <main className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
-                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#C5A06A]">
+                    <p className="font-mono text-xs font-medium tracking-[0.14em] text-[#C29E68]">
                         404
                     </p>
-                    <h1 className="mt-4 text-3xl font-semibold text-[#E8E2D8] sm:text-4xl">
+                    <h1 className="mt-4 text-3xl font-medium text-[#EAE4DA] sm:text-4xl">
                         الصفحة غير موجودة
                     </h1>
-                    <p className="mt-3 max-w-md text-sm text-[#AAA9A3]">
+                    <p className="mt-3 max-w-md text-sm text-[#9E9B94]">
                         تعذّر العثور على الصفحة المطلوبة. يمكنك العودة إلى البوابة الرئيسية باللغة العربية أو الإنجليزية.
                     </p>
                     <div className="mt-8 flex flex-wrap justify-center gap-3">
                         <Link
                             href="/ar"
-                            className="rounded-full bg-[#C5A06A] px-6 py-2.5 text-sm font-medium text-[#050707] transition hover:bg-[#E0BD86]"
+                            className="rounded-lg bg-[#D9BC8E] px-6 py-2.5 text-sm font-medium text-[#080A09] transition-colors hover:bg-[#E4CCA4]"
                         >
                             الرئيسية (العربية)
                         </Link>
                         <Link
                             href="/en"
-                            className="rounded-full border border-[#C5A06A]/60 px-6 py-2.5 text-sm font-medium text-[#E0BD86] transition hover:border-[#E0BD86]"
+                            className="rounded-lg border border-white/12 bg-[#111412] px-6 py-2.5 text-sm font-medium text-[#EAE4DA] transition-colors hover:border-white/25"
                         >
                             Home (English)
                         </Link>

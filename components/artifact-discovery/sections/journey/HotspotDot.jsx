@@ -32,7 +32,6 @@ export function HotspotDot({ h, active, seen, onSelect, hidden }) {
                         : seen
                           ? C.gold
                           : C.turquoise,
-                    boxShadow: `0 0 14px ${active ? C.champagne : C.turquoise}`,
                 }}
             />
             <span

@@ -101,42 +101,50 @@ export default function TripsPage() {
     return (
         <main
             dir={locale === "ar" ? "rtl" : "ltr"}
-            className="min-h-screen bg-[#050707] text-[#E8E2D8]"
+            className="min-h-screen bg-[#080A09] text-[#EAE4DA]"
         >
             <div className="mx-auto max-w-500">
-                <section className="relative min-h-120 overflow-hidden bg-[#101412] lg:min-h-135">
+                <section className="relative min-h-120 overflow-hidden bg-[#111412] lg:min-h-135">
                     <div
                         className="absolute inset-0 bg-cover bg-center"
                         style={{ backgroundImage: `url(${heroImage})` }}
                         aria-hidden="true"
                     />
-                    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,7,.22)_0%,rgba(5,7,7,.32)_30%,rgba(5,7,7,1)_100%)]" />
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,transparent_0%,rgba(5,7,7,.2)_55%,rgba(5,7,7,.65)_100%)]" />
+                    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,10,9,0.32)_0%,rgba(8,10,9,0.48)_42%,rgba(8,10,9,1)_100%)]" />
 
                     <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-5 pb-12 pt-14 text-center sm:pt-20 lg:pt-24">
-                        <p className="mb-4 text-xs font-medium tracking-[.28em] text-[#E0BD86]">
+                        <p
+                            className={`mb-4 text-xs font-medium text-[#C29E68] ${
+                                locale === "ar"
+                                    ? "tracking-normal"
+                                    : "tracking-[0.12em]"
+                            }`}
+                        >
                             {tr("tagline")}
                         </p>
-                        <h1 className="max-w-2xl text-4xl font-semibold leading-[1.25] drop-shadow-lg sm:text-5xl lg:text-6xl">
+                        <h1 className="max-w-2xl text-4xl font-semibold leading-[1.25] text-[#EAE4DA] sm:text-5xl lg:text-6xl">
                             {tr("heroTitle")}
                         </h1>
-                        <p className="mt-5 text-sm text-[#E8E2D8]/70 sm:text-base">
+                        <p className="mt-5 text-sm text-[#EAE4DA]/75 sm:text-base">
                             {tr("heroSubtitle")}
                         </p>
 
                         <form
                             onSubmit={handleSearchSubmit}
-                            className="mt-9 flex w-full max-w-2xl flex-col items-stretch gap-2 rounded-[28px] border border-white/30 bg-[#f7f2eb]/95 p-2 text-[#101412] shadow-2xl backdrop-blur-xl sm:flex-row sm:items-center sm:gap-0 sm:p-1.5"
+                            className="mt-9 flex w-full max-w-2xl flex-col items-stretch gap-2 rounded-2xl border border-[#EAE4DA]/[0.14] bg-[#111412]/95 p-2 text-[#EAE4DA] shadow-[0_16px_40px_rgba(0,0,0,0.45)] backdrop-blur-md transition-colors duration-200 focus-within:border-[#C29E68]/55 sm:flex-row sm:items-center sm:gap-0 sm:p-1.5"
                         >
                             <div className="flex min-h-12 flex-1 items-center gap-3 px-4">
-                                <Search className="size-4 shrink-0 text-[#705337]" />
+                                <Search
+                                    className="size-4 shrink-0 text-[#C29E68]"
+                                    strokeWidth={1.5}
+                                />
                                 <input
                                     type="text"
                                     value={query}
                                     onChange={(e) => setQuery(e.target.value)}
                                     placeholder={tr("searchPlaceholder")}
                                     aria-label={tr("searchPlaceholder")}
-                                    className="w-full bg-transparent text-sm outline-none placeholder:text-[#101412]/45"
+                                    className="w-full bg-transparent text-sm text-[#EAE4DA] outline-none placeholder:text-[#9E9B94]"
                                 />
                             </div>
 
@@ -145,16 +153,16 @@ export default function TripsPage() {
                                 ref={searchLinkRef}
                                 href={searchHref}
                                 aria-label={tr("explore")}
-                                className="flex size-12 shrink-0 items-center justify-center self-end rounded-full bg-[#C5A06A] text-[#050707] transition hover:bg-[#E0BD86] sm:self-auto cursor-pointer"
+                                className="flex size-11 shrink-0 items-center justify-center self-end rounded-xl bg-[#D9BC8E] text-[#080A09] transition-colors duration-200 hover:bg-[#C29E68] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9BC8E] sm:self-auto cursor-pointer"
                             >
-                                <Search className="size-5" />
+                                <Search className="size-4" strokeWidth={1.75} />
                             </Link>
                         </form>
 
-                        <div className="mt-7 flex items-center gap-3 text-sm text-[#E8E2D8]/60">
-                            <span className="h-px w-8 bg-[#E8E2D8]/30" />
+                        <div className="mt-7 flex items-center gap-3 text-sm text-[#9E9B94]">
+                            <span className="h-px w-8 bg-[#EAE4DA]/[0.12]" />
                             {tr("filterBy")}
-                            <span className="h-px w-8 bg-[#E8E2D8]/30" />
+                            <span className="h-px w-8 bg-[#EAE4DA]/[0.12]" />
                         </div>
                     </div>
                 </section>
@@ -164,7 +172,7 @@ export default function TripsPage() {
                     className="px-5 pb-12 pt-6 sm:px-10 lg:px-14"
                 >
                     <div className="mb-5 flex items-center justify-between">
-                        <h2 className="text-xl font-semibold">
+                        <h2 className="text-xl font-medium text-[#EAE4DA]">
                             {tr("popular")}
                         </h2>
                     </div>
@@ -176,22 +184,25 @@ export default function TripsPage() {
                                 <Link
                                     key={name}
                                     href={`/${locale}/trips/search?governorate=${encodeURIComponent(govSlug)}`}
-                                    className="group relative block min-h-40 overflow-hidden rounded-xl border border-white/10 bg-[#101412]/80 text-start transition hover:-translate-y-1 hover:border-[#C5A06A]/70 sm:min-h-44"
+                                    className="group relative block min-h-40 overflow-hidden rounded-xl border border-[#EAE4DA]/[0.09] bg-[#111412] text-start transition-colors duration-200 hover:border-[#C29E68]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9BC8E] sm:min-h-44"
                                 >
                                     <div
-                                        className="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105"
+                                        className="absolute inset-0 bg-cover bg-center"
                                         style={{
                                             backgroundImage: `url(${image || heroImage})`,
                                         }}
                                         aria-hidden="true"
                                     />
-                                    <div className="absolute inset-0 bg-linear-to-t from-[#050707] via-[#050707]/30 to-transparent" />
+                                    <div className="absolute inset-0 bg-linear-to-t from-[#080A09] via-[#080A09]/35 to-transparent" />
                                     <div className="relative flex h-full min-h-40 flex-col justify-end p-3 sm:min-h-44">
-                                        <span className="text-sm font-semibold">
+                                        <span className="text-sm font-medium text-[#EAE4DA]">
                                             {name}
                                         </span>
-                                        <span className="mt-2 flex size-7 items-center justify-center rounded-full border border-white/20 bg-white/10 transition group-hover:bg-[#C5A06A] group-hover:text-[#050707] ltr:rotate-180">
-                                            <ArrowLeft className="size-4" />
+                                        <span className="mt-2 flex size-7 items-center justify-center rounded-full border border-[#EAE4DA]/15 bg-[#080A09]/70 text-[#EAE4DA] transition-colors duration-200 group-hover:border-[#D9BC8E] group-hover:bg-[#D9BC8E] group-hover:text-[#080A09] ltr:rotate-180">
+                                            <ArrowLeft
+                                                className="size-4"
+                                                strokeWidth={1.5}
+                                            />
                                         </span>
                                     </div>
                                 </Link>

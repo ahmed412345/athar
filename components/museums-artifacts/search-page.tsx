@@ -451,7 +451,7 @@ export default function SearchPage({
             {/* Hero */}
             <section
                 className="relative isolate overflow-hidden border-b"
-                style={{ borderColor: a(C.bronze, 0.45) }}
+                style={{ borderColor: C.hairline }}
             >
                 <div className="absolute inset-0 -z-20">
                     <Image
@@ -492,27 +492,27 @@ export default function SearchPage({
                                     ? "font-semibold"
                                     : "leading-[1.15] tracking-tight"
                             }`}
-                            style={{ color: C.champagne }}
+                            style={{ color: C.ivory }}
                         >
                             {tr("title")}
                         </h1>
                         <p
                             className="mt-4 text-sm leading-relaxed sm:text-base"
-                            style={{ color: a(C.ivory, 0.75) }}
+                            style={{ color: a(C.ivory, 0.78) }}
                         >
                             {tr("subtitle")}
                         </p>
 
                         <form
                             onSubmit={handleSubmit}
-                            className="relative mt-10 flex w-full items-center rounded-full border-2 p-1.5 ps-5 backdrop-blur-md transition-all duration-300"
+                            className={`relative mt-10 flex w-full items-center rounded-full border p-1.5 ps-5 backdrop-blur-md transition-colors duration-200 ${
+                                isPending
+                                    ? "border-[#2D8F8A]/55"
+                                    : "border-[#EAE4DA]/[0.18] focus-within:border-[#C29E68]/65"
+                            }`}
                             style={{
-                                borderColor: isPending ? C.turquoise : C.gold,
-                                backgroundColor: a(C.black, 0.8),
-                                boxShadow: `0 0 30px ${a(
-                                    isPending ? C.turquoise : C.gold,
-                                    0.18,
-                                )}`,
+                                backgroundColor: a(C.black, 0.82),
+                                boxShadow: "0 12px 32px rgba(0, 0, 0, 0.45)",
                             }}
                         >
                             <input
@@ -529,22 +529,24 @@ export default function SearchPage({
                                     type="button"
                                     onClick={handleClearSearch}
                                     aria-label={tr("clearSearch")}
-                                    className="me-2 flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-white/10 cursor-pointer"
+                                    className="me-2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 hover:bg-white/10"
                                     style={{ color: C.gray }}
                                 >
-                                    <X className="h-4 w-4" strokeWidth={1.75} />
+                                    <X className="h-4 w-4" strokeWidth={1.6} />
                                 </button>
                             )}
                             <button
                                 type="submit"
                                 aria-label={tr("search")}
-                                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition hover:bg-white/10 cursor-pointer"
+                                className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 hover:bg-white/10"
                             >
                                 <Search
                                     className={`h-5 w-5 ${isPending ? "animate-pulse" : ""}`}
-                                    strokeWidth={1.75}
+                                    strokeWidth={1.6}
                                     style={{
-                                        color: isPending ? C.turquoise : C.ivory,
+                                        color: isPending
+                                            ? C.turquoise
+                                            : C.champagne,
                                     }}
                                 />
                             </button>
@@ -564,8 +566,8 @@ export default function SearchPage({
                     <div
                         className="inline-flex flex-wrap items-stretch justify-center overflow-hidden rounded-full border p-1"
                         style={{
-                            borderColor: a(C.bronze, 0.8),
-                            backgroundColor: a(C.charcoal, 0.9),
+                            borderColor: C.hairline,
+                            backgroundColor: C.charcoal,
                         }}
                     >
                         {tabs.map(({ id, label, count, icon: Icon }) => {
@@ -576,43 +578,31 @@ export default function SearchPage({
                                     type="button"
                                     disabled={isPending}
                                     onClick={() => handleCategoryChange(id)}
-                                    className="flex items-center gap-2 rounded-full px-4 py-3 text-xs transition-all duration-300 ease-out active:scale-95 sm:gap-3 sm:px-7 sm:text-sm cursor-pointer"
-                                    style={
+                                    className={`flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2.5 text-xs transition-colors duration-200 sm:gap-3 sm:px-6 sm:text-sm ${
                                         active
-                                            ? {
-                                                  color: C.ivory,
-                                                  fontWeight: 500,
-                                                  border: `1px solid ${C.turquoise}`,
-                                                  backgroundColor: a(
-                                                      C.turquoise,
-                                                      0.18,
-                                                  ),
-                                                  boxShadow: `0 0 18px ${a(
-                                                      C.turquoise,
-                                                      0.32,
-                                                  )}`,
-                                              }
-                                            : {
-                                                  color: C.gray,
-                                                  border: "1px solid transparent",
-                                              }
-                                    }
+                                            ? "border-[#EAE4DA]/[0.16] bg-[#181C1A] font-medium text-[#EAE4DA]"
+                                            : "border-transparent text-[#9E9B94] hover:text-[#EAE4DA]"
+                                    }`}
                                 >
                                     <Icon
                                         className="h-4 w-4"
-                                        strokeWidth={1.75}
+                                        strokeWidth={1.6}
                                         style={{
-                                            color: active ? C.turquoise : C.gold,
+                                            color: active
+                                                ? C.champagne
+                                                : C.muted,
                                         }}
                                     />
                                     <span>{label}</span>
                                     <span
-                                        className="rounded-full px-2 py-0.5 text-[10px] font-medium"
+                                        className="rounded-full px-2 py-0.5 font-mono tabular-nums text-[11px] font-normal"
                                         style={{
                                             backgroundColor: active
-                                                ? a(C.turquoise, 0.22)
-                                                : a(C.bronze, 0.25),
-                                            color: active ? C.turquoise : C.champagne,
+                                                ? a(C.ivory, 0.08)
+                                                : "transparent",
+                                            color: active
+                                                ? C.champagne
+                                                : C.muted,
                                         }}
                                     >
                                         {count}
@@ -625,7 +615,10 @@ export default function SearchPage({
 
                 {/* Toolbar: Results Count + Filters Toggle + Sort */}
                 <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-                    <p className="text-sm font-medium" style={{ color: C.ivory }}>
+                    <p
+                        className="text-sm font-medium tabular-nums"
+                        style={{ color: C.ivory }}
+                    >
                         {tr("results", { count: pagination.total })}
                     </p>
 
@@ -633,30 +626,28 @@ export default function SearchPage({
                         type="button"
                         onClick={() => setFiltersOpen((v) => !v)}
                         aria-expanded={filtersOpen}
-                        className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
-                        style={{
-                            borderColor:
-                                filtersOpen || activeFilterCount > 0
-                                    ? C.gold
-                                    : a(C.bronze, 0.7),
-                            backgroundColor:
-                                filtersOpen || activeFilterCount > 0
-                                    ? a(C.gold, 0.14)
-                                    : C.charcoal,
-                            color: C.ivory,
-                        }}
+                        className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium text-[#EAE4DA] transition-colors duration-200 ${
+                            filtersOpen || activeFilterCount > 0
+                                ? "border-[#EAE4DA]/[0.18] bg-[#181C1A]"
+                                : "border-[#EAE4DA]/[0.09] bg-[#111412] hover:border-[#EAE4DA]/[0.18]"
+                        }`}
                     >
                         <SlidersHorizontal
                             className="h-3.5 w-3.5"
-                            strokeWidth={1.75}
-                            style={{ color: C.gold }}
+                            strokeWidth={1.6}
+                            style={{
+                                color:
+                                    filtersOpen || activeFilterCount > 0
+                                        ? C.champagne
+                                        : C.gray,
+                            }}
                         />
                         <span>{tr("filters")}</span>
                         {activeFilterCount > 0 && (
                             <span
-                                className="flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold"
+                                className="flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 font-mono tabular-nums text-[10px] font-medium"
                                 style={{
-                                    backgroundColor: C.turquoise,
+                                    backgroundColor: C.champagne,
                                     color: C.black,
                                 }}
                             >
@@ -668,10 +659,7 @@ export default function SearchPage({
                     <span
                         className="hidden h-px flex-1 md:block"
                         style={{
-                            background: `linear-gradient(90deg, transparent, ${a(
-                                C.gold,
-                                0.45,
-                            )}, transparent)`,
+                            backgroundColor: C.hairline,
                         }}
                     />
 
@@ -683,12 +671,7 @@ export default function SearchPage({
                             onChange={(e) =>
                                 updateUrl({ sort: e.target.value as Sort })
                             }
-                            className="appearance-none rounded-full border py-2.5 pe-10 ps-5 text-xs outline-none transition cursor-pointer"
-                            style={{
-                                borderColor: a(C.bronze, 0.8),
-                                backgroundColor: C.charcoal,
-                                color: C.ivory,
-                            }}
+                            className="cursor-pointer appearance-none rounded-full border border-[#EAE4DA]/[0.09] bg-[#111412] py-2.5 pe-10 ps-5 text-xs text-[#EAE4DA] outline-none transition-colors duration-200 hover:border-[#EAE4DA]/[0.18] focus:border-[#C29E68]/60"
                         >
                             <option value="relevant">
                                 {tr("sortBy")}: {tr("relevant")}
@@ -712,8 +695,8 @@ export default function SearchPage({
                         </select>
                         <ChevronDown
                             className="pointer-events-none absolute end-4 h-4 w-4"
-                            strokeWidth={1.75}
-                            style={{ color: C.gold }}
+                            strokeWidth={1.6}
+                            style={{ color: C.gray }}
                         />
                     </div>
                 </div>
@@ -721,10 +704,10 @@ export default function SearchPage({
                 {/* Collapsible Filter Panel */}
                 {filtersOpen && (
                     <div
-                        className="mt-5 rounded-2xl border p-5 backdrop-blur-md transition-all sm:p-6"
+                        className="mt-5 rounded-2xl border p-5 sm:p-6"
                         style={{
-                            borderColor: a(C.bronze, 0.55),
-                            backgroundColor: a(C.charcoal, 0.85),
+                            borderColor: C.hairline,
+                            backgroundColor: C.charcoal,
                         }}
                     >
                         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -741,9 +724,13 @@ export default function SearchPage({
                                         <label
                                             htmlFor="museum-type-filter"
                                             className="mb-2 flex items-center gap-2 text-xs font-medium"
-                                            style={{ color: C.champagne }}
+                                            style={{ color: C.gray }}
                                         >
-                                            <Landmark className="h-3.5 w-3.5" strokeWidth={1.75} />
+                                            <Landmark
+                                                className="h-3.5 w-3.5"
+                                                strokeWidth={1.6}
+                                                style={{ color: C.gold }}
+                                            />
                                             {tr("museumType")}
                                         </label>
                                         <div className="relative">
@@ -756,12 +743,14 @@ export default function SearchPage({
                                                         museumType: e.target.value || null,
                                                     })
                                                 }
-                                                className="w-full appearance-none rounded-xl border py-2.5 pe-9 ps-4 text-xs outline-none transition cursor-pointer"
+                                                className="w-full appearance-none rounded-xl border py-2.5 pe-9 ps-4 text-xs outline-none transition-colors duration-200 cursor-pointer"
                                                 style={{
                                                     borderColor: museumType
-                                                        ? C.gold
-                                                        : a(C.bronze, 0.65),
-                                                    backgroundColor: C.black,
+                                                        ? a(C.champagne, 0.45)
+                                                        : C.hairline,
+                                                    backgroundColor: museumType
+                                                        ? C.raised
+                                                        : C.black,
                                                     color: C.ivory,
                                                 }}
                                             >
@@ -776,8 +765,8 @@ export default function SearchPage({
                                             </select>
                                             <ChevronDown
                                                 className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2"
-                                                strokeWidth={1.75}
-                                                style={{ color: C.gold }}
+                                                strokeWidth={1.6}
+                                                style={{ color: C.gray }}
                                             />
                                         </div>
                                     </div>
@@ -785,15 +774,19 @@ export default function SearchPage({
                                     <div>
                                         <span
                                             className="mb-2 flex items-center gap-2 text-xs font-medium"
-                                            style={{ color: C.champagne }}
+                                            style={{ color: C.gray }}
                                         >
-                                            <Ticket className="h-3.5 w-3.5" strokeWidth={1.75} />
+                                            <Ticket
+                                                className="h-3.5 w-3.5"
+                                                strokeWidth={1.6}
+                                                style={{ color: C.gold }}
+                                            />
                                             {tr("entryPrice")}
                                         </span>
                                         <div
                                             className="inline-flex w-full rounded-xl border p-1"
                                             style={{
-                                                borderColor: a(C.bronze, 0.65),
+                                                borderColor: C.hairline,
                                                 backgroundColor: C.black,
                                             }}
                                         >
@@ -815,22 +808,11 @@ export default function SearchPage({
                                                                 price: opt.val || null,
                                                             })
                                                         }
-                                                        className="flex-1 rounded-lg py-2 text-xs font-medium transition-all duration-200 cursor-pointer"
-                                                        style={
+                                                        className={`flex-1 cursor-pointer rounded-lg border py-2 text-xs font-medium transition-colors duration-200 ${
                                                             active
-                                                                ? {
-                                                                      backgroundColor: a(
-                                                                          C.gold,
-                                                                          0.22,
-                                                                      ),
-                                                                      color: C.champagne,
-                                                                      border: `1px solid ${a(C.gold, 0.7)}`,
-                                                                  }
-                                                                : {
-                                                                      color: C.gray,
-                                                                      border: "1px solid transparent",
-                                                                  }
-                                                        }
+                                                                ? "border-[#EAE4DA]/[0.16] bg-[#181C1A] text-[#EAE4DA]"
+                                                                : "border-transparent text-[#9E9B94] hover:text-[#EAE4DA]"
+                                                        }`}
                                                     >
                                                         {opt.label}
                                                     </button>
@@ -849,7 +831,7 @@ export default function SearchPage({
                                 >
                                     <div
                                         className="h-full w-px"
-                                        style={{ backgroundColor: a(C.bronze, 0.4) }}
+                                        style={{ backgroundColor: C.hairline }}
                                     />
                                 </div>
                             )}
@@ -867,9 +849,13 @@ export default function SearchPage({
                                         <label
                                             htmlFor="artifact-period-filter"
                                             className="mb-2 flex items-center gap-2 text-xs font-medium"
-                                            style={{ color: C.turquoise }}
+                                            style={{ color: C.gray }}
                                         >
-                                            <Gem className="h-3.5 w-3.5" strokeWidth={1.75} />
+                                            <Gem
+                                                className="h-3.5 w-3.5"
+                                                strokeWidth={1.6}
+                                                style={{ color: C.turquoise }}
+                                            />
                                             {tr("period")}
                                         </label>
                                         <div className="relative">
@@ -882,12 +868,14 @@ export default function SearchPage({
                                                         period: e.target.value || null,
                                                     })
                                                 }
-                                                className="w-full appearance-none rounded-xl border py-2.5 pe-9 ps-4 text-xs outline-none transition cursor-pointer"
+                                                className="w-full appearance-none rounded-xl border py-2.5 pe-9 ps-4 text-xs outline-none transition-colors duration-200 cursor-pointer"
                                                 style={{
                                                     borderColor: period
-                                                        ? C.turquoise
-                                                        : a(C.bronze, 0.65),
-                                                    backgroundColor: C.black,
+                                                        ? a(C.champagne, 0.45)
+                                                        : C.hairline,
+                                                    backgroundColor: period
+                                                        ? C.raised
+                                                        : C.black,
                                                     color: C.ivory,
                                                 }}
                                             >
@@ -900,8 +888,8 @@ export default function SearchPage({
                                             </select>
                                             <ChevronDown
                                                 className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2"
-                                                strokeWidth={1.75}
-                                                style={{ color: C.turquoise }}
+                                                strokeWidth={1.6}
+                                                style={{ color: C.gray }}
                                             />
                                         </div>
                                     </div>
@@ -910,7 +898,7 @@ export default function SearchPage({
                                         <label
                                             htmlFor="artifact-type-filter"
                                             className="mb-2 block text-xs font-medium"
-                                            style={{ color: C.turquoise }}
+                                            style={{ color: C.gray }}
                                         >
                                             {tr("objectType")}
                                         </label>
@@ -924,12 +912,14 @@ export default function SearchPage({
                                                         objectType: e.target.value || null,
                                                     })
                                                 }
-                                                className="w-full appearance-none rounded-xl border py-2.5 pe-9 ps-4 text-xs outline-none transition cursor-pointer"
+                                                className="w-full appearance-none rounded-xl border py-2.5 pe-9 ps-4 text-xs outline-none transition-colors duration-200 cursor-pointer"
                                                 style={{
                                                     borderColor: objectType
-                                                        ? C.turquoise
-                                                        : a(C.bronze, 0.65),
-                                                    backgroundColor: C.black,
+                                                        ? a(C.champagne, 0.45)
+                                                        : C.hairline,
+                                                    backgroundColor: objectType
+                                                        ? C.raised
+                                                        : C.black,
                                                     color: C.ivory,
                                                 }}
                                             >
@@ -944,8 +934,8 @@ export default function SearchPage({
                                             </select>
                                             <ChevronDown
                                                 className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2"
-                                                strokeWidth={1.75}
-                                                style={{ color: C.turquoise }}
+                                                strokeWidth={1.6}
+                                                style={{ color: C.gray }}
                                             />
                                         </div>
                                     </div>
@@ -955,7 +945,7 @@ export default function SearchPage({
                                             <label
                                                 htmlFor="artifact-museum-filter"
                                                 className="mb-2 block text-xs font-medium"
-                                                style={{ color: C.turquoise }}
+                                                style={{ color: C.gray }}
                                             >
                                                 {tr("museumLocation")}
                                             </label>
@@ -969,12 +959,14 @@ export default function SearchPage({
                                                             museumId: e.target.value || null,
                                                         })
                                                     }
-                                                    className="w-full appearance-none rounded-xl border py-2.5 pe-9 ps-4 text-xs outline-none transition cursor-pointer"
+                                                    className="w-full appearance-none rounded-xl border py-2.5 pe-9 ps-4 text-xs outline-none transition-colors duration-200 cursor-pointer"
                                                     style={{
                                                         borderColor: museumId
-                                                            ? C.turquoise
-                                                            : a(C.bronze, 0.65),
-                                                        backgroundColor: C.black,
+                                                            ? a(C.champagne, 0.45)
+                                                            : C.hairline,
+                                                        backgroundColor: museumId
+                                                            ? C.raised
+                                                            : C.black,
                                                         color: C.ivory,
                                                     }}
                                                 >
@@ -989,8 +981,8 @@ export default function SearchPage({
                                                 </select>
                                                 <ChevronDown
                                                     className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2"
-                                                    strokeWidth={1.75}
-                                                    style={{ color: C.turquoise }}
+                                                    strokeWidth={1.6}
+                                                    style={{ color: C.gray }}
                                                 />
                                             </div>
                                         </div>
@@ -1005,28 +997,20 @@ export default function SearchPage({
                                                     has3D: has3D ? null : "true",
                                                 })
                                             }
-                                            className="flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-medium transition-all duration-300 active:scale-95 cursor-pointer"
-                                            style={
+                                            className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-medium transition-colors duration-200 ${
                                                 has3D
-                                                    ? {
-                                                          borderColor: C.turquoise,
-                                                          backgroundColor: a(
-                                                              C.turquoise,
-                                                              0.2,
-                                                          ),
-                                                          color: C.ivory,
-                                                      }
-                                                    : {
-                                                          borderColor: a(C.bronze, 0.65),
-                                                          backgroundColor: C.black,
-                                                          color: C.gray,
-                                                      }
-                                            }
+                                                    ? "border-[#2D8F8A]/45 bg-[#181C1A] text-[#EAE4DA]"
+                                                    : "border-[#EAE4DA]/[0.09] bg-[#080A09] text-[#9E9B94] hover:border-[#EAE4DA]/[0.18] hover:text-[#EAE4DA]"
+                                            }`}
                                         >
                                             <Box
                                                 className="h-4 w-4 shrink-0"
-                                                strokeWidth={1.75}
-                                                style={{ color: C.turquoise }}
+                                                strokeWidth={1.6}
+                                                style={{
+                                                    color: has3D
+                                                        ? C.turquoise
+                                                        : C.muted,
+                                                }}
                                             />
                                             <span className="truncate">{tr("only3D")}</span>
                                         </button>
@@ -1044,8 +1028,8 @@ export default function SearchPage({
                             <span
                                 className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs"
                                 style={{
-                                    borderColor: a(C.gold, 0.65),
-                                    backgroundColor: a(C.gold, 0.12),
+                                    borderColor: a(C.ivory, 0.14),
+                                    backgroundColor: C.raised,
                                     color: C.champagne,
                                 }}
                             >
@@ -1054,9 +1038,9 @@ export default function SearchPage({
                                     type="button"
                                     onClick={handleClearSearch}
                                     aria-label={tr("clearSearch")}
-                                    className="rounded-full p-0.5 hover:bg-white/10 cursor-pointer"
+                                    className="cursor-pointer rounded-full p-0.5 transition-colors duration-150 hover:bg-white/[0.08]"
                                 >
-                                    <X className="h-3.5 w-3.5" strokeWidth={1.75} />
+                                    <X className="h-3.5 w-3.5" strokeWidth={1.6} />
                                 </button>
                             </span>
                         )}
@@ -1066,8 +1050,8 @@ export default function SearchPage({
                                 key={chip.key}
                                 className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs"
                                 style={{
-                                    borderColor: a(C.turquoise, 0.6),
-                                    backgroundColor: a(C.turquoise, 0.12),
+                                    borderColor: a(C.ivory, 0.14),
+                                    backgroundColor: C.raised,
                                     color: C.ivory,
                                 }}
                             >
@@ -1076,9 +1060,9 @@ export default function SearchPage({
                                     type="button"
                                     onClick={chip.onRemove}
                                     aria-label={chip.label}
-                                    className="rounded-full p-0.5 hover:bg-white/10 cursor-pointer"
+                                    className="cursor-pointer rounded-full p-0.5 text-[#9E9B94] transition-colors duration-150 hover:bg-white/[0.08] hover:text-[#EAE4DA]"
                                 >
-                                    <X className="h-3.5 w-3.5" strokeWidth={1.75} />
+                                    <X className="h-3.5 w-3.5" strokeWidth={1.6} />
                                 </button>
                             </span>
                         ))}
@@ -1086,10 +1070,9 @@ export default function SearchPage({
                         <button
                             type="button"
                             onClick={handleResetAll}
-                            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition hover:bg-white/5 cursor-pointer"
-                            style={{ color: C.gray }}
+                            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-[#9E9B94] transition-colors duration-150 hover:bg-white/[0.06] hover:text-[#EAE4DA]"
                         >
-                            <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
+                            <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.6} />
                             {tr("clearFilters")}
                         </button>
                     </div>
@@ -1101,18 +1084,18 @@ export default function SearchPage({
                         <div
                             className="my-12 flex min-h-[280px] flex-col items-center justify-center rounded-2xl border p-8 text-center"
                             style={{
-                                borderColor: a(C.bronze, 0.55),
-                                backgroundColor: a(C.charcoal, 0.7),
+                                borderColor: C.hairline,
+                                backgroundColor: C.charcoal,
                             }}
                         >
                             <AlertCircle
-                                className="mb-4 h-10 w-10"
-                                strokeWidth={1.75}
-                                style={{ color: C.champagne }}
+                                className="mb-4 h-9 w-9"
+                                strokeWidth={1.6}
+                                style={{ color: C.gold }}
                             />
                             <h2
-                                className={`${headingFont} text-2xl`}
-                                style={{ color: C.champagne }}
+                                className={`${headingFont} text-2xl font-medium`}
+                                style={{ color: C.ivory }}
                             >
                                 {tr("errorTitle")}
                             </h2>
@@ -1125,13 +1108,9 @@ export default function SearchPage({
                             <button
                                 type="button"
                                 onClick={() => router.refresh()}
-                                className="mt-6 inline-flex items-center gap-2 rounded-full border px-6 py-2.5 text-xs font-medium transition hover:bg-white/5 cursor-pointer"
-                                style={{
-                                    borderColor: C.gold,
-                                    color: C.champagne,
-                                }}
+                                className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#EAE4DA]/[0.18] bg-[#181C1A] px-6 py-2.5 text-xs font-medium text-[#EAE4DA] transition-colors duration-200 hover:border-[#D9BC8E]/50 hover:bg-[#1F2421]"
                             >
-                                <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
+                                <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.6} />
                                 {tr("retry")}
                             </button>
                         </div>
@@ -1142,15 +1121,15 @@ export default function SearchPage({
                                     key={idx}
                                     className="animate-pulse overflow-hidden rounded-2xl border"
                                     style={{
-                                        borderColor: a(C.bronze, 0.35),
+                                        borderColor: C.hairline,
                                         backgroundColor: C.charcoal,
                                     }}
                                 >
-                                    <div className="aspect-[4/3] w-full bg-white/5" />
+                                    <div className="aspect-[4/3] w-full bg-white/[0.04]" />
                                     <div className="space-y-3 p-5">
-                                        <div className="h-5 w-3/4 rounded bg-white/10" />
-                                        <div className="h-4 w-1/2 rounded bg-white/5" />
-                                        <div className="h-10 w-full rounded bg-white/5" />
+                                        <div className="h-5 w-3/4 rounded bg-white/[0.06]" />
+                                        <div className="h-4 w-1/2 rounded bg-white/[0.04]" />
+                                        <div className="h-10 w-full rounded bg-white/[0.04]" />
                                     </div>
                                 </div>
                             ))}
@@ -1159,19 +1138,19 @@ export default function SearchPage({
                         <div
                             className="my-12 flex min-h-[300px] flex-col items-center justify-center rounded-2xl border border-dashed p-8 text-center"
                             style={{
-                                borderColor: a(C.bronze, 0.5),
-                                backgroundColor: a(C.charcoal, 0.5),
+                                borderColor: C.hairline,
+                                backgroundColor: C.charcoal,
                             }}
                         >
                             <span
                                 className="mb-4 text-5xl"
-                                style={{ color: a(C.gold, 0.8) }}
+                                style={{ color: a(C.gold, 0.65) }}
                             >
                                 𓂀
                             </span>
                             <h2
-                                className={`${headingFont} text-2xl`}
-                                style={{ color: C.champagne }}
+                                className={`${headingFont} text-2xl font-medium`}
+                                style={{ color: C.ivory }}
                             >
                                 {tr("empty")}
                             </h2>
@@ -1185,11 +1164,7 @@ export default function SearchPage({
                                 <button
                                     type="button"
                                     onClick={handleResetAll}
-                                    className="mt-6 rounded-full border px-6 py-2.5 text-xs transition hover:bg-white/5 cursor-pointer"
-                                    style={{
-                                        borderColor: C.gold,
-                                        color: C.champagne,
-                                    }}
+                                    className="mt-6 cursor-pointer rounded-full border border-[#EAE4DA]/[0.18] bg-[#181C1A] px-6 py-2.5 text-xs font-medium text-[#EAE4DA] transition-colors duration-200 hover:border-[#D9BC8E]/50 hover:bg-[#1F2421]"
                                 >
                                     {tr("resetSearch")}
                                 </button>
@@ -1236,9 +1211,8 @@ export default function SearchPage({
                                             href={`/museums-artifacts/${
                                                 isMuseum ? "museums" : "artifacts"
                                             }/${item._id}`}
-                                            className="group relative flex flex-col overflow-hidden rounded-2xl border transition-all duration-300 ease-out hover:-translate-y-1.5"
+                                            className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.09] transition-colors duration-200 hover:border-white/[0.2]"
                                             style={{
-                                                borderColor: a(C.bronze, 0.6),
                                                 backgroundColor: C.charcoal,
                                             }}
                                         >
@@ -1254,7 +1228,7 @@ export default function SearchPage({
                                                         fill
                                                         unoptimized
                                                         sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                                                        className="object-cover transition duration-700 group-hover:scale-105"
+                                                        className="object-cover"
                                                         onError={() =>
                                                             setFailedImages((p) => ({
                                                                 ...p,
@@ -1266,11 +1240,8 @@ export default function SearchPage({
                                                     <div
                                                         className="flex h-full w-full items-center justify-center text-6xl"
                                                         style={{
-                                                            color: a(C.gold, 0.6),
-                                                            background: `radial-gradient(circle, ${a(
-                                                                C.bronze,
-                                                                0.8,
-                                                            )} 0%, ${C.black} 75%)`,
+                                                            color: a(C.gold, 0.5),
+                                                            backgroundColor: C.raised,
                                                         }}
                                                     >
                                                         {isMuseum ? "𓉐" : "𓂀"}
@@ -1282,16 +1253,15 @@ export default function SearchPage({
                                                     <span
                                                         className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur-md"
                                                         style={{
-                                                            borderColor: a(accent, 0.7),
+                                                            borderColor: a(C.ivory, 0.14),
                                                             backgroundColor: a(C.black, 0.78),
-                                                            color: isMuseum
-                                                                ? C.champagne
-                                                                : C.turquoise,
+                                                            color: C.ivory,
                                                         }}
                                                     >
                                                         <BadgeIcon
                                                             className="h-3.5 w-3.5"
-                                                            strokeWidth={1.75}
+                                                            strokeWidth={1.6}
+                                                            style={{ color: accent }}
                                                         />
                                                         {isMuseum
                                                             ? tr("museum")
@@ -1302,14 +1272,14 @@ export default function SearchPage({
                                                         <span
                                                             className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium backdrop-blur-md"
                                                             style={{
-                                                                borderColor: a(C.turquoise, 0.6),
+                                                                borderColor: a(C.ivory, 0.14),
                                                                 backgroundColor: a(C.black, 0.78),
                                                                 color: C.ivory,
                                                             }}
                                                         >
                                                             <Box
                                                                 className="h-3 w-3"
-                                                                strokeWidth={1.75}
+                                                                strokeWidth={1.6}
                                                                 style={{ color: C.turquoise }}
                                                             />
                                                             3D
@@ -1319,13 +1289,11 @@ export default function SearchPage({
                                                     {isMuseum &&
                                                         typeof egPrice === "number" && (
                                                             <span
-                                                                className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium backdrop-blur-md"
+                                                                className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium tabular-nums backdrop-blur-md"
                                                                 style={{
                                                                     borderColor: a(
-                                                                        egPrice <= 0
-                                                                            ? C.bronze
-                                                                            : C.gold,
-                                                                        0.6,
+                                                                        C.ivory,
+                                                                        0.14,
                                                                     ),
                                                                     backgroundColor: a(
                                                                         C.black,
@@ -1358,7 +1326,7 @@ export default function SearchPage({
                                                             [key]: !p[key],
                                                         }));
                                                     }}
-                                                    className="absolute end-3 top-3 flex h-9 w-9 items-center justify-center rounded-full transition hover:scale-110 cursor-pointer"
+                                                    className="absolute end-3 top-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/[0.12] bg-[#080A09]/65 backdrop-blur-sm transition-colors duration-200 hover:border-white/[0.25]"
                                                     style={{
                                                         color: isLiked
                                                             ? C.turquoise
@@ -1366,8 +1334,8 @@ export default function SearchPage({
                                                     }}
                                                 >
                                                     <Heart
-                                                        className="h-5 w-5"
-                                                        strokeWidth={1.75}
+                                                        className="h-4 w-4"
+                                                        strokeWidth={1.6}
                                                         fill={
                                                             isLiked
                                                                 ? "currentColor"
@@ -1380,8 +1348,7 @@ export default function SearchPage({
                                             {/* Body */}
                                             <div className="flex flex-1 flex-col p-5">
                                                 <h3
-                                                    className={`${headingFont} line-clamp-1 text-xl ${rtl ? "font-medium" : ""}`}
-                                                    style={{ color: C.ivory }}
+                                                    className={`${headingFont} line-clamp-1 text-xl font-medium text-[#EAE4DA] transition-colors duration-200 group-hover:text-[#D9BC8E]`}
                                                 >
                                                     {name}
                                                 </h3>
@@ -1397,7 +1364,7 @@ export default function SearchPage({
                                                     <p
                                                         className="mt-1 line-clamp-1 text-xs"
                                                         style={{
-                                                            color: a(C.champagne, 0.8),
+                                                            color: C.gold,
                                                         }}
                                                     >
                                                         {periodText}
@@ -1406,46 +1373,28 @@ export default function SearchPage({
                                                 <p
                                                     className="mt-3 line-clamp-2 text-xs leading-relaxed"
                                                     style={{
-                                                        color: a(C.gray, 0.8),
+                                                        color: C.gray,
                                                     }}
                                                 >
                                                     {about}
                                                 </p>
 
-                                                <div className="mt-auto flex items-center justify-between pt-5">
-                                                    <span
-                                                        className="inline-flex items-center gap-2 rounded-full border px-5 py-2 text-xs transition group-hover:bg-white/5"
-                                                        style={{
-                                                            borderColor: a(C.gold, 0.7),
-                                                            color: C.ivory,
-                                                        }}
-                                                    >
-                                                        {tr("exploreDetails")}
+                                                <div className="mt-auto pt-5">
+                                                    <div className="flex items-center justify-between border-t border-white/[0.08] pt-4 text-xs font-medium text-[#EAE4DA] transition-colors duration-200 group-hover:text-[#D9BC8E]">
+                                                        <span>
+                                                            {tr("exploreDetails")}
+                                                        </span>
                                                         <ArrowRight
-                                                            className={`h-4 w-4 transition duration-300 ${
+                                                            className={`h-4 w-4 text-[#C29E68] transition-transform duration-200 ${
                                                                 rtl
-                                                                    ? "rotate-180 group-hover:-translate-x-1"
-                                                                    : "group-hover:translate-x-1"
+                                                                    ? "rotate-180 group-hover:-translate-x-0.5"
+                                                                    : "group-hover:translate-x-0.5"
                                                             }`}
-                                                            strokeWidth={1.75}
-                                                            style={{
-                                                                color: C.turquoise,
-                                                            }}
+                                                            strokeWidth={1.6}
                                                         />
-                                                    </span>
+                                                    </div>
                                                 </div>
                                             </div>
-
-                                            {/* hover glow */}
-                                            <span
-                                                className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition duration-300 group-hover:opacity-100"
-                                                style={{
-                                                    boxShadow: `inset 0 0 0 1px ${C.gold}, 0 14px 40px -12px ${a(
-                                                        C.gold,
-                                                        0.3,
-                                                    )}`,
-                                                }}
-                                            />
                                         </Link>
                                     );
                                 })}
@@ -1475,8 +1424,8 @@ export default function SearchPage({
 
                             {pagination.pagesCount <= 1 && (
                                 <p
-                                    className="py-12 text-center text-[11px] uppercase tracking-[.25em]"
-                                    style={{ color: C.bronze }}
+                                    className="py-12 text-center text-xs"
+                                    style={{ color: C.muted }}
                                 >
                                     — {tr("end")} —
                                 </p>

@@ -104,11 +104,11 @@ export function MuseumCard({ museum }) {
     };
 
     return (
-        <div className="relative w-full lg:w-96 shrink-0 p-5 shadow-2xl backdrop-blur-md flex flex-col gap-5">
+        <div className="relative w-full lg:w-96 shrink-0 p-5 flex flex-col gap-5">
             {/* Main Image */}
             <div
-                className="relative w-full h-64 rounded-2xl overflow-hidden group shrink-0"
-                style={{ backgroundColor: `${C.black}60` }}
+                className="relative w-full h-64 rounded-2xl overflow-hidden group shrink-0 border"
+                style={{ backgroundColor: C.black, borderColor: C.hairline }}
             >
                 {currentImage ? (
                     <>
@@ -130,7 +130,7 @@ export function MuseumCard({ museum }) {
                             sizes="(max-width: 1024px) 100vw, 384px"
                             onLoad={() => setMainLoading(false)}
                             onError={() => setMainLoading(false)}
-                            className={`object-cover transition-all duration-500 group-hover:scale-105 ${
+                            className={`object-cover transition-[opacity,transform] duration-500 group-hover:scale-[1.02] ${
                                 mainLoading ? "opacity-0" : "opacity-100"
                             }`}
                         />
@@ -139,21 +139,21 @@ export function MuseumCard({ museum }) {
                     <div className="w-full h-full flex items-center justify-center">
                         <Landmark
                             className="w-12 h-12"
-                            style={{ color: `${C.gold}60` }}
+                            style={{ color: C.muted }}
                         />
                     </div>
                 )}
 
-                <div className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-linear-to-t from-[#080A09]/75 via-transparent to-transparent pointer-events-none" />
 
                 {/* Museum Type Badge */}
                 {content.type && (
                     <span
-                        className="absolute top-4 start-4 px-3 py-1 text-xs font-bold tracking-wider rounded-full backdrop-blur-md z-20"
+                        className="absolute top-4 start-4 px-3 py-1 text-xs font-medium tracking-[0.06em] rounded-full backdrop-blur-md z-20"
                         style={{
-                            backgroundColor: `${C.charcoal}99`,
+                            backgroundColor: "rgba(17, 20, 18, 0.84)",
                             color: C.champagne,
-                            border: `1px solid ${C.gold}40`,
+                            border: "1px solid rgba(234, 228, 218, 0.14)",
                         }}
                     >
                         {content.type}
@@ -163,11 +163,11 @@ export function MuseumCard({ museum }) {
                 {/* Photos Counter Badge */}
                 {pics.length > 1 && (
                     <span
-                        className="absolute bottom-3 end-3 px-2.5 py-1 text-[11px] font-medium rounded-full backdrop-blur-md flex items-center gap-1.5 z-20"
+                        className="absolute bottom-3 end-3 px-2.5 py-1 text-[11px] font-medium tabular-nums rounded-full backdrop-blur-md flex items-center gap-1.5 z-20"
                         style={{
-                            backgroundColor: `${C.black}80`,
-                            color: C.champagne,
-                            border: `1px solid ${C.gold}30`,
+                            backgroundColor: "rgba(8, 10, 9, 0.84)",
+                            color: C.ivory,
+                            border: "1px solid rgba(234, 228, 218, 0.14)",
                         }}
                     >
                         <Images
@@ -191,12 +191,12 @@ export function MuseumCard({ museum }) {
                                 key={idx}
                                 type="button"
                                 onClick={() => handleSelectImage(idx)}
-                                className="relative w-16 h-12 rounded-lg overflow-hidden shrink-0 cursor-pointer transition-all duration-200"
+                                className="relative w-16 h-12 rounded-lg overflow-hidden shrink-0 cursor-pointer transition-[opacity,border-color] duration-200"
                                 style={{
-                                    backgroundColor: `${C.black}60`,
+                                    backgroundColor: C.black,
                                     border: isSelected
-                                        ? `2px solid ${C.turquoise}`
-                                        : `1px solid ${C.gold}25`,
+                                        ? `1.5px solid ${C.turquoise}`
+                                        : `1px solid ${C.hairline}`,
                                     opacity: isSelected ? 1 : 0.6,
                                 }}
                             >
@@ -232,15 +232,15 @@ export function MuseumCard({ museum }) {
             {/* Title + About */}
             <div className="flex flex-col gap-3">
                 <h3
-                    className="text-2xl font-bold tracking-tight leading-snug"
-                    style={{ color: C.champagne }}
+                    className="mm-serif text-2xl leading-snug"
+                    style={{ color: C.ivory }}
                 >
                     {content.name}
                 </h3>
 
                 <div
                     className="w-full h-px"
-                    style={{ backgroundColor: `${C.gold}15` }}
+                    style={{ backgroundColor: C.hairline }}
                 />
 
                 {content.about && (
@@ -252,7 +252,15 @@ export function MuseumCard({ museum }) {
                     </p>
                 )}
             </div>
-            <Link href={`/museums-artifacts/museums/${museum._id}`} className="px-5 py-3 bg-amber-800 rounded-md text-center hover:bg-amber-700 duration-200 active:scale-90">
+            <Link
+                href={`/museums-artifacts/museums/${museum._id}`}
+                className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-center text-sm font-medium tracking-wide transition-opacity duration-200 hover:opacity-90 active:scale-[0.98]"
+                style={{
+                    background: C.champagne,
+                    color: C.black,
+                    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.22)",
+                }}
+            >
                 {tr("moreInfo")}
             </Link>
         </div>
@@ -372,36 +380,39 @@ function LeafletMapContent({
     const icons = useMemo(() => {
         if (!leafletModules) return null;
         const { L } = leafletModules;
-        const make = (size, color, glow) =>
+        const make = (size, color) =>
             L.divIcon({
                 className: "custom-marker",
                 html: `<div style="
                     width:${size}px;height:${size}px;
                     background-color:${color};
-                    border:3px solid white;
+                    border:2px solid ${C.ivory};
                     border-radius:50%;
-                    box-shadow:0 0 ${glow}px ${color};
-                    transition:all .3s;
+                    box-shadow:0 2px 6px rgba(8,10,9,0.55);
+                    transition:transform .2s;
                 "></div>`,
                 iconSize: [size, size],
                 iconAnchor: [size / 2, size / 2],
             });
         return {
-            normal: make(16, "#16a6a0", 12),
-            active: make(24, "#e8c16a", 20),
+            normal: make(14, C.turquoise),
+            active: make(22, C.champagne),
         };
     }, [leafletModules]);
 
     if (!leafletModules || !icons) {
         return (
-            <div className="w-full h-96 md:h-150 rounded-3xl bg-neutral-900/50 border border-white/5 animate-pulse" />
+            <div
+                className="w-full h-96 md:h-150 rounded-3xl border animate-pulse"
+                style={{ backgroundColor: C.raised, borderColor: C.hairline }}
+            />
         );
     }
 
     const { MapContainer, TileLayer, Marker, useMap } = leafletModules;
 
     return (
-        <div className="relative flex-1 min-w-0 overflow-hidden p-2 shadow-sm shadow-neutral-950/20">
+        <div className="relative flex-1 min-w-0 overflow-hidden p-2">
             <MapContainer
                 center={selectedPosition}
                 zoom={6}
@@ -456,25 +467,22 @@ function MuseumSidebar({ museums, selectedIndex, onSelect }) {
     const tr = useTranslations("MapSection");
 
     return (
-        <aside className="w-full lg:w-80 shrink-0 rounded-3xl p-5 shadow-2xl flex flex-col gap-4 max-h-175">
+        <aside className="w-full lg:w-80 shrink-0 p-5 flex flex-col gap-4 max-h-175">
             <div
                 className="flex items-center justify-between pb-3 border-b"
-                style={{ borderColor: `${C.gold}20` }}
+                style={{ borderColor: C.hairline }}
             >
                 <h2
-                    className="font-bold text-base flex items-center gap-2.5"
-                    style={{ color: C.champagne }}
+                    className="font-medium text-sm tracking-wide flex items-center gap-2.5"
+                    style={{ color: C.ivory }}
                 >
                     <span
-                        className="w-2.5 h-2.5 rounded-full inline-block"
-                        style={{
-                            backgroundColor: C.turquoise,
-                            boxShadow: `0 0 10px ${C.turquoise}`,
-                        }}
+                        className="w-2 h-2 rounded-full inline-block"
+                        style={{ backgroundColor: C.turquoise }}
                     />
                     {tr("museumsList")}
                 </h2>
-                <span className="text-xs" style={{ color: C.gray }}>
+                <span className="text-xs tabular-nums" style={{ color: C.muted }}>
                     {museums.length}
                 </span>
             </div>
@@ -492,25 +500,26 @@ function MuseumSidebar({ museums, selectedIndex, onSelect }) {
                                         : index
                                 }
                                 onClick={() => onSelect(index)}
-                                className="w-full text-start p-3.5 rounded-sm cursor-pointer transition-all duration-300 flex items-center justify-between group border relative overflow-hidden"
+                                className={`w-full text-start p-3.5 rounded-xl cursor-pointer transition-colors duration-200 flex items-center justify-between group border relative overflow-hidden ${
+                                    active
+                                        ? "bg-[#181C1A]"
+                                        : "bg-transparent hover:bg-[#181C1A]"
+                                }`}
                                 style={{
-                                    backgroundColor: active
-                                        ? `${C.turquoise}15`
-                                        : `${C.black}40`,
                                     borderColor: active
                                         ? C.turquoise
-                                        : `${C.gold}15`,
+                                        : C.hairline,
                                     color: active ? C.champagne : C.ivory,
                                 }}
                             >
                                 {active && (
                                     <span
-                                        className="absolute start-0 top-0 bottom-0 w-1.5"
+                                        className="absolute start-0 top-0 bottom-0 w-1"
                                         style={{ backgroundColor: C.turquoise }}
                                     />
                                 )}
                                 <div className="flex flex-col gap-1 ps-1.5">
-                                    <span className="font-bold text-sm tracking-wide group-hover:text-amber-200 transition-colors">
+                                    <span className="font-medium text-sm tracking-wide group-hover:text-[#D9BC8E] transition-colors duration-200">
                                         {content.name}
                                     </span>
                                     {content.type && (
@@ -587,17 +596,9 @@ export function MapSection({
         <section
             id="map"
             dir={dir}
-            className="relative scroll-mt-20 "
+            className="relative scroll-mt-20"
             aria-labelledby="map-title"
         >
-            <div
-                className="pointer-events-none absolute inset-0 -z-10"
-                style={{
-                    background:
-                        "radial-gradient(50% 50% at 50% 50%, rgba(22,166,160,0.06), transparent 70%)",
-                }}
-                aria-hidden="true"
-            />
             <div className="mx-auto max-w-360 px-5 md:px-10">
                 <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end mb-10">
                     <SectionTitle
@@ -609,17 +610,18 @@ export function MapSection({
                     />
                     <Link
                         href="/map"
-                        className="group inline-flex shrink-0 cursor-pointer items-center justify-center gap-3 self-start rounded-full px-6 py-3.5 text-sm font-medium tracking-wide transition-all duration-500 hover:shadow-[0_10px_40px_-10px_rgba(224,189,134,0.6)] focus-visible:outline-2 focus-visible:outline-offset-4 md:self-end"
+                        className="group inline-flex shrink-0 cursor-pointer items-center justify-center gap-3 self-start rounded-full px-6 py-3.5 text-sm font-medium tracking-wide transition-opacity duration-200 hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 md:self-end"
                         style={{
-                            background: `linear-gradient(135deg, ${C.champagne}, ${C.gold} 55%, #9c7a48)`,
+                            background: C.champagne,
                             color: C.black,
+                            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.22)",
                             outlineColor: C.champagne,
                         }}
                     >
                         <MapIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
                         <span>{tr("openFullMap")}</span>
                         <ArrowRight
-                            className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
                             aria-hidden="true"
                         />
                     </Link>
@@ -634,10 +636,10 @@ export function MapSection({
                     </p>
                 ) : (
                     <div
-                        className="flex flex-col lg:flex-row gap-2 min-h-150"
+                        className="flex flex-col lg:flex-row gap-2 min-h-150 rounded-3xl border overflow-hidden"
                         style={{
-                            backgroundColor: `${C.charcoal}E6`,
-                            borderColor: `${C.gold}22`,
+                            backgroundColor: C.charcoal,
+                            borderColor: C.hairline,
                         }}
                     >
                         <MuseumSidebar

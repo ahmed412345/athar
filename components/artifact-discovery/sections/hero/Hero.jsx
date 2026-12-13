@@ -108,7 +108,7 @@ export function Hero() {
                                     className="flex flex-col items-center gap-1 lg:items-start"
                                 >
                                     <span
-                                        className="text-[11px] tracking-[0.2em]"
+                                        className="text-[11px] tracking-[0.12em]"
                                         style={{ color: C.turquoise }}
                                     >
                                         {s.num}

@@ -24,7 +24,6 @@ import {
     MapPin,
     Maximize2,
     Plus,
-    Sparkles,
     Users,
     WalletCards,
     X,
@@ -158,25 +157,25 @@ function SectionHeader({
     headingFont: string;
 }) {
     return (
-        <div className="mb-10 flex flex-col justify-between gap-4 border-b border-white/10 pb-6 md:flex-row md:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-4 border-b border-white/[0.09] pb-6 md:flex-row md:items-end">
             <div>
-                <div className="mb-3 inline-flex items-center gap-2.5 rounded-full border border-[#16A6A0]/30 bg-[#16A6A0]/10 px-3.5 py-1.5 backdrop-blur-md">
-                    <span className="font-mono text-[11px] font-semibold tracking-widest text-[#16A6A0]">
+                <div className="mb-3 inline-flex items-center gap-2.5">
+                    <span className="font-mono tabular-nums text-[11px] font-medium text-[#2D8F8A]">
                         {index}
                     </span>
-                    <span className="h-1 w-1 rounded-full bg-[#C5A06A]" />
-                    <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#E0BD86]">
+                    <span className="h-px w-4 bg-white/[0.16]" />
+                    <span className="text-xs font-medium tracking-wide text-[#C29E68]">
                         {eyebrowText}
                     </span>
                 </div>
                 <h2
-                    className={`${headingFont} bg-gradient-to-br from-[#F7EFE4] via-[#E8E2D8] to-[#C5A06A] bg-clip-text text-3xl font-extrabold tracking-tight text-transparent sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]`}
+                    className={`${headingFont} text-3xl font-semibold tracking-tight text-[#EAE4DA] sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15]`}
                 >
                     {title}
                 </h2>
             </div>
             {hasText(subtitle) && (
-                <p className="max-w-md text-sm font-light leading-relaxed text-[#AAA9A3]">
+                <p className="max-w-md text-sm leading-relaxed text-[#9E9B94]">
                     {subtitle}
                 </p>
             )}
@@ -186,7 +185,7 @@ function SectionHeader({
 
 function FormattedTextBlock({
     text,
-    className = "text-sm font-light leading-7 text-[#AAA9A3]",
+    className = "text-sm leading-7 text-[#9E9B94]",
 }: {
     text?: string | number | null;
     className?: string;
@@ -214,13 +213,13 @@ function FormattedTextBlock({
                     return (
                         <div key={i} className="flex items-start gap-2.5 ps-1">
                             {matchNum ? (
-                                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[#C5A06A]/35 bg-[#C5A06A]/10 font-mono text-[11px] font-bold text-[#E0BD86]">
+                                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[#C29E68]/30 bg-[#C29E68]/10 font-mono tabular-nums text-[11px] font-medium text-[#D9BC8E]">
                                     {matchNum[1]}
                                 </span>
                             ) : (
-                                <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#16A6A0]" />
+                                <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2D8F8A]" />
                             )}
-                            <span className="flex-1 leading-relaxed text-[#E8E2D8]/90">
+                            <span className="flex-1 leading-relaxed text-[#EAE4DA]/90">
                                 {stripped}
                             </span>
                         </div>
@@ -237,7 +236,7 @@ function FormattedTextBlock({
                         key={i}
                         className={
                             isHeading
-                                ? "pt-2 font-semibold text-[#E0BD86]"
+                                ? "pt-2 font-medium text-[#D9BC8E]"
                                 : "leading-relaxed"
                         }
                     >
@@ -275,7 +274,7 @@ function SafeImage({
     return (
         <>
             {!loaded && (
-                <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#161C19] via-[#101412] to-[#1D1812]" />
+                <div className="absolute inset-0 animate-pulse bg-[#161A18]" />
             )}
             <Image
                 src={imgSrc}
@@ -425,7 +424,7 @@ export default function MuseumDetails({
             setMarkerIcon(
                 L.divIcon({
                     className: "",
-                    html: `<span style="display:block;width:24px;height:24px;border-radius:9999px;background:${C.turquoise};border:3px solid ${C.champagne};box-shadow:0 0 0 8px ${alpha(C.turquoise, 0.28)}, 0 8px 20px rgba(0,0,0,0.6)"></span>`,
+                    html: `<span style="display:block;width:24px;height:24px;border-radius:9999px;background:${C.turquoise};border:3px solid ${C.champagne};box-shadow:0 0 0 6px ${alpha(C.turquoise, 0.22)}, 0 6px 16px rgba(0,0,0,0.55)"></span>`,
                     iconSize: [24, 24],
                     iconAnchor: [12, 12],
                 }),
@@ -605,25 +604,8 @@ export default function MuseumDetails({
         <main
             dir={rtl ? "rtl" : "ltr"}
             style={rootVars}
-            className={`${bodyFont} relative min-h-screen overflow-x-hidden bg-[#050707] text-[#E8E2D8] selection:bg-[#C5A06A]/30 selection:text-[#E0BD86]`}
+            className={`${bodyFont} relative min-h-screen overflow-x-hidden bg-[#080A09] text-[#EAE4DA] selection:bg-[#C29E68]/25 selection:text-[#D9BC8E]`}
         >
-            {/* إضاءات محيطية وخلفية نقطية فاخرة */}
-            <div
-                className="pointer-events-none fixed inset-0 opacity-20"
-                style={{
-                    backgroundImage: `radial-gradient(${C.gold} 0.65px, transparent 0.65px)`,
-                    backgroundSize: "28px 28px",
-                }}
-            />
-            <div
-                className="pointer-events-none fixed -top-48 start-1/4 h-[520px] w-[520px] rounded-full blur-[160px]"
-                style={{ background: alpha(C.gold, 0.08) }}
-            />
-            <div
-                className="pointer-events-none fixed top-1/3 -end-48 h-[480px] w-[480px] rounded-full blur-[160px]"
-                style={{ background: alpha(C.turquoise, 0.06) }}
-            />
-
             {/* مسافة الهيدر العلوي */}
             <div className="h-20 w-full sm:h-24" />
 
@@ -632,7 +614,7 @@ export default function MuseumDetails({
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6">
                     {/* البطاقة الرئيسية للعرض (Main Hero Stage) */}
                     <div
-                        className={`relative min-h-[480px] overflow-hidden rounded-[2rem] border border-white/10 bg-[#101412] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)] sm:min-h-[560px] lg:min-h-[620px] ${
+                        className={`relative min-h-[480px] overflow-hidden rounded-3xl border border-white/[0.09] bg-[#111412] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.75)] sm:min-h-[560px] lg:min-h-[620px] ${
                             images.length > 1
                                 ? "lg:col-span-9"
                                 : "lg:col-span-12"
@@ -641,7 +623,7 @@ export default function MuseumDetails({
                         {/* الصورة النشطة */}
                         <div
                             key={images[active] || active}
-                            className="absolute inset-0 transition-transform duration-700 ease-out"
+                            className="absolute inset-0 transition-opacity duration-500 ease-out"
                         >
                             <SafeImage
                                 src={images[active]}
@@ -674,17 +656,17 @@ export default function MuseumDetails({
                         {/* شريط علوي عائم داخل الهيرو */}
                         <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-3 p-5 sm:p-7">
                             <div className="flex flex-wrap items-center gap-2.5">
-                                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#050707]/65 px-3.5 py-1.5 font-mono text-xs text-[#E0BD86] backdrop-blur-md">
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#080A09]/70 px-3.5 py-1.5 font-mono tabular-nums text-xs text-[#D9BC8E] backdrop-blur-md">
                                     {(active + 1).toLocaleString(locale)}
-                                    <span className="text-[#AAA9A3]">/</span>
+                                    <span className="text-[#9E9B94]">/</span>
                                     {images.length.toLocaleString(locale)}
                                 </span>
 
                                 {hasText(content.type) && (
-                                    <span className="inline-flex items-center gap-2 rounded-full border border-[#16A6A0]/35 bg-[#050707]/70 px-3.5 py-1.5 text-xs font-medium text-[#16A6A0] backdrop-blur-md">
+                                    <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#080A09]/75 px-3.5 py-1.5 text-xs font-medium text-[#EAE4DA] backdrop-blur-md">
                                         <Landmark
-                                            className="h-3.5 w-3.5 shrink-0"
-                                            strokeWidth={1.75}
+                                            className="h-3.5 w-3.5 shrink-0 text-[#2D8F8A]"
+                                            strokeWidth={1.6}
                                         />
                                         {content.type}
                                     </span>
@@ -694,11 +676,11 @@ export default function MuseumDetails({
                             <button
                                 onClick={() => setExpanded(true)}
                                 aria-label={tr("viewFullscreen")}
-                                className="group flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#050707]/65 text-[#E0BD86] backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C5A06A] hover:bg-[#C5A06A] hover:text-[#050707] hover:shadow-lg active:scale-95"
+                                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/[0.14] bg-[#080A09]/70 text-[#EAE4DA] backdrop-blur-md transition-colors duration-200 hover:border-[#D9BC8E]/60 hover:bg-[#D9BC8E] hover:text-[#080A09] active:scale-95"
                             >
                                 <Maximize2
-                                    className="h-4 w-4 transition-transform duration-300 group-hover:scale-110"
-                                    strokeWidth={1.75}
+                                    className="h-4 w-4"
+                                    strokeWidth={1.6}
                                 />
                             </button>
                         </div>
@@ -709,40 +691,40 @@ export default function MuseumDetails({
                                 <div className="max-w-3xl">
                                     {hasText(content.name) && (
                                         <h1
-                                            className={`${headingFont} bg-gradient-to-br from-[#FFF8EC] via-[#E0BD86] to-[#C5A06A] bg-clip-text text-4xl leading-[1.12] font-extrabold tracking-tight text-transparent sm:text-5xl lg:text-6xl`}
+                                            className={`${headingFont} text-4xl leading-[1.12] font-semibold tracking-tight text-[#EAE4DA] sm:text-5xl lg:text-6xl`}
                                         >
                                             {content.name}
                                         </h1>
                                     )}
 
                                     {hasText(content.about) && (
-                                        <p className="mt-4 line-clamp-3 max-w-2xl text-sm font-light leading-7 text-[#E8E2D8]/85 sm:line-clamp-4 sm:text-base sm:leading-8">
+                                        <p className="mt-4 line-clamp-3 max-w-2xl text-sm leading-7 text-[#EAE4DA]/80 sm:line-clamp-4 sm:text-base sm:leading-8">
                                             {cleanFormattedText(content.about)}
                                         </p>
                                     )}
 
                                     <div className="mt-6 flex flex-wrap items-center gap-3">
                                         {hasText(content.owner) && (
-                                            <div className="inline-flex max-w-full items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs text-[#AAA9A3] backdrop-blur-md">
+                                            <div className="inline-flex max-w-full items-center gap-2 rounded-xl border border-white/[0.1] bg-[#080A09]/65 px-3.5 py-2 text-xs text-[#9E9B94] backdrop-blur-md">
                                                 <Globe2
-                                                    className="h-4 w-4 shrink-0 text-[#C5A06A]"
-                                                    strokeWidth={1.75}
+                                                    className="h-4 w-4 shrink-0 text-[#C29E68]"
+                                                    strokeWidth={1.6}
                                                 />
                                                 <span className="shrink-0">{tr("owner")}:</span>
-                                                <span className="truncate font-semibold text-[#E8E2D8]">
+                                                <span className="truncate font-medium text-[#EAE4DA]">
                                                     {cleanFormattedText(content.owner)}
                                                 </span>
                                             </div>
                                         )}
 
                                         {hasText(content.openingDate) && (
-                                            <div className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs text-[#AAA9A3] backdrop-blur-md sm:max-w-md">
+                                            <div className="inline-flex max-w-full items-center gap-2 rounded-xl border border-white/[0.1] bg-[#080A09]/65 px-3.5 py-2 text-xs text-[#9E9B94] backdrop-blur-md sm:max-w-md">
                                                 <CalendarDays
-                                                    className="h-4 w-4 shrink-0 text-[#16A6A0]"
-                                                    strokeWidth={1.75}
+                                                    className="h-4 w-4 shrink-0 text-[#2D8F8A]"
+                                                    strokeWidth={1.6}
                                                 />
                                                 <span className="shrink-0">{tr("opened")}:</span>
-                                                <span className="truncate font-semibold text-[#E8E2D8]">
+                                                <span className="truncate font-medium text-[#EAE4DA]">
                                                     {cleanFormattedText(content.openingDate)
                                                         .split(/\r?\n/)[0]
                                                         ?.trim()}
@@ -771,11 +753,11 @@ export default function MuseumDetails({
                                                 key={label}
                                                 onClick={fn}
                                                 aria-label={label}
-                                                className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#050707]/75 text-[#E0BD86] backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C5A06A] hover:bg-[#C5A06A] hover:text-[#050707] hover:shadow-lg active:scale-95"
+                                                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/[0.14] bg-[#080A09]/75 text-[#EAE4DA] backdrop-blur-md transition-colors duration-200 hover:border-[#D9BC8E]/60 hover:bg-[#D9BC8E] hover:text-[#080A09] active:scale-95"
                                             >
                                                 <Icon
                                                     className="h-5 w-5"
-                                                    strokeWidth={1.75}
+                                                    strokeWidth={1.6}
                                                 />
                                             </button>
                                         ))}
@@ -795,20 +777,20 @@ export default function MuseumDetails({
                                         key={`${image}-${index}`}
                                         onClick={() => setActive(index)}
                                         aria-label={`${content.name || "Museum"} ${index + 1}`}
-                                        className={`group relative h-24 w-36 shrink-0 cursor-pointer overflow-hidden rounded-2xl border transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-95 lg:h-36 lg:w-full ${
+                                        className={`group relative h-24 w-36 shrink-0 cursor-pointer overflow-hidden rounded-2xl border transition-[border-color,opacity] duration-200 active:scale-[0.98] lg:h-36 lg:w-full ${
                                             isCurrent
-                                                ? "border-[#16A6A0] ring-2 ring-[#16A6A0]/35"
-                                                : "border-white/10 opacity-60 hover:border-[#C5A06A]/60 hover:opacity-100"
+                                                ? "border-[#D9BC8E]/80 opacity-100 ring-1 ring-[#D9BC8E]/35"
+                                                : "border-white/[0.08] opacity-60 hover:border-white/[0.2] hover:opacity-95"
                                         }`}
                                     >
                                         <SafeImage
                                             src={image}
                                             alt={`${content.name || "Museum"} ${index + 1}`}
                                             sizes="(max-width: 1024px) 160px, 320px"
-                                            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                            className="object-cover"
                                         />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-[#050707]/80 via-transparent to-transparent" />
-                                        <span className="absolute bottom-2.5 start-3 rounded-md bg-[#050707]/70 px-2 py-0.5 font-mono text-[10px] font-medium text-[#E0BD86] backdrop-blur-sm">
+                                        <div className="absolute inset-0 bg-gradient-to-t from-[#080A09]/80 via-transparent to-transparent" />
+                                        <span className="absolute bottom-2.5 start-3 rounded-md bg-[#080A09]/75 px-2 py-0.5 font-mono tabular-nums text-[10px] font-medium text-[#D9BC8E] backdrop-blur-sm">
                                             {(index + 1)
                                                 .toString()
                                                 .padStart(2, "0")}
@@ -822,29 +804,29 @@ export default function MuseumDetails({
 
                 {/* شريط أبرز ما يميز المتحف (Highlights Banner) إن وجد */}
                 {content.highlights && content.highlights.length > 0 && (
-                    <div className="mt-6 rounded-3xl border border-[#C5A06A]/30 bg-gradient-to-r from-[#C5A06A]/10 via-[#101412]/95 to-[#16A6A0]/10 p-5 backdrop-blur-md sm:p-6">
+                    <div className="mt-6 rounded-2xl border border-white/[0.08] bg-[#111412] p-5 sm:p-6">
                         <div className="flex flex-col gap-4 md:flex-row md:items-center">
                             <div className="flex shrink-0 items-center gap-3">
-                                <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#C5A06A]/40 bg-[#C5A06A]/15 text-[#E0BD86]">
-                                    <Sparkles
-                                        className="h-5 w-5"
-                                        strokeWidth={1.75}
+                                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-[#181C1A] text-[#C29E68]">
+                                    <Landmark
+                                        className="h-4 w-4"
+                                        strokeWidth={1.6}
                                     />
                                 </div>
-                                <span className="text-xs font-bold tracking-wider text-[#E0BD86] uppercase">
+                                <span className="text-xs font-medium tracking-wide text-[#D9BC8E]">
                                     {tr("highlights")}
                                 </span>
                             </div>
 
-                            <div className="hidden h-8 w-px bg-white/10 md:block" />
+                            <div className="hidden h-8 w-px bg-white/[0.08] md:block" />
 
-                            <div className="flex flex-1 flex-wrap gap-3">
+                            <div className="flex flex-1 flex-wrap gap-2.5">
                                 {content.highlights.map((item, idx) => (
                                     <div
                                         key={idx}
-                                        className="inline-flex items-center gap-2.5 rounded-2xl border border-white/10 bg-[#050707]/60 px-4 py-2.5 text-sm font-medium text-[#E8E2D8]"
+                                        className="inline-flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#181C1A] px-3.5 py-2 text-sm text-[#EAE4DA]"
                                     >
-                                        <span className="h-2 w-2 shrink-0 rounded-full bg-[#C5A06A]" />
+                                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C29E68]" />
                                         <span>{cleanFormattedText(item)}</span>
                                     </div>
                                 ))}
@@ -930,46 +912,26 @@ export default function MuseumDetails({
                                         return (
                                             <div
                                                 key={id}
-                                                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#141A17]/90 via-[#101412]/90 to-[#0B0E0D]/90 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C5A06A]/45 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7)] sm:p-7 ${isWide} ${
+                                                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111412] p-6 transition-colors duration-200 hover:border-white/[0.16] sm:p-7 ${isWide} ${
                                                     isExpanded
                                                         ? "sm:h-auto"
                                                         : "sm:h-80"
                                                 }`}
                                             >
-                                                {/* إضاءة خلفية ناعمة عند التمرير */}
-                                                <div
-                                                    className="pointer-events-none absolute -top-16 -end-16 h-36 w-36 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
-                                                    style={{
-                                                        background: alpha(
-                                                            accent,
-                                                            0.18,
-                                                        ),
-                                                    }}
-                                                />
-
                                                 <div className="flex shrink-0 items-center justify-between gap-4">
                                                     <div className="flex items-center gap-3">
-                                                        <div
-                                                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 transition-transform duration-300 ease-out group-hover:scale-105"
-                                                            style={{
-                                                                background:
-                                                                    alpha(
-                                                                        accent,
-                                                                        0.12,
-                                                                    ),
-                                                            }}
-                                                        >
+                                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#181C1A]">
                                                             <Icon
-                                                                className="h-5 w-5 text-[#E0BD86]"
+                                                                className="h-4 w-4"
                                                                 style={{
                                                                     color: accent,
                                                                 }}
                                                                 strokeWidth={
-                                                                    1.75
+                                                                    1.6
                                                                 }
                                                             />
                                                         </div>
-                                                        <p className="text-xs font-medium tracking-wider text-[#AAA9A3] uppercase">
+                                                        <p className="text-xs font-medium text-[#9E9B94]">
                                                             {label}
                                                         </p>
                                                     </div>
@@ -983,7 +945,7 @@ export default function MuseumDetails({
                                                                         id,
                                                                     )
                                                                 }
-                                                                className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#C5A06A]/35 bg-[#C5A06A]/10 px-2.5 py-1 text-[11px] font-medium text-[#E0BD86] transition-colors hover:border-[#C5A06A] hover:bg-[#C5A06A]/20"
+                                                                className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-white/[0.1] bg-[#181C1A] px-2.5 py-1 text-[11px] font-medium text-[#D9BC8E] transition-colors duration-200 hover:border-[#C29E68]/50 hover:bg-[#1E2320]"
                                                             >
                                                                 <span>
                                                                     {isExpanded
@@ -1001,7 +963,7 @@ export default function MuseumDetails({
                                                                 )}
                                                             </button>
                                                         )}
-                                                        <span className="font-mono text-xs text-white/20">
+                                                        <span className="font-mono tabular-nums text-xs text-[#76736C]">
                                                             0{idx + 1}
                                                         </span>
                                                     </div>
@@ -1009,20 +971,20 @@ export default function MuseumDetails({
 
                                                 {split && split.length > 0 ? (
                                                     <div
-                                                        className={`mt-5 grid flex-1 overflow-hidden rounded-2xl border border-white/10 bg-[#050707]/55 ${
+                                                        className={`mt-5 grid flex-1 overflow-hidden rounded-xl border border-white/[0.08] ${
                                                             split.length > 2 &&
                                                             spans[idx]
-                                                                ? "grid-cols-2 sm:grid-cols-4 gap-px bg-white/10"
+                                                                ? "grid-cols-2 sm:grid-cols-4 gap-px bg-white/[0.08]"
                                                                 : split.length >
                                                                     1
-                                                                  ? "grid-cols-2 gap-px bg-white/10"
-                                                                  : "grid-cols-1"
+                                                                  ? "grid-cols-2 gap-px bg-white/[0.08]"
+                                                                  : "grid-cols-1 bg-[#0C0F0E]"
                                                         }`}
                                                     >
                                                         {split.map((part) => (
                                                             <div
                                                                 key={part.title}
-                                                                className="flex flex-col justify-center gap-1.5 bg-[#080B0A] p-1.5 transition-colors duration-300 hover:bg-[#0D1210] sm:p-4"
+                                                                className="flex flex-col justify-center gap-1.5 bg-[#0C0F0E] p-3 transition-colors duration-200 hover:bg-[#161A18] sm:p-4"
                                                             >
                                                                 <div className="flex items-center gap-2">
                                                                     <span
@@ -1032,7 +994,7 @@ export default function MuseumDetails({
                                                                                 part.dot,
                                                                         }}
                                                                     />
-                                                                    <span className="truncate text-[11px] font-light text-[#AAA9A3]">
+                                                                    <span className="truncate text-xs text-[#9E9B94]">
                                                                         {
                                                                             part.title
                                                                         }
@@ -1042,8 +1004,8 @@ export default function MuseumDetails({
                                                                     <span
                                                                         className={
                                                                             part.muted
-                                                                                ? "text-xs font-medium text-[#AAA9A3] sm:text-sm"
-                                                                                : "text-base font-extrabold text-[#E8E2D8] sm:text-lg"
+                                                                                ? "text-xs font-normal text-[#76736C] sm:text-sm"
+                                                                                : "tabular-nums text-base font-semibold text-[#EAE4DA] sm:text-lg"
                                                                         }
                                                                     >
                                                                         {
@@ -1051,7 +1013,7 @@ export default function MuseumDetails({
                                                                         }
                                                                     </span>
                                                                     {part.unit && (
-                                                                        <span className="text-[11px] font-semibold text-[#C5A06A]">
+                                                                        <span className="text-[11px] font-medium text-[#C29E68]">
                                                                             {
                                                                                 part.unit
                                                                             }
@@ -1063,7 +1025,7 @@ export default function MuseumDetails({
                                                     </div>
                                                 ) : (
                                                     <div
-                                                        className={`relative mt-5 flex flex-1 flex-col rounded-2xl border border-white/10 bg-[#050707]/45 p-4 ${
+                                                        className={`relative mt-5 flex flex-1 flex-col rounded-xl border border-white/[0.08] bg-[#0C0F0E] p-4 ${
                                                             isLongText &&
                                                             !isExpanded
                                                                 ? "overflow-hidden"
@@ -1080,7 +1042,7 @@ export default function MuseumDetails({
                                                         >
                                                             <FormattedTextBlock
                                                                 text={value}
-                                                                className="text-sm font-bold leading-relaxed text-[#E8E2D8] sm:text-base"
+                                                                className="text-sm font-medium leading-relaxed text-[#EAE4DA] sm:text-base"
                                                             />
                                                         </div>
                                                     </div>
@@ -1091,12 +1053,12 @@ export default function MuseumDetails({
                                 );
                             })()
                         ) : (
-                            <div className="flex min-h-[260px] flex-col items-center justify-center rounded-3xl border border-dashed border-white/10 bg-[#101412]/50 p-8 text-center sm:col-span-2">
+                            <div className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl border border-dashed border-white/[0.09] bg-[#111412] p-8 text-center sm:col-span-2">
                                 <Landmark
-                                    className="mb-3 h-5 w-5 text-[#C5A06A]"
-                                    strokeWidth={1.75}
+                                    className="mb-3 h-5 w-5 text-[#C29E68]"
+                                    strokeWidth={1.6}
                                 />
-                                <p className="text-sm font-light text-[#AAA9A3]">
+                                <p className="text-sm text-[#9E9B94]">
                                     {tr("museumIntro")}
                                 </p>
                             </div>
@@ -1104,22 +1066,22 @@ export default function MuseumDetails({
 
                         {/* بطاقة تفاصيل أيام ومواعيد العمل (workingDays) إن وجدت */}
                         {hasText(content.workingDays) && (
-                            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#141A17]/90 via-[#101412]/90 to-[#0B0E0D]/90 p-6 backdrop-blur-md sm:col-span-2 sm:p-7">
+                            <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111412] p-6 sm:col-span-2 sm:p-7">
                                 <div className="flex items-start gap-4">
-                                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#16A6A0]/30 bg-[#16A6A0]/10 text-[#16A6A0]">
+                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#181C1A] text-[#2D8F8A]">
                                         <Clock3
-                                            className="h-5 w-5"
-                                            strokeWidth={1.75}
+                                            className="h-4 w-4"
+                                            strokeWidth={1.6}
                                         />
                                     </div>
                                     <div className="flex-1">
-                                        <h3 className="text-xs font-semibold tracking-wider text-[#E0BD86] uppercase">
+                                        <h3 className="text-xs font-medium text-[#D9BC8E]">
                                             {tr("workingDays")}
                                         </h3>
                                         <div className="mt-2">
                                             <FormattedTextBlock
                                                 text={content.workingDays}
-                                                className="text-sm font-light leading-7 text-[#E8E2D8]/90"
+                                                className="text-sm leading-7 text-[#EAE4DA]/90"
                                             />
                                         </div>
                                     </div>
@@ -1129,22 +1091,22 @@ export default function MuseumDetails({
 
                         {/* بطاقة تاريخ التطوير والترميم (renovationHistory) إن وجدت */}
                         {hasText(content.renovationHistory) && (
-                            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#141A17]/90 via-[#101412]/90 to-[#0B0E0D]/90 p-6 backdrop-blur-md sm:col-span-2 sm:p-7">
+                            <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111412] p-6 sm:col-span-2 sm:p-7">
                                 <div className="flex items-start gap-4">
-                                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#C5A06A]/35 bg-[#C5A06A]/10 text-[#E0BD86]">
+                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#181C1A] text-[#C29E68]">
                                         <History
-                                            className="h-5 w-5"
-                                            strokeWidth={1.75}
+                                            className="h-4 w-4"
+                                            strokeWidth={1.6}
                                         />
                                     </div>
                                     <div className="flex-1">
-                                        <h3 className="text-xs font-semibold tracking-wider text-[#E0BD86] uppercase">
+                                        <h3 className="text-xs font-medium text-[#D9BC8E]">
                                             {tr("renovationHistory")}
                                         </h3>
                                         <div className="mt-2">
                                             <FormattedTextBlock
                                                 text={content.renovationHistory}
-                                                className="text-sm font-light leading-7 text-[#E8E2D8]/90"
+                                                className="text-sm leading-7 text-[#EAE4DA]/90"
                                             />
                                         </div>
                                     </div>
@@ -1155,16 +1117,16 @@ export default function MuseumDetails({
                         {/* بطاقة إمكانية الوصول وذوي الاحتياجات الخاصة (accessibility) إن وجدت */}
                         {content.accessibility &&
                             content.accessibility.length > 0 && (
-                                <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#141A17]/90 via-[#101412]/90 to-[#0B0E0D]/90 p-6 backdrop-blur-md sm:col-span-2 sm:p-7">
+                                <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111412] p-6 sm:col-span-2 sm:p-7">
                                     <div className="flex items-start gap-4">
-                                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#16A6A0]/35 bg-[#16A6A0]/10 text-[#16A6A0]">
+                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#181C1A] text-[#2D8F8A]">
                                             <Accessibility
-                                                className="h-5 w-5"
-                                                strokeWidth={1.75}
+                                                className="h-4 w-4"
+                                                strokeWidth={1.6}
                                             />
                                         </div>
                                         <div className="flex-1">
-                                            <h3 className="text-xs font-semibold tracking-wider text-[#E0BD86] uppercase">
+                                            <h3 className="text-xs font-medium text-[#D9BC8E]">
                                                 {tr("accessibility")}
                                             </h3>
                                             <div className="mt-3 flex flex-wrap gap-2.5">
@@ -1172,12 +1134,12 @@ export default function MuseumDetails({
                                                     (acc, i) => (
                                                         <div
                                                             key={i}
-                                                            className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-[#050707]/55 px-3.5 py-2 text-xs font-medium text-[#E8E2D8]"
+                                                            className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#181C1A] px-3.5 py-2 text-xs text-[#EAE4DA]"
                                                         >
                                                             <CheckCircle2
-                                                                className="h-4 w-4 shrink-0 text-[#16A6A0]"
+                                                                className="h-3.5 w-3.5 shrink-0 text-[#2D8F8A]"
                                                                 strokeWidth={
-                                                                    1.75
+                                                                    1.6
                                                                 }
                                                             />
                                                             <span>
@@ -1196,20 +1158,20 @@ export default function MuseumDetails({
 
                         {/* بطاقة الملكية والإدارة والتصنيف كجزء من شبكة الـ Bento */}
                         {(hasText(content.owner) || hasText(content.type)) && (
-                            <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-r from-[#16A6A0]/10 via-[#101412] to-[#C5A06A]/10 p-6 backdrop-blur-md sm:col-span-2 sm:flex-row sm:items-center sm:p-7">
+                            <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111412] p-6 sm:col-span-2 sm:flex-row sm:items-center sm:p-7">
                                 {hasText(content.owner) ? (
                                     <div className="flex items-center gap-4">
-                                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#C5A06A]/30 bg-[#C5A06A]/10">
+                                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#181C1A]">
                                             <Globe2
-                                                className="h-5 w-5 text-[#E0BD86]"
-                                                strokeWidth={1.75}
+                                                className="h-4 w-4 text-[#C29E68]"
+                                                strokeWidth={1.6}
                                             />
                                         </div>
                                         <div>
-                                            <span className="block text-xs font-light text-[#AAA9A3]">
+                                            <span className="block text-xs text-[#9E9B94]">
                                                 {tr("owner")}
                                             </span>
-                                            <strong className="mt-0.5 block text-base font-bold text-[#E8E2D8] sm:text-lg">
+                                            <strong className="mt-0.5 block text-base font-medium text-[#EAE4DA] sm:text-lg">
                                                 {content.owner}
                                             </strong>
                                         </div>
@@ -1219,10 +1181,10 @@ export default function MuseumDetails({
                                 )}
 
                                 {hasText(content.type) && (
-                                    <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-[#050707]/60 px-4 py-1.5 text-xs font-medium text-[#16A6A0] sm:mt-0">
+                                    <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-white/[0.09] bg-[#181C1A] px-3.5 py-1.5 text-xs font-medium text-[#EAE4DA] sm:mt-0">
                                         <Landmark
-                                            className="h-4 w-4"
-                                            strokeWidth={1.75}
+                                            className="h-3.5 w-3.5 text-[#2D8F8A]"
+                                            strokeWidth={1.6}
                                         />
                                         {content.type}
                                     </span>
@@ -1232,15 +1194,15 @@ export default function MuseumDetails({
                     </div>
 
                     {/* بطاقة الخريطة التفاعلية (Map Bento Card) */}
-                    <div className="flex h-[440px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#101412]/90 p-3 backdrop-blur-md sm:h-[552px] lg:sticky lg:top-28 lg:col-span-5">
+                    <div className="flex h-[440px] flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111412] p-3 sm:h-[552px] lg:sticky lg:top-28 lg:col-span-5">
                         <div className="flex shrink-0 items-center justify-between px-4 py-3">
                             <div className="flex items-center gap-2.5">
                                 <MapPin
-                                    className="h-5 w-5 text-[#16A6A0]"
-                                    strokeWidth={1.75}
+                                    className="h-4 w-4 text-[#2D8F8A]"
+                                    strokeWidth={1.6}
                                 />
                                 <h3
-                                    className={`${headingFont} text-xl font-bold text-[#E0BD86]`}
+                                    className={`${headingFont} text-xl font-semibold text-[#EAE4DA]`}
                                 >
                                     {tr("location")}
                                 </h3>
@@ -1248,7 +1210,7 @@ export default function MuseumDetails({
                             {hasCoords && (
                                 <span
                                     dir="ltr"
-                                    className="rounded-full border border-white/10 bg-[#050707]/70 px-3 py-1 font-mono text-[11px] text-[#AAA9A3]"
+                                    className="rounded-full border border-white/[0.08] bg-[#181C1A] px-3 py-1 font-mono tabular-nums text-[11px] text-[#9E9B94]"
                                 >
                                     {latitude.toFixed(3)}° N,{" "}
                                     {longitude.toFixed(3)}° E
@@ -1257,21 +1219,21 @@ export default function MuseumDetails({
                         </div>
 
                         {!hasCoords ? (
-                            <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-white/10 bg-[#050707]/60 p-8 text-center">
-                                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.03]">
+                            <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-white/[0.09] bg-[#0C0F0E] p-8 text-center">
+                                <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.08] bg-[#181C1A]">
                                     <Compass
-                                        className="h-5 w-5 text-[#AAA9A3]"
-                                        strokeWidth={1.75}
+                                        className="h-5 w-5 text-[#9E9B94]"
+                                        strokeWidth={1.6}
                                     />
                                 </div>
-                                <p className="text-sm font-light text-[#AAA9A3]">
+                                <p className="text-sm text-[#9E9B94]">
                                     {tr("locationUnavailable")}
                                 </p>
                             </div>
                         ) : (
-                            <div className="relative flex-1 overflow-hidden rounded-2xl border border-white/10">
+                            <div className="relative flex-1 overflow-hidden rounded-xl border border-white/[0.08]">
                                 {!markerIcon && (
-                                    <div className="absolute inset-0 z-10 animate-pulse bg-[#141917]" />
+                                    <div className="absolute inset-0 z-10 animate-pulse bg-[#161A18]" />
                                 )}
                                 <MapContainer
                                     key={`${latitude},${longitude}`}
@@ -1289,7 +1251,7 @@ export default function MuseumDetails({
                                         >
                                             {hasText(content.name) && (
                                                 <Popup>
-                                                    <div className="rounded-xl border border-[#C5A06A]/40 bg-[#050707]/95 px-3 py-2 text-xs font-semibold text-[#E0BD86] shadow-xl backdrop-blur-md">
+                                                    <div className="rounded-lg border border-white/[0.12] bg-[#080A09]/95 px-3 py-2 text-xs font-medium text-[#D9BC8E] shadow-lg backdrop-blur-md">
                                                         {content.name}
                                                     </div>
                                                 </Popup>
@@ -1299,15 +1261,15 @@ export default function MuseumDetails({
                                 </MapContainer>
 
                                 <a
-                                    className="group absolute bottom-4 start-4 z-[1000] inline-flex items-center gap-2 rounded-full border border-[#C5A06A]/60 bg-[#050707]/85 px-4 py-2.5 text-xs font-semibold text-[#E0BD86] backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C5A06A] hover:bg-[#C5A06A] hover:text-[#050707] hover:shadow-lg active:scale-95"
+                                    className="group absolute bottom-4 start-4 z-[1000] inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-[#080A09]/85 px-4 py-2 text-xs font-medium text-[#EAE4DA] backdrop-blur-md transition-colors duration-200 hover:border-[#D9BC8E]/60 hover:bg-[#D9BC8E] hover:text-[#080A09] active:scale-95"
                                     target="_blank"
                                     rel="noreferrer"
                                     href={`https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`}
                                 >
                                     <span>{tr("openMaps")}</span>
                                     <ArrowUpRight
-                                        className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                        strokeWidth={1.75}
+                                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                        strokeWidth={1.6}
                                     />
                                 </a>
                             </div>
@@ -1346,11 +1308,11 @@ export default function MuseumDetails({
                                         <details
                                             key={`${collection.name || "col"}-${index}`}
                                             open={index === 0}
-                                            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#141917]/90 to-[#0B0E0D]/90 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C5A06A]/50 hover:shadow-lg sm:p-8"
+                                            className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111412] p-6 transition-colors duration-200 hover:border-white/[0.16] sm:p-7"
                                         >
                                             <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
                                                 <div className="flex items-center gap-4">
-                                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#16A6A0]/30 bg-[#16A6A0]/10 font-mono text-xs font-bold text-[#16A6A0]">
+                                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#181C1A] font-mono tabular-nums text-xs font-medium text-[#2D8F8A]">
                                                         {(index + 1)
                                                             .toString()
                                                             .padStart(2, "0")}
@@ -1359,7 +1321,7 @@ export default function MuseumDetails({
                                                         collection.name,
                                                     ) && (
                                                         <h3
-                                                            className={`${headingFont} text-xl font-bold text-[#E0BD86] transition-colors group-hover:text-[#FFF8EC] sm:text-2xl`}
+                                                            className={`${headingFont} text-xl font-semibold text-[#EAE4DA] transition-colors duration-200 group-hover:text-[#D9BC8E] sm:text-2xl`}
                                                         >
                                                             {cleanFormattedText(
                                                                 collection.name,
@@ -1367,15 +1329,15 @@ export default function MuseumDetails({
                                                         </h3>
                                                     )}
                                                 </div>
-                                                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-[#16A6A0] transition-all duration-300 ease-out group-open:rotate-45 group-open:border-[#C5A06A]/50 group-open:bg-[#C5A06A]/15 group-open:text-[#E0BD86]">
+                                                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/[0.09] bg-[#181C1A] text-[#9E9B94] transition-[transform,background-color,border-color,color] duration-200 group-open:rotate-45 group-open:border-[#C29E68]/40 group-open:bg-[#C29E68]/15 group-open:text-[#D9BC8E]">
                                                     <Plus
                                                         className="h-4 w-4"
-                                                        strokeWidth={1.75}
+                                                        strokeWidth={1.6}
                                                     />
                                                 </span>
                                             </summary>
 
-                                            <div className="mt-6 border-t border-white/10 pt-5">
+                                            <div className="mt-6 border-t border-white/[0.08] pt-5">
                                                 {hasText(
                                                     collection.description,
                                                 ) && (
@@ -1383,13 +1345,13 @@ export default function MuseumDetails({
                                                         text={
                                                             collection.description
                                                         }
-                                                        className="text-sm font-light leading-7 text-[#AAA9A3]"
+                                                        className="text-sm leading-7 text-[#9E9B94]"
                                                     />
                                                 )}
 
                                                 {subItems.length > 0 && (
                                                     <div className="mt-6">
-                                                        <p className="mb-3 text-xs font-semibold tracking-wider text-[#E0BD86]/80 uppercase">
+                                                        <p className="mb-3 text-xs font-medium text-[#9E9B94]">
                                                             {tr(
                                                                 "subCollections",
                                                             )}
@@ -1399,12 +1361,12 @@ export default function MuseumDetails({
                                                                 (item, idx) => (
                                                                     <span
                                                                         key={`${item}-${idx}`}
-                                                                        className="inline-flex items-center gap-1.5 rounded-full border border-[#C5A06A]/30 bg-[#C5A06A]/10 px-3.5 py-1.5 text-xs font-medium text-[#E0BD86] transition-colors hover:border-[#C5A06A] hover:bg-[#C5A06A]/20"
+                                                                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#181C1A] px-3 py-1.5 text-xs text-[#EAE4DA] transition-colors duration-200 hover:border-white/[0.16]"
                                                                     >
                                                                         <Layers
-                                                                            className="h-3.5 w-3.5 text-[#C5A06A]"
+                                                                            className="h-3.5 w-3.5 text-[#C29E68]"
                                                                             strokeWidth={
-                                                                                1.75
+                                                                                1.6
                                                                             }
                                                                         />
                                                                         {cleanFormattedText(
@@ -1463,22 +1425,13 @@ export default function MuseumDetails({
                                 return (
                                     <article
                                         key={`${event.title || "event"}-${idx}`}
-                                        className={`group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 p-7 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C5A06A]/50 hover:shadow-lg sm:p-9 ${spanClass}`}
-                                        style={{
-                                            backgroundImage: `linear-gradient(135deg, ${alpha(
-                                                C.gold,
-                                                0.1,
-                                            )} 0%, ${alpha(
-                                                C.charcoal,
-                                                0.88,
-                                            )} 55%, ${alpha(C.black, 0.95)} 100%)`,
-                                        }}
+                                        className={`group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111412] p-6 transition-colors duration-200 hover:border-white/[0.16] sm:p-8 ${spanClass}`}
                                     >
                                         <div className="mb-6 flex shrink-0 items-center justify-between">
-                                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#C5A06A]/35 bg-[#C5A06A]/10 text-[#E0BD86] transition-transform duration-300 group-hover:scale-105">
+                                            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-[#181C1A] text-[#C29E68]">
                                                 <CalendarDays
-                                                    className="h-5 w-5"
-                                                    strokeWidth={1.75}
+                                                    className="h-4 w-4"
+                                                    strokeWidth={1.6}
                                                 />
                                             </div>
                                             <div className="flex items-center gap-2.5">
@@ -1490,7 +1443,7 @@ export default function MuseumDetails({
                                                                 cardKey,
                                                             )
                                                         }
-                                                        className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#C5A06A]/35 bg-[#C5A06A]/10 px-2.5 py-1 text-[11px] font-medium text-[#E0BD86] transition-colors hover:border-[#C5A06A] hover:bg-[#C5A06A]/20"
+                                                        className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-white/[0.1] bg-[#181C1A] px-2.5 py-1 text-[11px] font-medium text-[#D9BC8E] transition-colors duration-200 hover:border-[#C29E68]/50 hover:bg-[#1E2320]"
                                                     >
                                                         <span>
                                                             {isExpanded
@@ -1508,7 +1461,7 @@ export default function MuseumDetails({
                                                         )}
                                                     </button>
                                                 )}
-                                                <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-[#AAA9A3]">
+                                                <span className="rounded-md border border-white/[0.08] bg-[#181C1A] px-2.5 py-1 font-mono tabular-nums text-[11px] text-[#9E9B94]">
                                                     {(idx + 1)
                                                         .toString()
                                                         .padStart(2, "0")}
@@ -1519,7 +1472,7 @@ export default function MuseumDetails({
                                         <div className="flex flex-1 flex-col">
                                             {hasText(event.title) && (
                                                 <h3
-                                                    className={`${headingFont} text-2xl font-bold text-[#E8E2D8] transition-colors group-hover:text-[#E0BD86]`}
+                                                    className={`${headingFont} text-xl font-semibold text-[#EAE4DA] transition-colors duration-200 group-hover:text-[#D9BC8E] sm:text-2xl`}
                                                 >
                                                     {cleanFormattedText(
                                                         event.title,
@@ -1537,7 +1490,7 @@ export default function MuseumDetails({
                                                 >
                                                     <FormattedTextBlock
                                                         text={event.description}
-                                                        className="text-sm font-light leading-7 text-[#AAA9A3]"
+                                                        className="text-sm leading-7 text-[#9E9B94]"
                                                     />
                                                 </div>
                                             )}
@@ -1578,9 +1531,9 @@ export default function MuseumDetails({
                                     <Link
                                         href={`/museums-artifacts/artifacts/${artifact._id}`}
                                         key={artifact._id}
-                                        className="group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#101412]/90 p-3.5 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#C5A06A]/60 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.85)] active:scale-95"
+                                        className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111412] p-3 transition-colors duration-200 hover:border-white/[0.16]"
                                     >
-                                        <div className="relative h-52 w-full overflow-hidden rounded-2xl bg-[#050707]">
+                                        <div className="relative h-52 w-full overflow-hidden rounded-xl bg-[#080A09]">
                                             <SafeImage
                                                 src={
                                                     artifact.pics?.[0] ??
@@ -1588,27 +1541,27 @@ export default function MuseumDetails({
                                                 }
                                                 alt={artifactName}
                                                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                                                className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                                                className="object-cover"
                                             />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-[#050707]/85 via-transparent to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-60" />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-[#080A09]/75 via-transparent to-transparent" />
 
-                                            <div className="absolute top-3 end-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#050707]/70 text-[#E0BD86] backdrop-blur-md transition-all duration-300 group-hover:border-[#C5A06A] group-hover:bg-[#C5A06A] group-hover:text-[#050707]">
+                                            <div className="absolute top-3 end-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.14] bg-[#080A09]/75 text-[#D9BC8E] backdrop-blur-md transition-colors duration-200 group-hover:border-[#D9BC8E] group-hover:bg-[#D9BC8E] group-hover:text-[#080A09]">
                                                 <Gem
-                                                    className="h-4 w-4"
-                                                    strokeWidth={1.75}
+                                                    className="h-3.5 w-3.5"
+                                                    strokeWidth={1.6}
                                                 />
                                             </div>
                                         </div>
 
-                                        <div className="flex flex-1 flex-col justify-between px-2 pt-5 pb-2">
+                                        <div className="flex flex-1 flex-col justify-between px-2 pt-4 pb-1">
                                             <div>
                                                 <h3
-                                                    className={`${headingFont} line-clamp-1 text-lg font-bold leading-snug text-[#E8E2D8] transition-colors group-hover:text-[#E0BD86]`}
+                                                    className={`${headingFont} line-clamp-1 text-lg font-medium leading-snug text-[#EAE4DA] transition-colors duration-200 group-hover:text-[#D9BC8E]`}
                                                 >
                                                     {artifactName}
                                                 </h3>
                                                 {hasText(artifactAbout) && (
-                                                    <p className="mt-2 line-clamp-2 text-xs font-light leading-6 text-[#AAA9A3]">
+                                                    <p className="mt-2 line-clamp-2 text-xs leading-6 text-[#9E9B94]">
                                                         {cleanFormattedText(
                                                             artifactAbout,
                                                         )}
@@ -1616,13 +1569,13 @@ export default function MuseumDetails({
                                                 )}
                                             </div>
 
-                                            <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[11px] font-medium text-[#16A6A0]">
+                                            <div className="mt-4 flex items-center justify-between border-t border-white/[0.08] pt-3 text-xs font-medium text-[#2D8F8A]">
                                                 <span>
                                                     {tr("museumArchive")}
                                                 </span>
                                                 <ArrowUpRight
-                                                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                                    strokeWidth={1.75}
+                                                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                                    strokeWidth={1.6}
                                                 />
                                             </div>
                                         </div>
@@ -1639,7 +1592,7 @@ export default function MuseumDetails({
                 <div
                     role="dialog"
                     aria-modal="true"
-                    className="fixed inset-0 z-[2000] flex flex-col items-center justify-center bg-[#050707]/90 p-4 backdrop-blur-xl sm:p-8"
+                    className="fixed inset-0 z-[2000] flex flex-col items-center justify-center bg-[#080A09]/92 p-4 backdrop-blur-lg sm:p-8"
                     onClick={() => setExpanded(false)}
                 >
                     {/* شريط التحكم العلوي في العرض الكامل */}
@@ -1648,13 +1601,13 @@ export default function MuseumDetails({
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="flex items-center gap-3">
-                            <span className="rounded-full border border-white/15 bg-white/[0.05] px-4 py-1.5 font-mono text-xs text-[#E0BD86]">
+                            <span className="rounded-full border border-white/[0.12] bg-[#111412]/80 px-4 py-1.5 font-mono tabular-nums text-xs text-[#D9BC8E]">
                                 {(active + 1).toLocaleString(locale)} /{" "}
                                 {images.length.toLocaleString(locale)}
                             </span>
                             {hasText(content.name) && (
                                 <span
-                                    className={`${headingFont} hidden text-lg font-bold text-[#E8E2D8] sm:inline`}
+                                    className={`${headingFont} hidden text-lg font-medium text-[#EAE4DA] sm:inline`}
                                 >
                                     {content.name}
                                 </span>
@@ -1664,15 +1617,15 @@ export default function MuseumDetails({
                         <button
                             aria-label={tr("closeFullscreen")}
                             onClick={() => setExpanded(false)}
-                            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-[#E0BD86] backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C5A06A] hover:bg-[#C5A06A] hover:text-[#050707] hover:shadow-lg active:scale-95"
+                            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/[0.14] bg-[#111412]/80 text-[#EAE4DA] backdrop-blur-md transition-colors duration-200 hover:border-[#D9BC8E] hover:bg-[#D9BC8E] hover:text-[#080A09] active:scale-95"
                         >
-                            <X className="h-5 w-5" strokeWidth={1.75} />
+                            <X className="h-5 w-5" strokeWidth={1.6} />
                         </button>
                     </div>
 
                     {/* منطقة الصورة الرئيسية */}
                     <div
-                        className="relative flex h-[72vh] w-full max-w-6xl items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-[#101412]/70"
+                        className="relative flex h-[72vh] w-full max-w-6xl items-center justify-center overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111412]"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <SafeImage
@@ -1687,21 +1640,21 @@ export default function MuseumDetails({
                                 <button
                                     onClick={previous}
                                     aria-label={tr("previousImage")}
-                                    className="absolute start-4 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#050707]/80 text-[#E0BD86] backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C5A06A] hover:bg-[#C5A06A] hover:text-[#050707] hover:shadow-lg active:scale-95"
+                                    className="absolute start-4 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/[0.14] bg-[#080A09]/80 text-[#EAE4DA] backdrop-blur-md transition-colors duration-200 hover:border-[#D9BC8E] hover:bg-[#D9BC8E] hover:text-[#080A09] active:scale-95"
                                 >
                                     <PrevIcon
                                         className="h-5 w-5"
-                                        strokeWidth={1.75}
+                                        strokeWidth={1.6}
                                     />
                                 </button>
                                 <button
                                     onClick={next}
                                     aria-label={tr("nextImage")}
-                                    className="absolute end-4 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#050707]/80 text-[#E0BD86] backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C5A06A] hover:bg-[#C5A06A] hover:text-[#050707] hover:shadow-lg active:scale-95"
+                                    className="absolute end-4 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/[0.14] bg-[#080A09]/80 text-[#EAE4DA] backdrop-blur-md transition-colors duration-200 hover:border-[#D9BC8E] hover:bg-[#D9BC8E] hover:text-[#080A09] active:scale-95"
                                 >
                                     <NextIcon
                                         className="h-5 w-5"
-                                        strokeWidth={1.75}
+                                        strokeWidth={1.6}
                                     />
                                 </button>
                             </>

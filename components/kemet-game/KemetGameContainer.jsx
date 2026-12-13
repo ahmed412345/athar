@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Cinzel, Cairo } from 'next/font/google'
 import { useLocale, useTranslations } from 'next-intl'
-import { Pause, Play, Volume2, VolumeX, X, Sparkles, Lock } from 'lucide-react'
+import { Pause, Play, Volume2, VolumeX, X, Compass, Lock } from 'lucide-react'
 
 import { VIEW_H, STEP, VISION_CD, DASH_CD, CHANT_CD } from './data/palette'
 import { ARTIFACTS, GUARDIAN } from './data/artifacts'
@@ -480,7 +480,7 @@ export default function KemetGameContainer() {
     <main
       dir={isAr ? 'rtl' : 'ltr'}
       lang={locale}
-      className={`${cinzel.variable} ${cairo.variable} fixed inset-0 flex select-none flex-col overflow-hidden bg-[#050707] text-[#E8E2D8]`}
+      className={`${cinzel.variable} ${cairo.variable} fixed inset-0 flex select-none flex-col overflow-hidden bg-[#080A09] text-[#EAE4DA]`}
       style={{ fontFamily: isAr ? 'var(--font-cairo), system-ui, sans-serif' : 'system-ui, sans-serif' }}
     >
       <style>{`
@@ -502,40 +502,37 @@ export default function KemetGameContainer() {
         @keyframes kemetFadeIn { to { opacity: 1; } }
         .kemet-fade-in { animation: kemetFadeIn2 .5s ease both; }
         @keyframes kemetFadeIn2 { from { opacity: 0; } }
-        .kemet-panel-in { animation: kemetPanel .55s cubic-bezier(.2,.8,.2,1) both; }
-        @keyframes kemetPanel { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+        .kemet-panel-in { animation: kemetPanel .45s cubic-bezier(.2,.8,.2,1) both; }
+        @keyframes kemetPanel { from { opacity: 0; transform: translateY(12px); } }
         .kemet-stage { perspective: 900px; }
         .kemet-sway { transform-style: preserve-3d; animation: kemetSway 6s ease-in-out infinite; }
-        @keyframes kemetSway { 0%,100% { transform: rotateY(-26deg) translateY(0); } 50% { transform: rotateY(26deg) translateY(-10px); } }
-        .kemet-glint { background: linear-gradient(105deg, transparent 35%, rgba(255,240,210,.35) 50%, transparent 65%); background-size: 250% 100%; animation: kemetGlint 4s ease-in-out infinite; }
-        @keyframes kemetGlint { 0% { background-position: 120% 0; } 60%,100% { background-position: -120% 0; } }
+        @keyframes kemetSway { 0%,100% { transform: rotateY(-18deg) translateY(0); } 50% { transform: rotateY(18deg) translateY(-6px); } }
         .kemet-banner { animation: kemetBanner 3.2s ease both; }
         @keyframes kemetBanner { 0% { opacity: 0; transform: translateY(-8px); } 12%,80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-        .kemet-pop { animation: kemetPop .4s cubic-bezier(.2,.9,.3,1.3) both; }
-        @keyframes kemetPop { from { opacity: 0; transform: translateY(-6px) scale(.95); } }
-        .kemet-rays-bg { background: repeating-conic-gradient(from 0deg, rgba(224,189,134,.10) 0deg 6deg, transparent 6deg 18deg); animation: kemetSpin 40s linear infinite; }
+        .kemet-pop { animation: kemetPop .3s cubic-bezier(.2,.8,.2,1) both; }
+        @keyframes kemetPop { from { opacity: 0; transform: translateY(-6px); } }
         @media (prefers-reduced-motion: reduce) {
-          .kemet-sway, .echo-rays, .kemet-glint, .kemet-rays-bg, .echo-drill, .echo-wheel { animation: none; }
+          .kemet-sway, .echo-rays, .echo-drill, .echo-wheel { animation: none; }
         }
       `}</style>
       <div className="w-full h-15" />
 
       <header
-        className="relative z-30 flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[#C5A06A]/15 bg-[#050707]/95 px-3 md:h-14 md:px-5"
+        className="relative z-30 flex h-12 shrink-0 items-center justify-between gap-3 border-b border-white/[0.09] bg-[#080A09]/95 px-3 md:h-14 md:px-5"
         dir={isAr ? 'rtl' : 'ltr'}
       >
         <button
           onClick={inGame ? openCollection : undefined}
           disabled={!inGame}
-          className="flex items-center gap-2 rounded-full border border-[#C5A06A]/20 bg-[#101412] px-2.5 py-1 transition enabled:hover:border-[#C5A06A]/50 md:gap-3 md:px-3"
+          className="flex items-center gap-2 rounded-full border border-white/[0.1] bg-[#111412] px-2.5 py-1 transition-colors enabled:hover:border-[#C29E68]/50 md:gap-3 md:px-3"
           aria-label={t('myCollectionAria', { count, total: 5 })}
         >
-          <span className="text-xs font-semibold tabular-nums text-[#E0BD86] md:text-sm" dir="ltr">
+          <span className="text-xs font-semibold tabular-nums text-[#D9BC8E] md:text-sm" dir="ltr">
             {count}/5
           </span>
-          <span className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-[#705337]/40 sm:block md:w-20" aria-hidden="true">
+          <span className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-white/[0.09] sm:block md:w-20" aria-hidden="true">
             <span
-              className="block h-full rounded-full bg-gradient-to-l from-[#E0BD86] to-[#16A6A0] transition-all duration-700"
+              className="block h-full rounded-full bg-[#C29E68] transition-[width] duration-500"
               style={{ width: `${(count / 5) * 100}%` }}
             />
           </span>
@@ -547,10 +544,10 @@ export default function KemetGameContainer() {
         </button>
 
         <div className="flex items-center gap-2">
-          <KemetMark className="size-5 text-[#C5A06A] md:size-6" />
-          <span className="text-sm font-bold tracking-wide text-[#E0BD86] md:text-base">{t('name')}</span>
+          <KemetMark className="size-5 text-[#C29E68] md:size-6" />
+          <span className="text-sm font-semibold text-[#EAE4DA] md:text-base">{t('name')}</span>
           {inGame && (
-            <span className="hidden rounded-full border border-[#16A6A0]/35 bg-[#16A6A0]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#7fd6d1] sm:inline-block">
+            <span className="hidden rounded-full border border-[#2D8F8A]/35 bg-[#2D8F8A]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#8AC8C4] sm:inline-block">
               {t('levelLabel', { num: currentLevel })} · {t(`levels.${currentLevel}.name`)}
             </span>
           )}
@@ -559,18 +556,18 @@ export default function KemetGameContainer() {
         <div className="flex items-center gap-1.5 sm:gap-2">
           <button
             onClick={toggleMute}
-            className="rounded-full p-2 text-[#E0BD86] transition hover:bg-[#C5A06A]/15"
+            className="rounded-full p-2 text-[#EAE4DA] transition-colors hover:bg-white/[0.08] hover:text-[#D9BC8E]"
             aria-label={muted ? t('unmute') : t('mute')}
           >
-            {muted ? <VolumeX className="size-5" /> : <Volume2 className="size-5" />}
+            {muted ? <VolumeX className="size-5" strokeWidth={1.6} /> : <Volume2 className="size-5" strokeWidth={1.6} />}
           </button>
           <button
             onClick={() => (screen === 'paused' ? resume() : pause())}
             disabled={screen !== 'play' && screen !== 'paused'}
-            className="rounded-full p-2 text-[#E0BD86] transition hover:bg-[#C5A06A]/15 disabled:opacity-40"
+            className="rounded-full p-2 text-[#EAE4DA] transition-colors hover:bg-white/[0.08] hover:text-[#D9BC8E] disabled:opacity-40"
             aria-label={screen === 'paused' ? t('resume') : t('pause')}
           >
-            {screen === 'paused' ? <Play className="size-5" /> : <Pause className="size-5" />}
+            {screen === 'paused' ? <Play className="size-5" strokeWidth={1.6} /> : <Pause className="size-5" strokeWidth={1.6} />}
           </button>
         </div>
       </header>
@@ -589,16 +586,16 @@ export default function KemetGameContainer() {
         )}
 
         {screen === 'loading' && (
-          <div className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-[#050707]" role="status">
-            <KemetMark className="size-12 animate-pulse text-[#C5A06A]" />
-            <p className="f-cinzel tracking-[0.4em] text-[#E0BD86]">{t('loadingTitle')}</p>
-            <div className="h-1 w-56 overflow-hidden rounded-full bg-[#705337]/40">
+          <div className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-[#080A09]" role="status">
+            <KemetMark className="size-10 text-[#C29E68]" />
+            <p className="f-cinzel text-sm tracking-[0.12em] text-[#D9BC8E]">{t('loadingTitle')}</p>
+            <div className="h-1 w-56 overflow-hidden rounded-full bg-white/[0.09]">
               <div
-                className="h-full bg-[#C5A06A] transition-all duration-300"
+                className="h-full bg-[#C29E68] transition-[width] duration-300"
                 style={{ width: `${Math.round(loadProgress * 100)}%` }}
               />
             </div>
-            <p className="text-sm text-[#AAA9A3]">{t('loadingText', { percent: Math.round(loadProgress * 100) })}</p>
+            <p className="text-xs tabular-nums text-[#9E9B94]">{t('loadingText', { percent: Math.round(loadProgress * 100) })}</p>
           </div>
         )}
 
@@ -617,14 +614,14 @@ export default function KemetGameContainer() {
             key={zoneBanner.k}
             className="kemet-banner pointer-events-none absolute inset-x-0 top-4 z-20 flex flex-col items-center text-center"
           >
-            <p className="f-cinzel text-[10px] tracking-[0.4em] text-[#16A6A0]">
-              {t('levelLabel', { num: currentLevel })} · ZONE {zoneBanner.n}
+            <p className="f-cinzel text-[11px] tracking-[0.12em] text-[#2D8F8A]">
+              {t('levelLabel', { num: currentLevel })} · Zone {zoneBanner.n}
             </p>
-            <p className="text-xl font-bold text-[#E0BD86] drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] md:text-2xl">
+            <p className="text-xl font-semibold text-[#D9BC8E] drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] md:text-2xl">
               {t(`zones.${zoneBanner.key || zoneBanner.n}`)}
             </p>
-            <p className="f-cinzel text-[11px] tracking-[0.25em] text-[#E8E2D8]/70">{zoneBanner.en}</p>
-            <p className="mt-1 text-[10px] text-[#AAA9A3]">{t(`levels.${currentLevel}.name`)}</p>
+            <p className="f-cinzel text-[11px] tracking-[0.12em] text-[#EAE4DA]/75">{zoneBanner.en}</p>
+            <p className="mt-1 text-[11px] text-[#9E9B94]">{t(`levels.${currentLevel}.name`)}</p>
           </div>
         )}
 
@@ -635,13 +632,13 @@ export default function KemetGameContainer() {
             role="status"
           >
             <div
-              className="flex items-center gap-2 rounded-full border border-[#C5A06A]/40 bg-[#101412]/90 px-4 py-2 text-sm text-[#E8E2D8] shadow-lg"
+              className="flex items-center gap-2 rounded-full border border-white/[0.1] bg-[#111412]/95 px-4 py-2 text-sm text-[#EAE4DA] shadow-[0_12px_30px_rgba(0,0,0,0.5)]"
               dir={isAr ? 'rtl' : 'ltr'}
             >
               {toast.id ? (
                 <MiniIcon a={ARTIFACTS.find((a) => a.id === toast.id)} has size="size-6" />
               ) : (
-                <Sparkles className="size-4 text-[#16A6A0]" />
+                <Compass className="size-4 text-[#2D8F8A]" strokeWidth={1.6} />
               )}
               {toast.key
                 ? t(toast.key, { name: toast.id ? t(`artifacts.${toast.id}.name`) : toast.name || '' })
@@ -653,31 +650,31 @@ export default function KemetGameContainer() {
         {gateMissing && screen === 'play' && (
           <div key={gateMissing.k} className="kemet-pop absolute inset-x-0 top-6 z-30 flex justify-center px-4">
             <div
-              className="w-full max-w-md rounded-2xl border border-[#C5A06A]/35 bg-[#101412]/95 p-4 shadow-2xl"
+              className="w-full max-w-md rounded-2xl border border-white/[0.1] bg-[#111412]/95 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.65)]"
               dir={isAr ? 'rtl' : 'ltr'}
               role="alert"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <Lock className="size-4 text-[#C5A06A]" aria-hidden="true" />
-                  <p className="font-bold text-[#E0BD86]">{t('gateSilent')}</p>
+                  <Lock className="size-4 text-[#C29E68]" strokeWidth={1.6} aria-hidden="true" />
+                  <p className="font-semibold text-[#D9BC8E]">{t('gateSilent')}</p>
                 </div>
                 <button
                   onClick={() => setGateMissing(null)}
                   aria-label={t('close')}
-                  className="text-[#AAA9A3] hover:text-[#E8E2D8]"
+                  className="text-[#9E9B94] transition-colors hover:text-[#EAE4DA]"
                 >
-                  <X className="size-4" />
+                  <X className="size-4" strokeWidth={1.6} />
                 </button>
               </div>
-              <p className="mt-1 text-sm text-[#E8E2D8]/80">{t('gateNeedsAll')}</p>
+              <p className="mt-1 text-sm text-[#EAE4DA]/80">{t('gateNeedsAll')}</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {gateMissing.ids.map((id) => {
                   const a = ARTIFACTS.find((x) => x.id === id)
                   return (
                     <li
                       key={id}
-                      className="flex items-center gap-1.5 rounded-full border border-[#705337]/60 bg-[#050707] py-1 pl-3 pr-1 text-xs"
+                      className="flex items-center gap-1.5 rounded-full border border-white/[0.09] bg-[#080A09] py-1 pl-3 pr-1 text-xs text-[#EAE4DA]"
                     >
                       <MiniIcon a={a} has={false} size="size-5" />
                       {t(`artifacts.${a.id}.name`)}
@@ -693,7 +690,7 @@ export default function KemetGameContainer() {
           <div className="pointer-events-none absolute inset-x-0 bottom-28 z-20 flex justify-center px-4 md:bottom-8">
             <p
               key={prompt}
-              className="kemet-pop rounded-full border border-[#C5A06A]/30 bg-[#050707]/75 px-4 py-2 text-center text-sm text-[#E8E2D8] backdrop-blur-sm"
+              className="kemet-pop rounded-full border border-white/[0.1] bg-[#111412]/90 px-4 py-2 text-center text-sm text-[#EAE4DA] backdrop-blur-sm"
               dir={isAr ? 'rtl' : 'ltr'}
             >
               {t(`prompts.${prompt}`)}
@@ -751,9 +748,7 @@ export default function KemetGameContainer() {
 
         {screen === 'treasure' && (
           <div className="absolute inset-0 z-40">
-            <div className="kemet-fade-in absolute inset-0 overflow-hidden bg-[#050707]">
-              <div className="kemet-rays-bg absolute left-1/2 top-1/2 size-[180vmax] -translate-x-1/2 -translate-y-1/2" />
-            </div>
+            <div className="kemet-fade-in absolute inset-0 bg-[#080A09]/92" />
             <InfoPanel
               item={GUARDIAN}
               onConfirm={finishGame}

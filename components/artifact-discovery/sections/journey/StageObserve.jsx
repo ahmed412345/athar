@@ -6,10 +6,10 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
     Check,
+    Eye,
     FlipHorizontal,
     RotateCcw,
     Search,
-    Sparkles,
     X,
     ZoomIn,
     ZoomOut,
@@ -370,7 +370,7 @@ export function StageObserve({
                                             className="flex gap-2 text-sm leading-7"
                                             style={{ color: C.gray }}
                                         >
-                                            <Sparkles
+                                            <Eye
                                                 aria-hidden="true"
                                                 className="mt-1.5 size-3.5 shrink-0"
                                                 style={{ color: C.turquoise }}

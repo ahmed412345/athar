@@ -1,7 +1,6 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { ExternalLink } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { C } from "@/lib/colors";
 import { CREDIT } from "@/lib/credits";
@@ -15,23 +14,8 @@ export function Footer() {
     return (
         <footer
             className="relative border-t"
-            style={{ borderColor: `${C.bronze}55`, background: C.black }}
+            style={{ borderColor: C.hairline, background: C.black }}
         >
-            <svg
-                className="pointer-events-none absolute inset-x-0 top-0 h-16 w-full"
-                preserveAspectRatio="none"
-                viewBox="0 0 1200 60"
-                aria-hidden="true"
-            >
-                <path
-                    d="M0 30 C 200 0, 400 60, 600 30 S 1000 0, 1200 30"
-                    fill="none"
-                    stroke={C.turquoise}
-                    strokeOpacity="0.35"
-                    strokeWidth="1"
-                />
-            </svg>
-
             <div className="mx-auto flex max-w-360 flex-col gap-10 px-5 py-14 md:flex-row md:items-center md:justify-between md:px-10">
                 <Logo />
                 <nav aria-label="Footer">
@@ -41,8 +25,7 @@ export function Footer() {
                                 <li key={index}>
                                     <Link
                                         href={item.href}
-                                        className="transition-colors hover:text-[#E0BD86]"
-                                        style={{ color: C.gray }}
+                                        className="text-[#9E9B94] transition-colors duration-200 hover:text-[#D9BC8E]"
                                     >
                                         {item.title}
                                     </Link>
@@ -54,7 +37,7 @@ export function Footer() {
 
             <div
                 className="mx-auto flex max-w-360 flex-col gap-3 border-t px-5 py-6 text-[11px] md:flex-row md:items-center md:justify-between md:px-10"
-                style={{ borderColor: `${C.bronze}33`, color: C.gray }}
+                style={{ borderColor: C.hairline, color: C.muted }}
             >
                 <p>
                     © 2026 MuseMap Egypt · University graduation project
@@ -65,8 +48,7 @@ export function Footer() {
                     <span>{CREDIT.label[lang]}</span>
                     <Link
                         href={CREDIT.aboutHref}
-                        className="group inline-flex items-center gap-1 font-medium transition-colors duration-300 hover:text-[#E0BD86]"
-                        style={{ color: C.gold }}
+                        className="group inline-flex items-center gap-1 font-medium text-[#C29E68] transition-colors duration-200 hover:text-[#D9BC8E]"
                     >
                         {CREDIT.name[lang]}
                     </Link>

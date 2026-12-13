@@ -8,8 +8,8 @@ import {
     ArrowRight,
     Coins,
     Compass,
+    Gem,
     Hourglass,
-    Sparkles,
 } from "lucide-react";
 import { C } from "@/lib/colors";
 
@@ -26,7 +26,7 @@ const PORTALS = [
     { id: "shape", image: ASSETS.portrait, icon: Compass },
     { id: "value", image: ASSETS.value, icon: Coins },
     { id: "time", image: ASSETS.time, icon: Hourglass },
-    { id: "future", image: ASSETS.future, icon: Sparkles },
+    { id: "future", image: ASSETS.future, icon: Gem },
 ];
 
 export function DiscoveryPortals() {
@@ -68,7 +68,7 @@ export function DiscoveryPortals() {
                                     alt=""
                                     fill
                                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                                    className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-110"
+                                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                                 />
                                 <div
                                     className="absolute inset-0"

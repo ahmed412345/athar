@@ -21,7 +21,6 @@ import {
     Ruler,
     ScrollText,
     Search,
-    Sparkles,
     UserRound,
     X,
 } from "lucide-react";
@@ -61,49 +60,49 @@ function RelatedArtifactCard({
     return (
         <Link
             href={`/museums-artifacts/artifacts/${item._id}`}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-[#51422f] bg-[#0c100f] transition-all duration-300 hover:-translate-y-1 hover:border-[#e0bd86]/75 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.85)]"
+            className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111412] transition-colors duration-200 hover:border-white/[0.18]"
         >
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#080b0b]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#080A09]">
                 {cover && !imgFailed ? (
                     <img
                         src={cover}
                         alt={name}
                         loading="lazy"
                         onError={() => setImgFailed(true)}
-                        className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        className="size-full object-cover"
                     />
                 ) : (
-                    <div className="flex size-full items-center justify-center bg-[radial-gradient(circle_at_50%_45%,rgba(197,160,106,0.16),transparent_65%)] text-[#c5a06a]/60">
+                    <div className="flex size-full items-center justify-center bg-[#161A18] text-[#C29E68]/60">
                         <Gem className="size-9" strokeWidth={1.5} />
                     </div>
                 )}
-                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#0c100f]/80 via-transparent to-transparent" />
-                <div className="absolute top-3 inset-e-3 flex size-8 items-center justify-center rounded-full border border-[#51422f] bg-[#050707]/75 text-[#e0bd86] backdrop-blur transition-colors duration-300 group-hover:border-[#e0bd86] group-hover:bg-[#e0bd86] group-hover:text-[#050707]">
-                    <Gem className="size-3.5" strokeWidth={1.75} />
+                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#111412]/80 via-transparent to-transparent" />
+                <div className="absolute top-3 inset-e-3 flex size-8 items-center justify-center rounded-full border border-white/[0.12] bg-[#080A09]/75 text-[#D9BC8E] backdrop-blur transition-colors duration-200 group-hover:border-[#D9BC8E] group-hover:bg-[#D9BC8E] group-hover:text-[#080A09]">
+                    <Gem className="size-3.5" strokeWidth={1.6} />
                 </div>
             </div>
 
             <div className="flex flex-1 flex-col justify-between p-4">
                 <div>
-                    <h3 className="line-clamp-1 font-serif text-lg font-medium text-[#ead7bb] transition-colors group-hover:text-[#e0bd86]">
+                    <h3 className="line-clamp-1 font-serif text-lg font-medium text-[#EAE4DA] transition-colors duration-200 group-hover:text-[#D9BC8E]">
                         {name}
                     </h3>
                     {about && (
-                        <p className="mt-2 line-clamp-2 text-xs leading-6 text-[#9d9b93]">
+                        <p className="mt-2 line-clamp-2 text-xs leading-6 text-[#9E9B94]">
                             {about}
                         </p>
                     )}
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-[#51422f]/60 pt-3 text-xs font-medium text-[#16a6a0]">
+                <div className="mt-4 flex items-center justify-between border-t border-white/[0.08] pt-3 text-xs font-medium text-[#2D8F8A]">
                     <span>{ctaLabel}</span>
                     <ArrowUpRight
-                        className={`size-4 transition-transform duration-300 group-hover:-translate-y-0.5 ${
+                        className={`size-4 transition-transform duration-200 group-hover:-translate-y-0.5 ${
                             isRtl
                                 ? "-scale-x-100 group-hover:-translate-x-0.5"
                                 : "group-hover:translate-x-0.5"
                         }`}
-                        strokeWidth={1.75}
+                        strokeWidth={1.6}
                     />
                 </div>
             </div>
@@ -256,35 +255,43 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
 
     return (
         <main
-            className="min-h-screen overflow-x-hidden bg-[#050707] text-[#e8e2d8]"
+            className="min-h-screen overflow-x-hidden bg-[#080A09] text-[#EAE4DA]"
             dir={isRtl ? "rtl" : "ltr"}
         >
             <div className="h-20 w-full"></div>
             <div className="mx-auto max-w-350 px-4 pb-12 pt-4 sm:px-6 sm:pt-5 lg:px-8">
                 {/* Breadcrumb */}
-                <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#9e917e] sm:mb-5">
-                    <Link href={`/`}>
-                        <House className="size-4 text-[#c5a06a]" />
+                <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#9E9B94] sm:mb-5">
+                    <Link
+                        href={`/`}
+                        className="transition-colors duration-200 hover:text-[#D9BC8E]"
+                    >
+                        <House className="size-4 text-[#C29E68]" />
                     </Link>
-                    <Crumb className="size-3" />
-                    <Link href={`/museums-artifacts`}>{tr("collection")}</Link>
-                    <Crumb className="size-3" />
-                    <span className="text-[#d8b577]">{content.name}</span>
+                    <Crumb className="size-3 text-[#76736C]" />
+                    <Link
+                        href={`/museums-artifacts`}
+                        className="transition-colors duration-200 hover:text-[#EAE4DA]"
+                    >
+                        {tr("collection")}
+                    </Link>
+                    <Crumb className="size-3 text-[#76736C]" />
+                    <span className="text-[#D9BC8E]">{content.name}</span>
                 </div>
 
                 <div className="grid items-start gap-5 lg:grid-cols-[1.1fr_.9fr] lg:gap-6">
                     {/* ---------------- Viewer + gallery ---------------- */}
-                    <section className="min-w-0 overflow-hidden rounded-2xl border border-[#51422f] bg-[#0a0d0c]">
-                        <div className="relative h-90 bg-[radial-gradient(circle_at_50%_42%,rgba(142,91,35,.28),transparent_55%)] sm:h-120 lg:h-140">
+                    <section className="min-w-0 overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111412]">
+                        <div className="relative h-90 bg-[#0C0F0E] sm:h-120 lg:h-140">
                             {/* Mode switch */}
                             {model3D && !modelError && (
-                                <div className="absolute inset-s-3 top-3 z-20 flex rounded-full border border-[#67563c] bg-[#111513]/85 p-1 text-sm backdrop-blur sm:inset-s-4 sm:top-4">
+                                <div className="absolute inset-s-3 top-3 z-20 flex rounded-full border border-white/[0.12] bg-[#111412]/85 p-1 text-sm backdrop-blur-md sm:inset-s-4 sm:top-4">
                                     <button
                                         onClick={() => setMode("3d")}
-                                        className={`flex items-center gap-2 rounded-full px-3 py-1.5 transition sm:px-4 ${
+                                        className={`flex cursor-pointer items-center gap-2 rounded-full px-3 py-1.5 transition-colors duration-200 sm:px-4 ${
                                             mode === "3d"
-                                                ? "bg-[#e0bd86] font-semibold text-[#14110c]"
-                                                : "text-[#d7c29b] hover:text-white"
+                                                ? "bg-[#D9BC8E] font-medium text-[#080A09]"
+                                                : "text-[#9E9B94] hover:text-[#EAE4DA]"
                                         }`}
                                     >
                                         <Box className="size-4" />
@@ -292,10 +299,10 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                                     </button>
                                     <button
                                         onClick={() => setMode("images")}
-                                        className={`flex items-center gap-2 rounded-full px-3 py-1.5 transition sm:px-4 ${
+                                        className={`flex cursor-pointer items-center gap-2 rounded-full px-3 py-1.5 transition-colors duration-200 sm:px-4 ${
                                             mode === "images"
-                                                ? "bg-[#e0bd86] font-semibold text-[#14110c]"
-                                                : "text-[#d7c29b] hover:text-white"
+                                                ? "bg-[#D9BC8E] font-medium text-[#080A09]"
+                                                : "text-[#9E9B94] hover:text-[#EAE4DA]"
                                         }`}
                                     >
                                         <Images className="size-4" />
@@ -329,13 +336,13 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                                         />
                                     )}
                                     {!modelLoaded && (
-                                        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 text-sm text-[#d7c29b]">
-                                            <Loader2 className="size-8 animate-spin text-[#e0bd86]" />
+                                        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 text-sm text-[#9E9B94]">
+                                            <Loader2 className="size-8 animate-spin text-[#D9BC8E]" />
                                             {tr("loadingModel")}
                                         </div>
                                     )}
                                     {modelLoaded && (
-                                        <div className="pointer-events-none absolute bottom-3 inset-e-3 z-10 flex items-center gap-2 rounded-full bg-[#0c100f]/80 px-3 py-1.5 text-xs text-[#d7b67c] sm:bottom-4 sm:inset-e-4">
+                                        <div className="pointer-events-none absolute bottom-3 inset-e-3 z-10 flex items-center gap-2 rounded-full border border-white/[0.09] bg-[#111412]/85 px-3 py-1.5 text-xs text-[#D9BC8E] backdrop-blur-sm sm:bottom-4 sm:inset-e-4">
                                             <Move3d className="size-4" />
                                             {tr("dragHint")}
                                         </div>
@@ -344,33 +351,33 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                             ) : (
                                 <button
                                     onClick={() => setLightbox(true)}
-                                    className="flex size-full items-center justify-center p-4 pt-16 sm:p-8 sm:pt-20"
+                                    className="flex size-full cursor-pointer items-center justify-center p-4 pt-16 sm:p-8 sm:pt-20"
                                     aria-label={tr("viewImage")}
                                 >
                                     <img
                                         src={pics[selected]}
                                         alt={content.name}
-                                        className="max-h-full max-w-full rounded-lg object-contain drop-shadow-[0_24px_45px_rgba(191,126,47,.35)]"
+                                        className="max-h-full max-w-full rounded-lg object-contain drop-shadow-[0_20px_36px_rgba(0,0,0,0.6)]"
                                     />
                                 </button>
                             )}
 
                             {modelError && model3D && mode === "3d" && (
-                                <p className="absolute inset-x-0 top-16 z-10 mx-auto w-fit rounded-full bg-[#2a1a14]/90 px-4 py-1.5 text-xs text-[#f0b79a]">
+                                <p className="absolute inset-x-0 top-16 z-10 mx-auto w-fit rounded-full border border-white/[0.1] bg-[#241612]/90 px-4 py-1.5 text-xs text-[#E8B4A0]">
                                     {tr("modelError")}
                                 </p>
                             )}
 
                             {/* Dimensions badge */}
-                            <div className="pointer-events-none absolute bottom-3 inset-s-3 z-10 flex items-center gap-2 rounded-xl border border-[#6d563a] bg-[#0c100f]/90 px-3 py-1.5 text-xs text-[#e8e2d8] sm:bottom-4 sm:inset-s-4 sm:py-2 sm:text-sm">
-                                <Ruler className="size-4 text-[#e0bd86]" />
+                            <div className="pointer-events-none absolute bottom-3 inset-s-3 z-10 flex items-center gap-2 rounded-xl border border-white/[0.1] bg-[#111412]/88 px-3 py-1.5 text-xs text-[#EAE4DA] backdrop-blur-sm sm:bottom-4 sm:inset-s-4 sm:py-2 sm:text-sm">
+                                <Ruler className="size-4 text-[#C29E68]" />
                                 {hasAllThreeDims ? (
-                                    <span dir="ltr">
+                                    <span dir="ltr" className="tabular-nums">
                                         {dims[0].value} × {dims[1].value} ×{" "}
                                         {dims[2].value} {unitLabel}
                                     </span>
                                 ) : availableDims.length > 0 ? (
-                                    <span>
+                                    <span className="tabular-nums">
                                         {availableDims
                                             .map(
                                                 (d) =>
@@ -379,7 +386,7 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                                             .join(" · ")}
                                     </span>
                                 ) : (
-                                    <span className="text-[#9d9b93]">
+                                    <span className="text-[#76736C]">
                                         {tr("notAvailable")}
                                     </span>
                                 )}
@@ -387,11 +394,11 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                         </div>
 
                         {/* Gallery */}
-                        <div className="flex items-center gap-2 border-t border-[#51422f] bg-[#080b0b] p-3 sm:gap-3 sm:p-4">
+                        <div className="flex items-center gap-2 border-t border-white/[0.08] bg-[#0B0E0D] p-3 sm:gap-3 sm:p-4">
                             {pics.length > 1 && (
                                 <button
                                     onClick={() => goTo(selected - 1)}
-                                    className="hidden size-9 shrink-0 items-center justify-center rounded-full border border-[#50422f] text-[#d7c29b] transition hover:border-[#16a6a0] sm:flex"
+                                    className="hidden size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/[0.1] bg-[#111412] text-[#9E9B94] transition-colors duration-200 hover:border-white/[0.22] hover:text-[#EAE4DA] sm:flex"
                                     aria-label={tr("prevImage")}
                                 >
                                     <PrevIcon className="size-5" />
@@ -401,10 +408,10 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                                 {model3D && !modelError && (
                                     <button
                                         onClick={() => setMode("3d")}
-                                        className={`flex aspect-[1.25] w-20 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border text-xs transition sm:w-24 ${
+                                        className={`flex aspect-[1.25] w-20 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border text-xs transition-colors duration-200 sm:w-24 ${
                                             mode === "3d"
-                                                ? "border-[#e0bd86] bg-[#14110c] text-[#e0bd86] ring-1 ring-[#e0bd86]"
-                                                : "border-[#50422f] text-[#b9a77f] hover:border-[#16a6a0]"
+                                                ? "border-[#D9BC8E] bg-[#181C1A] text-[#D9BC8E] ring-1 ring-[#D9BC8E]/40"
+                                                : "border-white/[0.09] bg-[#111412] text-[#9E9B94] hover:border-white/[0.2] hover:text-[#EAE4DA]"
                                         }`}
                                     >
                                         <Box className="size-5" />
@@ -415,10 +422,10 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                                     <button
                                         key={i}
                                         onClick={() => goTo(i)}
-                                        className={`aspect-[1.25] w-20 shrink-0 overflow-hidden rounded-lg border transition sm:w-24 ${
+                                        className={`aspect-[1.25] w-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border transition-[border-color,opacity] duration-200 sm:w-24 ${
                                             mode === "images" && selected === i
-                                                ? "border-[#e0bd86] ring-1 ring-[#e0bd86]"
-                                                : "border-[#50422f] hover:border-[#16a6a0]"
+                                                ? "border-[#D9BC8E] ring-1 ring-[#D9BC8E]/40"
+                                                : "border-white/[0.09] opacity-75 hover:border-white/[0.22] hover:opacity-100"
                                         }`}
                                     >
                                         <img
@@ -432,7 +439,7 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                             {pics.length > 1 && (
                                 <button
                                     onClick={() => goTo(selected + 1)}
-                                    className="hidden size-9 shrink-0 items-center justify-center rounded-full border border-[#50422f] text-[#d7c29b] transition hover:border-[#16a6a0] sm:flex"
+                                    className="hidden size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/[0.1] bg-[#111412] text-[#9E9B94] transition-colors duration-200 hover:border-white/[0.22] hover:text-[#EAE4DA] sm:flex"
                                     aria-label={tr("nextImage")}
                                 >
                                     <NextIcon className="size-5" />
@@ -441,7 +448,7 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                         </div>
 
                         {hasModelMeta && (
-                            <div className="border-t border-[#51422f]/30 bg-[#070909] px-3 py-2 text-[10px] leading-relaxed text-[#84867f]/45 transition-colors hover:text-[#9d9b93]/80 sm:px-4">
+                            <div className="border-t border-white/[0.07] bg-[#080A09] px-3 py-2 text-[10px] leading-relaxed text-[#76736C] transition-colors duration-200 hover:text-[#9E9B94] sm:px-4">
                                 {(modelAuthor ||
                                     modelLicense ||
                                     hasModelCommercial ||
@@ -482,7 +489,7 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                                                 href={modelSource}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="underline decoration-[#84867f]/30 underline-offset-2 transition-colors hover:text-[#c5a06a]"
+                                                className="underline decoration-white/20 underline-offset-2 transition-colors duration-200 hover:text-[#D9BC8E]"
                                             >
                                                 {tr("model3DSource")}
                                             </a>
@@ -492,7 +499,7 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                                 {modelNoteText && (
                                     <p
                                         dir="auto"
-                                        className="mt-1 text-[10px] leading-relaxed text-[#84867f]/40"
+                                        className="mt-1 text-[10px] leading-relaxed text-[#76736C]/80"
                                     >
                                         {modelNoteText}
                                     </p>
@@ -502,21 +509,21 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                     </section>
 
                     {/* ---------------- Info ---------------- */}
-                    <section className="min-w-0 rounded-2xl border border-[#51422f] bg-[#0c100f] p-4 sm:p-6 lg:p-7">
+                    <section className="min-w-0 rounded-2xl border border-white/[0.09] bg-[#111412] p-4 sm:p-6 lg:p-7">
                         <div className="flex items-start justify-between gap-4">
                             <div className="min-w-0">
-                                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#16a6a0]/60 px-3 py-1 text-sm text-[#d9b573] sm:mb-4">
-                                    <Gem className="size-4" />
+                                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-[#181C1A] px-3 py-1 text-xs font-medium text-[#D9BC8E] sm:mb-4">
+                                    <Gem className="size-3.5 text-[#2D8F8A]" strokeWidth={1.6} />
                                     {content.objectType}
                                 </div>
-                                <h1 className="font-serif text-2xl font-medium leading-tight text-[#ead7bb] sm:text-3xl lg:text-4xl">
+                                <h1 className="font-serif text-2xl font-medium leading-tight text-[#EAE4DA] sm:text-3xl lg:text-4xl">
                                     {content.name}
                                 </h1>
                                 <Link
                                     href={`/museums-artifacts/museums/${artifact?.currentLocation?._id}`}
-                                    className="mt-3 flex items-center hover:text-amber-600 duration-300 gap-2 text-sm text-[#e8e2d8] sm:mt-4"
+                                    className="mt-3 inline-flex items-center gap-2 text-sm text-[#EAE4DA] transition-colors duration-200 hover:text-[#D9BC8E] sm:mt-4"
                                 >
-                                    <MapPin className="size-4 shrink-0 text-[#16a6a0]" />
+                                    <MapPin className="size-4 shrink-0 text-[#2D8F8A]" />
                                     {artifact?.currentLocation?.[locale]?.name}
                                 </Link>
                             </div>
@@ -524,25 +531,25 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
 
                         {/* Period + materials */}
                         <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2">
-                            <div className="rounded-xl border border-[#51422f] bg-[#0a0d0c] p-4">
-                                <div className="mb-2 flex items-center gap-2 text-xs text-[#9d9b93]">
-                                    <Landmark className="size-4 text-[#d3aa6b]" />
+                            <div className="rounded-xl border border-white/[0.08] bg-[#161A18] p-4">
+                                <div className="mb-2 flex items-center gap-2 text-xs text-[#9E9B94]">
+                                    <Landmark className="size-4 text-[#C29E68]" strokeWidth={1.6} />
                                     {tr("period")}
                                 </div>
-                                <strong className="font-normal text-[#ead7bb]">
+                                <strong className="font-medium text-[#EAE4DA]">
                                     {content.period}
                                 </strong>
                             </div>
-                            <div className="rounded-xl border border-[#51422f] bg-[#0a0d0c] p-4">
-                                <div className="mb-2 flex items-center gap-2 text-xs text-[#9d9b93]">
-                                    <Gem className="size-4 text-[#d3aa6b]" />
+                            <div className="rounded-xl border border-white/[0.08] bg-[#161A18] p-4">
+                                <div className="mb-2 flex items-center gap-2 text-xs text-[#9E9B94]">
+                                    <Gem className="size-4 text-[#C29E68]" strokeWidth={1.6} />
                                     {tr("materials")}
                                 </div>
                                 <div className="flex flex-wrap gap-2">
                                     {content?.materials.map((m: any) => (
                                         <span
                                             key={m}
-                                            className="rounded-full border border-[#16a6a0]/70 px-2.5 py-0.5 text-xs text-[#cde0d7]"
+                                            className="rounded-full border border-white/[0.1] bg-[#111412] px-2.5 py-0.5 text-xs text-[#EAE4DA]"
                                         >
                                             {m}
                                         </span>
@@ -552,24 +559,24 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                         </div>
 
                         {/* Tabs */}
-                        <div className="mt-5 overflow-hidden rounded-xl border border-[#51422f]">
-                            <div className="flex border-b border-[#51422f]">
+                        <div className="mt-5 overflow-hidden rounded-xl border border-white/[0.08] bg-[#161A18]">
+                            <div className="flex border-b border-white/[0.08]">
                                 {tabs.map((t) => (
                                     <button
                                         key={t.id}
                                         onClick={() => setTab(t.id)}
-                                        className={`flex flex-1 items-center justify-center gap-2 px-2 py-3.5 text-sm transition sm:px-3 sm:py-4 ${
+                                        className={`flex flex-1 cursor-pointer items-center justify-center gap-2 px-2 py-3.5 text-sm font-medium transition-colors duration-200 sm:px-3 sm:py-4 ${
                                             tab === t.id
-                                                ? "border-b-2 border-[#16a6a0] text-[#e0bd86]"
-                                                : "text-[#9d9b93] hover:text-[#e8e2d8]"
+                                                ? "border-b-2 border-[#2D8F8A] bg-white/[0.02] text-[#D9BC8E]"
+                                                : "text-[#9E9B94] hover:text-[#EAE4DA]"
                                         }`}
                                     >
-                                        <ScrollText className="size-4 shrink-0" />
+                                        <ScrollText className="size-4 shrink-0" strokeWidth={1.6} />
                                         {t.label}
                                     </button>
                                 ))}
                             </div>
-                            <p className="p-4 text-sm leading-8 text-[#cbc9c1] sm:p-5">
+                            <p className="p-4 text-sm leading-8 text-[#EAE4DA]/85 sm:p-5">
                                 {activeTab.body}
                             </p>
                         </div>
@@ -579,14 +586,14 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                             {details.map(({ icon: Icon, label, value }) => (
                                 <div
                                     key={label}
-                                    className="flex items-center gap-3 rounded-xl border border-[#51422f] bg-[#0a0d0c] p-4"
+                                    className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#161A18] p-4"
                                 >
-                                    <Icon className="size-5 shrink-0 text-[#d0a76a]" />
+                                    <Icon className="size-5 shrink-0 text-[#C29E68]" strokeWidth={1.6} />
                                     <div className="min-w-0">
-                                        <span className="block text-xs text-[#84867f]">
+                                        <span className="block text-xs text-[#9E9B94]">
                                             {label}
                                         </span>
-                                        <strong className="font-normal text-[#e2dfd4]">
+                                        <strong className="font-medium text-[#EAE4DA]">
                                             {value}
                                         </strong>
                                     </div>
@@ -596,26 +603,26 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
 
                         {/* Dimensions */}
                         <div className="mt-5">
-                            <div className="mb-3 flex items-center gap-2 text-sm text-[#e0bd86]">
-                                <Ruler className="size-4" />
+                            <div className="mb-3 flex items-center gap-2 text-sm font-medium text-[#D9BC8E]">
+                                <Ruler className="size-4 text-[#C29E68]" strokeWidth={1.6} />
                                 {tr("dimensions")}
                             </div>
                             <div className="grid grid-cols-3 gap-2 sm:gap-3">
                                 {dims.map((d) => (
                                     <div
                                         key={d.label}
-                                        className="rounded-xl border border-[#51422f] bg-[#0a0d0c] p-2.5 text-center sm:p-3"
+                                        className="rounded-xl border border-white/[0.08] bg-[#161A18] p-2.5 text-center sm:p-3"
                                     >
-                                        <span className="block text-xs text-[#84867f]">
+                                        <span className="block text-xs text-[#9E9B94]">
                                             {d.label}
                                         </span>
                                         {d.available ? (
-                                            <strong className="text-sm font-normal text-[#ead7bb] sm:text-base">
+                                            <strong className="tabular-nums text-sm font-medium text-[#EAE4DA] sm:text-base">
                                                 <span dir="ltr">{d.value}</span>{" "}
                                                 {unitLabel}
                                             </strong>
                                         ) : (
-                                            <strong className="text-xs font-normal text-[#84867f] sm:text-sm">
+                                            <strong className="text-xs font-normal text-[#76736C] sm:text-sm">
                                                 {tr("notAvailable")}
                                             </strong>
                                         )}
@@ -640,12 +647,12 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
                     if (relatedList.length === 0) return null;
 
                     return (
-                        <section className="mt-10 border-t border-[#51422f]/50 pt-8">
+                        <section className="mt-10 border-t border-white/[0.08] pt-8">
                             <div className="mb-5 flex items-center justify-between gap-4">
-                                <h2 className="font-serif text-2xl text-[#e0bd86]">
+                                <h2 className="font-serif text-2xl font-medium text-[#EAE4DA]">
                                     {tr("related")}
                                 </h2>
-                                <span className="h-px flex-1 bg-linear-to-r from-[#51422f]/60 to-transparent" />
+                                <span className="h-px flex-1 bg-white/[0.08]" />
                             </div>
                             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                                 {relatedList.map((rel: any) => (
@@ -666,14 +673,14 @@ export default function ArtifactPage({ artifact }: { artifact: any }) {
             {/* ---------------- Lightbox ---------------- */}
             {lightbox && (
                 <div
-                    className="fixed inset-0 z-1006 flex items-center justify-center bg-black/80 p-4 sm:p-6"
+                    className="fixed inset-0 z-1006 flex items-center justify-center bg-[#080A09]/90 p-4 backdrop-blur-md sm:p-6"
                     role="dialog"
                     aria-modal="true"
                     onClick={() => setLightbox(false)}
                 >
                     <button
                         onClick={() => setLightbox(false)}
-                        className="absolute inset-e-4 cursor-pointer top-4 rounded-full border border-[#8a6e47] p-3 text-[#ead7bb] sm:inset-e-6 sm:top-6"
+                        className="absolute inset-e-4 top-4 cursor-pointer rounded-full border border-white/[0.14] bg-[#111412]/80 p-3 text-[#EAE4DA] transition-colors duration-200 hover:border-[#D9BC8E] hover:bg-[#D9BC8E] hover:text-[#080A09] sm:inset-e-6 sm:top-6"
                         aria-label={tr("closeImage")}
                     >
                         <X />

@@ -140,7 +140,7 @@ export default async function LocaleLayout({
 
     return (
         <html lang={seoLocale} dir={dir} suppressHydrationWarning>
-            <body className="antialiased bg-[#050707] text-[#E8E2D8]">
+            <body className="antialiased bg-[#080A09] text-[#EAE4DA]">
                 <JsonLd data={globalSchema} />
                 <MotionConfig reducedMotion="user">
                     <div className="min-h-screen flex flex-col">

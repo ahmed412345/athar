@@ -1,4 +1,4 @@
-import { C } from '../data/palette'
+import { C } from '@/lib/colors'
 import { ensureAudio } from '../engine/audio'
 
 export const fmtTime = (s) => {
@@ -21,7 +21,7 @@ export function MiniIcon({ a, has, size = 'size-7' }) {
   return (
     <span
       className={`relative inline-flex ${size} items-center justify-center overflow-hidden rounded-full border ${
-        has ? 'border-[#C5A06A] bg-[#050707] shadow-[0_0_10px_rgba(197,160,106,0.45)]' : 'border-[#705337]/60 bg-[#050707]'
+        has ? 'border-[#C29E68]/65 bg-[#080A09]' : 'border-white/[0.09] bg-[#080A09]'
       }`}
     >
       <img
@@ -47,7 +47,7 @@ export function HoldButton({ label, onChange, className, children }) {
       onPointerCancel={() => onChange(false)}
       onLostPointerCapture={() => onChange(false)}
       onContextMenu={(e) => e.preventDefault()}
-      className={`flex select-none items-center justify-center rounded-full border border-[#C5A06A]/40 bg-[#101412]/70 text-[#E0BD86] backdrop-blur-sm active:bg-[#C5A06A]/30 ${className}`}
+      className={`flex select-none items-center justify-center rounded-full border border-white/[0.12] bg-[#111412]/80 text-[#D9BC8E] backdrop-blur-sm active:bg-[#C29E68]/25 ${className}`}
       style={{ touchAction: 'none', WebkitTouchCallout: 'none' }}
     >
       {children}
@@ -120,7 +120,7 @@ export function EchoScene({ id }) {
             <path {...d(0)} d="M30 232 L370 232" />
             <g className="echo-rise">
               {rays(200, 110, 52, 96, 20)}
-              <circle cx="200" cy="110" r="40" fill="rgba(224,189,134,0.12)" />
+              <circle cx="200" cy="110" r="40" fill="rgba(217,188,142,0.12)" />
               <ellipse cx="200" cy="190" rx="22" ry="28" />
               <path d="M186 164 Q200 150 214 164 M200 168 L200 216 M178 180 L158 168 M178 196 L156 200 M180 210 L162 226 M222 180 L242 168 M222 196 L244 200 M220 210 L238 226 M188 162 L176 148 M212 162 L224 148" />
             </g>
@@ -153,7 +153,7 @@ export function EchoScene({ id }) {
                   {...d(0.4 + (ci * 4 + ri) * 0.11)}
                   transform={`translate(${cx} ${cy})`}
                   d={glyphs[(ci * 3 + ri) % glyphs.length]}
-                  stroke={ri === 0 ? '#d4735a' : C.champagne}
+                  stroke={ri === 0 ? '#C97865' : C.champagne}
                 />
               )),
             )}
@@ -166,7 +166,7 @@ export function EchoScene({ id }) {
             <path {...d(0)} d="M200 150 Q270 92 372 112 Q300 138 200 172" />
             <path {...d(0.6)} d="M60 118 L90 150 M100 112 L120 150 M140 112 L152 156" />
             <path {...d(0.6)} d="M340 118 L310 150 M300 112 L280 150 M260 112 L248 156" />
-            <circle {...d(0.9)} cx="200" cy="140" r="30" fill="rgba(22,166,160,0.15)" />
+            <circle {...d(0.9)} cx="200" cy="140" r="30" fill="rgba(45,143,138,0.15)" />
             <path {...d(1.4)} d="M200 180 L200 262 M180 262 L220 262" />
           </>
         )}
@@ -177,9 +177,8 @@ export function EchoScene({ id }) {
 
 export function ArtifactViewer({ item }) {
   return (
-    <div className="relative flex h-full min-h-[220px] w-full items-center justify-center overflow-hidden md:min-h-[440px]">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(197,160,106,0.28),rgba(16,20,18,0)_62%)]" />
-      <div className="absolute inset-0 opacity-25">
+    <div className="relative flex h-full min-h-[220px] w-full items-center justify-center overflow-hidden bg-[#0B0E0D] md:min-h-[440px]">
+      <div className="absolute inset-0 opacity-20">
         <EchoScene id={item.id} />
       </div>
       <div className="kemet-stage relative w-[78%] max-w-[380px]">
@@ -190,9 +189,8 @@ export function ArtifactViewer({ item }) {
             className="relative w-full mix-blend-screen"
             draggable="false"
           />
-          <div className="kemet-glint pointer-events-none absolute inset-0 mix-blend-screen" />
         </div>
-        <div className="mx-auto mt-2 h-3 w-2/3 rounded-[50%] bg-[#C5A06A]/25 blur-md" />
+        <div className="mx-auto mt-2 h-2.5 w-1/2 rounded-full bg-black/50 blur-sm" />
       </div>
     </div>
   )

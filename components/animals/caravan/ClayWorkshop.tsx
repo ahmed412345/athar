@@ -88,7 +88,7 @@ export function ClayWorkshop() {
               update((s) => ({ ...s, figure: f }));
             }}
           >
-            {t("أدخله الفرن 🔥", "Fire in the Kiln 🔥")}
+            {t("أدخله الفرن", "Fire in the Kiln")}
           </button>
         </div>
         {(fired || state.figure) && (

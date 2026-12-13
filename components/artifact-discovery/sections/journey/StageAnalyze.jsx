@@ -46,7 +46,7 @@ export function StageAnalyze({ selected, setSelected, onNext }) {
                                 data-on={on}
                             >
                                 <span
-                                    className="text-[11px] tracking-[0.2em]"
+                                    className="text-[11px] tracking-[0.12em]"
                                     style={{ color: on ? C.turquoise : C.gold }}
                                 >
                                     {t("optionLabel", { num: i + 1 })}

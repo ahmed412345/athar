@@ -52,7 +52,7 @@ export default function KnowledgeWorldsPage() {
                 className={cx(
                     display.variable,
                     body.variable,
-                    "mm-root min-h-screen bg-[#050707] text-[#E8E2D8] antialiased",
+                    "mm-root min-h-screen bg-[#080A09] text-[#EAE4DA] antialiased",
                 )}
             >
                 <style
@@ -66,20 +66,17 @@ export default function KnowledgeWorldsPage() {
           @keyframes mm-dash { to { stroke-dashoffset: -9; } }
           .mm-orbit { transform-origin: 50px 50px; animation: mm-spin 80s linear infinite; }
           @keyframes mm-spin { to { transform: rotate(360deg); } }
-          .mm-glint { background: linear-gradient(115deg, transparent 30%, rgba(255,236,200,0.22) 45%, transparent 60%); background-size: 250% 100%; animation: mm-glint 7s ease-in-out infinite; mix-blend-mode: screen; }
-          @keyframes mm-glint { 0%, 100% { background-position: 120% 0; } 50% { background-position: -20% 0; } }
-          .mm-motif { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23C5A06A' stroke-width='0.6'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Cpath d='M40 14L66 40L40 66L14 40Z'/%3E%3Ccircle cx='40' cy='40' r='4'/%3E%3C/g%3E%3C/svg%3E"); mask-image: radial-gradient(circle at center, black, transparent 70%); }
-          .mm-root ::selection { background: rgba(22,166,160,0.35); }
+          .mm-motif { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23C29E68' stroke-width='0.6'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Cpath d='M40 14L66 40L40 66L14 40Z'/%3E%3Ccircle cx='40' cy='40' r='4'/%3E%3C/g%3E%3C/svg%3E"); mask-image: radial-gradient(circle at center, black, transparent 70%); }
+          .mm-root ::selection { background: rgba(45,143,138,0.35); }
           @media (prefers-reduced-motion: reduce) {
-            .mm-dash, .mm-orbit, .mm-glint { animation: none !important; }
-            .mm-root .animate-ping { animation: none !important; }
+            .mm-dash, .mm-orbit { animation: none !important; }
           }
         `,
                     }}
                 />
                 <a
                     href="#world-panel"
-                    className="sr-only focus:not-sr-only focus:fixed focus:inset-e-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#16A6A0] focus:px-4 focus:py-2 focus:text-[#050707]"
+                    className="sr-only focus:not-sr-only focus:fixed focus:inset-e-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#2D8F8A] focus:px-4 focus:py-2 focus:text-[#080A09]"
                 >
                     {t("page.skipToWorld")}
                 </a>
@@ -105,11 +102,11 @@ export default function KnowledgeWorldsPage() {
                                             name: t(`worlds.${w.id}.name`),
                                         })}
                                         className={cx(
-                                            "h-1.5 rounded-full transition-all duration-500",
+                                            "h-1.5 rounded-full transition-[width,background-color] duration-300",
                                             w.id === active
-                                                ? "w-10 bg-[#E0BD86]"
+                                                ? "w-10 bg-[#D9BC8E]"
                                                 : done.includes(w.id)
-                                                  ? "w-4 bg-[#16A6A0]"
+                                                  ? "w-4 bg-[#2D8F8A]"
                                                   : "w-4 bg-white/15 hover:bg-white/30",
                                         )}
                                     >

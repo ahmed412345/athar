@@ -17,7 +17,46 @@
         },
         {
             "href": "/museum-education",
-            "title": "التربية المتحفية"
+            "title": "التربية المتحفية",
+            "children": [
+                {
+                    "href": "/museum-education",
+                    "title": "اكتشاف القطعة الأثرية",
+                    "badge": "الأساسي",
+                    "icon": "compass",
+                    "match": [
+                        "/museum-education",
+                        "/museum-education/one-coin-seven-worlds"
+                    ]
+                },
+                {
+                    "href": "/museum-education/mummification",
+                    "title": "التحنيط وأواني الأحشاء",
+                    "icon": "scroll",
+                    "match": [
+                        "/museum-education/mummification",
+                        "/museum-education/canopic-jars"
+                    ]
+                },
+                {
+                    "href": "/museum-education/prosthetics/evolution",
+                    "title": "رحلة الأطراف الصناعية",
+                    "icon": "cpu",
+                    "match": ["/museum-education/prosthetics"]
+                },
+                {
+                    "href": "/museum-education/eternal-gold/metal",
+                    "title": "معدن الخلود والأبدية",
+                    "icon": "crown",
+                    "match": ["/museum-education/eternal-gold"]
+                },
+                {
+                    "href": "/museum-education/ancient-animals/work",
+                    "title": "الحيوانات في العالم القديم",
+                    "icon": "paw",
+                    "match": ["/museum-education/ancient-animals"]
+                }
+            ]
         },
         {
             "href": "/museums-artifacts",

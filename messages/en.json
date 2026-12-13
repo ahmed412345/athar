@@ -17,7 +17,46 @@
         },
         {
             "href": "/museum-education",
-            "title": "Museum Education"
+            "title": "Museum Education",
+            "children": [
+                {
+                    "href": "/museum-education",
+                    "title": "Artifact Discovery",
+                    "badge": "Main",
+                    "icon": "compass",
+                    "match": [
+                        "/museum-education",
+                        "/museum-education/one-coin-seven-worlds"
+                    ]
+                },
+                {
+                    "href": "/museum-education/mummification",
+                    "title": "Mummification & Canopic Jars",
+                    "icon": "scroll",
+                    "match": [
+                        "/museum-education/mummification",
+                        "/museum-education/canopic-jars"
+                    ]
+                },
+                {
+                    "href": "/museum-education/prosthetics/evolution",
+                    "title": "Prosthetics Evolution",
+                    "icon": "cpu",
+                    "match": ["/museum-education/prosthetics"]
+                },
+                {
+                    "href": "/museum-education/eternal-gold/metal",
+                    "title": "Eternal Gold",
+                    "icon": "crown",
+                    "match": ["/museum-education/eternal-gold"]
+                },
+                {
+                    "href": "/museum-education/ancient-animals/work",
+                    "title": "Ancient Animals at Work",
+                    "icon": "paw",
+                    "match": ["/museum-education/ancient-animals"]
+                }
+            ]
         },
         {
             "href": "/museums-artifacts",
